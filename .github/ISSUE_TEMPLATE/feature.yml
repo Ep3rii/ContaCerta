@@ -1,0 +1,16 @@
+name: Nova funcionalidade
+description: Proposta de funcionalidade (vira uma spec do spec-kit)
+title: "feat: "
+labels: [funcionalidade]
+body:
+  - type: textarea
+    id: problema
+    attributes: { label: "Qual problema do usuário isso resolve?" }
+    validations: { required: true }
+  - type: textarea
+    id: proposta
+    attributes: { label: "Proposta", description: "Descreva o comportamento esperado. Será a entrada do /speckit-specify." }
+    validations: { required: true }
+  - type: textarea
+    id: alternativas
+    attributes: { label: "Alternativas consideradas" }

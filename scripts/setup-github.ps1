@@ -1,0 +1,122 @@
+<#
+.SYNOPSIS
+  Cria o repositório ContaCerta no GitHub e aplica as regras de automação
+  (squash + auto-merge, proteção da main, rótulos).
+
+.DESCRIPTION
+  Executar UMA vez, na raiz do projeto, quando as especificações estiverem aprovadas.
+  Pré-requisitos: git e GitHub CLI (gh) autenticado (`gh auth status`).
+  Detalhes de cada regra: docs/processo/automacao-github.md
+
+  Observação: proteção de branch em repositório PRIVADO de conta pessoal exige
+  GitHub Pro (ou repositório público). Sem isso, o passo de proteção falha e o
+  script informa — o restante continua funcionando.
+
+.EXAMPLE
+  ./scripts/setup-github.ps1
+  ./scripts/setup-github.ps1 -Visibility public
+#>
+param(
+  [string]$RepoName = "ContaCerta",
+  [ValidateSet("private", "public")]
+  [string]$Visibility = "private",
+  [string]$Description = "App Android de controle de finanças pessoais (spec-driven com GitHub Spec Kit)"
+)
+
+$ErrorActionPreference = "Stop"
+
+function Write-Step([string]$msg) { Write-Host "`n==> $msg" -ForegroundColor Cyan }
+
+function Invoke-GhJson([string]$method, [string]$path, [hashtable]$body) {
+  $tmp = New-TemporaryFile
+  try {
+    ($body | ConvertTo-Json -Depth 10) | Out-File -FilePath $tmp -Encoding ascii
+    gh api -X $method $path --input $tmp.FullName | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "gh api $method $path falhou (exit $LASTEXITCODE)" }
+  } finally { Remove-Item $tmp -Force }
+}
+
+# 1. Repositório local -----------------------------------------------------------
+Write-Step "Inicializando repositório git local (branch main)"
+if (-not (Test-Path ".git")) { git init -b main | Out-Null }
+git add -A
+git diff --cached --quiet
+if ($LASTEXITCODE -ne 0) {
+  git commit -m "docs: especificação inicial, constituição e automação do repositório" | Out-Null
+}
+
+# 2. Repositório remoto ----------------------------------------------------------
+Write-Step "Criando repositório $Visibility '$RepoName' no GitHub e enviando a main"
+gh repo create $RepoName "--$Visibility" --description $Description --source . --remote origin --push
+if ($LASTEXITCODE -ne 0) { throw "Falha ao criar o repositório." }
+$repo = gh repo view --json nameWithOwner --jq .nameWithOwner
+
+# 3. Configurações de merge ------------------------------------------------------
+Write-Step "Configurando merge: somente squash, auto-merge, apagar branch após merge"
+Invoke-GhJson PATCH "repos/$repo" @{
+  allow_auto_merge            = $true
+  allow_squash_merge          = $true
+  allow_merge_commit          = $false
+  allow_rebase_merge          = $false
+  allow_update_branch         = $true
+  delete_branch_on_merge      = $true
+  squash_merge_commit_title   = "PR_TITLE"
+  squash_merge_commit_message = "PR_BODY"
+  has_wiki                    = $false
+}
+
+# 4. Permissões do GitHub Actions ------------------------------------------------
+Write-Step "Permissões do Actions: token somente leitura por padrão, permitir criação de PRs"
+Invoke-GhJson PUT "repos/$repo/actions/permissions/workflow" @{
+  default_workflow_permissions     = "read"
+  can_approve_pull_request_reviews = $true
+}
+
+# 5. Rótulos ---------------------------------------------------------------------
+Write-Step "Criando rótulos"
+$labels = @(
+  @("sem-doc",        "e4e669", "PR sem mudança de documentação (justificar na descrição)"),
+  @("spec",           "5319e7", "Especificações spec-kit"),
+  @("documentacao",   "0075ca", "Documentação"),
+  @("android",        "3ddc84", "Código do app Android"),
+  @("testes",         "bfd4f2", "Testes"),
+  @("ci",             "6e7781", "CI/CD e automação"),
+  @("bug",            "d73a4a", "Algo não funciona"),
+  @("funcionalidade", "a2eeef", "Nova funcionalidade")
+)
+foreach ($l in $labels) { gh label create $l[0] --color $l[1] --description $l[2] --force | Out-Null }
+
+# 6. Proteção da main ------------------------------------------------------------
+Write-Step "Protegendo a branch main (check obrigatório 'ci-ok', sem push direto)"
+try {
+  Invoke-GhJson PUT "repos/$repo/branches/main/protection" @{
+    required_status_checks           = @{ strict = $false; contexts = @("ci-ok") }
+    enforce_admins                   = $false
+    required_pull_request_reviews    = $null
+    restrictions                     = $null
+    required_linear_history          = $true
+    required_conversation_resolution = $true
+    allow_force_pushes               = $false
+    allow_deletions                  = $false
+  }
+} catch {
+  Write-Warning "Não foi possível proteger a main. Em repositório privado de conta pessoal isso exige GitHub Pro. Torne o repositório público ou faça upgrade e rode novamente."
+}
+
+# 7. Próximos passos manuais -----------------------------------------------------
+Write-Step "Concluído: https://github.com/$repo"
+Write-Host @"
+
+Passo manual obrigatório (você mesmo, fora deste script):
+  Crie um fine-grained personal access token restrito ao repositório $repo com
+  permissões Contents e Pull requests (Read and write) e salve-o como secret:
+
+      gh secret set AUTOMATION_TOKEN --repo $repo
+
+  (o comando pede para colar o token; ele não fica salvo em nenhum arquivo).
+  Sem esse secret, o workflow 'Auto PR' e o 'Release' não funcionam.
+
+Depois, para iniciar o desenvolvimento:
+      git switch -c 001-controle-financas-pessoais
+      git push -u origin 001-controle-financas-pessoais   # abre o PR e liga o auto-merge
+"@

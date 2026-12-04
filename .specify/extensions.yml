@@ -1,0 +1,41 @@
+# Etapas automáticas do Spec Kit (hooks) — ContaCerta
+#
+# Cada comando do Spec Kit lê este arquivo antes/depois de rodar.
+# - optional: false → roda automaticamente (mandatório)
+# - optional: true  → só é sugerido ao final do comando
+# - enabled: false  → desliga o hook sem apagá-lo
+# Nomes com ponto viram comandos com hífen: speckit.git.commit → /speckit-git-commit
+#
+# Os comandos chamados estão em .claude/skills/<nome>/SKILL.md.
+
+hooks:
+  before_implement:
+    - extension: contacerta-preflight
+      command: speckit.preflight
+      description: "Prepara o repositório git e a branch da feature e confere ferramentas e pendências da spec"
+      prompt: "Verificar ambiente antes de implementar"
+      optional: false
+      enabled: true
+
+  after_implement:
+    - extension: contacerta-verify
+      command: speckit.verify
+      description: "Roda os quality gates da constituição (ktlint, detekt, Lint, testes, cobertura) quando já existe código Gradle"
+      prompt: "Verificar qualidade do que foi implementado"
+      optional: false
+      enabled: true
+
+    - extension: contacerta-git
+      command: speckit.git.commit
+      description: "Cria um commit local em Conventional Commits com as tarefas concluídas (nunca faz push)"
+      prompt: "Registrar o trabalho em um commit local"
+      optional: false
+      enabled: true
+
+  after_tasks:
+    - extension: contacerta-analyze
+      command: speckit.analyze
+      description: "Analisa a consistência entre spec, plano e tarefas"
+      prompt: "Rodar a análise de consistência"
+      optional: true
+      enabled: true

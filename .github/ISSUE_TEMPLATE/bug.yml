@@ -1,0 +1,20 @@
+name: Bug
+description: Algo não funciona como esperado
+title: "fix: "
+labels: [bug]
+body:
+  - type: textarea
+    id: oque
+    attributes: { label: "O que aconteceu?", description: "Não inclua valores ou dados financeiros reais." }
+    validations: { required: true }
+  - type: textarea
+    id: passos
+    attributes: { label: "Passos para reproduzir", placeholder: "1. Abrir...\n2. Tocar em...\n3. Ver erro" }
+    validations: { required: true }
+  - type: textarea
+    id: esperado
+    attributes: { label: "Comportamento esperado" }
+    validations: { required: true }
+  - type: input
+    id: versao
+    attributes: { label: "Versão do app e do Android", placeholder: "ContaCerta 1.2.0 / Android 14" }

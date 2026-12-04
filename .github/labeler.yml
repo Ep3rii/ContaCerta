@@ -1,0 +1,15 @@
+spec:
+  - changed-files:
+      - any-glob-to-any-file: ["specs/**", ".specify/**"]
+documentacao:
+  - changed-files:
+      - any-glob-to-any-file: ["docs/**", "**/*.md"]
+android:
+  - changed-files:
+      - any-glob-to-any-file: ["app/**", "core/**", "feature/**", "gradle/**", "*.gradle.kts"]
+testes:
+  - changed-files:
+      - any-glob-to-any-file: ["**/src/test/**", "**/src/androidTest/**"]
+ci:
+  - changed-files:
+      - any-glob-to-any-file: [".github/**", "scripts/**"]

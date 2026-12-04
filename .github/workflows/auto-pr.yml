@@ -1,0 +1,83 @@
+# Abre automaticamente um PR para `main` quando uma branch de trabalho recebe push,
+# aplica rótulos e habilita o auto-merge (squash). O merge acontece sozinho quando o
+# check `ci-ok` passa e não há conversas pendentes.
+#
+# IMPORTANTE: requer o secret AUTOMATION_TOKEN (fine-grained PAT ou token de GitHub App
+# com Contents + Pull requests: read/write). PRs criados com o GITHUB_TOKEN padrão NÃO
+# disparam outros workflows (limitação do GitHub), e o CI não rodaria no PR.
+name: Auto PR
+
+on:
+  push:
+    branches:
+      - "[0-9][0-9][0-9]-*"   # branches de feature do spec-kit (ex.: 001-controle-financas-pessoais)
+      - "feat/**"
+      - "fix/**"
+      - "docs/**"
+      - "refactor/**"
+      - "test/**"
+      - "chore/**"
+      - "ci/**"
+
+permissions:
+  contents: read
+
+jobs:
+  open-pr:
+    name: Abrir/atualizar PR e habilitar auto-merge
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Criar PR se não existir
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.AUTOMATION_TOKEN }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::Secret AUTOMATION_TOKEN não configurado. Veja docs/processo/automacao-github.md."; exit 1
+          fi
+
+          existing=$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            echo "PR #$existing já existe para $BRANCH — atualizado pelo push."
+            echo "PR_NUMBER=$existing" >> "$GITHUB_ENV"
+            exit 0
+          fi
+
+          # Título em Conventional Commits derivado da branch
+          case "$BRANCH" in
+            [0-9][0-9][0-9]-*) type="feat"; slug="${BRANCH#????}"; spec="specs/$BRANCH" ;;
+            */*)               type="${BRANCH%%/*}"; slug="${BRANCH#*/}"; spec="" ;;
+          esac
+          title="$type: $(echo "$slug" | tr '-' ' ')"
+
+          body_file=$(mktemp)
+          {
+            echo "> PR aberto automaticamente a partir da branch \`$BRANCH\`. Complete as seções abaixo."
+            echo
+            if [ -n "$spec" ] && [ -d "$spec" ]; then
+              echo "**Especificação**: [\`$spec/spec.md\`](../blob/$BRANCH/$spec/spec.md)"
+              [ -f "$spec/plan.md" ]  && echo "**Plano**: [\`$spec/plan.md\`](../blob/$BRANCH/$spec/plan.md)"
+              [ -f "$spec/tasks.md" ] && echo "**Tarefas**: [\`$spec/tasks.md\`](../blob/$BRANCH/$spec/tasks.md)"
+              echo
+            fi
+            echo "### Commits"
+            git log --no-merges --format='- %s' "origin/main..HEAD" || true
+            echo
+            cat .github/pull_request_template.md
+          } > "$body_file"
+
+          url=$(gh pr create --base main --head "$BRANCH" --title "$title" --body-file "$body_file")
+          echo "PR criado: $url"
+          echo "PR_NUMBER=$(basename "$url")" >> "$GITHUB_ENV"
+
+      - name: Habilitar auto-merge (squash + apagar branch)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.AUTOMATION_TOKEN }}
+        run: |
+          gh pr merge "$PR_NUMBER" --auto --squash --delete-branch
+          echo "Auto-merge habilitado no PR #$PR_NUMBER."

@@ -1,0 +1,140 @@
+# CI — quality gates obrigatórios (ver constituição, "Fluxo de Desenvolvimento e Qualidade").
+# O job final `ci-ok` agrega todos os outros e é o ÚNICO status check exigido na branch `main`,
+# assim novos jobs podem ser adicionados sem alterar a proteção de branch.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  detect:
+    name: Detectar projeto Android
+    runs-on: ubuntu-latest
+    outputs:
+      has_app: ${{ steps.check.outputs.has_app }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: check
+        shell: bash
+        run: |
+          if [ -f gradlew ]; then echo "has_app=true" >> "$GITHUB_OUTPUT"; else echo "has_app=false" >> "$GITHUB_OUTPUT"; fi
+
+  pr-title:
+    name: Título do PR (Conventional Commits)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    steps:
+      - uses: amannn/action-semantic-pull-request@v5
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          types: |
+            feat
+            fix
+            docs
+            test
+            refactor
+            perf
+            style
+            build
+            ci
+            chore
+            revert
+          requireScope: false
+          subjectPattern: ^(?![A-Z]).+$
+          subjectPatternError: "O assunto deve começar com letra minúscula. Ex.: 'feat: adicionar filtro por conta'."
+
+  docs-check:
+    name: Documentação atualizada
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verificar se mudanças de código vieram com documentação
+        shell: bash
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: |
+          changed=$(git diff --name-only "$BASE" "$HEAD")
+          echo "Arquivos alterados:"; echo "$changed"
+          if echo "$LABELS" | grep -q "sem-doc"; then
+            echo "::notice::Rótulo 'sem-doc' presente — verificação ignorada (justifique no PR)."; exit 0
+          fi
+          code=$(echo "$changed" | grep -E '^app/src/main/|^core/|^feature/' || true)
+          docs=$(echo "$changed" | grep -E '^docs/|^specs/|^README\.md$|\.md$' || true)
+          if [ -n "$code" ] && [ -z "$docs" ]; then
+            echo "::error::Código de produção alterado sem atualização em docs/, specs/ ou README. Atualize a documentação ou aplique o rótulo 'sem-doc' com justificativa."
+            exit 1
+          fi
+          echo "OK"
+
+  android:
+    name: Lint, testes e build Android
+    needs: detect
+    if: needs.detect.outputs.has_app == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Formatação e análise estática (ktlint, detekt, Android Lint)
+        run: ./gradlew ktlintCheck detekt lintDebug --stacktrace
+      - name: Testes unitários + cobertura (Kover)
+        run: ./gradlew testDebugUnitTest koverVerify koverXmlReport --stacktrace
+      - name: Build debug e bundle release (sem assinatura de produção)
+        run: ./gradlew assembleDebug bundleRelease --stacktrace
+      - name: Publicar relatórios
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorios
+          path: |
+            **/build/reports/
+            **/build/test-results/
+          retention-days: 14
+      - name: Publicar APK de debug
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          retention-days: 14
+
+  ci-ok:
+    name: ci-ok
+    if: always()
+    needs: [detect, pr-title, docs-check, android]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consolidar resultado
+        shell: bash
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Resultados: $RESULTS"
+          for r in $RESULTS; do
+            if [ "$r" = "failure" ] || [ "$r" = "cancelled" ]; then
+              echo "::error::Um ou mais quality gates falharam."; exit 1
+            fi
+          done
+          echo "Todos os quality gates passaram (ou não se aplicam)."

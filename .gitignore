@@ -1,0 +1,37 @@
+# Gradle / Android Studio
+.gradle/
+build/
+*/build/
+local.properties
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+.kotlin/
+
+# Saídas e assinatura
+*.apk
+*.aab
+*.jks
+*.keystore
+keystore.properties
+
+# Segredos e ambiente
+.env
+.env.*
+google-services.json
+secrets.properties
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Dados reais do usuário (planilhas pessoais nunca vão para o repositório)
+*.xlsx
+*.xls
+!**/src/test/resources/**/*.xlsx
+!**/src/test/resources/**/*.xls
+
+# Configurações locais do agente
+.claude/settings.local.json
