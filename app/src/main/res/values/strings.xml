@@ -204,4 +204,90 @@
         <item quantity="other">%1$d lançamentos exportados</item>
     </plurals>
     <string name="exportar_erro">Não foi possível exportar. Libere espaço e tente de novo.</string>
+
+    <!-- Contas (US5) -->
+    <string name="contas_consolidado">Todas as contas</string>
+    <string name="contas_resultado">Resultado</string>
+    <string name="contas_entradas">Entradas</string>
+    <string name="contas_saidas">Saídas</string>
+    <string name="contas_recebidas">Transf. recebidas</string>
+    <string name="contas_enviadas">Transf. enviadas</string>
+    <string name="contas_saldo_atual">Saldo atual</string>
+    <plurals name="contas_lancamentos">
+        <item quantity="one">%1$d lançamento no período</item>
+        <item quantity="other">%1$d lançamentos no período</item>
+    </plurals>
+    <string name="contas_nova">Nova conta</string>
+    <string name="contas_editar">Editar %1$s</string>
+    <string name="contas_abrir">Ver lançamentos de %1$s</string>
+    <string name="contas_arquivadas">Arquivadas (%1$d)</string>
+    <string name="contas_arquivada">arquivada</string>
+    <string name="contas_vazio_titulo">Nenhuma conta</string>
+    <string name="contas_vazio_texto">Cadastre suas contas bancárias, carteira e cartões para lançar e ver o saldo de cada uma.</string>
+
+    <!-- Edição de conta (US5) -->
+    <string name="conta_nova_titulo">Nova conta</string>
+    <string name="conta_editar_titulo">Editar conta</string>
+    <string name="conta_nome">Nome</string>
+    <string name="conta_tipo">Tipo</string>
+    <string name="conta_saldo_inicial">Saldo inicial</string>
+    <string name="conta_cor">Cor</string>
+    <string name="conta_icone">Ícone</string>
+    <string name="conta_arquivada">Arquivada (some dos formulários, mantém o histórico)</string>
+    <string name="tipo_conta_corrente">Conta corrente</string>
+    <string name="tipo_conta_poupanca">Poupança</string>
+    <string name="tipo_conta_investimento">Investimento</string>
+    <string name="tipo_conta_carteira">Carteira</string>
+    <string name="tipo_conta_cartao">Cartão / outros</string>
+    <string name="cor_numero">Cor %1$d</string>
+    <string name="icone_banco">Banco</string>
+    <string name="icone_poupanca">Poupança</string>
+    <string name="icone_investimento">Investimento</string>
+    <string name="icone_carteira">Carteira</string>
+    <string name="icone_cartao">Cartão</string>
+    <string name="erro_nome_duplicado">Já existe um cadastro com esse nome</string>
+
+    <!-- Exclusão de cadastros (FR-016) -->
+    <string name="cadastro_excluir_titulo">Excluir \"%1$s\"?</string>
+    <string name="cadastro_excluir_sem_uso">Nenhum lançamento usa este cadastro.</string>
+    <plurals name="cadastro_excluir_em_uso">
+        <item quantity="one">%1$d lançamento usa este cadastro. Escolha para onde ele vai, ou arquive em vez de excluir.</item>
+        <item quantity="other">%1$d lançamentos usam este cadastro. Escolha para onde eles vão, ou arquive em vez de excluir.</item>
+    </plurals>
+    <string name="cadastro_destino">Mover lançamentos para</string>
+    <string name="cadastro_sem_subcategoria">Sem subcategoria</string>
+    <string name="cadastro_arquivar">Arquivar</string>
+    <string name="cadastro_desarquivar">Desarquivar</string>
+    <string name="cadastro_erro_gravacao">Não foi possível gravar no aparelho. Libere espaço e tente de novo.</string>
+
+    <!-- Categorias e grupos (US5) -->
+    <string name="mais_categorias">Categorias e subcategorias</string>
+    <string name="mais_categorias_desc">Tipo, grupo padrão, arquivar e excluir</string>
+    <string name="mais_grupos">Grupos e regra 50/30/20</string>
+    <string name="mais_grupos_desc">Defina a faixa de cada grupo</string>
+    <string name="categorias_titulo">Categorias</string>
+    <string name="categorias_nova">Nova categoria</string>
+    <string name="categoria_nova_titulo">Nova categoria</string>
+    <string name="categoria_editar_titulo">Editar categoria</string>
+    <string name="categoria_tipo">Tipo</string>
+    <string name="categoria_grupo_padrao">Grupo padrão</string>
+    <string name="categoria_arquivada">Arquivada</string>
+    <string name="tipo_categoria_receita">Receita</string>
+    <string name="tipo_categoria_despesa">Despesa</string>
+    <string name="tipo_categoria_transferencia">Transferência</string>
+    <string name="tipo_categoria_ambos">Receita e despesa</string>
+    <string name="subcategorias">Subcategorias</string>
+    <string name="subcategoria_nova">Nova subcategoria</string>
+    <string name="subcategoria_editar_titulo">Subcategoria</string>
+    <string name="grupos_titulo">Grupos</string>
+    <string name="grupos_novo">Novo grupo</string>
+    <string name="grupo_novo_titulo">Novo grupo</string>
+    <string name="grupo_editar_titulo">Editar grupo</string>
+    <string name="grupo_faixa">Faixa da regra 50/30/20</string>
+    <string name="grupo_arquivado">Arquivado</string>
+    <string name="faixa_necessidades">Necessidades</string>
+    <string name="faixa_desejos">Desejos</string>
+    <string name="faixa_futuro">Futuro</string>
+    <string name="faixa_nenhuma">Fora da regra</string>
+    <string name="editar_item">Editar %1$s</string>
 </resources>

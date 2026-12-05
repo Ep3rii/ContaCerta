@@ -27,6 +27,7 @@ import br.app.contacerta.domain.model.Money
 import br.app.contacerta.domain.model.TipoLancamento
 import br.app.contacerta.domain.repo.CadastroRepository
 import br.app.contacerta.domain.repo.FalhaDeGravacaoException
+import br.app.contacerta.ui.contas.NavegacaoLista
 import br.app.contacerta.ui.periodo.ControlePeriodo
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
@@ -39,6 +40,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
@@ -146,6 +148,7 @@ class LancamentosViewModel
         private val exportacao: ExportacaoRepository,
         private val arquivos: ArquivosDoAparelho,
         private val agora: Agora,
+        private val navegacao: NavegacaoLista,
     ) : ViewModel() {
         private val confirmando = MutableStateFlow<ItemLancamento?>(null)
         private val criterios = MutableStateFlow(FiltroLancamentos.VAZIO to Ordenacao.PADRAO)
@@ -171,6 +174,16 @@ class LancamentosViewModel
                         if (c.ordenacao.campo == CampoOrdenacao.DATA) comCabecalhos(itens) else itens
                     }
                 }.cachedIn(viewModelScope)
+
+        init {
+            // Card de conta tocado na aba Contas (US5-6): a lista abre filtrada só por aquela conta.
+            viewModelScope.launch {
+                navegacao.contaPendente.filterNotNull().collect { id ->
+                    criterios.update { (_, o) -> FiltroLancamentos(contaId = id) to o }
+                    navegacao.atendido()
+                }
+            }
+        }
 
         val estado: StateFlow<ListaUiState> =
             tentativa

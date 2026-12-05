@@ -33,7 +33,10 @@ private const val MILIS_POR_DIA = 86_400_000L
 /** "999.999.999.999,99" tem 18 caracteres; acima disso nenhum valor é aceito pela validação. */
 private const val MAX_CARACTERES_VALOR = 18
 
-/** Campo de valor que aceita vírgula decimal (FR-005). O texto é interpretado por `MoedaBr` ao salvar. */
+/**
+ * Campo de valor que aceita vírgula decimal (FR-005). O texto é interpretado por `MoedaBr` ao salvar.
+ * Com [permiteNegativo], aceita um "-" no início (ex.: saldo inicial de uma conta no vermelho).
+ */
 @Composable
 fun CampoMoeda(
     texto: String,
@@ -41,11 +44,13 @@ fun CampoMoeda(
     rotulo: String,
     erro: String?,
     modifier: Modifier = Modifier,
+    permiteNegativo: Boolean = false,
 ) {
     OutlinedTextField(
         value = texto,
         onValueChange = { novo ->
-            onTextoChange(novo.filter { it.isDigit() || it == ',' || it == '.' }.take(MAX_CARACTERES_VALOR))
+            val sinal = if (permiteNegativo && novo.trimStart().startsWith("-")) "-" else ""
+            onTextoChange(sinal + novo.filter { it.isDigit() || it == ',' || it == '.' }.take(MAX_CARACTERES_VALOR))
         },
         label = { Text(rotulo) },
         prefix = { Text("R$ ") },

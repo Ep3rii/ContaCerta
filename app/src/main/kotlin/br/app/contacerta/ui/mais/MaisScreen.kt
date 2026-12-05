@@ -4,6 +4,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Category
+import androidx.compose.material.icons.filled.DonutLarge
 import androidx.compose.material.icons.filled.UploadFile
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -11,6 +13,7 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import br.app.contacerta.R
@@ -18,18 +21,37 @@ import br.app.contacerta.R
 /** Identificadores da aba Mais para testes de UI. */
 object TagsMais {
     const val IMPORTAR = "mais_importar"
+    const val CATEGORIAS = "mais_categorias"
+    const val GRUPOS = "mais_grupos"
 }
 
-/** Aba "Mais": funções de apoio (importação; segurança, nuvem e backup chegam nas próximas etapas). */
+/** Aba "Mais": cadastros e funções de apoio (segurança, nuvem e backup chegam nas próximas etapas). */
 @Composable
-fun MaisScreen(onImportar: () -> Unit) {
+fun MaisScreen(
+    onImportar: () -> Unit,
+    onCategorias: () -> Unit = {},
+    onGrupos: () -> Unit = {},
+) {
     Column(Modifier.fillMaxSize()) {
-        ListItem(
-            headlineContent = { Text(stringResource(R.string.mais_importar)) },
-            supportingContent = { Text(stringResource(R.string.mais_importar_desc)) },
-            leadingContent = { Icon(Icons.Filled.UploadFile, contentDescription = null) },
-            modifier = Modifier.clickable(onClick = onImportar).testTag(TagsMais.IMPORTAR),
-        )
-        HorizontalDivider()
+        Item(R.string.mais_categorias, R.string.mais_categorias_desc, Icons.Filled.Category, TagsMais.CATEGORIAS, onCategorias)
+        Item(R.string.mais_grupos, R.string.mais_grupos_desc, Icons.Filled.DonutLarge, TagsMais.GRUPOS, onGrupos)
+        Item(R.string.mais_importar, R.string.mais_importar_desc, Icons.Filled.UploadFile, TagsMais.IMPORTAR, onImportar)
     }
+}
+
+@Composable
+private fun Item(
+    titulo: Int,
+    descricao: Int,
+    icone: ImageVector,
+    tag: String,
+    onClick: () -> Unit,
+) {
+    ListItem(
+        headlineContent = { Text(stringResource(titulo)) },
+        supportingContent = { Text(stringResource(descricao)) },
+        leadingContent = { Icon(icone, contentDescription = null) },
+        modifier = Modifier.clickable(onClick = onClick).testTag(tag),
+    )
+    HorizontalDivider()
 }

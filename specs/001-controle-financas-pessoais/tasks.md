@@ -236,22 +236,22 @@ antes da implementação.
 
 ### Tests for User Story 5 ⚠️
 
-- [ ] T107 [P] [US5] Testar regra S1 (saldo atual até hoje, datas futuras fora) e C1 (por conta e período) em `DT/calc/ContasTest.kt`
-- [ ] T108 [P] [US5] Testar exclusão com destino (FR-016), arquivamento, renomear (lançamentos exibem o novo nome), unicidade por `nome_norm` e mudança de tipo da categoria recalculando `eh_transferencia` em lote em `DAT/repo/CadastroRepositoryTest.kt`
-- [ ] T109 [P] [US5] Testar `ContasViewModel` e `CadastrosViewModel` em `AT/ui/contas/ContasViewModelTest.kt`
-- [ ] T110 [P] [US5] Compose UI test de Contas e Cadastros (cenários US5-1 a US5-6: lista sugerida ou vazia, criar/renomear/arquivar conta, excluir categoria em uso com destino, grupo padrão, card abre lista filtrada) em `AI/ui/contas/ContasFluxoTest.kt`
+- [X] T107 [P] [US5] Testar regra S1 (saldo atual até hoje, datas futuras fora) e C1 (por conta e período) em `DT/calc/ContasTest.kt`
+- [X] T108 [P] [US5] Testar exclusão com destino (FR-016), arquivamento, renomear (lançamentos exibem o novo nome), unicidade por `nome_norm` e mudança de tipo da categoria recalculando `eh_transferencia` em lote em `DAT/repo/CadastroRepositoryTest.kt`
+- [X] T109 [P] [US5] Testar `ContasViewModel` e `CadastrosViewModel` em `AT/ui/contas/ContasViewModelTest.kt`
+- [X] T110 [P] [US5] Compose UI test de Contas e Cadastros (cenários US5-1 a US5-6: lista sugerida ou vazia, criar/renomear/arquivar conta, excluir categoria em uso com destino, grupo padrão, card abre lista filtrada) em `AI/ui/contas/ContasFluxoTest.kt`
 
 ### Implementation for User Story 5
 
-- [ ] T111 [P] [US5] Implementar `SaldoConta` (S1) e `ResumoPorConta` (C1) em `D/calc/Contas.kt`
-- [ ] T112 [US5] Completar `CadastroRepositoryImpl`: arquivar/excluir com destino, ordem, `Categoria.grupo_padrao_id` e `Categoria.tipo` (data-model.md) com recálculo de `Lançamento.eh_transferencia` em lote em `DA/repo/CadastroRepositoryImpl.kt`
-- [ ] T113 [US5] Implementar consultas por conta (entradas, saídas, recebidas, enviadas, saldo) em `DA/db/dao/ContaResumoDao.kt`
-- [ ] T114 [US5] Implementar tela Contas (consolidado + card por conta; toque abre a lista filtrada pela conta — US5-6) em `A/ui/contas/ContasScreen.kt` e `A/ui/contas/ContasViewModel.kt`
-- [ ] T115 [US5] Implementar edição de conta (nome, tipo, saldo inicial, cor, ícone, arquivar, excluir com destino) conforme data-model.md `Conta.tipo`, `Conta.saldo_inicial`, `Conta.cor`, `Conta.icone` em `A/ui/cadastros/ContaEditScreen.kt`
-- [ ] T116 [US5] Implementar gestão de categorias e subcategorias (tipo, grupo padrão, arquivar, excluir com destino) em `A/ui/cadastros/CategoriasEditScreen.kt`
-- [ ] T117 [US5] Implementar gestão de grupos com faixa 50/30/20 (data-model.md `Grupo.faixa`) em `A/ui/cadastros/GruposEditScreen.kt`
-- [ ] T118 [P] [US5] Screenshots Roborazzi de Contas e Cadastros em `AT/ui/contas/ContasScreenshotTest.kt`
-- [ ] T119 [US5] Documentar no mesmo PR (Princípio VI): guia `docs/guias/contas-e-cadastros.md`, seção correspondente do `README.md` e KDoc das APIs públicas novas de `:domain`/`:data` (SaldoConta, ResumoPorConta, CadastroRepository)
+- [X] T111 [P] [US5] Implementar `SaldoConta` (S1) e `ResumoPorConta` (C1) em `D/calc/Contas.kt`
+- [X] T112 [US5] Completar `CadastroRepositoryImpl`: arquivar/excluir com destino, ordem, `Categoria.grupo_padrao_id` e `Categoria.tipo` (data-model.md) com recálculo de `Lançamento.eh_transferencia` em lote em `DA/repo/CadastroRepositoryImpl.kt`
+- [X] T113 [US5] Implementar consultas por conta (entradas, saídas, recebidas, enviadas, saldo) em `DA/db/dao/ContaResumoDao.kt`
+- [X] T114 [US5] Implementar tela Contas (consolidado + card por conta; toque abre a lista filtrada pela conta — US5-6) em `A/ui/contas/ContasScreen.kt` e `A/ui/contas/ContasViewModel.kt`
+- [X] T115 [US5] Implementar edição de conta (nome, tipo, saldo inicial, cor, ícone, arquivar, excluir com destino) conforme data-model.md `Conta.tipo`, `Conta.saldo_inicial`, `Conta.cor`, `Conta.icone` em `A/ui/cadastros/ContaEditScreen.kt`
+- [X] T116 [US5] Implementar gestão de categorias e subcategorias (tipo, grupo padrão, arquivar, excluir com destino) em `A/ui/cadastros/CategoriasEditScreen.kt`
+- [X] T117 [US5] Implementar gestão de grupos com faixa 50/30/20 (data-model.md `Grupo.faixa`) em `A/ui/cadastros/GruposEditScreen.kt`
+- [X] T118 [P] [US5] Screenshots Roborazzi de Contas e Cadastros em `AT/ui/contas/ContasScreenshotTest.kt`
+- [X] T119 [US5] Documentar no mesmo PR (Princípio VI): guia `docs/guias/contas-e-cadastros.md`, seção correspondente do `README.md` e KDoc das APIs públicas novas de `:domain`/`:data` (SaldoConta, ResumoPorConta, CadastroRepository)
 
 **Checkpoint**: US5 funcional de forma independente.
 

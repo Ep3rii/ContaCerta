@@ -10,10 +10,6 @@ import br.app.contacerta.data.prefs.PreferenciasRepositoryImpl
 import br.app.contacerta.data.repo.CadastroRepositoryImpl
 import br.app.contacerta.data.repo.ConsultaLancamentosRepository
 import br.app.contacerta.data.repo.ConsultaLancamentosRepositoryImpl
-import br.app.contacerta.data.repo.ExportacaoRepository
-import br.app.contacerta.data.repo.ExportacaoRepositoryImpl
-import br.app.contacerta.data.repo.ImportacaoRepository
-import br.app.contacerta.data.repo.ImportacaoRepositoryImpl
 import br.app.contacerta.data.repo.LancamentoRepositoryImpl
 import br.app.contacerta.data.repo.ResumoRepositoryImpl
 import br.app.contacerta.data.util.MetadadosEscrita
@@ -81,18 +77,4 @@ object TesteDataModule {
     @Provides
     @Singleton
     fun consulta(db: ContaCertaDatabase): ConsultaLancamentosRepository = ConsultaLancamentosRepositoryImpl(db)
-
-    @Provides
-    @Singleton
-    fun importacao(
-        db: ContaCertaDatabase,
-        meta: MetadadosEscrita,
-    ): ImportacaoRepository = ImportacaoRepositoryImpl(db, meta)
-
-    @Provides
-    @Singleton
-    fun exportacao(
-        db: ContaCertaDatabase,
-        consulta: ConsultaLancamentosRepository,
-    ): ExportacaoRepository = ExportacaoRepositoryImpl(db, consulta)
 }

@@ -211,7 +211,7 @@ Racional, Alternativas consideradas. Nenhum item fica como NEEDS CLARIFICATION.
   testes instrumentados (migração Room, SQLCipher, UI) em emulador (ver R15: android-emulator-runner).
 - **Racional**: quality gates da constituição.
 
-## R15. Ajustes feitos durante a implementação (Fases 1 e 2, US1 a US4)
+## R15. Ajustes feitos durante a implementação (Fases 1 e 2, US1 a US5)
 
 Registro dos pontos em que a implementação precisou divergir do plano original, com o motivo.
 
@@ -238,3 +238,7 @@ Registro dos pontos em que a implementação precisou divergir do plano original
 | Onde fica a importação | não definido | aba "Mais" → "Importar planilha" | É a aba de funções de apoio (backup, segurança e nuvem chegam nas próximas histórias). |
 | "Substituir tudo" | — | exclui todos os lançamentos (como exclusões sincronizáveis) e mantém os cadastros | A spec fala em substituir lançamentos; contas e categorias continuam em uso por outros aparelhos. |
 | Descrição vazia na importação | — | "(sem descrição)" | Mesmo comportamento do protótipo; a linha não é perdida. |
+| Gestão de categorias e grupos | não definido | telas em Mais → "Categorias e subcategorias" e "Grupos e regra 50/30/20"; contas na aba Contas | A aba Categorias da barra inferior é a da regra 50/30/20 (US6). As rotas usam o prefixo `cadastros/` para não colidir com a rota da aba. |
+| Mudança do tipo da categoria | — | recalcula `eh_transferencia` e o tipo (L1) dos lançamentos sem marcá-los para sincronizar | São campos derivados; cada aparelho recalcula ao receber a categoria (US7). |
+| Ordem manual das contas | ordenação manual (data-model `Conta.ordem`) | `CadastroRepository.reordenarContas` pronto e testado; contas novas vão para o fim | A tela de arrastar para reordenar fica para o acabamento (Polish). |
+| Card de conta → lista filtrada | — | `NavegacaoLista` (singleton) leva o pedido; a lista aplica `FiltroLancamentos(contaId)` e o marca como atendido | A aba Lançamentos mantém o próprio estado; um argumento de rota quebraria a detecção das abas da barra inferior. |

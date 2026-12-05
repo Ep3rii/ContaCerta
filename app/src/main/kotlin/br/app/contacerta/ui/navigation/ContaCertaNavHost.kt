@@ -45,7 +45,12 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import br.app.contacerta.R
+import br.app.contacerta.ui.cadastros.CategoriasEditScreen
+import br.app.contacerta.ui.cadastros.ContaEditScreen
+import br.app.contacerta.ui.cadastros.ContaEditViewModel
+import br.app.contacerta.ui.cadastros.GruposEditScreen
 import br.app.contacerta.ui.components.EstadoVazio
+import br.app.contacerta.ui.contas.ContasScreen
 import br.app.contacerta.ui.importar.ImportarScreen
 import br.app.contacerta.ui.lancamentos.LancamentoFormScreen
 import br.app.contacerta.ui.lancamentos.LancamentosScreen
@@ -71,6 +76,17 @@ enum class Destino(
 
 /** Rota da importação de planilhas (US4), aberta pela aba Mais. */
 const val ROTA_IMPORTAR = "importar"
+
+/** Rotas da gestão de cadastros (US5). */
+object RotaCadastros {
+    const val CONTA = "conta?${ContaEditViewModel.ARG_ID}={${ContaEditViewModel.ARG_ID}}"
+
+    // Prefixo próprio: "categorias" já é a rota da aba Categorias da barra inferior.
+    const val CATEGORIAS = "cadastros/categorias"
+    const val GRUPOS = "cadastros/grupos"
+
+    fun conta(id: String?) = if (id == null) "conta" else "conta?${ContaEditViewModel.ARG_ID}=$id"
+}
 
 /** Rota do formulário de lançamento: novo, edição (`id`) ou duplicação (`duplicarDe`). */
 object RotaFormulario {
@@ -102,13 +118,7 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
         snackbarHost = { SnackbarHost(snackbar) },
         bottomBar = {
             if (naRaiz) {
-                BarraNavegacao(rotaAtual) { d ->
-                    navController.navigate(d.rota) {
-                        popUpTo(navController.graph.findStartDestination().id) { saveState = true }
-                        launchSingleTop = true
-                        restoreState = true
-                    }
-                }
+                BarraNavegacao(rotaAtual) { d -> irPara(navController, d) }
             }
         },
         floatingActionButton = {
@@ -158,9 +168,32 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
                     },
                 )
             }
-            composable(Destino.CONTAS.rota) { EmBreve() }
+            composable(Destino.CONTAS.rota) {
+                ContasScreen(
+                    onAbrirLancamentos = { irPara(navController, Destino.LANCAMENTOS) },
+                    onEditarConta = { navController.navigate(RotaCadastros.conta(it)) },
+                )
+            }
+            composable(
+                route = RotaCadastros.CONTA,
+                arguments =
+                    listOf(
+                        navArgument(ContaEditViewModel.ARG_ID) {
+                            type = NavType.StringType
+                            nullable = true
+                        },
+                    ),
+            ) { ContaEditScreen(onConcluir = { navController.popBackStack() }) }
+            composable(RotaCadastros.CATEGORIAS) { CategoriasEditScreen(onVoltar = { navController.popBackStack() }) }
+            composable(RotaCadastros.GRUPOS) { GruposEditScreen(onVoltar = { navController.popBackStack() }) }
             composable(Destino.CATEGORIAS.rota) { EmBreve() }
-            composable(Destino.MAIS.rota) { MaisScreen(onImportar = { navController.navigate(ROTA_IMPORTAR) }) }
+            composable(Destino.MAIS.rota) {
+                MaisScreen(
+                    onImportar = { navController.navigate(ROTA_IMPORTAR) },
+                    onCategorias = { navController.navigate(RotaCadastros.CATEGORIAS) },
+                    onGrupos = { navController.navigate(RotaCadastros.GRUPOS) },
+                )
+            }
             composable(ROTA_IMPORTAR) { ImportarScreen(onVoltar = { navController.popBackStack() }) }
             composable(
                 route = RotaFormulario.PADRAO,
@@ -190,6 +223,18 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
                 })
             }
         }
+    }
+}
+
+/** Navega para um destino da barra inferior, preservando o estado das outras abas. */
+private fun irPara(
+    navController: NavHostController,
+    destino: Destino,
+) {
+    navController.navigate(destino.rota) {
+        popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+        launchSingleTop = true
+        restoreState = true
     }
 }
 

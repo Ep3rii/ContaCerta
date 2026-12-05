@@ -20,6 +20,7 @@ import br.app.contacerta.testutil.ExportacaoRepositoryFake
 import br.app.contacerta.testutil.LancamentoRepositoryFake
 import br.app.contacerta.testutil.PreferenciasRepositoryFake
 import br.app.contacerta.testutil.ResumoRepositoryFake
+import br.app.contacerta.ui.contas.NavegacaoLista
 import br.app.contacerta.ui.periodo.ControlePeriodo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -86,6 +87,7 @@ class LancamentosViewModelTest {
     private val cadastros = CadastroRepositoryFake()
     private val exportacao = ExportacaoRepositoryFake(consulta)
     private val arquivos = ArquivosFake()
+    private val navegacao = NavegacaoLista()
 
     private fun TestScope.criarVm(): LancamentosViewModel {
         val periodo = ControlePeriodo(PreferenciasRepositoryFake(), ResumoRepositoryFake(lancamentos, cadastros), Hoje { hoje })
@@ -99,6 +101,7 @@ class LancamentosViewModelTest {
                 exportacao,
                 arquivos,
                 Agora { LocalDateTime(2026, 3, 15, 9, 30) },
+                navegacao,
             )
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.estado.collect {} }
         return vm
@@ -303,5 +306,17 @@ class LancamentosViewModelTest {
             exportacao.falhar = true
             vm.exportarPara(FormatoExportacao.CSV, "content://x")
             assertEquals(EventoLista.FalhaExportacao, vm.eventos.first())
+        }
+
+    @Test
+    fun `card de conta abre a lista filtrada pela conta (US5-6)`() =
+        runTest {
+            lancamentos.salvar(l("nu", saida = 1))
+            lancamentos.salvar(l("in", saida = 2, conta = Dados.inter.id))
+            val vm = criarVm()
+            navegacao.filtrarPorConta(Dados.inter.id)
+            assertEquals(Dados.inter.id, vm.estado.value.filtro.contaId)
+            assertEquals(listOf("in"), vm.ids())
+            assertEquals(null, navegacao.contaPendente.value)
         }
 }

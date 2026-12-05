@@ -1,0 +1,112 @@
+package br.app.contacerta.ui.contas
+
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onRoot
+import br.app.contacerta.domain.calc.Periodo
+import br.app.contacerta.domain.calc.ResumoConta
+import br.app.contacerta.domain.model.Conta
+import br.app.contacerta.domain.model.Money
+import br.app.contacerta.domain.model.TipoConta
+import br.app.contacerta.testutil.Dados
+import br.app.contacerta.ui.cadastros.AcoesContaEdit
+import br.app.contacerta.ui.cadastros.CadastrosUiState
+import br.app.contacerta.ui.cadastros.CategoriasConteudo
+import br.app.contacerta.ui.cadastros.ContaEditConteudo
+import br.app.contacerta.ui.cadastros.ContaEditUiState
+import br.app.contacerta.ui.cadastros.GruposConteudo
+import br.app.contacerta.ui.lancamentos.OPCOES
+import br.app.contacerta.ui.theme.ContaCertaTheme
+import com.github.takahirom.roborazzi.captureRoboImage
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/** T118 — screenshots da aba Contas, da edição de conta e das telas de categorias e grupos. */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
+class ContasScreenshotTest {
+    @get:Rule
+    val compose = createComposeRule()
+
+    private val nubank = Dados.nubank.copy(cor = 0xFF6A1B9A.toInt(), icone = "banco")
+    private val carteira =
+        Conta("cart", "Carteira", TipoConta.CARTEIRA, saldoInicial = Money(100_00), cor = 0xFF2E7D32.toInt(), icone = "carteira")
+    private val estado =
+        ContasUiState(
+            carregando = false,
+            periodo = Periodo(3, 2026),
+            anos = listOf(2026),
+            consolidado = ResumoConta("", Money(1_000_000), Money(487_30 + 30_00), Money(50_000), Money(50_000), 4),
+            ativas =
+                listOf(
+                    ItemConta(
+                        nubank,
+                        ResumoConta(nubank.id, Money(1_000_000), Money(48_730), Money(50_000), Money.ZERO, 3),
+                        Money(1_001_270),
+                    ),
+                    ItemConta(
+                        carteira,
+                        ResumoConta(carteira.id, saidas = Money(30_00), enviadas = Money(50_000), quantidade = 1),
+                        Money(70_00),
+                    ),
+                ),
+            arquivadas =
+                listOf(
+                    ItemConta(Dados.inter.copy(arquivada = true, cor = 0xFFEF6C00.toInt()), ResumoConta(Dados.inter.id), Money.ZERO),
+                ),
+        )
+
+    private fun capturar(
+        nome: String,
+        escuro: Boolean = false,
+        conteudo: @Composable () -> Unit,
+    ) {
+        compose.setContent { ContaCertaTheme(escuro = escuro) { Surface { conteudo() } } }
+        compose.onRoot().captureRoboImage("src/test/screenshots/$nome.png", roborazziOptions = OPCOES)
+    }
+
+    @Test
+    fun contas() = capturar("contas") { ContasConteudo(estado, {}, {}) }
+
+    @Test
+    fun contasEscuro() = capturar("contas_escuro", escuro = true) { ContasConteudo(estado, {}, {}) }
+
+    @Test
+    fun contasVazia() = capturar("contas_vazia") { ContasConteudo(ContasUiState(carregando = false), {}, {}) }
+
+    @Test
+    fun editarConta() =
+        capturar("conta_editar") {
+            ContaEditConteudo(
+                ContaEditUiState(
+                    carregando = false,
+                    novo = false,
+                    nome = "Carteira",
+                    tipo = TipoConta.CARTEIRA,
+                    saldoTexto = "100,00",
+                    cor = carteira.cor,
+                    icone = "carteira",
+                ),
+                AcoesContaEdit(),
+            )
+        }
+
+    private val cadastros =
+        CadastrosUiState(
+            categorias = listOf(Dados.alimentacao, Dados.lazer.copy(arquivada = true), Dados.receitas, Dados.transfSaida),
+            subcategorias = listOf(Dados.mercado),
+            grupos = listOf(Dados.necessidades, Dados.desejos, Dados.transferencia),
+        )
+
+    @Test
+    fun categorias() = capturar("categorias") { CategoriasConteudo(cadastros, {}, {}, {}) }
+
+    @Test
+    fun grupos() = capturar("grupos") { GruposConteudo(cadastros, {}) }
+}

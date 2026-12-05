@@ -9,12 +9,14 @@ import androidx.room.TypeConverters
 import br.app.contacerta.data.db.dao.CategoriaDao
 import br.app.contacerta.data.db.dao.ConfigUsuarioDao
 import br.app.contacerta.data.db.dao.ContaDao
+import br.app.contacerta.data.db.dao.ContaResumoDao
 import br.app.contacerta.data.db.dao.ExportacaoDao
 import br.app.contacerta.data.db.dao.GravacaoImportacaoDao
 import br.app.contacerta.data.db.dao.GrupoDao
 import br.app.contacerta.data.db.dao.ImportacaoDao
 import br.app.contacerta.data.db.dao.LancamentoDao
 import br.app.contacerta.data.db.dao.LancamentoFiltroDao
+import br.app.contacerta.data.db.dao.ManutencaoCadastrosDao
 import br.app.contacerta.data.db.dao.ResumoDao
 import br.app.contacerta.data.db.dao.SubcategoriaDao
 import br.app.contacerta.data.db.entity.CategoriaEntity
@@ -79,6 +81,12 @@ abstract class ContaCertaDatabase : RoomDatabase() {
 
     /** Consultas da exportação (US4). */
     abstract fun exportacaoDao(): ExportacaoDao
+
+    /** Exclusão de cadastros com destino e recálculos (US5). */
+    abstract fun manutencaoCadastrosDao(): ManutencaoCadastrosDao
+
+    /** Movimento e saldo por conta (US5). */
+    abstract fun contaResumoDao(): ContaResumoDao
 }
 
 /** Cria o banco criptografado com SQLCipher (research R3). */
