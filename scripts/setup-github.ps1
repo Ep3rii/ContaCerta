@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   Cria o repositório ContaCerta no GitHub e aplica as regras de automação
   (squash + auto-merge, proteção da main, rótulos).
@@ -19,8 +19,9 @@
 param(
   [string]$RepoName = "ContaCerta",
   [ValidateSet("private", "public")]
-  [string]$Visibility = "private",
-  [string]$Description = "App Android de controle de finanças pessoais (spec-driven com GitHub Spec Kit)"
+  [string]$Visibility = "public",
+  [string]$Description = "App Android de finanças pessoais: lançamentos, visão geral do período, regra 50/30/20, offline e criptografado.",
+  [string[]]$Topics = @("android", "kotlin", "jetpack-compose", "material3", "financas-pessoais", "personal-finance", "offline-first", "room", "sqlcipher", "hilt", "spec-driven-development")
 )
 
 $ErrorActionPreference = "Stop"
@@ -37,18 +38,15 @@ function Invoke-GhJson([string]$method, [string]$path, [hashtable]$body) {
 }
 
 # 1. Repositório local -----------------------------------------------------------
-Write-Step "Inicializando repositório git local (branch main)"
-if (-not (Test-Path ".git")) { git init -b main | Out-Null }
-git add -A
-git diff --cached --quiet
-if ($LASTEXITCODE -ne 0) {
-  git commit -m "docs: especificação inicial, constituição e automação do repositório" | Out-Null
-}
+# Não faz commit automático: o trabalho em andamento não deve ir junto sem revisão.
+Write-Step "Conferindo o repositório git local"
+if (-not (Test-Path ".git")) { throw "Rode na raiz de um repositório git com a main já commitada." }
 
 # 2. Repositório remoto ----------------------------------------------------------
 Write-Step "Criando repositório $Visibility '$RepoName' no GitHub e enviando a main"
-gh repo create $RepoName "--$Visibility" --description $Description --source . --remote origin --push
+gh repo create $RepoName "--$Visibility" --description $Description --source . --remote origin
 if ($LASTEXITCODE -ne 0) { throw "Falha ao criar o repositório." }
+git push -u origin main
 $repo = gh repo view --json nameWithOwner --jq .nameWithOwner
 
 # 3. Configurações de merge ------------------------------------------------------
@@ -63,7 +61,18 @@ Invoke-GhJson PATCH "repos/$repo" @{
   squash_merge_commit_title   = "PR_TITLE"
   squash_merge_commit_message = "PR_BODY"
   has_wiki                    = $false
+  has_projects                = $false
+  homepage                    = "https://github.com/$repo/releases"
 }
+
+# 3b. Sobre (About): tópicos, relato privado de vulnerabilidades, ambiente de deployment
+Write-Step "Configurando tópicos, relato privado de vulnerabilidades e ambiente 'producao'"
+gh repo edit $repo --add-topic ($Topics -join ",") | Out-Null
+gh api -X PUT "repos/$repo/private-vulnerability-reporting" | Out-Null
+Invoke-GhJson PUT "repos/$repo/environments/producao" @{
+  deployment_branch_policy = @{ protected_branches = $false; custom_branch_policies = $true }
+}
+Invoke-GhJson POST "repos/$repo/environments/producao/deployment-branch-policies" @{ name = "main"; type = "branch" }
 
 # 4. Permissões do GitHub Actions ------------------------------------------------
 Write-Step "Permissões do Actions: token somente leitura por padrão, permitir criação de PRs"
@@ -115,6 +124,9 @@ Passo manual obrigatório (você mesmo, fora deste script):
 
   (o comando pede para colar o token; ele não fica salvo em nenhum arquivo).
   Sem esse secret, o workflow 'Auto PR' e o 'Release' não funcionam.
+
+  Para publicar o APK assinado em cada release, configure também os secrets de
+  assinatura no ambiente 'producao' (docs/processo/releases-e-deploy.md).
 
 Depois, para iniciar o desenvolvimento:
       git switch -c 001-controle-financas-pessoais

@@ -20,8 +20,9 @@ normalizado. Detalhes e alternativas em [research.md](research.md).
 
 ## Technical Context
 
-**Language/Version**: Kotlin 2.x (K2), JVM toolchain 17; Gradle Kotlin DSL com version catalog
-(`gradle/libs.versions.toml`).
+**Language/Version**: Kotlin 2.4 (K2), bytecode JVM 17 (o build roda em JDK 17+, sem toolchain fixo);
+Gradle 9.9 (Kotlin DSL) com version catalog (`gradle/libs.versions.toml`); AGP 9.5 com Kotlin embutido.
+Versões fixadas na implementação estão em research.md › R15.
 
 **Primary Dependencies**: Jetpack Compose + Material 3, Navigation Compose, Lifecycle/ViewModel,
 Hilt, Room, SQLCipher for Android (`net.zetetic:sqlcipher-android`), DataStore, WorkManager,
@@ -37,8 +38,8 @@ no `:data`; testes de integração de sincronização contra Supabase local (Sup
 Compose UI tests e Roborazzi (screenshot) no `:app`; Kover para cobertura; fixtures reais de planilha
 em `data/src/test/resources/fixtures/`.
 
-**Target Platform**: Android, minSdk 26, targetSdk/compileSdk = API estável mais recente exigida pela
-Google Play (36 em dez/2026); smartphones (tablets com layout adaptativo básico).
+**Target Platform**: Android, minSdk 26, targetSdk 36 (exigência da Google Play em dez/2026),
+compileSdk 37.1 (exigido pelo Compose); smartphones (tablets com layout adaptativo básico).
 
 **Project Type**: mobile-app (Android) + backend gerenciado (Supabase: SQL, RLS e 1 Edge Function).
 

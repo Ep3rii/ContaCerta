@@ -1,8 +1,10 @@
 # Habilita auto-merge para atualizações patch/minor do Dependabot (o merge só ocorre com CI verde).
 # Atualizações major ficam para revisão manual.
+# Usa `pull_request`: o `pull_request_target` é bloqueado por padrão em repositórios públicos desde
+# dez/2026. Em PRs do Dependabot, o bloco `permissions` abaixo eleva o token o suficiente para o merge.
 name: Dependabot auto-merge
 
-on: pull_request_target
+on: pull_request
 
 permissions:
   contents: write

@@ -1,0 +1,133 @@
+package br.app.contacerta.ui.visaogeral
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.unit.Density
+import br.app.contacerta.domain.calc.GraficoAno
+import br.app.contacerta.domain.calc.Periodo
+import br.app.contacerta.domain.calc.Resumo
+import br.app.contacerta.domain.calc.TotalCategoria
+import br.app.contacerta.domain.calc.TotalMes
+import br.app.contacerta.domain.model.Money
+import br.app.contacerta.ui.lancamentos.OPCOES
+import br.app.contacerta.ui.navigation.BarraNavegacao
+import br.app.contacerta.ui.theme.ContaCertaTheme
+import com.github.takahirom.roborazzi.captureRoboImage
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/** T072 — screenshots da visão geral (vazio, carregado, tema escuro). */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = "w411dp-h1600dp-xxhdpi")
+class VisaoGeralScreenshotTest {
+    @get:Rule
+    val compose = createComposeRule()
+
+    private val categorias =
+        listOf(
+            TotalCategoria("1", "Moradia", Money(210_000)),
+            TotalCategoria("2", "Lazer e Bem-estar", Money(120_000)),
+            TotalCategoria("3", "Poupança e Investimentos", Money(100_000)),
+            TotalCategoria("4", "Dívidas e Ônus Reais", Money(95_000)),
+            TotalCategoria("5", "Transporte", Money(68_215)),
+            TotalCategoria("6", "Alimentação", Money(48_730)),
+            TotalCategoria("7", "Educação", Money(38_900)),
+            TotalCategoria("8", "Impostos e Taxas", Money(31_240)),
+            TotalCategoria("9", "Saques", Money(30_000)),
+        )
+
+    private val carregado =
+        VisaoGeralUiState(
+            carregando = false,
+            periodo = Periodo(3, 2026),
+            anos = listOf(2026, 2025),
+            resumo = Resumo(Money(1_015_000), Money(790_907), Money(224_093), Money(75_000), 21),
+            grafico =
+                GraficoAno(
+                    2026,
+                    (1..12).map { m ->
+                        when (m) {
+                            1 -> TotalMes(m, Money(850_000), Money(556_953))
+                            2 -> TotalMes(m, Money(892_000), Money(467_449))
+                            3 -> TotalMes(m, Money(1_015_000), Money(790_907))
+                            else -> TotalMes(m, Money.ZERO, Money.ZERO)
+                        }
+                    },
+                ),
+            rosca = categorias.take(7) + TotalCategoria(null, "Outras", Money(61_240)),
+            ranking = categorias.take(8),
+        )
+
+    private fun capturar(
+        nome: String,
+        escuro: Boolean = false,
+        conteudo: @Composable () -> Unit,
+    ) {
+        compose.setContent { ContaCertaTheme(escuro = escuro) { Surface { conteudo() } } }
+        compose.onRoot().captureRoboImage("src/test/screenshots/$nome.png", roborazziOptions = OPCOES)
+    }
+
+    @Test
+    fun vazio() = capturar("visao_geral_vazia") { VisaoGeralConteudo(VisaoGeralUiState(carregando = false), {}, {}) }
+
+    @Test
+    fun carregado() = capturar("visao_geral_carregada") { VisaoGeralConteudo(carregado, {}, {}) }
+
+    @Test
+    fun carregadoEscuro() = capturar("visao_geral_carregada_escuro", escuro = true) { VisaoGeralConteudo(carregado, {}, {}) }
+
+    @Test
+    fun resultadoNegativoSemDespesasPorCategoria() =
+        capturar("visao_geral_negativo") {
+            VisaoGeralConteudo(
+                carregado.copy(
+                    resumo = Resumo(Money(100_00), Money(250_00), Money(-150_00), Money.ZERO, 3),
+                    rosca = emptyList(),
+                    ranking = emptyList(),
+                ),
+                {},
+                {},
+            )
+        }
+
+    @Test
+    fun erro() = capturar("visao_geral_erro") { VisaoGeralConteudo(VisaoGeralUiState(carregando = false, erro = true), {}, {}) }
+
+    @Test
+    fun anoSemValores() =
+        capturar("visao_geral_ano_sem_valores") {
+            VisaoGeralConteudo(
+                carregado.copy(
+                    grafico = GraficoAno(2026, (1..12).map { TotalMes(it, Money.ZERO, Money.ZERO) }),
+                    rosca = emptyList(),
+                    ranking = emptyList(),
+                ),
+                {},
+                {},
+            )
+        }
+
+    /** R3/R4: fonte do sistema em 200% num aparelho estreito (360dp). */
+    @Test
+    @Config(qualifiers = "w360dp-h1600dp-xxhdpi")
+    fun fonteAmpliada() =
+        capturar("visao_geral_fonte_200") {
+            val d = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(d.density, fontScale = 2f)) {
+                Column {
+                    BarraNavegacao(rotaAtual = "visao_geral") {}
+                    VisaoGeralConteudo(carregado, {}, {})
+                }
+            }
+        }
+}

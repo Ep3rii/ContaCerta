@@ -1,0 +1,74 @@
+package br.app.contacerta.domain.calc
+
+import kotlinx.datetime.LocalDate
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+
+class PeriodoTest {
+    private val anos = listOf(2028, 2026, 2025)
+
+    @Test
+    fun `combinacoes validas e invalidas (P1)`() {
+        Periodo(3, 2026)
+        Periodo(0, 2026)
+        Periodo.TODOS
+        assertFailsWith<IllegalArgumentException> { Periodo(3, 0) }
+        assertFailsWith<IllegalArgumentException> { Periodo(13, 2026) }
+    }
+
+    @Test
+    fun `contem respeita mes, ano e todos`() {
+        val d = LocalDate(2026, 3, 31)
+        assertTrue(Periodo(3, 2026).contem(d))
+        assertFalse(Periodo(4, 2026).contem(d))
+        assertTrue(Periodo(0, 2026).contem(d))
+        assertFalse(Periodo(0, 2025).contem(d))
+        assertTrue(Periodo.TODOS.contem(d))
+    }
+
+    @Test
+    fun `intervalo de datas do periodo inclui ano bissexto e virada de ano`() {
+        assertEquals(LocalDate(2028, 2, 1)..LocalDate(2028, 2, 29), Periodo(2, 2028).intervalo())
+        assertEquals(LocalDate(2026, 12, 1)..LocalDate(2026, 12, 31), Periodo(12, 2026).intervalo())
+        assertEquals(LocalDate(2026, 1, 1)..LocalDate(2026, 12, 31), Periodo(0, 2026).intervalo())
+        assertEquals(null, Periodo.TODOS.intervalo())
+    }
+
+    @Test
+    fun `escolher mes com ano Todos seleciona o ano mais recente com dados`() {
+        assertEquals(Periodo(3, 2028), SeletorPeriodo.escolherMes(Periodo.TODOS, 3, anos, anoAtual = 2026))
+        assertEquals(Periodo(3, 2026), SeletorPeriodo.escolherMes(Periodo.TODOS, 3, emptyList(), anoAtual = 2026))
+        assertEquals(Periodo(5, 2025), SeletorPeriodo.escolherMes(Periodo(1, 2025), 5, anos, anoAtual = 2026))
+        assertEquals(Periodo(0, 2025), SeletorPeriodo.escolherMes(Periodo(1, 2025), 0, anos, anoAtual = 2026))
+    }
+
+    @Test
+    fun `ano Todos zera o mes`() {
+        assertEquals(Periodo.TODOS, SeletorPeriodo.escolherAno(Periodo(3, 2026), 0))
+        assertEquals(Periodo(3, 2025), SeletorPeriodo.escolherAno(Periodo(3, 2026), 2025))
+    }
+
+    @Test
+    fun `periodo salvo invalido e saneado`() {
+        assertEquals(Periodo(3, 2028), SeletorPeriodo.sanear(3, 0, anos, 2026))
+        assertEquals(Periodo.TODOS, SeletorPeriodo.sanear(0, 0, anos, 2026))
+        assertEquals(Periodo(0, 2026), SeletorPeriodo.sanear(99, 2026, anos, 2026))
+    }
+
+    @Test
+    fun `anos disponiveis do mais recente para o mais antigo`() {
+        val datas = listOf(LocalDate(2025, 1, 1), LocalDate(2028, 2, 29), LocalDate(2026, 3, 1), LocalDate(2026, 4, 1))
+        assertEquals(listOf(2028, 2026, 2025), SeletorPeriodo.anosDisponiveis(datas))
+    }
+
+    @Test
+    fun `rotulos iguais aos do prototipo`() {
+        assertEquals("Março de 2026", Periodo(3, 2026).rotulo())
+        assertEquals("Todos os meses de 2026", Periodo(0, 2026).rotulo())
+        assertEquals("Todos os meses de todos os anos", Periodo.TODOS.rotulo())
+        assertEquals(12, Periodo.MESES.size)
+    }
+}

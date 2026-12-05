@@ -1,0 +1,145 @@
+package br.app.contacerta.testutil
+
+import br.app.contacerta.domain.calc.GraficoAno
+import br.app.contacerta.domain.calc.GraficoMensal
+import br.app.contacerta.domain.calc.Periodo
+import br.app.contacerta.domain.calc.RankingCategorias
+import br.app.contacerta.domain.calc.Resumo
+import br.app.contacerta.domain.calc.ResumoPeriodo
+import br.app.contacerta.domain.calc.TotalCategoria
+import br.app.contacerta.domain.model.Categoria
+import br.app.contacerta.domain.model.Conta
+import br.app.contacerta.domain.model.FaixaRegra
+import br.app.contacerta.domain.model.Grupo
+import br.app.contacerta.domain.model.Id
+import br.app.contacerta.domain.model.Lancamento
+import br.app.contacerta.domain.model.Preferencias
+import br.app.contacerta.domain.model.Subcategoria
+import br.app.contacerta.domain.model.TipoCategoria
+import br.app.contacerta.domain.model.TipoConta
+import br.app.contacerta.domain.repo.CadastroRepository
+import br.app.contacerta.domain.repo.FalhaDeGravacaoException
+import br.app.contacerta.domain.repo.LancamentoRepository
+import br.app.contacerta.domain.repo.PreferenciasRepository
+import br.app.contacerta.domain.repo.ResumoRepository
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
+
+object Dados {
+    val nubank = Conta("nubank", "Nubank", TipoConta.CORRENTE, cor = 0, icone = "banco")
+    val inter = Conta("inter", "Inter", TipoConta.CORRENTE, cor = 0, icone = "banco")
+    val necessidades = Grupo("g-nec", "Necessidades", FaixaRegra.NECESSIDADES)
+    val desejos = Grupo("g-des", "Desejos", FaixaRegra.DESEJOS)
+    val transferencia = Grupo("g-tr", "Transferência", FaixaRegra.NENHUMA)
+    val alimentacao = Categoria("c-ali", "Alimentação", TipoCategoria.DESPESA, grupoPadraoId = necessidades.id)
+    val lazer = Categoria("c-laz", "Lazer e Bem-estar", TipoCategoria.DESPESA, grupoPadraoId = desejos.id)
+    val receitas = Categoria("c-rec", "Receitas", TipoCategoria.RECEITA)
+    val transfSaida = Categoria("c-ts", "TRANSF SAIDA", TipoCategoria.TRANSFERENCIA, grupoPadraoId = transferencia.id)
+    val transfEntrada =
+        Categoria("c-te", "TRANSF ENTRADA", TipoCategoria.TRANSFERENCIA, grupoPadraoId = transferencia.id)
+    val mercado = Subcategoria("s-mer", alimentacao.id, "Mercado")
+}
+
+class CadastroRepositoryFake : CadastroRepository {
+    val contas = MutableStateFlow(listOf(Dados.nubank, Dados.inter))
+    val grupos = MutableStateFlow(listOf(Dados.necessidades, Dados.desejos, Dados.transferencia))
+    val categorias =
+        MutableStateFlow(listOf(Dados.alimentacao, Dados.lazer, Dados.receitas, Dados.transfSaida, Dados.transfEntrada))
+    val subcategorias = MutableStateFlow(listOf(Dados.mercado))
+
+    override fun observarContas(): Flow<List<Conta>> = contas
+
+    override fun observarGrupos(): Flow<List<Grupo>> = grupos
+
+    override fun observarCategorias(): Flow<List<Categoria>> = categorias
+
+    override fun observarSubcategorias(): Flow<List<Subcategoria>> = subcategorias
+
+    override suspend fun carregarListaSugerida() = Unit
+
+    override suspend fun salvarConta(conta: Conta) {
+        contas.value = contas.value.filter { it.id != conta.id } + conta
+    }
+
+    override suspend fun salvarGrupo(grupo: Grupo) = Unit
+
+    override suspend fun salvarCategoria(categoria: Categoria) = Unit
+
+    override suspend fun salvarSubcategoria(subcategoria: Subcategoria) = Unit
+}
+
+class LancamentoRepositoryFake : LancamentoRepository {
+    val ativos = MutableStateFlow<Map<Id, Lancamento>>(emptyMap())
+    var falhar = false
+
+    override fun observarTodos(): Flow<List<Lancamento>> = ativos.map { it.values.sortedByDescending { l -> l.data } }
+
+    override suspend fun obter(id: Id) = ativos.value[id]
+
+    override suspend fun salvar(lancamento: Lancamento) {
+        if (falhar) throw FalhaDeGravacaoException(IllegalStateException("cheio"))
+        ativos.value = ativos.value + (lancamento.id to lancamento)
+    }
+
+    override suspend fun salvarTransferencia(
+        saida: Lancamento,
+        entrada: Lancamento,
+    ) {
+        if (falhar) throw FalhaDeGravacaoException(IllegalStateException("cheio"))
+        ativos.value = ativos.value + (saida.id to saida) + (entrada.id to entrada)
+    }
+
+    override suspend fun substituir(
+        excluirIds: List<Id>,
+        novos: List<Lancamento>,
+    ) {
+        if (falhar) throw FalhaDeGravacaoException(IllegalStateException("cheio"))
+        ativos.value = ativos.value - excluirIds.toSet() + novos.associateBy { it.id }
+    }
+
+    override suspend fun obterTransferencia(transferenciaId: Id) = ativos.value.values.filter { it.transferenciaId == transferenciaId }
+
+    override suspend fun excluir(id: Id): List<Lancamento> {
+        val l = ativos.value[id] ?: return emptyList()
+        val alvo = l.transferenciaId?.let { obterTransferencia(it) } ?: listOf(l)
+        ativos.value = ativos.value - alvo.map { it.id }.toSet()
+        return alvo
+    }
+
+    override suspend fun desfazerExclusao(excluidos: List<Lancamento>) {
+        ativos.value = ativos.value + excluidos.associateBy { it.id }
+    }
+}
+
+class PreferenciasRepositoryFake : PreferenciasRepository {
+    val estado = MutableStateFlow(Preferencias(primeiraAberturaConcluida = true))
+    override val preferencias: Flow<Preferencias> = estado
+
+    override suspend fun atualizar(transformacao: (Preferencias) -> Preferencias) {
+        estado.value = transformacao(estado.value)
+    }
+}
+
+/** Resumos calculados pelo domínio sobre o repositório falso (mesmas regras do SQL — research R11). */
+class ResumoRepositoryFake(
+    private val lancamentos: LancamentoRepositoryFake,
+    private val cadastros: CadastroRepositoryFake,
+    private val falhar: Boolean = false,
+) : ResumoRepository {
+    override fun observarResumo(periodo: Periodo): Flow<Resumo> =
+        lancamentos.observarTodos().map {
+            if (falhar) throw android.database.sqlite.SQLiteException("falha simulada")
+            ResumoPeriodo.calcular(it, periodo)
+        }
+
+    override fun observarGraficoMensal(periodo: Periodo): Flow<GraficoAno?> =
+        lancamentos.observarTodos().map { GraficoMensal.calcular(it, periodo) }
+
+    override fun observarDespesasPorCategoria(periodo: Periodo): Flow<List<TotalCategoria>> =
+        combine(lancamentos.observarTodos(), cadastros.categorias) { l, c -> RankingCategorias.despesasPorCategoria(l, periodo, c) }
+
+    override fun observarAnosComDados(): Flow<List<Int>> =
+        lancamentos.observarTodos().map { l -> l.map { it.data.year }.distinct().sortedDescending() }
+}

@@ -8,7 +8,7 @@ especificação aprovada. Este guia descreve o ciclo completo de uma funcionalid
 
 | Ferramenta | Uso |
 |------------|-----|
-| Android Studio (estável) + JDK 17 | Desenvolvimento e execução do app |
+| Android Studio (estável) + JDK 21 | Desenvolvimento e execução do app |
 | Git e GitHub CLI (`gh`) | Versionamento, PRs |
 | `specify` CLI (spec-kit) | Estrutura de specs (`uv tool install specify-cli --from git+https://github.com/github/spec-kit.git`) |
 | Claude Code (ou outro agente compatível) | Executa os comandos `/speckit-*` |

@@ -20,11 +20,13 @@ sozinho: só executa, resume e diz o que falhou.
    e encerrar com sucesso.
 2. Rodar a partir da raiz (no Windows usar `.\gradlew.bat`), com timeout longo e `--continue` para
    coletar todas as falhas de uma vez:
-   `gradlew ktlintCheck detekt lint testDebugUnitTest koverVerify --continue`
-   - Tarefas que ainda não existem no build (ex.: `koverVerify` antes de T007) → rodar sem elas e
-     registrar como "não configurado".
-3. Não rodar testes instrumentados, de integração com Supabase nem benchmarks (exigem emulador/Docker);
-   apenas lembrar que existem quando a fase implementada tiver tarefas desse tipo.
+   `gradlew ktlintCheck detekt lint testDebugUnitTest verifyRoborazziDebug koverVerify --continue`
+   - `verifyRoborazziDebug` compara os screenshots com as referências em `app/src/test/screenshots/`.
+   - Tarefas que ainda não existem no build → rodar sem elas e registrar como "não configurado".
+3. Testes instrumentados: se `adb devices` listar algum aparelho/emulador como `device`, rodar também
+   `gradlew connectedDebugAndroidTest`; sem aparelho, registrar "instrumentados: não executados (sem
+   aparelho)". Não rodar testes de integração com Supabase nem benchmarks (exigem Docker/aparelho
+   dedicado); apenas lembrar que existem quando a fase implementada tiver tarefas desse tipo.
 4. Em caso de falha, ler os relatórios em `*/build/reports/` e resumir cada falha em uma linha
    (gate, arquivo:linha, motivo). Não mostrar valores financeiros nem segredos.
 

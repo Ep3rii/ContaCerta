@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ContaCerta</string>
+
+    <!-- Navegação (FR-038) -->
+    <string name="nav_visao_geral">Visão geral</string>
+    <string name="nav_lancamentos">Lançamentos</string>
+    <string name="nav_contas">Contas</string>
+    <string name="nav_categorias">Categorias</string>
+    <string name="nav_mais">Mais</string>
+    <string name="novo_lancamento">Novo lançamento</string>
+    <string name="voltar">Voltar</string>
+
+    <!-- Onboarding (FR-017, FR-026) -->
+    <string name="onboarding_titulo">Bem-vindo ao ContaCerta</string>
+    <string name="onboarding_texto">Seus dados ficam neste aparelho e funcionam sem internet. Como você quer começar?</string>
+    <string name="onboarding_lista_sugerida">Usar lista sugerida</string>
+    <string name="onboarding_lista_sugerida_desc">10 contas, 22 categorias e 9 grupos prontos para editar</string>
+    <string name="onboarding_vazio">Começar vazio</string>
+    <string name="onboarding_vazio_desc">Você cria suas contas e categorias</string>
+    <string name="onboarding_erro">Não foi possível preparar o app neste aparelho. Libere espaço e tente de novo.</string>
+
+    <!-- Estados -->
+    <string name="em_breve_titulo">Em construção</string>
+    <string name="em_breve_texto">Esta tela chega nas próximas etapas do app.</string>
+    <string name="tentar_novamente">Tentar novamente</string>
+    <string name="valor_oculto">Valor oculto. Toque para mostrar</string>
+
+    <!-- Lançamentos (US1) -->
+    <string name="lancamentos_vazio_titulo">Nenhum lançamento ainda</string>
+    <string name="lancamentos_vazio_periodo">Nenhum lançamento em %1$s</string>
+    <string name="lancamentos_vazio_texto">Toque em \"Novo lançamento\" para registrar sua primeira entrada ou saída.</string>
+    <string name="tipo_entrada">Entrada</string>
+    <string name="tipo_saida">Saída</string>
+    <string name="tipo_transferencia">Transferência</string>
+    <string name="campo_data">Data</string>
+    <string name="campo_conta">Conta</string>
+    <string name="campo_conta_origem">Conta de origem</string>
+    <string name="campo_conta_destino">Conta de destino</string>
+    <string name="campo_descricao">Descrição</string>
+    <string name="campo_categoria">Categoria</string>
+    <string name="campo_subcategoria">Subcategoria (opcional)</string>
+    <string name="campo_valor">Valor</string>
+    <string name="campo_grupo">Grupo</string>
+    <string name="campo_observacao">Observação (opcional)</string>
+    <string name="salvar">Salvar</string>
+    <string name="salvo">Lançamento salvo</string>
+    <string name="editar">Editar</string>
+    <string name="duplicar">Duplicar</string>
+    <string name="excluir">Excluir</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="desfazer">Desfazer</string>
+    <string name="excluido">Lançamento excluído</string>
+    <string name="excluir_titulo">Excluir lançamento?</string>
+    <string name="excluir_transferencia_aviso">Os dois lados da transferência serão excluídos.</string>
+    <string name="editar_lancamento">Editar lançamento</string>
+    <string name="futuro">futuro</string>
+    <string name="sugestao_aplicada">Categoria sugerida pelo histórico</string>
+    <string name="sem_contas">Cadastre uma conta antes de lançar.</string>
+    <string name="nenhuma">Nenhuma</string>
+    <string name="selecionar_data">Selecionar data</string>
+    <string name="ok">OK</string>
+    <string name="transferencia_de_para">%1$s → %2$s</string>
+
+    <!-- Erros de validação (FR-002) -->
+    <string name="erro_obrigatorio">Campo obrigatório</string>
+    <string name="erro_texto_longo">Texto longo demais</string>
+    <string name="erro_valor_zero">O valor precisa ser maior que zero</string>
+    <string name="erro_valor_invalido">Valor inválido. Use, por exemplo, 487,30</string>
+    <string name="erro_valor_limite">O valor máximo é R$ 999.999.999,99</string>
+    <string name="erro_conta_arquivada">Esta conta está arquivada</string>
+    <string name="erro_mesma_conta">Escolha uma conta diferente da origem</string>
+    <string name="erro_subcategoria">A subcategoria não pertence a esta categoria</string>
+    <string name="erro_categoria_incompativel">Categoria não combina com o tipo do lançamento</string>
+    <string name="erro_gravacao">Não foi possível salvar no aparelho. Libere espaço e tente de novo — o que você digitou foi mantido.</string>
+    <string name="erro_varios_valores">Este lançamento importado tem mais de um valor preenchido (por exemplo, entrada e saída) e não pode ser editado aqui sem perder dados. Exclua-o ou corrija na planilha.</string>
+    <string name="erro_exclusao">Não foi possível excluir no aparelho. Libere espaço e tente de novo.</string>
+    <string name="erro_desfazer">Não foi possível desfazer a exclusão. Libere espaço e tente de novo.</string>
+    <string name="erro_carregar">Não foi possível ler os dados do aparelho.</string>
+    <string name="vg_grafico_sem_valores">Nenhuma receita ou despesa em %1$d.</string>
+    <string name="erro_nao_encontrado">Lançamento não encontrado.</string>
+
+    <!-- Período global (FR-006) -->
+    <string name="periodo_mes">Mês</string>
+    <string name="periodo_ano">Ano</string>
+    <string name="periodo_todos">Todos</string>
+
+    <!-- Visão geral (US2) -->
+    <string name="vg_receitas">Receitas</string>
+    <string name="vg_despesas">Despesas</string>
+    <string name="vg_resultado">Resultado</string>
+    <string name="vg_transferido">Transferido</string>
+    <string name="vg_transferido_desc">Entre contas próprias, fora do resultado</string>
+    <string name="vg_lancamentos">Lançamentos</string>
+    <string name="vg_grafico_mensal">Receitas × despesas por mês</string>
+    <string name="vg_grafico_mensal_ano">Meses de %1$d</string>
+    <string name="vg_grafico_mensal_desc">Gráfico de barras de receitas e despesas por mês de %1$d.</string>
+    <string name="vg_rosca">Despesas por categoria</string>
+    <string name="vg_rosca_desc">Participação de cada categoria no total gasto.</string>
+    <string name="vg_ranking">Maiores categorias de despesa</string>
+    <string name="vg_sem_dados_titulo">Nada para mostrar neste período</string>
+    <string name="vg_sem_dados_texto">Registre lançamentos ou escolha outro período.</string>
+    <string name="vg_sem_despesas">Nenhuma despesa registrada neste período.</string>
+</resources>

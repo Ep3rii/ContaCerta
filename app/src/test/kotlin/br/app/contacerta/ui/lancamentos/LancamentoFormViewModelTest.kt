@@ -1,0 +1,189 @@
+package br.app.contacerta.ui.lancamentos
+
+import androidx.lifecycle.SavedStateHandle
+import br.app.contacerta.di.Hoje
+import br.app.contacerta.domain.lancamento.CampoLancamento
+import br.app.contacerta.domain.lancamento.CarregarFormulario
+import br.app.contacerta.domain.lancamento.ErroCampo
+import br.app.contacerta.domain.lancamento.SalvarLancamento
+import br.app.contacerta.domain.model.Money
+import br.app.contacerta.domain.model.TipoLancamento
+import br.app.contacerta.testutil.CadastroRepositoryFake
+import br.app.contacerta.testutil.Dados
+import br.app.contacerta.testutil.LancamentoRepositoryFake
+import br.app.contacerta.ui.navigation.RotaFormulario
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.test.setMain
+import kotlinx.datetime.LocalDate
+import org.junit.After
+import org.junit.Before
+import org.junit.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+
+/** T041 — estados, erros por campo, filtro de categorias, sugestão, duplicar e falha de gravação. */
+@OptIn(ExperimentalCoroutinesApi::class)
+class LancamentoFormViewModelTest {
+    private val hoje = LocalDate(2026, 12, 4)
+    private lateinit var cadastros: CadastroRepositoryFake
+    private lateinit var lancamentos: LancamentoRepositoryFake
+
+    private val dispatcher = UnconfinedTestDispatcher()
+
+    @Before
+    fun setUp() {
+        Dispatchers.setMain(dispatcher)
+        cadastros = CadastroRepositoryFake()
+        lancamentos = LancamentoRepositoryFake()
+    }
+
+    @After
+    fun tearDown() = Dispatchers.resetMain()
+
+    private fun vm(args: Map<String, String> = emptyMap()) =
+        LancamentoFormViewModel(
+            SavedStateHandle(args),
+            cadastros,
+            lancamentos,
+            SalvarLancamento(lancamentos),
+            CarregarFormulario(lancamentos),
+            Hoje { hoje },
+        )
+
+    @Test
+    fun `novo lancamento comeca como saida, hoje, primeira conta e so categorias de despesa`() {
+        val s = vm().estado.value
+        assertFalse(s.carregando)
+        assertEquals(TipoLancamento.SAIDA, s.form.tipo)
+        assertEquals(hoje, s.form.data)
+        assertEquals(Dados.nubank.id, s.form.contaId)
+        assertEquals(listOf("Alimentação", "Lazer e Bem-estar"), s.categorias.map { it.nome })
+    }
+
+    @Test
+    fun `salvar vazio mostra erros no proprio campo (FR-002)`() {
+        val vm = vm()
+        vm.salvar()
+        val erros = vm.estado.value.erros
+        assertEquals(ErroCampo.OBRIGATORIO, erros[CampoLancamento.DESCRICAO])
+        assertEquals(ErroCampo.OBRIGATORIO, erros[CampoLancamento.VALOR])
+        assertEquals(ErroCampo.OBRIGATORIO, erros[CampoLancamento.CATEGORIA])
+        assertTrue(lancamentos.ativos.value.isEmpty())
+        vm.onDescricao("Mercado")
+        assertNull(vm.estado.value.erros[CampoLancamento.DESCRICAO])
+    }
+
+    @Test
+    fun `escolher categoria pre-seleciona o grupo padrao e salvar emite evento`() =
+        runTest {
+            val vm = vm()
+            vm.onDescricao("Supermercado")
+            vm.onCategoria(Dados.alimentacao.id)
+            assertEquals(Dados.necessidades.id, vm.estado.value.form.grupoId)
+            assertEquals(listOf(Dados.mercado), vm.estado.value.subcategorias)
+            vm.onSubcategoria(Dados.mercado.id)
+            vm.onValor("487,30")
+            vm.salvar()
+            assertEquals(EventoForm.Salvo, vm.eventos.first())
+            assertEquals(Money(48_730), lancamentos.ativos.value.values.single().saida)
+        }
+
+    @Test
+    fun `trocar para entrada limpa categoria incompativel e mostra so receitas`() {
+        val vm = vm()
+        vm.onCategoria(Dados.alimentacao.id)
+        vm.onTipo(TipoLancamento.ENTRADA)
+        assertNull(vm.estado.value.form.categoriaId)
+        assertEquals(listOf("Receitas"), vm.estado.value.categorias.map { it.nome })
+    }
+
+    @Test
+    fun `transferencia pre-seleciona TRANSF SAIDA e grupo Transferencia`() {
+        val vm = vm()
+        vm.onTipo(TipoLancamento.TRANSFERENCIA)
+        val f = vm.estado.value.form
+        assertEquals(Dados.transfSaida.id, f.categoriaId)
+        assertEquals(Dados.transferencia.id, f.grupoId)
+    }
+
+    @Test
+    fun `sugere categoria pelo historico (FR-004)`() =
+        runTest(dispatcher) {
+            val primeiro = vm()
+            primeiro.onDescricao("Cinema Shopping")
+            primeiro.onCategoria(Dados.lazer.id)
+            primeiro.onValor("50")
+            primeiro.salvar()
+            val vm = vm()
+            vm.onDescricao("cinema shopping")
+            advanceUntilIdle()
+            assertEquals(Dados.lazer.id, vm.estado.value.form.categoriaId)
+            assertEquals(Dados.desejos.id, vm.estado.value.form.grupoId)
+            assertTrue(vm.estado.value.sugestaoAplicada)
+        }
+
+    @Test
+    fun `sugestao nao sobrescreve categoria escolhida durante a espera (C5)`() =
+        runTest(dispatcher) {
+            val primeiro = vm()
+            primeiro.onDescricao("Cinema Shopping")
+            primeiro.onCategoria(Dados.lazer.id)
+            primeiro.onValor("50")
+            primeiro.salvar()
+            val vm = vm()
+            vm.onDescricao("cinema shopping")
+            vm.onCategoria(Dados.alimentacao.id)
+            advanceUntilIdle()
+            assertEquals(Dados.alimentacao.id, vm.estado.value.form.categoriaId)
+            assertFalse(vm.estado.value.sugestaoAplicada)
+        }
+
+    @Test
+    fun `falha de gravacao mantem o que foi digitado`() {
+        lancamentos.falhar = true
+        val vm = vm()
+        vm.onDescricao("Farmácia")
+        vm.onCategoria(Dados.alimentacao.id)
+        vm.onValor("30")
+        vm.salvar()
+        val s = vm.estado.value
+        assertTrue(s.falhaGravacao)
+        assertEquals("Farmácia", s.form.descricao)
+        assertEquals("30", s.form.valorTexto)
+        vm.onValor("31")
+        assertFalse(vm.estado.value.falhaGravacao)
+    }
+
+    @Test
+    fun `duplicar abre com os mesmos dados e a data de hoje (US1-6)`() =
+        runTest {
+            val original = vm()
+            original.onDescricao("Aluguel")
+            original.onCategoria(Dados.alimentacao.id)
+            original.onValor("1.500,00")
+            original.onData(LocalDate(2026, 1, 5))
+            original.salvar()
+            val id = lancamentos.ativos.value.keys.single()
+            val dup = vm(mapOf(RotaFormulario.ARG_DUPLICAR to id)).estado.value
+            assertFalse(dup.editando)
+            assertEquals("Aluguel", dup.form.descricao)
+            assertEquals("1500,00", dup.form.valorTexto)
+            assertEquals(hoje, dup.form.data)
+            val edit = vm(mapOf(RotaFormulario.ARG_ID to id)).estado.value
+            assertTrue(edit.editando)
+            assertEquals(LocalDate(2026, 1, 5), edit.form.data)
+        }
+
+    @Test
+    fun `lancamento inexistente fica indisponivel`() {
+        assertEquals(Indisponivel.NAO_ENCONTRADO, vm(mapOf(RotaFormulario.ARG_ID to "x")).estado.value.indisponivel)
+    }
+}

@@ -1,8 +1,10 @@
 # Aplica rótulos automaticamente ao PR conforme os arquivos alterados (.github/labeler.yml).
+# Usa `pull_request` (e não `pull_request_target`, bloqueado por padrão em repositórios públicos desde
+# dez/2026). PRs de forks recebem token somente leitura: o job é pulado para eles.
 name: Rótulos do PR
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened]
 
 permissions:
@@ -11,6 +13,7 @@ permissions:
 
 jobs:
   label:
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       - uses: actions/labeler@v5
