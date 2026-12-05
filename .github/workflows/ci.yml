@@ -109,7 +109,7 @@ jobs:
         run: ./gradlew assembleDebug bundleRelease --stacktrace
       - name: Publicar relatórios
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: relatorios
           path: |
@@ -117,7 +117,7 @@ jobs:
             **/build/test-results/
           retention-days: 14
       - name: Publicar APK de debug
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: app-debug-apk
           path: app/build/outputs/apk/debug/*.apk
@@ -152,7 +152,7 @@ jobs:
           script: ./gradlew connectedDebugAndroidTest --stacktrace
       - name: Publicar relatórios instrumentados
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: relatorios-instrumentados
           path: "**/build/reports/androidTests/"
