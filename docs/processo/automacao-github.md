@@ -42,7 +42,7 @@ As regras derivam da [constituição](../../.specify/memory/constitution.md), se
 
 | Job | Quando roda | Falha quando |
 |-----|-------------|--------------|
-| `pr-title` | PRs | O título não segue Conventional Commits (`tipo: assunto em minúsculas`). O título vira a mensagem do commit squash e alimenta o CHANGELOG. |
+| `pr-title` | PRs (exceto do Dependabot) | O título não segue Conventional Commits (`tipo: assunto em minúsculas`). O título vira a mensagem do commit squash e alimenta o CHANGELOG. |
 | `docs-check` | PRs | Código de produção (`app/src/main`, `core/`, `feature/`) mudou sem nenhuma alteração em `docs/`, `specs/` ou arquivos `.md`. Exceção: rótulo `sem-doc` com justificativa. |
 | `android` | Quando existe `gradlew` | ktlint, detekt, Android Lint, testes unitários, cobertura mínima (Kover) ou build debug/release falharem. Publica relatórios e o APK de debug como artefatos. |
 | `ci-ok` | Sempre | Qualquer job acima falhar ou for cancelado. Jobs pulados (ex.: `android` antes de existir código) não reprovam. |
@@ -85,6 +85,13 @@ Nunca coloque o token em arquivos do projeto.
 Os secrets de **assinatura do app** (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`,
 `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`) ficam no ambiente `producao`; o passo a passo está em
 [releases-e-deploy.md](releases-e-deploy.md#configuração-única-da-assinatura).
+
+## Gatilho `pull_request_target`
+
+Desde dezembro de 2026 o GitHub bloqueia por padrão `pull_request_target` em repositórios públicos
+(os runs terminam em `startup_failure`). Por isso `labeler.yml` e `dependabot-automerge.yml` usam
+`pull_request`. Não volte a usar `pull_request_target` sem uma política de Actions que o permita e sem
+avaliar o risco de expor secrets a PRs de forks.
 
 ## Convenções
 

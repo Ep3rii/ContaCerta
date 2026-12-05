@@ -34,7 +34,8 @@ jobs:
 
   pr-title:
     name: Título do PR (Conventional Commits)
-    if: github.event_name == 'pull_request'
+    # O Dependabot escreve "ci: Bump ..." (maiúscula), fora do padrão; o prefixo já vem certo de dependabot.yml.
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
     permissions:
       pull-requests: read
