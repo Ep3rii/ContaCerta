@@ -1,0 +1,3610 @@
+{
+  "gerador": "scripts/gerar-golden.mjs",
+  "fonte": "docs/referencia/financas-pessoal.html",
+  "divergencias": "docs/referencia/README.md (D1 aplicada em \"esperado\"; D4 não gerada)",
+  "unidade": "centavos",
+  "periodos": [
+    {
+      "mes": 0,
+      "ano": 0,
+      "prototipo": {
+        "receitas": 3182000,
+        "despesas": 1819949,
+        "resultado": 1362051,
+        "transferido": 150000,
+        "quantidade": 41,
+        "regra": {
+          "necessidades": 1400710,
+          "desejos": 205489,
+          "futuro": 180000
+        },
+        "categorias": [
+          {
+            "nome": "Moradia",
+            "valor": 630000
+          },
+          {
+            "nome": "Alimentação",
+            "valor": 317285
+          },
+          {
+            "nome": "Dívidas e Ônus Reais",
+            "valor": 285000
+          },
+          {
+            "nome": "Poupança e Investimentos",
+            "valor": 180000
+          },
+          {
+            "nome": "Lazer e Bem-estar",
+            "valor": 151490
+          },
+          {
+            "nome": "Transporte",
+            "valor": 68215
+          },
+          {
+            "nome": "Educação",
+            "valor": 38900
+          },
+          {
+            "nome": "Compras Pessoais",
+            "valor": 35999
+          },
+          {
+            "nome": "Impostos e Taxas",
+            "valor": 31240
+          },
+          {
+            "nome": "Saques",
+            "valor": 30000
+          },
+          {
+            "nome": "Contas Essenciais",
+            "valor": 18762
+          },
+          {
+            "nome": "Doações e Ajuda Familiar",
+            "valor": 18000
+          },
+          {
+            "nome": "Saúde",
+            "valor": 7318
+          },
+          {
+            "nome": "Despesas Bancárias",
+            "valor": 3990
+          },
+          {
+            "nome": "Despesas Gerais",
+            "valor": 2500
+          },
+          {
+            "nome": "Pagamentos a Terceiros",
+            "valor": 1250
+          }
+        ],
+        "graficoMensal": {
+          "ano": 2028,
+          "meses": [
+            {
+              "mes": 1,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 2,
+              "receitas": 0,
+              "despesas": 1000
+            },
+            {
+              "mes": 3,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 4,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 5,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 6,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 7,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 8,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 9,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 10,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 11,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 12,
+              "receitas": 0,
+              "despesas": 0
+            }
+          ]
+        },
+        "contas": [
+          {
+            "conta": "Banco do Brasil",
+            "entradas": 3125000,
+            "saidas": 0,
+            "resultado": 3125000,
+            "transfRecebidas": 50000,
+            "transfEnviadas": 100000,
+            "quantidade": 7
+          },
+          {
+            "conta": "C6 Bank",
+            "entradas": 0,
+            "saidas": 18762,
+            "resultado": -18762,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          },
+          {
+            "conta": "CEF 1",
+            "entradas": 0,
+            "saidas": 30000,
+            "resultado": -30000,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          },
+          {
+            "conta": "Carteira",
+            "entradas": 0,
+            "saidas": 8310,
+            "resultado": -8310,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 2
+          },
+          {
+            "conta": "Honda",
+            "entradas": 0,
+            "saidas": 64000,
+            "resultado": -64000,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          },
+          {
+            "conta": "Inter",
+            "entradas": 0,
+            "saidas": 331490,
+            "resultado": -331490,
+            "transfRecebidas": 100000,
+            "transfEnviadas": 50000,
+            "quantidade": 7
+          },
+          {
+            "conta": "Itaú",
+            "entradas": 0,
+            "saidas": 6490,
+            "resultado": -6490,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 2
+          },
+          {
+            "conta": "Mercado Pago",
+            "entradas": 57000,
+            "saidas": 1250,
+            "resultado": 55750,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 2
+          },
+          {
+            "conta": "Nubank",
+            "entradas": 0,
+            "saidas": 1328407,
+            "resultado": -1328407,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 17
+          },
+          {
+            "conta": "Sicredi",
+            "entradas": 0,
+            "saidas": 31240,
+            "resultado": -31240,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          }
+        ]
+      },
+      "esperado": {
+        "receitas": 3182000,
+        "despesas": 1819949,
+        "resultado": 1362051,
+        "transferido": 175000,
+        "quantidade": 41,
+        "regra": {
+          "necessidades": 1400710,
+          "desejos": 205489,
+          "futuro": 180000
+        },
+        "categorias": [
+          {
+            "nome": "Moradia",
+            "valor": 630000
+          },
+          {
+            "nome": "Alimentação",
+            "valor": 317285
+          },
+          {
+            "nome": "Dívidas e Ônus Reais",
+            "valor": 285000
+          },
+          {
+            "nome": "Poupança e Investimentos",
+            "valor": 180000
+          },
+          {
+            "nome": "Lazer e Bem-estar",
+            "valor": 151490
+          },
+          {
+            "nome": "Transporte",
+            "valor": 68215
+          },
+          {
+            "nome": "Educação",
+            "valor": 38900
+          },
+          {
+            "nome": "Compras Pessoais",
+            "valor": 35999
+          },
+          {
+            "nome": "Impostos e Taxas",
+            "valor": 31240
+          },
+          {
+            "nome": "Saques",
+            "valor": 30000
+          },
+          {
+            "nome": "Contas Essenciais",
+            "valor": 18762
+          },
+          {
+            "nome": "Doações e Ajuda Familiar",
+            "valor": 18000
+          },
+          {
+            "nome": "Saúde",
+            "valor": 7318
+          },
+          {
+            "nome": "Despesas Bancárias",
+            "valor": 3990
+          },
+          {
+            "nome": "Despesas Gerais",
+            "valor": 2500
+          },
+          {
+            "nome": "Pagamentos a Terceiros",
+            "valor": 1250
+          }
+        ],
+        "graficoMensal": {
+          "ano": 2028,
+          "meses": [
+            {
+              "mes": 1,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 2,
+              "receitas": 0,
+              "despesas": 1000
+            },
+            {
+              "mes": 3,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 4,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 5,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 6,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 7,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 8,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 9,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 10,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 11,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 12,
+              "receitas": 0,
+              "despesas": 0
+            }
+          ]
+        },
+        "contas": [
+          {
+            "conta": "Banco do Brasil",
+            "entradas": 3125000,
+            "saidas": 0,
+            "resultado": 3125000,
+            "transfRecebidas": 50000,
+            "transfEnviadas": 100000,
+            "quantidade": 7
+          },
+          {
+            "conta": "C6 Bank",
+            "entradas": 0,
+            "saidas": 18762,
+            "resultado": -18762,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          },
+          {
+            "conta": "CEF 1",
+            "entradas": 0,
+            "saidas": 30000,
+            "resultado": -30000,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          },
+          {
+            "conta": "Carteira",
+            "entradas": 0,
+            "saidas": 8310,
+            "resultado": -8310,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 2
+          },
+          {
+            "conta": "Honda",
+            "entradas": 0,
+            "saidas": 64000,
+            "resultado": -64000,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          },
+          {
+            "conta": "Inter",
+            "entradas": 0,
+            "saidas": 331490,
+            "resultado": -331490,
+            "transfRecebidas": 100000,
+            "transfEnviadas": 50000,
+            "quantidade": 7
+          },
+          {
+            "conta": "Itaú",
+            "entradas": 0,
+            "saidas": 6490,
+            "resultado": -6490,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 2
+          },
+          {
+            "conta": "Mercado Pago",
+            "entradas": 57000,
+            "saidas": 1250,
+            "resultado": 55750,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 2
+          },
+          {
+            "conta": "Nubank",
+            "entradas": 0,
+            "saidas": 1328407,
+            "resultado": -1328407,
+            "transfRecebidas": 25000,
+            "transfEnviadas": 0,
+            "quantidade": 17
+          },
+          {
+            "conta": "Sicredi",
+            "entradas": 0,
+            "saidas": 31240,
+            "resultado": -31240,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          }
+        ]
+      }
+    },
+    {
+      "mes": 0,
+      "ano": 2028,
+      "prototipo": {
+        "receitas": 0,
+        "despesas": 1000,
+        "resultado": -1000,
+        "transferido": 0,
+        "quantidade": 1,
+        "regra": {
+          "necessidades": 1000,
+          "desejos": 0,
+          "futuro": 0
+        },
+        "categorias": [
+          {
+            "nome": "Alimentação",
+            "valor": 1000
+          }
+        ],
+        "graficoMensal": {
+          "ano": 2028,
+          "meses": [
+            {
+              "mes": 1,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 2,
+              "receitas": 0,
+              "despesas": 1000
+            },
+            {
+              "mes": 3,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 4,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 5,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 6,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 7,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 8,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 9,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 10,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 11,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 12,
+              "receitas": 0,
+              "despesas": 0
+            }
+          ]
+        },
+        "contas": [
+          {
+            "conta": "Banco do Brasil",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "C6 Bank",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "CEF 1",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Carteira",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Honda",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Inter",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Itaú",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Mercado Pago",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Nubank",
+            "entradas": 0,
+            "saidas": 1000,
+            "resultado": -1000,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          },
+          {
+            "conta": "Sicredi",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          }
+        ]
+      },
+      "esperado": {
+        "receitas": 0,
+        "despesas": 1000,
+        "resultado": -1000,
+        "transferido": 0,
+        "quantidade": 1,
+        "regra": {
+          "necessidades": 1000,
+          "desejos": 0,
+          "futuro": 0
+        },
+        "categorias": [
+          {
+            "nome": "Alimentação",
+            "valor": 1000
+          }
+        ],
+        "graficoMensal": {
+          "ano": 2028,
+          "meses": [
+            {
+              "mes": 1,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 2,
+              "receitas": 0,
+              "despesas": 1000
+            },
+            {
+              "mes": 3,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 4,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 5,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 6,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 7,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 8,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 9,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 10,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 11,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 12,
+              "receitas": 0,
+              "despesas": 0
+            }
+          ]
+        },
+        "contas": [
+          {
+            "conta": "Banco do Brasil",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "C6 Bank",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "CEF 1",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Carteira",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Honda",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Inter",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Itaú",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Mercado Pago",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Nubank",
+            "entradas": 0,
+            "saidas": 1000,
+            "resultado": -1000,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          },
+          {
+            "conta": "Sicredi",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          }
+        ]
+      }
+    },
+    {
+      "mes": 2,
+      "ano": 2028,
+      "prototipo": {
+        "receitas": 0,
+        "despesas": 1000,
+        "resultado": -1000,
+        "transferido": 0,
+        "quantidade": 1,
+        "regra": {
+          "necessidades": 1000,
+          "desejos": 0,
+          "futuro": 0
+        },
+        "categorias": [
+          {
+            "nome": "Alimentação",
+            "valor": 1000
+          }
+        ],
+        "graficoMensal": {
+          "ano": 2028,
+          "meses": [
+            {
+              "mes": 1,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 2,
+              "receitas": 0,
+              "despesas": 1000
+            },
+            {
+              "mes": 3,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 4,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 5,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 6,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 7,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 8,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 9,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 10,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 11,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 12,
+              "receitas": 0,
+              "despesas": 0
+            }
+          ]
+        },
+        "contas": [
+          {
+            "conta": "Banco do Brasil",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "C6 Bank",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "CEF 1",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Carteira",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Honda",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Inter",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Itaú",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Mercado Pago",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Nubank",
+            "entradas": 0,
+            "saidas": 1000,
+            "resultado": -1000,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          },
+          {
+            "conta": "Sicredi",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          }
+        ]
+      },
+      "esperado": {
+        "receitas": 0,
+        "despesas": 1000,
+        "resultado": -1000,
+        "transferido": 0,
+        "quantidade": 1,
+        "regra": {
+          "necessidades": 1000,
+          "desejos": 0,
+          "futuro": 0
+        },
+        "categorias": [
+          {
+            "nome": "Alimentação",
+            "valor": 1000
+          }
+        ],
+        "graficoMensal": {
+          "ano": 2028,
+          "meses": [
+            {
+              "mes": 1,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 2,
+              "receitas": 0,
+              "despesas": 1000
+            },
+            {
+              "mes": 3,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 4,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 5,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 6,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 7,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 8,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 9,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 10,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 11,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 12,
+              "receitas": 0,
+              "despesas": 0
+            }
+          ]
+        },
+        "contas": [
+          {
+            "conta": "Banco do Brasil",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "C6 Bank",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "CEF 1",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Carteira",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Honda",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Inter",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Itaú",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Mercado Pago",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Nubank",
+            "entradas": 0,
+            "saidas": 1000,
+            "resultado": -1000,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          },
+          {
+            "conta": "Sicredi",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          }
+        ]
+      }
+    },
+    {
+      "mes": 0,
+      "ano": 2026,
+      "prototipo": {
+        "receitas": 2757000,
+        "despesas": 1724419,
+        "resultado": 1032581,
+        "transferido": 150000,
+        "quantidade": 38,
+        "regra": {
+          "necessidades": 1305180,
+          "desejos": 205489,
+          "futuro": 180000
+        },
+        "categorias": [
+          {
+            "nome": "Moradia",
+            "valor": 630000
+          },
+          {
+            "nome": "Dívidas e Ônus Reais",
+            "valor": 285000
+          },
+          {
+            "nome": "Alimentação",
+            "valor": 221755
+          },
+          {
+            "nome": "Poupança e Investimentos",
+            "valor": 180000
+          },
+          {
+            "nome": "Lazer e Bem-estar",
+            "valor": 151490
+          },
+          {
+            "nome": "Transporte",
+            "valor": 68215
+          },
+          {
+            "nome": "Educação",
+            "valor": 38900
+          },
+          {
+            "nome": "Compras Pessoais",
+            "valor": 35999
+          },
+          {
+            "nome": "Impostos e Taxas",
+            "valor": 31240
+          },
+          {
+            "nome": "Saques",
+            "valor": 30000
+          },
+          {
+            "nome": "Contas Essenciais",
+            "valor": 18762
+          },
+          {
+            "nome": "Doações e Ajuda Familiar",
+            "valor": 18000
+          },
+          {
+            "nome": "Saúde",
+            "valor": 7318
+          },
+          {
+            "nome": "Despesas Bancárias",
+            "valor": 3990
+          },
+          {
+            "nome": "Despesas Gerais",
+            "valor": 2500
+          },
+          {
+            "nome": "Pagamentos a Terceiros",
+            "valor": 1250
+          }
+        ],
+        "graficoMensal": {
+          "ano": 2026,
+          "meses": [
+            {
+              "mes": 1,
+              "receitas": 850000,
+              "despesas": 462053
+            },
+            {
+              "mes": 2,
+              "receitas": 892000,
+              "despesas": 471459
+            },
+            {
+              "mes": 3,
+              "receitas": 1015000,
+              "despesas": 790907
+            },
+            {
+              "mes": 4,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 5,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 6,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 7,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 8,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 9,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 10,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 11,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 12,
+              "receitas": 0,
+              "despesas": 0
+            }
+          ]
+        },
+        "contas": [
+          {
+            "conta": "Banco do Brasil",
+            "entradas": 2700000,
+            "saidas": 0,
+            "resultado": 2700000,
+            "transfRecebidas": 50000,
+            "transfEnviadas": 100000,
+            "quantidade": 6
+          },
+          {
+            "conta": "C6 Bank",
+            "entradas": 0,
+            "saidas": 18762,
+            "resultado": -18762,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          },
+          {
+            "conta": "CEF 1",
+            "entradas": 0,
+            "saidas": 30000,
+            "resultado": -30000,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          },
+          {
+            "conta": "Carteira",
+            "entradas": 0,
+            "saidas": 8310,
+            "resultado": -8310,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 2
+          },
+          {
+            "conta": "Honda",
+            "entradas": 0,
+            "saidas": 64000,
+            "resultado": -64000,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          },
+          {
+            "conta": "Inter",
+            "entradas": 0,
+            "saidas": 331490,
+            "resultado": -331490,
+            "transfRecebidas": 100000,
+            "transfEnviadas": 50000,
+            "quantidade": 7
+          },
+          {
+            "conta": "Itaú",
+            "entradas": 0,
+            "saidas": 6490,
+            "resultado": -6490,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 2
+          },
+          {
+            "conta": "Mercado Pago",
+            "entradas": 57000,
+            "saidas": 1250,
+            "resultado": 55750,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 2
+          },
+          {
+            "conta": "Nubank",
+            "entradas": 0,
+            "saidas": 1232877,
+            "resultado": -1232877,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 15
+          },
+          {
+            "conta": "Sicredi",
+            "entradas": 0,
+            "saidas": 31240,
+            "resultado": -31240,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          }
+        ]
+      },
+      "esperado": {
+        "receitas": 2757000,
+        "despesas": 1724419,
+        "resultado": 1032581,
+        "transferido": 175000,
+        "quantidade": 38,
+        "regra": {
+          "necessidades": 1305180,
+          "desejos": 205489,
+          "futuro": 180000
+        },
+        "categorias": [
+          {
+            "nome": "Moradia",
+            "valor": 630000
+          },
+          {
+            "nome": "Dívidas e Ônus Reais",
+            "valor": 285000
+          },
+          {
+            "nome": "Alimentação",
+            "valor": 221755
+          },
+          {
+            "nome": "Poupança e Investimentos",
+            "valor": 180000
+          },
+          {
+            "nome": "Lazer e Bem-estar",
+            "valor": 151490
+          },
+          {
+            "nome": "Transporte",
+            "valor": 68215
+          },
+          {
+            "nome": "Educação",
+            "valor": 38900
+          },
+          {
+            "nome": "Compras Pessoais",
+            "valor": 35999
+          },
+          {
+            "nome": "Impostos e Taxas",
+            "valor": 31240
+          },
+          {
+            "nome": "Saques",
+            "valor": 30000
+          },
+          {
+            "nome": "Contas Essenciais",
+            "valor": 18762
+          },
+          {
+            "nome": "Doações e Ajuda Familiar",
+            "valor": 18000
+          },
+          {
+            "nome": "Saúde",
+            "valor": 7318
+          },
+          {
+            "nome": "Despesas Bancárias",
+            "valor": 3990
+          },
+          {
+            "nome": "Despesas Gerais",
+            "valor": 2500
+          },
+          {
+            "nome": "Pagamentos a Terceiros",
+            "valor": 1250
+          }
+        ],
+        "graficoMensal": {
+          "ano": 2026,
+          "meses": [
+            {
+              "mes": 1,
+              "receitas": 850000,
+              "despesas": 462053
+            },
+            {
+              "mes": 2,
+              "receitas": 892000,
+              "despesas": 471459
+            },
+            {
+              "mes": 3,
+              "receitas": 1015000,
+              "despesas": 790907
+            },
+            {
+              "mes": 4,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 5,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 6,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 7,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 8,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 9,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 10,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 11,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 12,
+              "receitas": 0,
+              "despesas": 0
+            }
+          ]
+        },
+        "contas": [
+          {
+            "conta": "Banco do Brasil",
+            "entradas": 2700000,
+            "saidas": 0,
+            "resultado": 2700000,
+            "transfRecebidas": 50000,
+            "transfEnviadas": 100000,
+            "quantidade": 6
+          },
+          {
+            "conta": "C6 Bank",
+            "entradas": 0,
+            "saidas": 18762,
+            "resultado": -18762,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          },
+          {
+            "conta": "CEF 1",
+            "entradas": 0,
+            "saidas": 30000,
+            "resultado": -30000,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          },
+          {
+            "conta": "Carteira",
+            "entradas": 0,
+            "saidas": 8310,
+            "resultado": -8310,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 2
+          },
+          {
+            "conta": "Honda",
+            "entradas": 0,
+            "saidas": 64000,
+            "resultado": -64000,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          },
+          {
+            "conta": "Inter",
+            "entradas": 0,
+            "saidas": 331490,
+            "resultado": -331490,
+            "transfRecebidas": 100000,
+            "transfEnviadas": 50000,
+            "quantidade": 7
+          },
+          {
+            "conta": "Itaú",
+            "entradas": 0,
+            "saidas": 6490,
+            "resultado": -6490,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 2
+          },
+          {
+            "conta": "Mercado Pago",
+            "entradas": 57000,
+            "saidas": 1250,
+            "resultado": 55750,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 2
+          },
+          {
+            "conta": "Nubank",
+            "entradas": 0,
+            "saidas": 1232877,
+            "resultado": -1232877,
+            "transfRecebidas": 25000,
+            "transfEnviadas": 0,
+            "quantidade": 15
+          },
+          {
+            "conta": "Sicredi",
+            "entradas": 0,
+            "saidas": 31240,
+            "resultado": -31240,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          }
+        ]
+      }
+    },
+    {
+      "mes": 1,
+      "ano": 2026,
+      "prototipo": {
+        "receitas": 850000,
+        "despesas": 462053,
+        "resultado": 387947,
+        "transferido": 100000,
+        "quantidade": 9,
+        "regra": {
+          "necessidades": 373563,
+          "desejos": 8490,
+          "futuro": 80000
+        },
+        "categorias": [
+          {
+            "nome": "Moradia",
+            "valor": 210000
+          },
+          {
+            "nome": "Dívidas e Ônus Reais",
+            "valor": 95000
+          },
+          {
+            "nome": "Poupança e Investimentos",
+            "valor": 80000
+          },
+          {
+            "nome": "Alimentação",
+            "valor": 61245
+          },
+          {
+            "nome": "Lazer e Bem-estar",
+            "valor": 8490
+          },
+          {
+            "nome": "Saúde",
+            "valor": 7318
+          }
+        ],
+        "graficoMensal": {
+          "ano": 2026,
+          "meses": [
+            {
+              "mes": 1,
+              "receitas": 850000,
+              "despesas": 462053
+            },
+            {
+              "mes": 2,
+              "receitas": 892000,
+              "despesas": 471459
+            },
+            {
+              "mes": 3,
+              "receitas": 1015000,
+              "despesas": 790907
+            },
+            {
+              "mes": 4,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 5,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 6,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 7,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 8,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 9,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 10,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 11,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 12,
+              "receitas": 0,
+              "despesas": 0
+            }
+          ]
+        },
+        "contas": [
+          {
+            "conta": "Banco do Brasil",
+            "entradas": 850000,
+            "saidas": 0,
+            "resultado": 850000,
+            "transfRecebidas": 0,
+            "transfEnviadas": 100000,
+            "quantidade": 2
+          },
+          {
+            "conta": "C6 Bank",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "CEF 1",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Carteira",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Honda",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Inter",
+            "entradas": 0,
+            "saidas": 88490,
+            "resultado": -88490,
+            "transfRecebidas": 100000,
+            "transfEnviadas": 0,
+            "quantidade": 3
+          },
+          {
+            "conta": "Itaú",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Mercado Pago",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Nubank",
+            "entradas": 0,
+            "saidas": 373563,
+            "resultado": -373563,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 4
+          },
+          {
+            "conta": "Sicredi",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          }
+        ]
+      },
+      "esperado": {
+        "receitas": 850000,
+        "despesas": 462053,
+        "resultado": 387947,
+        "transferido": 100000,
+        "quantidade": 9,
+        "regra": {
+          "necessidades": 373563,
+          "desejos": 8490,
+          "futuro": 80000
+        },
+        "categorias": [
+          {
+            "nome": "Moradia",
+            "valor": 210000
+          },
+          {
+            "nome": "Dívidas e Ônus Reais",
+            "valor": 95000
+          },
+          {
+            "nome": "Poupança e Investimentos",
+            "valor": 80000
+          },
+          {
+            "nome": "Alimentação",
+            "valor": 61245
+          },
+          {
+            "nome": "Lazer e Bem-estar",
+            "valor": 8490
+          },
+          {
+            "nome": "Saúde",
+            "valor": 7318
+          }
+        ],
+        "graficoMensal": {
+          "ano": 2026,
+          "meses": [
+            {
+              "mes": 1,
+              "receitas": 850000,
+              "despesas": 462053
+            },
+            {
+              "mes": 2,
+              "receitas": 892000,
+              "despesas": 471459
+            },
+            {
+              "mes": 3,
+              "receitas": 1015000,
+              "despesas": 790907
+            },
+            {
+              "mes": 4,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 5,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 6,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 7,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 8,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 9,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 10,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 11,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 12,
+              "receitas": 0,
+              "despesas": 0
+            }
+          ]
+        },
+        "contas": [
+          {
+            "conta": "Banco do Brasil",
+            "entradas": 850000,
+            "saidas": 0,
+            "resultado": 850000,
+            "transfRecebidas": 0,
+            "transfEnviadas": 100000,
+            "quantidade": 2
+          },
+          {
+            "conta": "C6 Bank",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "CEF 1",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Carteira",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Honda",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Inter",
+            "entradas": 0,
+            "saidas": 88490,
+            "resultado": -88490,
+            "transfRecebidas": 100000,
+            "transfEnviadas": 0,
+            "quantidade": 3
+          },
+          {
+            "conta": "Itaú",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Mercado Pago",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Nubank",
+            "entradas": 0,
+            "saidas": 373563,
+            "resultado": -373563,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 4
+          },
+          {
+            "conta": "Sicredi",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          }
+        ]
+      }
+    },
+    {
+      "mes": 2,
+      "ano": 2026,
+      "prototipo": {
+        "receitas": 892000,
+        "despesas": 471459,
+        "resultado": 420541,
+        "transferido": 0,
+        "quantidade": 8,
+        "regra": {
+          "necessidades": 412460,
+          "desejos": 58999,
+          "futuro": 0
+        },
+        "categorias": [
+          {
+            "nome": "Moradia",
+            "valor": 210000
+          },
+          {
+            "nome": "Alimentação",
+            "valor": 103470
+          },
+          {
+            "nome": "Dívidas e Ônus Reais",
+            "valor": 95000
+          },
+          {
+            "nome": "Compras Pessoais",
+            "valor": 35999
+          },
+          {
+            "nome": "Lazer e Bem-estar",
+            "valor": 23000
+          },
+          {
+            "nome": "Despesas Bancárias",
+            "valor": 3990
+          }
+        ],
+        "graficoMensal": {
+          "ano": 2026,
+          "meses": [
+            {
+              "mes": 1,
+              "receitas": 850000,
+              "despesas": 462053
+            },
+            {
+              "mes": 2,
+              "receitas": 892000,
+              "despesas": 471459
+            },
+            {
+              "mes": 3,
+              "receitas": 1015000,
+              "despesas": 790907
+            },
+            {
+              "mes": 4,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 5,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 6,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 7,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 8,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 9,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 10,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 11,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 12,
+              "receitas": 0,
+              "despesas": 0
+            }
+          ]
+        },
+        "contas": [
+          {
+            "conta": "Banco do Brasil",
+            "entradas": 850000,
+            "saidas": 0,
+            "resultado": 850000,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          },
+          {
+            "conta": "C6 Bank",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "CEF 1",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Carteira",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Honda",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Inter",
+            "entradas": 0,
+            "saidas": 23000,
+            "resultado": -23000,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          },
+          {
+            "conta": "Itaú",
+            "entradas": 0,
+            "saidas": 3990,
+            "resultado": -3990,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          },
+          {
+            "conta": "Mercado Pago",
+            "entradas": 42000,
+            "saidas": 0,
+            "resultado": 42000,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          },
+          {
+            "conta": "Nubank",
+            "entradas": 0,
+            "saidas": 444469,
+            "resultado": -444469,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 4
+          },
+          {
+            "conta": "Sicredi",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          }
+        ]
+      },
+      "esperado": {
+        "receitas": 892000,
+        "despesas": 471459,
+        "resultado": 420541,
+        "transferido": 0,
+        "quantidade": 8,
+        "regra": {
+          "necessidades": 412460,
+          "desejos": 58999,
+          "futuro": 0
+        },
+        "categorias": [
+          {
+            "nome": "Moradia",
+            "valor": 210000
+          },
+          {
+            "nome": "Alimentação",
+            "valor": 103470
+          },
+          {
+            "nome": "Dívidas e Ônus Reais",
+            "valor": 95000
+          },
+          {
+            "nome": "Compras Pessoais",
+            "valor": 35999
+          },
+          {
+            "nome": "Lazer e Bem-estar",
+            "valor": 23000
+          },
+          {
+            "nome": "Despesas Bancárias",
+            "valor": 3990
+          }
+        ],
+        "graficoMensal": {
+          "ano": 2026,
+          "meses": [
+            {
+              "mes": 1,
+              "receitas": 850000,
+              "despesas": 462053
+            },
+            {
+              "mes": 2,
+              "receitas": 892000,
+              "despesas": 471459
+            },
+            {
+              "mes": 3,
+              "receitas": 1015000,
+              "despesas": 790907
+            },
+            {
+              "mes": 4,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 5,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 6,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 7,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 8,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 9,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 10,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 11,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 12,
+              "receitas": 0,
+              "despesas": 0
+            }
+          ]
+        },
+        "contas": [
+          {
+            "conta": "Banco do Brasil",
+            "entradas": 850000,
+            "saidas": 0,
+            "resultado": 850000,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          },
+          {
+            "conta": "C6 Bank",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "CEF 1",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Carteira",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Honda",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Inter",
+            "entradas": 0,
+            "saidas": 23000,
+            "resultado": -23000,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          },
+          {
+            "conta": "Itaú",
+            "entradas": 0,
+            "saidas": 3990,
+            "resultado": -3990,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          },
+          {
+            "conta": "Mercado Pago",
+            "entradas": 42000,
+            "saidas": 0,
+            "resultado": 42000,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          },
+          {
+            "conta": "Nubank",
+            "entradas": 0,
+            "saidas": 444469,
+            "resultado": -444469,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 4
+          },
+          {
+            "conta": "Sicredi",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          }
+        ]
+      }
+    },
+    {
+      "mes": 3,
+      "ano": 2026,
+      "prototipo": {
+        "receitas": 1015000,
+        "despesas": 790907,
+        "resultado": 224093,
+        "transferido": 50000,
+        "quantidade": 21,
+        "regra": {
+          "necessidades": 519157,
+          "desejos": 138000,
+          "futuro": 100000
+        },
+        "categorias": [
+          {
+            "nome": "Moradia",
+            "valor": 210000
+          },
+          {
+            "nome": "Lazer e Bem-estar",
+            "valor": 120000
+          },
+          {
+            "nome": "Poupança e Investimentos",
+            "valor": 100000
+          },
+          {
+            "nome": "Dívidas e Ônus Reais",
+            "valor": 95000
+          },
+          {
+            "nome": "Transporte",
+            "valor": 68215
+          },
+          {
+            "nome": "Alimentação",
+            "valor": 57040
+          },
+          {
+            "nome": "Educação",
+            "valor": 38900
+          },
+          {
+            "nome": "Impostos e Taxas",
+            "valor": 31240
+          },
+          {
+            "nome": "Saques",
+            "valor": 30000
+          },
+          {
+            "nome": "Contas Essenciais",
+            "valor": 18762
+          },
+          {
+            "nome": "Doações e Ajuda Familiar",
+            "valor": 18000
+          },
+          {
+            "nome": "Despesas Gerais",
+            "valor": 2500
+          },
+          {
+            "nome": "Pagamentos a Terceiros",
+            "valor": 1250
+          }
+        ],
+        "graficoMensal": {
+          "ano": 2026,
+          "meses": [
+            {
+              "mes": 1,
+              "receitas": 850000,
+              "despesas": 462053
+            },
+            {
+              "mes": 2,
+              "receitas": 892000,
+              "despesas": 471459
+            },
+            {
+              "mes": 3,
+              "receitas": 1015000,
+              "despesas": 790907
+            },
+            {
+              "mes": 4,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 5,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 6,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 7,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 8,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 9,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 10,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 11,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 12,
+              "receitas": 0,
+              "despesas": 0
+            }
+          ]
+        },
+        "contas": [
+          {
+            "conta": "Banco do Brasil",
+            "entradas": 1000000,
+            "saidas": 0,
+            "resultado": 1000000,
+            "transfRecebidas": 50000,
+            "transfEnviadas": 0,
+            "quantidade": 3
+          },
+          {
+            "conta": "C6 Bank",
+            "entradas": 0,
+            "saidas": 18762,
+            "resultado": -18762,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          },
+          {
+            "conta": "CEF 1",
+            "entradas": 0,
+            "saidas": 30000,
+            "resultado": -30000,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          },
+          {
+            "conta": "Carteira",
+            "entradas": 0,
+            "saidas": 8310,
+            "resultado": -8310,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 2
+          },
+          {
+            "conta": "Honda",
+            "entradas": 0,
+            "saidas": 64000,
+            "resultado": -64000,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          },
+          {
+            "conta": "Inter",
+            "entradas": 0,
+            "saidas": 220000,
+            "resultado": -220000,
+            "transfRecebidas": 0,
+            "transfEnviadas": 50000,
+            "quantidade": 3
+          },
+          {
+            "conta": "Itaú",
+            "entradas": 0,
+            "saidas": 2500,
+            "resultado": -2500,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          },
+          {
+            "conta": "Mercado Pago",
+            "entradas": 15000,
+            "saidas": 1250,
+            "resultado": 13750,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          },
+          {
+            "conta": "Nubank",
+            "entradas": 0,
+            "saidas": 414845,
+            "resultado": -414845,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 7
+          },
+          {
+            "conta": "Sicredi",
+            "entradas": 0,
+            "saidas": 31240,
+            "resultado": -31240,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          }
+        ]
+      },
+      "esperado": {
+        "receitas": 1015000,
+        "despesas": 790907,
+        "resultado": 224093,
+        "transferido": 75000,
+        "quantidade": 21,
+        "regra": {
+          "necessidades": 519157,
+          "desejos": 138000,
+          "futuro": 100000
+        },
+        "categorias": [
+          {
+            "nome": "Moradia",
+            "valor": 210000
+          },
+          {
+            "nome": "Lazer e Bem-estar",
+            "valor": 120000
+          },
+          {
+            "nome": "Poupança e Investimentos",
+            "valor": 100000
+          },
+          {
+            "nome": "Dívidas e Ônus Reais",
+            "valor": 95000
+          },
+          {
+            "nome": "Transporte",
+            "valor": 68215
+          },
+          {
+            "nome": "Alimentação",
+            "valor": 57040
+          },
+          {
+            "nome": "Educação",
+            "valor": 38900
+          },
+          {
+            "nome": "Impostos e Taxas",
+            "valor": 31240
+          },
+          {
+            "nome": "Saques",
+            "valor": 30000
+          },
+          {
+            "nome": "Contas Essenciais",
+            "valor": 18762
+          },
+          {
+            "nome": "Doações e Ajuda Familiar",
+            "valor": 18000
+          },
+          {
+            "nome": "Despesas Gerais",
+            "valor": 2500
+          },
+          {
+            "nome": "Pagamentos a Terceiros",
+            "valor": 1250
+          }
+        ],
+        "graficoMensal": {
+          "ano": 2026,
+          "meses": [
+            {
+              "mes": 1,
+              "receitas": 850000,
+              "despesas": 462053
+            },
+            {
+              "mes": 2,
+              "receitas": 892000,
+              "despesas": 471459
+            },
+            {
+              "mes": 3,
+              "receitas": 1015000,
+              "despesas": 790907
+            },
+            {
+              "mes": 4,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 5,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 6,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 7,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 8,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 9,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 10,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 11,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 12,
+              "receitas": 0,
+              "despesas": 0
+            }
+          ]
+        },
+        "contas": [
+          {
+            "conta": "Banco do Brasil",
+            "entradas": 1000000,
+            "saidas": 0,
+            "resultado": 1000000,
+            "transfRecebidas": 50000,
+            "transfEnviadas": 0,
+            "quantidade": 3
+          },
+          {
+            "conta": "C6 Bank",
+            "entradas": 0,
+            "saidas": 18762,
+            "resultado": -18762,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          },
+          {
+            "conta": "CEF 1",
+            "entradas": 0,
+            "saidas": 30000,
+            "resultado": -30000,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          },
+          {
+            "conta": "Carteira",
+            "entradas": 0,
+            "saidas": 8310,
+            "resultado": -8310,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 2
+          },
+          {
+            "conta": "Honda",
+            "entradas": 0,
+            "saidas": 64000,
+            "resultado": -64000,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          },
+          {
+            "conta": "Inter",
+            "entradas": 0,
+            "saidas": 220000,
+            "resultado": -220000,
+            "transfRecebidas": 0,
+            "transfEnviadas": 50000,
+            "quantidade": 3
+          },
+          {
+            "conta": "Itaú",
+            "entradas": 0,
+            "saidas": 2500,
+            "resultado": -2500,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          },
+          {
+            "conta": "Mercado Pago",
+            "entradas": 15000,
+            "saidas": 1250,
+            "resultado": 13750,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          },
+          {
+            "conta": "Nubank",
+            "entradas": 0,
+            "saidas": 414845,
+            "resultado": -414845,
+            "transfRecebidas": 25000,
+            "transfEnviadas": 0,
+            "quantidade": 7
+          },
+          {
+            "conta": "Sicredi",
+            "entradas": 0,
+            "saidas": 31240,
+            "resultado": -31240,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          }
+        ]
+      }
+    },
+    {
+      "mes": 0,
+      "ano": 2025,
+      "prototipo": {
+        "receitas": 425000,
+        "despesas": 94530,
+        "resultado": 330470,
+        "transferido": 0,
+        "quantidade": 2,
+        "regra": {
+          "necessidades": 94530,
+          "desejos": 0,
+          "futuro": 0
+        },
+        "categorias": [
+          {
+            "nome": "Alimentação",
+            "valor": 94530
+          }
+        ],
+        "graficoMensal": {
+          "ano": 2025,
+          "meses": [
+            {
+              "mes": 1,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 2,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 3,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 4,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 5,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 6,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 7,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 8,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 9,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 10,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 11,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 12,
+              "receitas": 425000,
+              "despesas": 94530
+            }
+          ]
+        },
+        "contas": [
+          {
+            "conta": "Banco do Brasil",
+            "entradas": 425000,
+            "saidas": 0,
+            "resultado": 425000,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          },
+          {
+            "conta": "C6 Bank",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "CEF 1",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Carteira",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Honda",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Inter",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Itaú",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Mercado Pago",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Nubank",
+            "entradas": 0,
+            "saidas": 94530,
+            "resultado": -94530,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          },
+          {
+            "conta": "Sicredi",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          }
+        ]
+      },
+      "esperado": {
+        "receitas": 425000,
+        "despesas": 94530,
+        "resultado": 330470,
+        "transferido": 0,
+        "quantidade": 2,
+        "regra": {
+          "necessidades": 94530,
+          "desejos": 0,
+          "futuro": 0
+        },
+        "categorias": [
+          {
+            "nome": "Alimentação",
+            "valor": 94530
+          }
+        ],
+        "graficoMensal": {
+          "ano": 2025,
+          "meses": [
+            {
+              "mes": 1,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 2,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 3,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 4,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 5,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 6,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 7,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 8,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 9,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 10,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 11,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 12,
+              "receitas": 425000,
+              "despesas": 94530
+            }
+          ]
+        },
+        "contas": [
+          {
+            "conta": "Banco do Brasil",
+            "entradas": 425000,
+            "saidas": 0,
+            "resultado": 425000,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          },
+          {
+            "conta": "C6 Bank",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "CEF 1",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Carteira",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Honda",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Inter",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Itaú",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Mercado Pago",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Nubank",
+            "entradas": 0,
+            "saidas": 94530,
+            "resultado": -94530,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          },
+          {
+            "conta": "Sicredi",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          }
+        ]
+      }
+    },
+    {
+      "mes": 12,
+      "ano": 2025,
+      "prototipo": {
+        "receitas": 425000,
+        "despesas": 94530,
+        "resultado": 330470,
+        "transferido": 0,
+        "quantidade": 2,
+        "regra": {
+          "necessidades": 94530,
+          "desejos": 0,
+          "futuro": 0
+        },
+        "categorias": [
+          {
+            "nome": "Alimentação",
+            "valor": 94530
+          }
+        ],
+        "graficoMensal": {
+          "ano": 2025,
+          "meses": [
+            {
+              "mes": 1,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 2,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 3,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 4,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 5,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 6,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 7,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 8,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 9,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 10,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 11,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 12,
+              "receitas": 425000,
+              "despesas": 94530
+            }
+          ]
+        },
+        "contas": [
+          {
+            "conta": "Banco do Brasil",
+            "entradas": 425000,
+            "saidas": 0,
+            "resultado": 425000,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          },
+          {
+            "conta": "C6 Bank",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "CEF 1",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Carteira",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Honda",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Inter",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Itaú",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Mercado Pago",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Nubank",
+            "entradas": 0,
+            "saidas": 94530,
+            "resultado": -94530,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          },
+          {
+            "conta": "Sicredi",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          }
+        ]
+      },
+      "esperado": {
+        "receitas": 425000,
+        "despesas": 94530,
+        "resultado": 330470,
+        "transferido": 0,
+        "quantidade": 2,
+        "regra": {
+          "necessidades": 94530,
+          "desejos": 0,
+          "futuro": 0
+        },
+        "categorias": [
+          {
+            "nome": "Alimentação",
+            "valor": 94530
+          }
+        ],
+        "graficoMensal": {
+          "ano": 2025,
+          "meses": [
+            {
+              "mes": 1,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 2,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 3,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 4,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 5,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 6,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 7,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 8,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 9,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 10,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 11,
+              "receitas": 0,
+              "despesas": 0
+            },
+            {
+              "mes": 12,
+              "receitas": 425000,
+              "despesas": 94530
+            }
+          ]
+        },
+        "contas": [
+          {
+            "conta": "Banco do Brasil",
+            "entradas": 425000,
+            "saidas": 0,
+            "resultado": 425000,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          },
+          {
+            "conta": "C6 Bank",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "CEF 1",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Carteira",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Honda",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Inter",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Itaú",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Mercado Pago",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          },
+          {
+            "conta": "Nubank",
+            "entradas": 0,
+            "saidas": 94530,
+            "resultado": -94530,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 1
+          },
+          {
+            "conta": "Sicredi",
+            "entradas": 0,
+            "saidas": 0,
+            "resultado": 0,
+            "transfRecebidas": 0,
+            "transfEnviadas": 0,
+            "quantidade": 0
+          }
+        ]
+      }
+    }
+  ]
+}

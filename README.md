@@ -4,8 +4,25 @@ App **Android** de controle de finanças pessoais: registre entradas, saídas e 
 suas contas, acompanhe receitas × despesas por período, veja para onde vai seu dinheiro e compare seus
 gastos com a regra **50/30/20** — funcionando sem internet e com sincronização opcional na nuvem.
 
-> **Status**: fase de especificação. Nenhum código de app ainda. O desenvolvimento começa após a
-> aprovação da spec [001](specs/001-controle-financas-pessoais/spec.md).
+> **Status**: em desenvolvimento. Pronto: base do app (banco criptografado, lista sugerida),
+> **lançamentos** (US1: entradas, saídas e transferências com editar, duplicar, excluir e desfazer) e
+> **visão geral do período** (US2: indicadores, gráficos e período global lembrado entre sessões).
+> Próximas etapas e progresso: [tasks.md](specs/001-controle-financas-pessoais/tasks.md).
+
+## Como rodar
+
+Pré-requisitos: JDK 17 ou mais novo e Android SDK (Android Studio). Copie
+[`local.properties.example`](local.properties.example) para `local.properties` e ajuste `sdk.dir`
+(as chaves do Supabase só são necessárias a partir da sincronização).
+
+```bash
+./gradlew assembleDebug                         # gera app/build/outputs/apk/debug/app-debug.apk
+./gradlew testDebugUnitTest :domain:test        # testes de domínio, dados e UI (JVM)
+./gradlew ktlintCheck detekt lint koverVerify   # quality gates da constituição
+./gradlew connectedDebugAndroidTest             # testes instrumentados (emulador ou aparelho)
+```
+
+Guias de uso por funcionalidade: [docs/guias/](docs/guias/).
 
 ## Origem
 
@@ -44,7 +61,12 @@ docs/
   processo/          Automação do GitHub e fluxo de trabalho
 .github/             CI, PR automático, auto-merge, release, Dependabot, templates
 scripts/             Scripts de configuração (ex.: setup-github.ps1)
-app/                 (futuro) código do app Android
+domain/              regras de negócio em Kotlin puro (cálculos em centavos)
+data/                banco local (Room + SQLCipher), preferências e repositórios
+app/                 interface Android (Jetpack Compose)
+supabase/            configuração da nuvem (esquema e funções chegam na sincronização)
+docs/guias/          guias de uso de cada funcionalidade
+docs/referencia/     protótipo de referência e divergências decididas
 ```
 
 ## Como trabalhamos

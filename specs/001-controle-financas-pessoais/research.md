@@ -208,5 +208,27 @@ Racional, Alternativas consideradas. Nenhum item fica como NEEDS CLARIFICATION.
 - **Decisão**: manter os workflows existentes em `.github/workflows/` e adicionar, quando o código
   surgir: `./gradlew ktlintCheck detekt lint testDebugUnitTest koverVerify assembleDebug
   bundleRelease`; job separado com `supabase start` para testes de RLS (pgTAP) e de sincronização;
-  testes instrumentados (migração Room, SQLCipher, UI) em emulador gerenciado pelo Gradle.
+  testes instrumentados (migração Room, SQLCipher, UI) em emulador (ver R15: android-emulator-runner).
 - **Racional**: quality gates da constituição.
+
+## R15. Ajustes feitos durante a implementação (Fases 1, 2, US1 e US2)
+
+Registro dos pontos em que a implementação precisou divergir do plano original, com o motivo.
+
+| Item | Plano | Implementado | Motivo |
+| --- | --- | --- | --- |
+| Kotlin | 2.x (última) | 2.4.21 | Hilt 2.61 (última estável) ainda não lê metadados do Kotlin 2.5 (`hiltJavaCompile` falha). Subir para 2.5 quando o Hilt suportar. |
+| JVM | toolchain 17 | bytecode 17, sem toolchain | Evita baixar um JDK 17 extra; o build roda em JDK 17+ (CI usa 17, máquina local 21). |
+| compileSdk | 36 | 37.1 (`release(37) { minorApiLevel = 1 }`) | Compose Foundation 1.13 exige compilar contra a API 37.1. `targetSdk` continua 36. |
+| Injeção de dados | `DatabaseModule` + `RepositoryModule` (T032) | um único `DataModule` | Menos arquivos para o mesmo conteúdo; os testes instrumentados substituem só ele (`@TestInstallIn`). |
+| Caminho do projeto | — | `android.overridePathCheck=true` em `gradle.properties` | O caminho local contém "é"; o AGP recusa caminhos não ASCII sem essa opção, e o build foi verificado com ela. |
+| Unicidade por nome | índice único parcial no SQLite | verificação no repositório, dentro de transação | O Room não declara índices parciais (`WHERE deleted_at IS NULL`); a nuvem mantém o índice único parcial (contracts/supabase-schema.sql). |
+| Grupo padrão da lista sugerida | não definido na spec | só nos casos inequívocos (ver `ListaSugerida`) | Protótipo e spec não definem; categorias ambíguas (ex.: Cartão de Crédito, Saques) ficam sem grupo padrão. |
+| Lançamento `MISTO` | — | não abre no formulário (só pode ser excluído) | O formulário só representa um valor por lançamento; editar perderia a entrada ou a saída. |
+| Tela inicial | Visão geral | Visão geral (desde a US2) | Durante a US1 a tela inicial foi Lançamentos; a US2 entregou a Visão geral e passou a ser o `startDestination`. |
+| CI: testes instrumentados | emulador gerenciado pelo Gradle (R14) | job `android-instrumentado` com `reactivecircus/android-emulator-runner` (API 34, x86_64) rodando `connectedDebugAndroidTest`; localmente, `speckit-verify` roda os instrumentados se houver aparelho/emulador | Sem configuração extra de Gradle Managed Devices; o runner é o caminho padrão no GitHub Actions. |
+| CI: screenshots | — | `verifyRoborazziDebug` no job `android`, com tolerância de 1% (anti-aliasing de fontes difere entre Windows e Linux) | Princípio III: regressões visuais são pegas pelo CI. |
+| Linhas de código | 120 colunas | 140 colunas (padrão do `ktlint_official`) | Com 120, o formatador quebrava expressões no meio e piorava a leitura. |
+| `hiltViewModel` | `androidx.hilt:hilt-navigation-compose` | `androidx.hilt:hilt-lifecycle-viewmodel-compose` | A função mudou de pacote; a antiga está obsoleta. |
+| Fonte ampliada | — | rótulos curtos (barra de navegação, meses, indicadores) com `TextAutoSize`; legendas e rankings com nome e valor em linhas separadas | Verificado com screenshot em 200% num aparelho de 360dp (FR-037). |
+

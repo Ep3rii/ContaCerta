@@ -23,12 +23,14 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       has_app: ${{ steps.check.outputs.has_app }}
+      has_supabase: ${{ steps.check.outputs.has_supabase }}
     steps:
       - uses: actions/checkout@v4
       - id: check
         shell: bash
         run: |
           if [ -f gradlew ]; then echo "has_app=true" >> "$GITHUB_OUTPUT"; else echo "has_app=false" >> "$GITHUB_OUTPUT"; fi
+          if [ -d supabase/migrations ]; then echo "has_supabase=true" >> "$GITHUB_OUTPUT"; else echo "has_supabase=false" >> "$GITHUB_OUTPUT"; fi
 
   pr-title:
     name: Título do PR (Conventional Commits)
@@ -77,7 +79,7 @@ jobs:
           if echo "$LABELS" | grep -q "sem-doc"; then
             echo "::notice::Rótulo 'sem-doc' presente — verificação ignorada (justifique no PR)."; exit 0
           fi
-          code=$(echo "$changed" | grep -E '^app/src/main/|^core/|^feature/' || true)
+          code=$(echo "$changed" | grep -E '^app/src/main/|^data/src/main/|^domain/src/main/|^supabase/' || true)
           docs=$(echo "$changed" | grep -E '^docs/|^specs/|^README\.md$|\.md$' || true)
           if [ -n "$code" ] && [ -z "$docs" ]; then
             echo "::error::Código de produção alterado sem atualização em docs/, specs/ ou README. Atualize a documentação ou aplique o rótulo 'sem-doc' com justificativa."
@@ -99,9 +101,9 @@ jobs:
           java-version: "17"
       - uses: gradle/actions/setup-gradle@v4
       - name: Formatação e análise estática (ktlint, detekt, Android Lint)
-        run: ./gradlew ktlintCheck detekt lintDebug --stacktrace
-      - name: Testes unitários + cobertura (Kover)
-        run: ./gradlew testDebugUnitTest koverVerify koverXmlReport --stacktrace
+        run: ./gradlew ktlintCheck detekt lint --stacktrace
+      - name: Testes unitários, screenshots (Roborazzi) e cobertura (Kover)
+        run: ./gradlew testDebugUnitTest verifyRoborazziDebug koverVerify koverXmlReport --stacktrace
       - name: Build debug e bundle release (sem assinatura de produção)
         run: ./gradlew assembleDebug bundleRelease --stacktrace
       - name: Publicar relatórios
@@ -120,10 +122,68 @@ jobs:
           path: app/build/outputs/apk/debug/*.apk
           retention-days: 14
 
+  android-instrumentado:
+    name: Testes instrumentados (UI, banco criptografado, migrações)
+    needs: detect
+    if: needs.detect.outputs.has_app == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Habilitar KVM para o emulador
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: connectedDebugAndroidTest no emulador (API 34)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: ./gradlew connectedDebugAndroidTest --stacktrace
+      - name: Publicar relatórios instrumentados
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorios-instrumentados
+          path: "**/build/reports/androidTests/"
+          retention-days: 14
+
+  supabase:
+    name: Nuvem (RLS, triggers e sincronização)
+    needs: detect
+    if: needs.detect.outputs.has_supabase == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Subir Supabase local
+        run: supabase start
+      - name: Testes de banco (pgTAP)
+        run: supabase test db
+      - uses: actions/setup-java@v4
+        if: hashFiles('data/src/syncIntegrationTest/**') != ''
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Testes de integração da sincronização
+        if: hashFiles('data/src/syncIntegrationTest/**') != ''
+        run: ./gradlew :data:syncIntegrationTest --stacktrace
+
   ci-ok:
     name: ci-ok
     if: always()
-    needs: [detect, pr-title, docs-check, android]
+    needs: [detect, pr-title, docs-check, android, android-instrumentado, supabase]
     runs-on: ubuntu-latest
     steps:
       - name: Consolidar resultado

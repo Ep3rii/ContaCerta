@@ -1,0 +1,128 @@
+package br.app.contacerta.ui.lancamentos
+
+import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDialog
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
+import br.app.contacerta.MainActivity
+import br.app.contacerta.ui.navigation.TAG_NOVO_LANCAMENTO
+import dagger.hilt.android.testing.HiltAndroidRule
+import dagger.hilt.android.testing.HiltAndroidTest
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+
+/** T042 — fluxo US1-1 a US1-6 de ponta a ponta na UI (com banco em memória — TesteDataModule). */
+@HiltAndroidTest
+class LancamentoFluxoTest {
+    @get:Rule(order = 0)
+    val hilt = HiltAndroidRule(this)
+
+    @get:Rule(order = 1)
+    val compose = createAndroidComposeRule<MainActivity>()
+
+    private val espera = 5_000L
+
+    @Before
+    fun setUp() {
+        hilt.inject()
+        compose.waitUntil(espera) { compose.onAllNodesWithText("Usar lista sugerida").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("Usar lista sugerida").performClick()
+        // A tela inicial é a Visão geral (US2); os fluxos da US1 começam na aba Lançamentos.
+        compose.waitUntil(espera) { compose.onAllNodesWithText("Lançamentos").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNode(hasText("Lançamentos") and hasClickAction()).performClick()
+        compose.waitUntil(espera) { compose.onAllNodesWithText("Nenhum lançamento ainda").fetchSemanticsNodes().isNotEmpty() }
+    }
+
+    private fun abrirFormulario() {
+        compose.onNodeWithTag(TAG_NOVO_LANCAMENTO).performClick()
+        compose.waitUntil(espera) { compose.onAllNodesWithTag(TagsFormulario.SALVAR).fetchSemanticsNodes().isNotEmpty() }
+    }
+
+    /** Escolhe a opção pelo texto dentro do menu aberto pelo seletor [tag]. */
+    private fun escolher(
+        tag: String,
+        opcao: String,
+    ) {
+        compose.onNodeWithTag(tag).performClick()
+        compose.onNode(hasText(opcao) and hasClickAction()).performClick()
+    }
+
+    private fun salvarEVoltarParaLista() {
+        compose.onNodeWithTag(TagsFormulario.SALVAR).performScrollTo().performClick()
+        compose.waitUntil(espera) { compose.onAllNodesWithTag(TagsFormulario.SALVAR).fetchSemanticsNodes().isEmpty() }
+    }
+
+    @Test
+    fun salvarSemCamposMostraErrosNoCampo() {
+        abrirFormulario()
+        compose.onNodeWithTag(TagsFormulario.SALVAR).performScrollTo().performClick()
+        compose.onAllNodesWithText("Campo obrigatório")[0].assertIsDisplayed()
+        compose.onNodeWithTag(TagsFormulario.SALVAR).assertIsDisplayed()
+    }
+
+    @Test
+    fun criarSaidaExcluirComConfirmacaoEDesfazer() {
+        abrirFormulario()
+        compose.onNodeWithTag(TagsFormulario.DESCRICAO).performTextInput("Supermercado")
+        escolher(TagsFormulario.CATEGORIA, "Alimentação")
+        compose.onNodeWithTag(TagsFormulario.VALOR).performTextInput("487,30")
+        salvarEVoltarParaLista()
+        compose.onNodeWithText("−R$ 487,30").assertIsDisplayed()
+
+        compose.onNodeWithContentDescription("Editar, Duplicar, Excluir").performClick()
+        compose.onNode(hasText("Excluir") and hasClickAction()).performClick()
+        // Diálogo mostra descrição, data e valor (US1-5)
+        compose.onNodeWithText("Excluir lançamento?").assertIsDisplayed()
+        compose.onNode(hasText("Supermercado") and hasAnyAncestor(isDialog())).assertIsDisplayed()
+        compose.onNode(hasText("Excluir") and hasClickAction() and hasAnyAncestor(isDialog())).performClick()
+
+        compose.waitUntil(espera) { compose.onAllNodesWithText("Supermercado").fetchSemanticsNodes().isEmpty() }
+        compose.waitUntil(espera) {
+            runCatching { compose.onNodeWithText("Lançamento excluído").assertIsDisplayed() }.isSuccess
+        }
+        compose.onNodeWithText("Desfazer").performClick()
+        compose.waitUntil(espera) { compose.onAllNodesWithText("−R$ 487,30").fetchSemanticsNodes().isNotEmpty() }
+    }
+
+    @Test
+    fun transferenciaApareceComoUmItem() {
+        abrirFormulario()
+        compose.onNodeWithText("Transferência").performClick()
+        escolher(TagsFormulario.CONTA, "Inter")
+        escolher(TagsFormulario.CONTA_DESTINO, "Banco do Brasil")
+        compose.onNodeWithTag(TagsFormulario.DESCRICAO).performTextInput("Reserva")
+        compose.onNodeWithTag(TagsFormulario.VALOR).performTextInput("500")
+        salvarEVoltarParaLista()
+        compose.onAllNodesWithText("Reserva").assertCountEquals(1)
+        compose.onAllNodesWithText("R$ 500,00").assertCountEquals(1)
+        compose.onNodeWithText("Inter → Banco do Brasil", substring = true).assertIsDisplayed()
+    }
+
+    @Test
+    fun duplicarAbreComOsMesmosDados() {
+        abrirFormulario()
+        compose.onNodeWithTag(TagsFormulario.DESCRICAO).performTextInput("Academia")
+        escolher(TagsFormulario.CATEGORIA, "Saúde")
+        compose.onNodeWithTag(TagsFormulario.VALOR).performTextInput("120")
+        salvarEVoltarParaLista()
+        compose.onNodeWithContentDescription("Editar, Duplicar, Excluir").performClick()
+        compose.onNode(hasText("Duplicar") and hasClickAction()).performClick()
+        compose.waitUntil(espera) { compose.onAllNodesWithTag(TagsFormulario.SALVAR).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag(TagsFormulario.DESCRICAO).assert(hasText("Academia"))
+        salvarEVoltarParaLista()
+        compose.onAllNodesWithText("Academia").assertCountEquals(2)
+    }
+}

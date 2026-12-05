@@ -1,0 +1,82 @@
+package br.app.contacerta.ui.visaogeral
+
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
+import br.app.contacerta.MainActivity
+import br.app.contacerta.ui.components.TagsPeriodo
+import br.app.contacerta.ui.lancamentos.TagsFormulario
+import br.app.contacerta.ui.navigation.TAG_NOVO_LANCAMENTO
+import dagger.hilt.android.testing.HiltAndroidRule
+import dagger.hilt.android.testing.HiltAndroidTest
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+
+/** T062 — visão geral: estado vazio, indicadores após lançar, troca de período e período lembrado. */
+@HiltAndroidTest
+class VisaoGeralFluxoTest {
+    @get:Rule(order = 0)
+    val hilt = HiltAndroidRule(this)
+
+    @get:Rule(order = 1)
+    val compose = createAndroidComposeRule<MainActivity>()
+
+    private val espera = 5_000L
+
+    @Before
+    fun setUp() {
+        hilt.inject()
+        compose.waitUntil(espera) { compose.onAllNodesWithText("Usar lista sugerida").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("Usar lista sugerida").performClick()
+        compose.waitUntil(espera) { compose.onAllNodesWithText("Nada para mostrar neste período").fetchSemanticsNodes().isNotEmpty() }
+    }
+
+    private fun lancarSaida(
+        descricao: String,
+        valor: String,
+    ) {
+        compose.onNodeWithTag(TAG_NOVO_LANCAMENTO).performClick()
+        compose.waitUntil(espera) { compose.onAllNodesWithTag(TagsFormulario.SALVAR).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag(TagsFormulario.DESCRICAO).performTextInput(descricao)
+        compose.onNodeWithTag(TagsFormulario.CATEGORIA).performClick()
+        compose.onNode(hasText("Alimentação") and hasClickAction()).performClick()
+        compose.onNodeWithTag(TagsFormulario.VALOR).performTextInput(valor)
+        compose.onNodeWithTag(TagsFormulario.SALVAR).performScrollTo().performClick()
+        compose.waitUntil(espera) { compose.onAllNodesWithTag(TagsFormulario.SALVAR).fetchSemanticsNodes().isEmpty() }
+    }
+
+    @Test
+    fun indicadoresAparecemDepoisDeLancar() {
+        compose.onNodeWithText("Todos os meses de todos os anos").assertIsDisplayed()
+        lancarSaida("Mercado", "100")
+        compose.waitUntil(espera) { compose.onAllNodesWithText("Despesas").fetchSemanticsNodes().isNotEmpty() }
+        compose.onAllNodesWithText("R$ 100,00")[0].assertIsDisplayed()
+        compose.onNodeWithText("-R$ 100,00").assertIsDisplayed()
+        compose.onNodeWithText("Despesas por categoria").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun mesComAnoTodosEscolheOAnoMaisRecenteEPeriodoELembrado() {
+        lancarSaida("Mercado", "100")
+        compose.onNodeWithTag(TagsPeriodo.MES).performClick()
+        compose.onNodeWithTag("${TagsPeriodo.MES}:3").performClick()
+        compose.waitUntil(espera) { compose.onAllNodesWithText("Março de", substring = true).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("Março de", substring = true).assertIsDisplayed()
+
+        compose.activityRule.scenario.recreate()
+        compose.waitUntil(espera) { compose.onAllNodesWithText("Março de", substring = true).fetchSemanticsNodes().isNotEmpty() }
+
+        compose.onNodeWithTag(TagsPeriodo.ANO).performClick()
+        compose.onNodeWithTag("${TagsPeriodo.ANO}:0").performClick()
+        compose.waitUntil(espera) { compose.onAllNodesWithText("Todos os meses de todos os anos").fetchSemanticsNodes().isNotEmpty() }
+    }
+}

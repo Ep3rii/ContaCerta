@@ -39,17 +39,17 @@ antes da implementação.
 
 **Purpose**: criar o projeto Gradle multi-módulo, ferramentas de qualidade e a nuvem local.
 
-- [ ] T001 Criar `settings.gradle.kts` (módulos `:domain`, `:data`, `:app`, repositórios) e `build.gradle.kts` raiz com plugins declarados via catálogo, na raiz do repositório
-- [ ] T002 Criar `gradle/libs.versions.toml` com as dependências do plan.md (Compose BOM, Material 3, Navigation, Lifecycle, Hilt, Room, `net.zetetic:sqlcipher-android`, DataStore, WorkManager, Paging 3, androidx.biometric, Credential Manager + Google ID, supabase-kt auth/postgrest + Ktor OkHttp, kotlinx.serialization, kotlinx.datetime, Apache POI `poi` (só HSSF), Timber, JUnit 5, kotlin.test, Robolectric, Roborazzi, Kover, ktlint, detekt) e wrapper do Gradle em `gradle/wrapper/`
-- [ ] T003 [P] Criar `domain/build.gradle.kts` (plugin `kotlin("jvm")`, toolchain 17, kotlinx.datetime, JUnit 5) sem nenhuma dependência Android (Princípio IV)
-- [ ] T004 [P] Criar `data/build.gradle.kts` (Android library, minSdk 26, Room com `exportSchema` em `data/schemas/`, KSP, Hilt, SQLCipher, DataStore, WorkManager, Paging, supabase-kt, POI, Robolectric) dependendo de `:domain`
-- [ ] T005 [P] Criar `app/build.gradle.kts` (Android application `br.app.contacerta`, minSdk 26, target/compileSdk 36, Compose, Hilt, Navigation, biometric, Credential Manager, Roborazzi, Compose UI test) dependendo de `:domain` e `:data`, e `app/src/main/AndroidManifest.xml`
-- [ ] T006 [P] Configurar ktlint e detekt (`config/detekt/detekt.yml`, `.editorconfig`) aplicados aos três módulos no `build.gradle.kts` raiz
-- [ ] T007 [P] Configurar Kover no `build.gradle.kts` raiz com verificação mínima de 90% em `:domain` e 70% no total (Princípio III)
-- [ ] T008 [P] Atualizar `.github/workflows/ci.yml` para rodar `ktlintCheck detekt lint testDebugUnitTest koverVerify assembleDebug bundleRelease` e um job com `supabase start` + `supabase test db` (research R14)
-- [ ] T009 [P] Inicializar `supabase/config.toml` com Auth por e-mail OTP de 6 dígitos, expiração de 600 s, reenvio após 60 s, provedor Google, e template sem link em `supabase/templates/codigo-acesso.html` (research R6, FR-028)
-- [ ] T010 [P] Criar `local.properties.example` (SUPABASE_URL, SUPABASE_ANON_KEY, GOOGLE_WEB_CLIENT_ID), expor como `BuildConfig` em `data/build.gradle.kts` e garantir `local.properties` no `.gitignore`
-- [ ] T011 Criar a planilha de teste em `domain/src/test/resources/fixtures/planilha-teste.xlsx` (incluindo casos das divergências D1/D2) e gerar com o protótipo `docs/referencia/financas-pessoal.html` (já no repositório) os números esperados por período em `domain/src/test/resources/golden/resumos.json`, ajustando só os casos D1/D2 e sem gerar a combinação "mês + todos os anos" (D4), conforme `docs/referencia/README.md` (research R12)
+- [X] T001 Criar `settings.gradle.kts` (módulos `:domain`, `:data`, `:app`, repositórios) e `build.gradle.kts` raiz com plugins declarados via catálogo, na raiz do repositório
+- [X] T002 Criar `gradle/libs.versions.toml` com as dependências do plan.md (Compose BOM, Material 3, Navigation, Lifecycle, Hilt, Room, `net.zetetic:sqlcipher-android`, DataStore, WorkManager, Paging 3, androidx.biometric, Credential Manager + Google ID, supabase-kt auth/postgrest + Ktor OkHttp, kotlinx.serialization, kotlinx.datetime, Apache POI `poi` (só HSSF), Timber, JUnit 5, kotlin.test, Robolectric, Roborazzi, Kover, ktlint, detekt) e wrapper do Gradle em `gradle/wrapper/`
+- [X] T003 [P] Criar `domain/build.gradle.kts` (plugin `kotlin("jvm")`, toolchain 17, kotlinx.datetime, JUnit 5) sem nenhuma dependência Android (Princípio IV)
+- [X] T004 [P] Criar `data/build.gradle.kts` (Android library, minSdk 26, Room com `exportSchema` em `data/schemas/`, KSP, Hilt, SQLCipher, DataStore, WorkManager, Paging, supabase-kt, POI, Robolectric) dependendo de `:domain`
+- [X] T005 [P] Criar `app/build.gradle.kts` (Android application `br.app.contacerta`, minSdk 26, target/compileSdk 36, Compose, Hilt, Navigation, biometric, Credential Manager, Roborazzi, Compose UI test) dependendo de `:domain` e `:data`, e `app/src/main/AndroidManifest.xml`
+- [X] T006 [P] Configurar ktlint e detekt (`config/detekt/detekt.yml`, `.editorconfig`) aplicados aos três módulos no `build.gradle.kts` raiz
+- [X] T007 [P] Configurar Kover no `build.gradle.kts` raiz com verificação mínima de 90% em `:domain` e 70% no total (Princípio III)
+- [X] T008 [P] Atualizar `.github/workflows/ci.yml` para rodar `ktlintCheck detekt lint testDebugUnitTest koverVerify assembleDebug bundleRelease` e um job com `supabase start` + `supabase test db` (research R14)
+- [X] T009 [P] Inicializar `supabase/config.toml` com Auth por e-mail OTP de 6 dígitos, expiração de 600 s, reenvio após 60 s, provedor Google, e template sem link em `supabase/templates/codigo-acesso.html` (research R6, FR-028)
+- [X] T010 [P] Criar `local.properties.example` (SUPABASE_URL, SUPABASE_ANON_KEY, GOOGLE_WEB_CLIENT_ID), expor como `BuildConfig` em `data/build.gradle.kts` e garantir `local.properties` no `.gitignore`
+- [X] T011 Criar a planilha de teste em `domain/src/test/resources/fixtures/planilha-teste.xlsx` (incluindo casos das divergências D1/D2) e gerar com o protótipo `docs/referencia/financas-pessoal.html` (já no repositório) os números esperados por período em `domain/src/test/resources/golden/resumos.json`, ajustando só os casos D1/D2 e sem gerar a combinação "mês + todos os anos" (D4), conforme `docs/referencia/README.md` (research R12)
 
 ---
 
@@ -61,33 +61,33 @@ antes da implementação.
 
 ### Testes da fundação (escrever primeiro, devem falhar)
 
-- [ ] T012 [P] Testar `Money` (soma/subtração exatas em centavos, limite máximo, sem `Double`) em `DT/model/MoneyTest.kt`
-- [ ] T013 [P] Testar parse/format pt-BR de moeda (`R$ 1.234,56`, `1234,56`, `(487,30)`, negativos→absolutos, HALF_UP, números do Excel via `BigDecimal(toString())`) em `DT/format/MoedaBrTest.kt`
-- [ ] T014 [P] Testar parse/format de datas (`dd/mm/aaaa`, `dd-mm-aa`, `aaaa-mm-dd`, serial do Excel com bug de 1900, 29/02/2028, datas inválidas) em `DT/format/DataBrTest.kt`
-- [ ] T015 [P] Testar normalização de texto (minúsculas, sem acentos, espaços colapsados) usada por nomes e descrições em `DT/filter/TextoNormalizadoTest.kt`
-- [ ] T016 [P] Testar a lista sugerida (10 contas, 22 categorias com os tipos do FR-017, 9 grupos com faixas do FR-015, grupos padrão) em `DT/seed/ListaSugeridaTest.kt`
-- [ ] T017 [P] Teste instrumentado: banco SQLCipher não abre sem a chave e a chave sobrevive a reinícios em `DAI/security/BancoCriptografadoTest.kt`
+- [X] T012 [P] Testar `Money` (soma/subtração exatas em centavos, limite máximo, sem `Double`) em `DT/model/MoneyTest.kt`
+- [X] T013 [P] Testar parse/format pt-BR de moeda (`R$ 1.234,56`, `1234,56`, `(487,30)`, negativos→absolutos, HALF_UP, números do Excel via `BigDecimal(toString())`) em `DT/format/MoedaBrTest.kt`
+- [X] T014 [P] Testar parse/format de datas (`dd/mm/aaaa`, `dd-mm-aa`, `aaaa-mm-dd`, serial do Excel com bug de 1900, 29/02/2028, datas inválidas) em `DT/format/DataBrTest.kt`
+- [X] T015 [P] Testar normalização de texto (minúsculas, sem acentos, espaços colapsados) usada por nomes e descrições em `DT/filter/TextoNormalizadoTest.kt`
+- [X] T016 [P] Testar a lista sugerida (10 contas, 22 categorias com os tipos do FR-017, 9 grupos com faixas do FR-015, grupos padrão) em `DT/seed/ListaSugeridaTest.kt`
+- [X] T017 [P] Teste instrumentado: banco SQLCipher não abre sem a chave e a chave sobrevive a reinícios em `DAI/security/BancoCriptografadoTest.kt`
 
 ### Implementação da fundação
 
-- [ ] T018 [P] Implementar `Money` (value class sobre `Long` centavos) em `D/model/Money.kt` (research R2)
-- [ ] T019 [P] Implementar `MoedaBr` em `D/format/MoedaBr.kt` e `DataBr` em `D/format/DataBr.kt`
-- [ ] T020 [P] Implementar `TextoNormalizado` em `D/filter/TextoNormalizado.kt` (base de data-model.md `Conta.nome_norm`, `Grupo.nome_norm`, `Categoria.nome_norm`, `Subcategoria.nome_norm` e `Lançamento.descricao_norm`)
-- [ ] T021 Criar os modelos de domínio com KDoc em `D/model/` (`Conta.kt`, `Grupo.kt`, `Categoria.kt`, `Subcategoria.kt`, `Lancamento.kt`, `ConfigUsuario.kt`, enums), seguindo data-model.md: `Conta.nome`, `Conta.tipo`, `Conta.saldo_inicial`, `Conta.cor`, `Conta.icone`, `Conta.arquivada`, `Conta.ordem`; `Grupo.nome`, `Grupo.faixa`, `Grupo.arquivado`; `Categoria.nome`, `Categoria.tipo`, `Categoria.grupo_padrao_id`, `Categoria.arquivada`; `Subcategoria.categoria_id`, `Subcategoria.nome`, `Subcategoria.arquivada`; `Lançamento.data`, `Lançamento.tipo`, `Lançamento.conta_id`, `Lançamento.conta_vinculada_id`, `Lançamento.descricao`, `Lançamento.categoria_id`, `Lançamento.subcategoria_id`, `Lançamento.grupo_id`, `Lançamento.entrada`, `Lançamento.saida`, `Lançamento.transf_entrada`, `Lançamento.transf_saida`, `Lançamento.observacao`, `Lançamento.origem`, `Lançamento.importacao_id`, `Lançamento.transferencia_id`, `Lançamento.eh_transferencia`, `Lançamento.dedupe_key`; `config_usuario.meta_necessidades_pct`, `config_usuario.meta_desejos_pct`, `config_usuario.meta_futuro_pct`
-- [ ] T022 [P] Definir interfaces de repositório em `D/repo/` (`LancamentoRepository.kt`, `CadastroRepository.kt`, `ConfigRepository.kt`, `PreferenciasRepository.kt`)
-- [ ] T023 [P] Implementar `ListaSugerida` (dados do FR-017 e FR-015, sem nenhum lançamento — FR-026) em `D/seed/ListaSugerida.kt`
-- [ ] T024 [P] Implementar `KeyManager` (chave aleatória de 256 bits cifrada com chave AES-GCM do Android Keystore, arquivo privado) em `DA/security/KeyManager.kt` (research R3)
-- [ ] T025 Criar entidades Room com os campos de sincronização de data-model.md › Convenções (`created_at`, `updated_at`, `deleted_at`, `device_id`, `dirty`, `server_revision`) e índices `(deleted_at, data)`, `(conta_id, data)`, `(categoria_id, data)`, `descricao_norm` em `DA/db/entity/` (`ContaEntity.kt`, `GrupoEntity.kt`, `CategoriaEntity.kt`, `SubcategoriaEntity.kt`, `LancamentoEntity.kt`, `ConfigUsuarioEntity.kt`), mapeando todos os campos citados em T021 conforme data-model.md (datas como `epochDay`, valores como `Long`, `Lançamento.data` como `Int`)
-- [ ] T026 Criar DAOs base (CRUD, consultas por `deleted_at IS NULL`, marcação `dirty`) em `DA/db/dao/` (`ContaDao.kt`, `GrupoDao.kt`, `CategoriaDao.kt`, `SubcategoriaDao.kt`, `LancamentoDao.kt`, `ConfigUsuarioDao.kt`)
-- [ ] T027 Criar `ContaCertaDatabase` (versão 1, schema exportado) com `SupportOpenHelperFactory` do SQLCipher usando a chave de T024 em `DA/db/ContaCertaDatabase.kt` e `DA/db/DatabaseFactory.kt`
-- [ ] T028 [P] Implementar preferências do aparelho em DataStore conforme data-model.md `Preferências.periodo_mes`, `Preferências.periodo_ano`, `Preferências.tema`, `Preferências.bloqueio_ativo`, `Preferências.tempo_bloqueio_s`, `Preferências.ocultar_valores`, `Preferências.device_id`, `Preferências.primeira_abertura_concluida` em `DA/prefs/PreferenciasRepositoryImpl.kt`
-- [ ] T029 [P] Implementar `CadastroRepositoryImpl` base (listar/criar/renomear com `nome_norm` único entre não excluídos — FR-030a local) e `ListaSugerida` → banco em `DA/repo/CadastroRepositoryImpl.kt`
-- [ ] T030 [P] Implementar árvore de log de release sem descrições, valores, nomes de conta ou e-mail (research R13, FR-036) em `A/log/ReleaseLogTree.kt`
-- [ ] T031 [P] Criar `app/src/main/res/xml/network_security_config.xml` proibindo tráfego sem TLS em todas as APIs e `app/src/debug/res/xml/network_security_config.xml` com exceção só para `10.0.2.2`/`localhost` (Supabase local); referenciar no `AndroidManifest.xml` (Princípio I, plan.md › Segurança de rede)
-- [ ] T032 Configurar módulos Hilt (`DA/di/DatabaseModule.kt`, `DA/di/RepositoryModule.kt`) e `A/ContaCertaApp.kt` (`@HiltAndroidApp`, Timber)
-- [ ] T033 Criar a casca do app: `A/MainActivity.kt`, tema claro/escuro em `A/ui/theme/`, navegação com Visão geral, Lançamentos, Contas, Categorias/50-30-20 e Mais + botão "Novo lançamento" acessível em um toque (FR-038) em `A/ui/navigation/ContaCertaNavHost.kt`, e `app/src/main/res/values/strings.xml` em pt-BR (FR-037)
-- [ ] T034 [P] Criar componentes compartilhados em `A/ui/components/`: `ValorMonetario.kt` (formato pt-BR, cor verde/vermelha, ponto de extensão para ocultar valores), `CampoMoeda.kt` (aceita vírgula decimal — FR-005), `CampoData.kt`, `EstadoVazio.kt`, `EstadoErro.kt`, todos com alvos ≥ 48dp e semantics
-- [ ] T035 Criar onboarding da primeira abertura ("Usar lista sugerida" ou "Começar vazio", sem dados de exemplo) em `A/ui/onboarding/OnboardingScreen.kt` e `A/ui/onboarding/OnboardingViewModel.kt` (US5-1, FR-017, FR-026)
+- [X] T018 [P] Implementar `Money` (value class sobre `Long` centavos) em `D/model/Money.kt` (research R2)
+- [X] T019 [P] Implementar `MoedaBr` em `D/format/MoedaBr.kt` e `DataBr` em `D/format/DataBr.kt`
+- [X] T020 [P] Implementar `TextoNormalizado` em `D/filter/TextoNormalizado.kt` (base de data-model.md `Conta.nome_norm`, `Grupo.nome_norm`, `Categoria.nome_norm`, `Subcategoria.nome_norm` e `Lançamento.descricao_norm`)
+- [X] T021 Criar os modelos de domínio com KDoc em `D/model/` (`Conta.kt`, `Grupo.kt`, `Categoria.kt`, `Subcategoria.kt`, `Lancamento.kt`, `ConfigUsuario.kt`, enums), seguindo data-model.md: `Conta.nome`, `Conta.tipo`, `Conta.saldo_inicial`, `Conta.cor`, `Conta.icone`, `Conta.arquivada`, `Conta.ordem`; `Grupo.nome`, `Grupo.faixa`, `Grupo.arquivado`; `Categoria.nome`, `Categoria.tipo`, `Categoria.grupo_padrao_id`, `Categoria.arquivada`; `Subcategoria.categoria_id`, `Subcategoria.nome`, `Subcategoria.arquivada`; `Lançamento.data`, `Lançamento.tipo`, `Lançamento.conta_id`, `Lançamento.conta_vinculada_id`, `Lançamento.descricao`, `Lançamento.categoria_id`, `Lançamento.subcategoria_id`, `Lançamento.grupo_id`, `Lançamento.entrada`, `Lançamento.saida`, `Lançamento.transf_entrada`, `Lançamento.transf_saida`, `Lançamento.observacao`, `Lançamento.origem`, `Lançamento.importacao_id`, `Lançamento.transferencia_id`, `Lançamento.eh_transferencia`, `Lançamento.dedupe_key`; `config_usuario.meta_necessidades_pct`, `config_usuario.meta_desejos_pct`, `config_usuario.meta_futuro_pct`
+- [X] T022 [P] Definir interfaces de repositório em `D/repo/` (`LancamentoRepository.kt`, `CadastroRepository.kt`, `ConfigRepository.kt`, `PreferenciasRepository.kt`)
+- [X] T023 [P] Implementar `ListaSugerida` (dados do FR-017 e FR-015, sem nenhum lançamento — FR-026) em `D/seed/ListaSugerida.kt`
+- [X] T024 [P] Implementar `KeyManager` (chave aleatória de 256 bits cifrada com chave AES-GCM do Android Keystore, arquivo privado) em `DA/security/KeyManager.kt` (research R3)
+- [X] T025 Criar entidades Room com os campos de sincronização de data-model.md › Convenções (`created_at`, `updated_at`, `deleted_at`, `device_id`, `dirty`, `server_revision`) e índices `(deleted_at, data)`, `(conta_id, data)`, `(categoria_id, data)`, `descricao_norm` em `DA/db/entity/` (`ContaEntity.kt`, `GrupoEntity.kt`, `CategoriaEntity.kt`, `SubcategoriaEntity.kt`, `LancamentoEntity.kt`, `ConfigUsuarioEntity.kt`), mapeando todos os campos citados em T021 conforme data-model.md (datas como `epochDay`, valores como `Long`, `Lançamento.data` como `Int`)
+- [X] T026 Criar DAOs base (CRUD, consultas por `deleted_at IS NULL`, marcação `dirty`) em `DA/db/dao/` (`ContaDao.kt`, `GrupoDao.kt`, `CategoriaDao.kt`, `SubcategoriaDao.kt`, `LancamentoDao.kt`, `ConfigUsuarioDao.kt`)
+- [X] T027 Criar `ContaCertaDatabase` (versão 1, schema exportado) com `SupportOpenHelperFactory` do SQLCipher usando a chave de T024 em `DA/db/ContaCertaDatabase.kt` e `DA/db/DatabaseFactory.kt`
+- [X] T028 [P] Implementar preferências do aparelho em DataStore conforme data-model.md `Preferências.periodo_mes`, `Preferências.periodo_ano`, `Preferências.tema`, `Preferências.bloqueio_ativo`, `Preferências.tempo_bloqueio_s`, `Preferências.ocultar_valores`, `Preferências.device_id`, `Preferências.primeira_abertura_concluida` em `DA/prefs/PreferenciasRepositoryImpl.kt`
+- [X] T029 [P] Implementar `CadastroRepositoryImpl` base (listar/criar/renomear com `nome_norm` único entre não excluídos — FR-030a local) e `ListaSugerida` → banco em `DA/repo/CadastroRepositoryImpl.kt`
+- [X] T030 [P] Implementar árvore de log de release sem descrições, valores, nomes de conta ou e-mail (research R13, FR-036) em `A/log/ReleaseLogTree.kt`
+- [X] T031 [P] Criar `app/src/main/res/xml/network_security_config.xml` proibindo tráfego sem TLS em todas as APIs e `app/src/debug/res/xml/network_security_config.xml` com exceção só para `10.0.2.2`/`localhost` (Supabase local); referenciar no `AndroidManifest.xml` (Princípio I, plan.md › Segurança de rede)
+- [X] T032 Configurar módulos Hilt (`DA/di/DatabaseModule.kt`, `DA/di/RepositoryModule.kt`) e `A/ContaCertaApp.kt` (`@HiltAndroidApp`, Timber)
+- [X] T033 Criar a casca do app: `A/MainActivity.kt`, tema claro/escuro em `A/ui/theme/`, navegação com Visão geral, Lançamentos, Contas, Categorias/50-30-20 e Mais + botão "Novo lançamento" acessível em um toque (FR-038) em `A/ui/navigation/ContaCertaNavHost.kt`, e `app/src/main/res/values/strings.xml` em pt-BR (FR-037)
+- [X] T034 [P] Criar componentes compartilhados em `A/ui/components/`: `ValorMonetario.kt` (formato pt-BR, cor verde/vermelha, ponto de extensão para ocultar valores), `CampoMoeda.kt` (aceita vírgula decimal — FR-005), `CampoData.kt`, `EstadoVazio.kt`, `EstadoErro.kt`, todos com alvos ≥ 48dp e semantics
+- [X] T035 Criar onboarding da primeira abertura ("Usar lista sugerida" ou "Começar vazio", sem dados de exemplo) em `A/ui/onboarding/OnboardingScreen.kt` e `A/ui/onboarding/OnboardingViewModel.kt` (US5-1, FR-017, FR-026)
 
 **Checkpoint**: fundação pronta — as user stories podem começar.
 
@@ -101,29 +101,29 @@ antes da implementação.
 
 ### Tests for User Story 1 ⚠️
 
-- [ ] T036 [P] [US1] Testar regras T1, T2 e L1 (transferência por valor ou por tipo de categoria, valores recebido/enviado, tipo derivado incl. `MISTO`) em `DT/calc/TransferenciaRuleTest.kt`
-- [ ] T037 [P] [US1] Testar validação do formulário (FR-002, limite de valor, conta ativa, origem ≠ destino, subcategoria da categoria) e categorias compatíveis por tipo (FR-014a) em `DT/lancamento/ValidacaoLancamentoTest.kt`
-- [ ] T038 [P] [US1] Testar sugestão de categoria e grupo por descrição semelhante (FR-004) e grupo padrão da categoria (US5-4) em `DT/lancamento/SugestaoCategoriaTest.kt`
-- [ ] T039 [P] [US1] Testar `DedupeKey` (regra I3: mesma chave para data, conta por `nome_norm`, `descricao_norm` e os quatro valores; chaves diferentes quando qualquer um muda; acentos/maiúsculas ignorados) em `DT/importacao/DedupeKeyTest.kt`
-- [ ] T040 [P] [US1] Testar com Robolectric: transferência grava dois lados com o mesmo `transferencia_id`, editar/excluir um lado altera os dois, `eh_transferencia` e `dedupe_key` materializados, `dirty = true` em toda gravação, desfazer exclusão reativa o registro em `DAT/repo/LancamentoRepositoryTest.kt`
-- [ ] T041 [P] [US1] Testar `LancamentoFormViewModel` (estados, erros por campo, duplicar com data de hoje, preservar o que foi digitado em falha de gravação) em `AT/ui/lancamentos/LancamentoFormViewModelTest.kt`
-- [ ] T042 [P] [US1] Compose UI test do fluxo US1-1 a US1-6 (salvar, erros nos campos, transferência, excluir com confirmação e desfazer, duplicar) em `AI/ui/lancamentos/LancamentoFluxoTest.kt`
+- [X] T036 [P] [US1] Testar regras T1, T2 e L1 (transferência por valor ou por tipo de categoria, valores recebido/enviado, tipo derivado incl. `MISTO`) em `DT/calc/TransferenciaRuleTest.kt`
+- [X] T037 [P] [US1] Testar validação do formulário (FR-002, limite de valor, conta ativa, origem ≠ destino, subcategoria da categoria) e categorias compatíveis por tipo (FR-014a) em `DT/lancamento/ValidacaoLancamentoTest.kt`
+- [X] T038 [P] [US1] Testar sugestão de categoria e grupo por descrição semelhante (FR-004) e grupo padrão da categoria (US5-4) em `DT/lancamento/SugestaoCategoriaTest.kt`
+- [X] T039 [P] [US1] Testar `DedupeKey` (regra I3: mesma chave para data, conta por `nome_norm`, `descricao_norm` e os quatro valores; chaves diferentes quando qualquer um muda; acentos/maiúsculas ignorados) em `DT/importacao/DedupeKeyTest.kt`
+- [X] T040 [P] [US1] Testar com Robolectric: transferência grava dois lados com o mesmo `transferencia_id`, editar/excluir um lado altera os dois, `eh_transferencia` e `dedupe_key` materializados, `dirty = true` em toda gravação, desfazer exclusão reativa o registro em `DAT/repo/LancamentoRepositoryTest.kt`
+- [X] T041 [P] [US1] Testar `LancamentoFormViewModel` (estados, erros por campo, duplicar com data de hoje, preservar o que foi digitado em falha de gravação) em `AT/ui/lancamentos/LancamentoFormViewModelTest.kt`
+- [X] T042 [P] [US1] Compose UI test do fluxo US1-1 a US1-6 (salvar, erros nos campos, transferência, excluir com confirmação e desfazer, duplicar) em `AI/ui/lancamentos/LancamentoFluxoTest.kt`
 
 ### Implementation for User Story 1
 
-- [ ] T043 [P] [US1] Implementar `TransferenciaRule` (T1, T2) e `TipoLancamento` derivado (L1) em `D/calc/TransferenciaRule.kt`, definindo data-model.md `Lançamento.eh_transferencia` e `Lançamento.tipo`
-- [ ] T044 [P] [US1] Implementar `ValidacaoLancamento` e `CategoriasCompativeis` em `D/lancamento/ValidacaoLancamento.kt`, aplicando data-model.md `Lançamento.descricao`, `Lançamento.data`, `Lançamento.conta_id`, `Lançamento.conta_vinculada_id`, `Lançamento.subcategoria_id`, `Lançamento.observacao`, `Lançamento.entrada`, `Lançamento.saida`, `Lançamento.transf_entrada`, `Lançamento.transf_saida` e `Categoria.tipo`
-- [ ] T045 [P] [US1] Implementar `SugestaoCategoria` (regra do FR-004: descrição normalizada igual ou, se não houver, mesmas 3 primeiras palavras; lançamento mais recente vence) em `D/lancamento/SugestaoCategoria.kt`
-- [ ] T046 [P] [US1] Implementar `DedupeKey` (regra I3: data + `nome_norm` da conta + `descricao_norm` + quatro valores) em `D/importacao/DedupeKey.kt`, gerando data-model.md `Lançamento.dedupe_key`
-- [ ] T047 [US1] Implementar `LancamentoRepositoryImpl` (salvar simples e par de transferência em transação, materializar `eh_transferencia`/`tipo`/`dedupe_key`/`descricao_norm`, exclusão lógica, desfazer: reativar se não enviado ou recriar com novo `id` se o tombstone já subiu — contracts/sync-protocol.md) em `DA/repo/LancamentoRepositoryImpl.kt`
-- [ ] T048 [US1] Implementar casos de uso `SalvarLancamento`, `ExcluirLancamento`, `DesfazerExclusao`, `DuplicarLancamento` em `D/lancamento/CasosDeUsoLancamento.kt`
-- [ ] T049 [US1] Implementar `LancamentoFormViewModel` em `A/ui/lancamentos/LancamentoFormViewModel.kt` (tipo Entrada/Saída/Transferência, lista de categorias filtrada, grupo pré-selecionado, sugestão, erros por campo)
-- [ ] T050 [US1] Implementar `LancamentoFormScreen` (campos do FR-001, data `dd/mm/aaaa`, valor com vírgula, origem/destino em transferência, confirmação "Salvo") em `A/ui/lancamentos/LancamentoFormScreen.kt`
-- [ ] T051 [US1] Implementar lista básica de lançamentos (mais recentes primeiro, transferência como um item, saída em vermelho, marca "futuro", ações editar/duplicar/excluir) em `A/ui/lancamentos/LancamentosScreen.kt` e `A/ui/lancamentos/LancamentosViewModel.kt`
-- [ ] T052 [US1] Implementar diálogo de exclusão (descrição, data, valor) e snackbar "Desfazer" por ≥ 5 s em `A/ui/lancamentos/ExcluirLancamentoDialog.kt`
-- [ ] T053 [US1] Tratar falha de gravação/armazenamento cheio sem perder o formulário (edge case) em `A/ui/lancamentos/LancamentoFormViewModel.kt`
-- [ ] T054 [P] [US1] Screenshots Roborazzi do formulário e da lista (vazio, carregado, erro) em `AT/ui/lancamentos/LancamentosScreenshotTest.kt`
-- [ ] T055 [US1] Documentar no mesmo PR (Princípio VI): guia `docs/guias/lancamentos.md`, seção correspondente do `README.md` e KDoc das APIs públicas novas de `:domain`/`:data` (regras T1/T2/L1, validação, desfazer)
+- [X] T043 [P] [US1] Implementar `TransferenciaRule` (T1, T2) e `TipoLancamento` derivado (L1) em `D/calc/TransferenciaRule.kt`, definindo data-model.md `Lançamento.eh_transferencia` e `Lançamento.tipo`
+- [X] T044 [P] [US1] Implementar `ValidacaoLancamento` e `CategoriasCompativeis` em `D/lancamento/ValidacaoLancamento.kt`, aplicando data-model.md `Lançamento.descricao`, `Lançamento.data`, `Lançamento.conta_id`, `Lançamento.conta_vinculada_id`, `Lançamento.subcategoria_id`, `Lançamento.observacao`, `Lançamento.entrada`, `Lançamento.saida`, `Lançamento.transf_entrada`, `Lançamento.transf_saida` e `Categoria.tipo`
+- [X] T045 [P] [US1] Implementar `SugestaoCategoria` (regra do FR-004: descrição normalizada igual ou, se não houver, mesmas 3 primeiras palavras; lançamento mais recente vence) em `D/lancamento/SugestaoCategoria.kt`
+- [X] T046 [P] [US1] Implementar `DedupeKey` (regra I3: data + `nome_norm` da conta + `descricao_norm` + quatro valores) em `D/importacao/DedupeKey.kt`, gerando data-model.md `Lançamento.dedupe_key`
+- [X] T047 [US1] Implementar `LancamentoRepositoryImpl` (salvar simples e par de transferência em transação, materializar `eh_transferencia`/`tipo`/`dedupe_key`/`descricao_norm`, exclusão lógica, desfazer: reativar se não enviado ou recriar com novo `id` se o tombstone já subiu — contracts/sync-protocol.md) em `DA/repo/LancamentoRepositoryImpl.kt`
+- [X] T048 [US1] Implementar casos de uso `SalvarLancamento`, `ExcluirLancamento`, `DesfazerExclusao`, `DuplicarLancamento` em `D/lancamento/CasosDeUsoLancamento.kt`
+- [X] T049 [US1] Implementar `LancamentoFormViewModel` em `A/ui/lancamentos/LancamentoFormViewModel.kt` (tipo Entrada/Saída/Transferência, lista de categorias filtrada, grupo pré-selecionado, sugestão, erros por campo)
+- [X] T050 [US1] Implementar `LancamentoFormScreen` (campos do FR-001, data `dd/mm/aaaa`, valor com vírgula, origem/destino em transferência, confirmação "Salvo") em `A/ui/lancamentos/LancamentoFormScreen.kt`
+- [X] T051 [US1] Implementar lista básica de lançamentos (mais recentes primeiro, transferência como um item, saída em vermelho, marca "futuro", ações editar/duplicar/excluir) em `A/ui/lancamentos/LancamentosScreen.kt` e `A/ui/lancamentos/LancamentosViewModel.kt`
+- [X] T052 [US1] Implementar diálogo de exclusão (descrição, data, valor) e snackbar "Desfazer" por ≥ 5 s em `A/ui/lancamentos/ExcluirLancamentoDialog.kt`
+- [X] T053 [US1] Tratar falha de gravação/armazenamento cheio sem perder o formulário (edge case) em `A/ui/lancamentos/LancamentoFormViewModel.kt`
+- [X] T054 [P] [US1] Screenshots Roborazzi do formulário e da lista (vazio, carregado, erro) em `AT/ui/lancamentos/LancamentosScreenshotTest.kt`
+- [X] T055 [US1] Documentar no mesmo PR (Princípio VI): guia `docs/guias/lancamentos.md`, seção correspondente do `README.md` e KDoc das APIs públicas novas de `:domain`/`:data` (regras T1/T2/L1, validação, desfazer)
 
 **Checkpoint**: US1 funcional e testável de forma independente (MVP).
 
@@ -137,27 +137,27 @@ antes da implementação.
 
 ### Tests for User Story 2 ⚠️
 
-- [ ] T056 [P] [US2] Testar regra P1 do período (combinações válidas, mês com ano "Todos" → ano mais recente com dados ou atual, ano "Todos" zera o mês, rótulos) em `DT/calc/PeriodoTest.kt`
-- [ ] T057 [P] [US2] Testar regra R1 (receitas, despesas, resultado, transferido, quantidade; datas futuras incluídas; transferências fora) em `DT/calc/ResumoPeriodoTest.kt`
-- [ ] T058 [P] [US2] Testar regras R2 e R3 (12 meses do ano ou do ano mais recente com dados; 7 maiores + "Outras"; ranking de 8; empates por nome) em `DT/calc/GraficosTest.kt`
-- [ ] T059 [P] [US2] Golden test: resumos por período iguais ao centavo aos números do protótipo (com os ajustes D1/D2 e sem a combinação D4 de `docs/referencia/README.md`) em `domain/src/test/resources/golden/resumos.json` (SC-002) em `DT/calc/PrototipoGoldenTest.kt`
-- [ ] T060 [P] [US2] Testar que as agregações SQL do `ResumoDao` coincidem com o cálculo em memória do domínio para a mesma massa (research R11) em `DAT/db/ResumoDaoTest.kt`
-- [ ] T061 [P] [US2] Testar `VisaoGeralViewModel` (período persistido, estados vazio/carregado) em `AT/ui/visaogeral/VisaoGeralViewModelTest.kt`
-- [ ] T062 [P] [US2] Compose UI test da visão geral (cenários US2-1 a US2-6: indicadores, troca de período, mês com ano "Todos", estados vazios, período lembrado) em `AI/ui/visaogeral/VisaoGeralFluxoTest.kt`
+- [X] T056 [P] [US2] Testar regra P1 do período (combinações válidas, mês com ano "Todos" → ano mais recente com dados ou atual, ano "Todos" zera o mês, rótulos) em `DT/calc/PeriodoTest.kt`
+- [X] T057 [P] [US2] Testar regra R1 (receitas, despesas, resultado, transferido, quantidade; datas futuras incluídas; transferências fora) em `DT/calc/ResumoPeriodoTest.kt`
+- [X] T058 [P] [US2] Testar regras R2 e R3 (12 meses do ano ou do ano mais recente com dados; 7 maiores + "Outras"; ranking de 8; empates por nome) em `DT/calc/GraficosTest.kt`
+- [X] T059 [P] [US2] Golden test: resumos por período iguais ao centavo aos números do protótipo (com os ajustes D1/D2 e sem a combinação D4 de `docs/referencia/README.md`) em `domain/src/test/resources/golden/resumos.json` (SC-002) em `DT/calc/PrototipoGoldenTest.kt`
+- [X] T060 [P] [US2] Testar que as agregações SQL do `ResumoDao` coincidem com o cálculo em memória do domínio para a mesma massa (research R11) em `DAT/db/ResumoDaoTest.kt`
+- [X] T061 [P] [US2] Testar `VisaoGeralViewModel` (período persistido, estados vazio/carregado) em `AT/ui/visaogeral/VisaoGeralViewModelTest.kt`
+- [X] T062 [P] [US2] Compose UI test da visão geral (cenários US2-1 a US2-6: indicadores, troca de período, mês com ano "Todos", estados vazios, período lembrado) em `AI/ui/visaogeral/VisaoGeralFluxoTest.kt`
 
 ### Implementation for User Story 2
 
-- [ ] T063 [P] [US2] Implementar `Periodo` e `SeletorPeriodo` (P1) em `D/calc/Periodo.kt`
-- [ ] T064 [P] [US2] Implementar `ResumoPeriodo` (R1) em `D/calc/ResumoPeriodo.kt`
-- [ ] T065 [P] [US2] Implementar `GraficoMensal` (R2) e `RankingCategorias` (R3) em `D/calc/Graficos.kt`
-- [ ] T066 [US2] Implementar `ResumoDao` com somas SQL por período, mês e categoria usando `eh_transferencia` em `DA/db/dao/ResumoDao.kt`
-- [ ] T067 [US2] Implementar persistência do período global (FR-006) em data-model.md `Preferências.periodo_mes` e `Preferências.periodo_ano` e `ResumoRepository` em `DA/repo/ResumoRepositoryImpl.kt`
-- [ ] T068 [P] [US2] Implementar gráfico de barras receitas × despesas com Canvas e semantics por mês em `A/ui/components/GraficoBarrasMensal.kt` (research R10)
-- [ ] T069 [P] [US2] Implementar gráfico de rosca com legenda (percentual e valor) e descrição acessível em `A/ui/components/GraficoRosca.kt`
-- [ ] T070 [US2] Implementar seletor de período global compartilhado por todas as telas em `A/ui/components/SeletorPeriodoBar.kt`
-- [ ] T071 [US2] Implementar `VisaoGeralViewModel` e `VisaoGeralScreen` (cards com Resultado verde/vermelho, Transferido, quantidade, gráficos, ranking com barras, estados vazios — US2-5) em `A/ui/visaogeral/`
-- [ ] T072 [P] [US2] Screenshots Roborazzi da visão geral (vazio, carregado, tema escuro) em `AT/ui/visaogeral/VisaoGeralScreenshotTest.kt`
-- [ ] T073 [US2] Documentar no mesmo PR (Princípio VI): guia `docs/guias/visao-geral.md`, seção correspondente do `README.md` e KDoc das APIs públicas novas de `:domain`/`:data` (Periodo, ResumoPeriodo, Graficos, ResumoDao)
+- [X] T063 [P] [US2] Implementar `Periodo` e `SeletorPeriodo` (P1) em `D/calc/Periodo.kt`
+- [X] T064 [P] [US2] Implementar `ResumoPeriodo` (R1) em `D/calc/ResumoPeriodo.kt`
+- [X] T065 [P] [US2] Implementar `GraficoMensal` (R2) e `RankingCategorias` (R3) em `D/calc/Graficos.kt`
+- [X] T066 [US2] Implementar `ResumoDao` com somas SQL por período, mês e categoria usando `eh_transferencia` em `DA/db/dao/ResumoDao.kt`
+- [X] T067 [US2] Implementar persistência do período global (FR-006) em data-model.md `Preferências.periodo_mes` e `Preferências.periodo_ano` e `ResumoRepository` em `DA/repo/ResumoRepositoryImpl.kt`
+- [X] T068 [P] [US2] Implementar gráfico de barras receitas × despesas com Canvas e semantics por mês em `A/ui/components/GraficoBarrasMensal.kt` (research R10)
+- [X] T069 [P] [US2] Implementar gráfico de rosca com legenda (percentual e valor) e descrição acessível em `A/ui/components/GraficoRosca.kt`
+- [X] T070 [US2] Implementar seletor de período global compartilhado por todas as telas em `A/ui/components/SeletorPeriodoBar.kt`
+- [X] T071 [US2] Implementar `VisaoGeralViewModel` e `VisaoGeralScreen` (cards com Resultado verde/vermelho, Transferido, quantidade, gráficos, ranking com barras, estados vazios — US2-5) em `A/ui/visaogeral/`
+- [X] T072 [P] [US2] Screenshots Roborazzi da visão geral (vazio, carregado, tema escuro) em `AT/ui/visaogeral/VisaoGeralScreenshotTest.kt`
+- [X] T073 [US2] Documentar no mesmo PR (Princípio VI): guia `docs/guias/visao-geral.md`, seção correspondente do `README.md` e KDoc das APIs públicas novas de `:domain`/`:data` (Periodo, ResumoPeriodo, Graficos, ResumoDao)
 
 **Checkpoint**: US1 e US2 funcionam de forma independente.
 

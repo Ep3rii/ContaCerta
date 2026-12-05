@@ -1,0 +1,40 @@
+package br.app.contacerta.di
+
+import br.app.contacerta.domain.lancamento.CarregarFormulario
+import br.app.contacerta.domain.lancamento.DesfazerExclusao
+import br.app.contacerta.domain.lancamento.ExcluirLancamento
+import br.app.contacerta.domain.lancamento.SalvarLancamento
+import br.app.contacerta.domain.repo.LancamentoRepository
+import dagger.Module
+import dagger.Provides
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.todayIn
+import kotlin.time.Clock
+
+/** Data de hoje no fuso do aparelho (datas de lançamento são de calendário, sem hora). */
+fun interface Hoje {
+    fun data(): LocalDate
+}
+
+/** Casos de uso do domínio (Kotlin puro) disponibilizados para os ViewModels. */
+@Module
+@InstallIn(SingletonComponent::class)
+object AppModule {
+    @Provides
+    fun hoje(): Hoje = Hoje { Clock.System.todayIn(TimeZone.currentSystemDefault()) }
+
+    @Provides
+    fun salvarLancamento(repo: LancamentoRepository) = SalvarLancamento(repo)
+
+    @Provides
+    fun excluirLancamento(repo: LancamentoRepository) = ExcluirLancamento(repo)
+
+    @Provides
+    fun desfazerExclusao(repo: LancamentoRepository) = DesfazerExclusao(repo)
+
+    @Provides
+    fun carregarFormulario(repo: LancamentoRepository) = CarregarFormulario(repo)
+}
