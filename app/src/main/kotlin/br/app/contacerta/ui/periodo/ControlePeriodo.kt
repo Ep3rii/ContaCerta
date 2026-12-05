@@ -1,0 +1,50 @@
+package br.app.contacerta.ui.periodo
+
+import br.app.contacerta.di.Hoje
+import br.app.contacerta.domain.calc.Periodo
+import br.app.contacerta.domain.calc.SeletorPeriodo
+import br.app.contacerta.domain.repo.PreferenciasRepository
+import br.app.contacerta.domain.repo.ResumoRepository
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
+import javax.inject.Inject
+import javax.inject.Singleton
+
+/** Período global e anos disponíveis, para o seletor. */
+data class EstadoPeriodo(
+    val periodo: Periodo,
+    val anos: List<Int>,
+)
+
+/**
+ * Período global compartilhado por todas as telas e lembrado entre sessões (FR-006, US2-6), salvo nas
+ * preferências do aparelho. Aplica a regra P1 ao escolher mês/ano e ao ler valores salvos.
+ */
+@Singleton
+class ControlePeriodo
+    @Inject
+    constructor(
+        private val preferencias: PreferenciasRepository,
+        private val resumos: ResumoRepository,
+        private val hoje: Hoje,
+    ) {
+        val estado: Flow<EstadoPeriodo> =
+            combine(preferencias.preferencias, resumos.observarAnosComDados()) { p, anos ->
+                EstadoPeriodo(SeletorPeriodo.sanear(p.periodoMes, p.periodoAno, anos, hoje.data().year), anos)
+            }.distinctUntilChanged()
+
+        suspend fun escolherMes(mes: Int) {
+            val atual = estado.first()
+            salvar(SeletorPeriodo.escolherMes(atual.periodo, mes, atual.anos, hoje.data().year))
+        }
+
+        suspend fun escolherAno(ano: Int) {
+            salvar(SeletorPeriodo.escolherAno(estado.first().periodo, ano))
+        }
+
+        private suspend fun salvar(p: Periodo) {
+            preferencias.atualizar { it.copy(periodoMes = p.mes, periodoAno = p.ano) }
+        }
+    }

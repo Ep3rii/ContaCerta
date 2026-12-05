@@ -1,0 +1,5 @@
+# Copie para local.properties (não versionado) e preencha. Nunca commite valores reais.
+sdk.dir=C:/Users/SEU_USUARIO/AppData/Local/Android/Sdk
+SUPABASE_URL=http://10.0.2.2:54321
+SUPABASE_ANON_KEY=
+GOOGLE_WEB_CLIENT_ID=

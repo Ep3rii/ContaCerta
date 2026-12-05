@@ -1,0 +1,61 @@
+package br.app.contacerta.domain.format
+
+import kotlinx.datetime.DatePeriod
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.plus
+
+/** Datas de calendário (sem hora nem fuso) no padrão pt-BR (FR-005, contracts/file-formats.md). */
+object DataBr {
+    private val regexDmy = Regex("""^(\d{1,2})[/-](\d{1,2})[/-](\d{2}|\d{4})$""")
+    private val regexYmd = Regex("""^(\d{4})-(\d{1,2})-(\d{1,2})$""")
+    private const val PIVO_SECULO = 70
+    private const val SECULO_20 = 1900
+    private const val SECULO_21 = 2000
+    private const val SERIAL_BUG_1900 = 60
+    private val baseExcel = LocalDate(1899, 12, 30)
+    private val baseExcelAntesDoBug = LocalDate(1899, 12, 31)
+
+    /** `dd/mm/aaaa`. */
+    fun formatar(data: LocalDate): String = "%02d/%02d/%04d".format(data.day, data.month.ordinal + 1, data.year)
+
+    /**
+     * Interpreta `dd/mm/aaaa`, `dd-mm-aa`, `d/m/aaaa` e `aaaa-mm-dd`. Ano com dois dígitos: 00–69 → 20xx,
+     * 70–99 → 19xx. Datas inexistentes (ex.: 31/02) retornam `null`.
+     */
+    fun interpretar(texto: String): LocalDate? {
+        val s = texto.trim()
+        regexYmd.matchEntire(s)?.let { m ->
+            val (a, mes, d) = m.destructured
+            return criar(a.toInt(), mes.toInt(), d.toInt())
+        }
+        regexDmy.matchEntire(s)?.let { m ->
+            val (d, mes, a) = m.destructured
+            val ano =
+                if (a.length == 2) {
+                    val aa = a.toInt()
+                    if (aa < PIVO_SECULO) SECULO_21 + aa else SECULO_20 + aa
+                } else {
+                    a.toInt()
+                }
+            return criar(ano, mes.toInt(), d.toInt())
+        }
+        return null
+    }
+
+    /** Data serial do Excel (sistema 1900, incluindo o falso 29/02/1900 = serial 60, que vira `null`). */
+    fun deSerialExcel(serial: Double): LocalDate? {
+        val dias = kotlin.math.floor(serial).toLong()
+        return when {
+            dias < 1 -> null
+            dias < SERIAL_BUG_1900 -> baseExcelAntesDoBug.plus(DatePeriod(days = dias.toInt()))
+            dias == SERIAL_BUG_1900.toLong() -> null
+            else -> baseExcel.plus(DatePeriod(days = dias.toInt()))
+        }
+    }
+
+    private fun criar(
+        ano: Int,
+        mes: Int,
+        dia: Int,
+    ): LocalDate? = runCatching { LocalDate(ano, mes, dia) }.getOrNull()
+}

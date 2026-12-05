@@ -1,1 +1,5 @@
 blank_issues_enabled: false
+contact_links:
+  - name: Relatar uma vulnerabilidade de segurança
+    url: https://github.com/Ep3rii/ContaCerta/security/advisories/new
+    about: Relatos de segurança são privados. Não abra issue pública (veja SECURITY.md).

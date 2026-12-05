@@ -1,0 +1,57 @@
+# Visão geral do período
+
+Guia da User Story 2 da [spec 001](../../specs/001-controle-financas-pessoais/spec.md). É a tela inicial
+do app.
+
+## Período global
+
+No topo da Visão geral e da lista de Lançamentos há dois seletores: **Mês** (Todos, Janeiro…Dezembro) e
+**Ano** (Todos e os anos que têm lançamentos). O período escolhido vale para todas as telas e é lembrado
+na próxima abertura do app (FR-006).
+
+- Combinações possíveis: mês + ano ("Março de 2026"), todos os meses de um ano ("Todos os meses de
+  2026") e tudo ("Todos os meses de todos os anos").
+- Não existe "Março de todos os anos": se você escolher um mês com o ano em "Todos", o app seleciona o ano
+  mais recente que tem lançamentos (ou o ano atual, se ainda não houver nenhum). Mudar o ano para "Todos"
+  volta o mês para "Todos". Isso difere do protótipo de propósito (divergência D4 em
+  [docs/referencia](../referencia/README.md)).
+
+## Indicadores
+
+| Indicador | Como é calculado (FR-007) |
+| --- | --- |
+| Receitas | Soma das entradas que não são transferência |
+| Despesas | Soma das saídas que não são transferência |
+| Resultado | Receitas − Despesas; verde se ≥ 0, vermelho se < 0 |
+| Transferido | Valor recebido em transferências entre suas contas; fica fora do resultado |
+| Lançamentos | Quantidade de registros no período (cada lado de uma transferência conta 1, como na planilha) |
+
+Lançamentos com **data futura** dentro do período entram em todos os totais (marcados como "futuro" na
+lista). Um lançamento em categoria de transferência com valor na coluna Entrada conta como transferência
+recebida (divergência D1).
+
+## Gráficos
+
+- **Receitas × despesas por mês**: barras de janeiro a dezembro do ano escolhido; com "Todos os anos",
+  usa o ano mais recente com lançamentos. Transferências não entram (FR-009).
+- **Despesas por categoria**: rosca com as 7 maiores categorias e o restante somado em "Outras", com
+  percentual (até uma casa decimal) e valor.
+- **Maiores categorias de despesa**: as 8 maiores, com barra proporcional à maior.
+
+Sem lançamentos no período, a tela explica que não há nada para mostrar; sem despesas, os gráficos de
+categoria mostram "Nenhuma despesa registrada neste período" (US2-5). Leitores de tela (TalkBack) leem os
+gráficos como texto: cada mês com receitas e despesas, cada categoria com percentual e valor.
+
+## Conferência com a planilha
+
+Para dados sem os casos de divergência listados em [docs/referencia](../referencia/README.md), os
+números coincidem ao centavo com o protótipo "Finanças Pessoal". Isso é verificado automaticamente pelo
+teste `PrototipoGoldenTest`, com números gerados pelo próprio protótipo (`scripts/gerar-golden.mjs`).
+
+## Para desenvolvedores
+
+- Regras: `domain/.../calc/Periodo.kt` (P1), `ResumoPeriodo.kt` (R1), `Graficos.kt` (R2, R3),
+  `domain/.../format/PercentualBr.kt`.
+- Agregações em SQL: `data/.../db/dao/ResumoDao.kt` e `data/.../repo/ResumoRepositoryImpl.kt`
+  (research R11); o teste `ResumoDaoTest` garante que o SQL dá os mesmos números que o domínio.
+- Período global: `app/.../ui/periodo/ControlePeriodo.kt` (preferências do aparelho, nunca sincronizado).

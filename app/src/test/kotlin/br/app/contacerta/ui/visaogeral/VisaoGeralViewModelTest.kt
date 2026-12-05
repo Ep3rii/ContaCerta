@@ -1,0 +1,138 @@
+package br.app.contacerta.ui.visaogeral
+
+import br.app.contacerta.di.Hoje
+import br.app.contacerta.domain.calc.Periodo
+import br.app.contacerta.domain.model.Lancamento
+import br.app.contacerta.domain.model.Money
+import br.app.contacerta.domain.model.TipoLancamento
+import br.app.contacerta.testutil.CadastroRepositoryFake
+import br.app.contacerta.testutil.Dados
+import br.app.contacerta.testutil.LancamentoRepositoryFake
+import br.app.contacerta.testutil.PreferenciasRepositoryFake
+import br.app.contacerta.testutil.ResumoRepositoryFake
+import br.app.contacerta.ui.periodo.ControlePeriodo
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.test.setMain
+import kotlinx.datetime.LocalDate
+import org.junit.After
+import org.junit.Before
+import org.junit.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+
+/** T061 — período persistido, indicadores e estados vazio/carregado. */
+@OptIn(ExperimentalCoroutinesApi::class)
+class VisaoGeralViewModelTest {
+    private val hoje = Hoje { LocalDate(2026, 12, 4) }
+    private val lancamentos = LancamentoRepositoryFake()
+    private val cadastros = CadastroRepositoryFake()
+    private val prefs = PreferenciasRepositoryFake()
+
+    @Before
+    fun setUp() = Dispatchers.setMain(UnconfinedTestDispatcher())
+
+    @After
+    fun tearDown() = Dispatchers.resetMain()
+
+    private fun vm() =
+        VisaoGeralViewModel(
+            ControlePeriodo(prefs, ResumoRepositoryFake(lancamentos, cadastros), hoje),
+            ResumoRepositoryFake(lancamentos, cadastros),
+        )
+
+    private suspend fun lancar(
+        id: String,
+        data: LocalDate,
+        entrada: Long = 0,
+        saida: Long = 0,
+    ) = lancamentos.salvar(
+        Lancamento(
+            id = id,
+            data = data,
+            tipo = if (entrada > 0) TipoLancamento.ENTRADA else TipoLancamento.SAIDA,
+            contaId = Dados.nubank.id,
+            descricao = id,
+            categoriaId = if (entrada > 0) Dados.receitas.id else Dados.alimentacao.id,
+            grupoId = Dados.necessidades.id,
+            entrada = Money(entrada),
+            saida = Money(saida),
+        ),
+    )
+
+    @Test
+    fun `sem lancamentos mostra estado vazio`() =
+        runTest {
+            val vm = vm()
+            backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.estado.collect {} }
+            assertTrue(vm.estado.value.vazio)
+            assertEquals(Periodo.TODOS, vm.estado.value.periodo)
+        }
+
+    @Test
+    fun `indicadores do periodo e periodo lembrado nas preferencias (US2-1, US2-6)`() =
+        runTest {
+            lancar("sal", LocalDate(2026, 3, 5), entrada = 10_000_00)
+            lancar("mer", LocalDate(2026, 3, 10), saida = 487_30)
+            lancar("fev", LocalDate(2026, 2, 10), saida = 100_00)
+            val vm = vm()
+            backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.estado.collect {} }
+            vm.escolherMes(3)
+            val s = vm.estado.value
+            assertEquals(Periodo(3, 2026), s.periodo)
+            assertEquals(Money(10_000_00), s.resumo.receitas)
+            assertEquals(Money(487_30), s.resumo.despesas)
+            assertEquals(Money(9_512_70), s.resumo.resultado)
+            assertEquals(2, s.resumo.quantidade)
+            assertEquals(listOf("Alimentação"), s.rosca.map { it.nome })
+            assertEquals(2026, s.grafico!!.ano)
+            assertEquals(3, prefs.estado.value.periodoMes)
+            assertEquals(2026, prefs.estado.value.periodoAno)
+            assertFalse(s.vazio)
+        }
+
+    @Test
+    fun `ano Todos zera o mes e periodo sem despesas tem graficos vazios (US2-5)`() =
+        runTest {
+            lancar("sal", LocalDate(2026, 3, 5), entrada = 100_00)
+            val vm = vm()
+            backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.estado.collect {} }
+            vm.escolherMes(3)
+            assertTrue(vm.estado.value.semDespesas)
+            vm.escolherAno(0)
+            assertEquals(Periodo.TODOS, vm.estado.value.periodo)
+        }
+
+    @Test
+    fun `mes sem lancamentos com dados em outros meses mostra indicadores zerados e grafico (R5)`() =
+        runTest {
+            lancar("sal", LocalDate(2026, 3, 5), entrada = 100_00)
+            val vm = vm()
+            backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.estado.collect {} }
+            vm.escolherMes(4)
+            val s = vm.estado.value
+            assertFalse(s.vazio)
+            assertEquals(0, s.resumo.quantidade)
+            assertEquals(Money(100_00), s.grafico!!.meses[2].receitas)
+        }
+
+    @Test
+    fun `falha ao ler o banco vira estado de erro e tentar novamente recarrega (R8)`() =
+        runTest {
+            val vm =
+                VisaoGeralViewModel(
+                    ControlePeriodo(prefs, ResumoRepositoryFake(lancamentos, cadastros), hoje),
+                    ResumoRepositoryFake(lancamentos, cadastros, falhar = true),
+                )
+            backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.estado.collect {} }
+            assertTrue(vm.estado.value.erro)
+            assertFalse(vm.estado.value.vazio)
+            vm.tentarNovamente()
+            assertTrue(vm.estado.value.erro)
+        }
+}
