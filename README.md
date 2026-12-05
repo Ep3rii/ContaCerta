@@ -28,14 +28,18 @@ novo). Cada arquivo vem com o SHA-256 para conferência. Como as versões são g
 
 Pré-requisitos: JDK 21 (os testes com Robolectric exigem 21; o app é compilado para Java 17) e Android SDK (Android Studio). Copie
 [`local.properties.example`](local.properties.example) para `local.properties` e ajuste `sdk.dir`
-(as chaves do Supabase só são necessárias a partir da sincronização).
+(as chaves do Supabase só são necessárias para a sincronização; sem elas o app funciona só no aparelho).
 
 ```bash
 ./gradlew assembleDebug                         # gera app/build/outputs/apk/debug/app-debug.apk
 ./gradlew testDebugUnitTest :domain:test        # testes de domínio, dados e UI (JVM)
 ./gradlew ktlintCheck detekt lint koverVerify   # quality gates da constituição
 ./gradlew connectedDebugAndroidTest             # testes instrumentados (emulador ou aparelho)
+npx supabase start && npx supabase test db      # nuvem local + testes de RLS e sincronização (Docker)
+./gradlew :data:syncIntegrationTest             # convergência de dois aparelhos contra o Supabase local
 ```
+
+Sincronização com o Supabase local: [docs/guias/conta-e-sincronizacao.md](docs/guias/conta-e-sincronizacao.md#para-desenvolvedores).
 
 Guias de uso por funcionalidade: [docs/guias/](docs/guias/).
 

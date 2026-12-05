@@ -52,6 +52,8 @@ import br.app.contacerta.ui.cadastros.GruposEditScreen
 import br.app.contacerta.ui.categorias.CategoriasScreen
 import br.app.contacerta.ui.categorias.DetalheCategoriaScreen
 import br.app.contacerta.ui.categorias.DetalheCategoriaViewModel
+import br.app.contacerta.ui.conta.ContaSincronizacaoScreen
+import br.app.contacerta.ui.conta.EntrarScreen
 import br.app.contacerta.ui.contas.ContasScreen
 import br.app.contacerta.ui.importar.ImportarScreen
 import br.app.contacerta.ui.lancamentos.LancamentoFormScreen
@@ -97,6 +99,12 @@ object RotaRegra {
     const val METAS = "metas"
 
     fun detalhe(categoriaId: String) = "detalhe-categoria/$categoriaId"
+}
+
+/** Rotas da conta na nuvem (US7). */
+object RotaConta {
+    const val CONTA = "nuvem/conta"
+    const val ENTRAR = "nuvem/entrar"
 }
 
 /** Rota do formulário de lançamento: novo, edição (`id`) ou duplicação (`duplicarDe`). */
@@ -214,7 +222,17 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
                     onCategorias = { navController.navigate(RotaCadastros.CATEGORIAS) },
                     onGrupos = { navController.navigate(RotaCadastros.GRUPOS) },
                     onMetas = { navController.navigate(RotaRegra.METAS) },
+                    onConta = { navController.navigate(RotaConta.CONTA) },
                 )
+            }
+            composable(RotaConta.CONTA) {
+                ContaSincronizacaoScreen(
+                    onEntrar = { navController.navigate(RotaConta.ENTRAR) },
+                    onVoltar = { navController.popBackStack() },
+                )
+            }
+            composable(RotaConta.ENTRAR) {
+                EntrarScreen(onConcluido = { navController.popBackStack() }, onVoltar = { navController.popBackStack() })
             }
             composable(ROTA_IMPORTAR) { ImportarScreen(onVoltar = { navController.popBackStack() }) }
             composable(

@@ -38,3 +38,7 @@ Thumbs.db
 
 # Saída de compilação de IDEs/editores (ex.: extensão Kotlin do VS Code)
 bin/
+
+# Supabase CLI: estado local e segredos gerados pelo `supabase start`
+supabase/.temp/
+supabase/.branches/

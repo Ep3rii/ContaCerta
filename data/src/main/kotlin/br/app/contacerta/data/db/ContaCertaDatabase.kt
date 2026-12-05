@@ -19,6 +19,8 @@ import br.app.contacerta.data.db.dao.LancamentoFiltroDao
 import br.app.contacerta.data.db.dao.ManutencaoCadastrosDao
 import br.app.contacerta.data.db.dao.ResumoDao
 import br.app.contacerta.data.db.dao.SubcategoriaDao
+import br.app.contacerta.data.db.dao.SyncDao
+import br.app.contacerta.data.db.dao.SyncLocalDao
 import br.app.contacerta.data.db.entity.CategoriaEntity
 import br.app.contacerta.data.db.entity.ConfigUsuarioEntity
 import br.app.contacerta.data.db.entity.ContaEntity
@@ -27,11 +29,13 @@ import br.app.contacerta.data.db.entity.GrupoEntity
 import br.app.contacerta.data.db.entity.ImportacaoEntity
 import br.app.contacerta.data.db.entity.LancamentoEntity
 import br.app.contacerta.data.db.entity.SubcategoriaEntity
+import br.app.contacerta.data.db.entity.SyncCursorEntity
+import br.app.contacerta.data.db.entity.SyncLogEntity
 import net.zetetic.database.sqlcipher.SupportOpenHelperFactory
 
 /**
  * Banco local, fonte de verdade do aparelho (Princípio I).
- * Versões: 1 = fundação; 2 = tabela `importacoes` (US4, migração automática).
+ * Versões: 1 = fundação; 2 = tabela `importacoes` (US4); 3 = `sync_cursor` e `sync_log` (US7). Migrações automáticas.
  */
 @Database(
     entities = [
@@ -42,10 +46,12 @@ import net.zetetic.database.sqlcipher.SupportOpenHelperFactory
         LancamentoEntity::class,
         ConfigUsuarioEntity::class,
         ImportacaoEntity::class,
+        SyncCursorEntity::class,
+        SyncLogEntity::class,
     ],
-    version = 2,
+    version = 3,
     exportSchema = true,
-    autoMigrations = [AutoMigration(from = 1, to = 2)],
+    autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3)],
 )
 @TypeConverters(ConversoresListas::class)
 abstract class ContaCertaDatabase : RoomDatabase() {
@@ -87,6 +93,12 @@ abstract class ContaCertaDatabase : RoomDatabase() {
 
     /** Movimento e saldo por conta (US5). */
     abstract fun contaResumoDao(): ContaResumoDao
+
+    /** Cursores, log e marcações da sincronização (US7). */
+    abstract fun syncDao(): SyncDao
+
+    /** Pendentes, marcações e reapontamentos do motor de sincronização (US7). */
+    abstract fun syncLocalDao(): SyncLocalDao
 }
 
 /** Cria o banco criptografado com SQLCipher (research R3). */

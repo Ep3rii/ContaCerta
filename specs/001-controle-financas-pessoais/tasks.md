@@ -292,26 +292,26 @@ antes da implementação.
 
 ### Tests for User Story 7 ⚠️
 
-- [ ] T131 [P] [US7] Testes pgTAP de RLS, LWW, tombstone definitivo, unicidade por `nome_norm` e `revision` crescente em `supabase/tests/rls_e_sync.test.sql`
-- [ ] T132 [P] [US7] Testar regras puras de LWW (updated_at, desempate por device_id, tombstone nunca reativa) e mescla por nome (U1) em `DT/sync/RegrasSyncTest.kt`
-- [ ] T133 [P] [US7] Testar `SyncEngine` com remoto falso: ordem push/pull, lotes, `dirty` só limpo se não mudou, conflito 409 → mescla e reapontamento, pares de transferência atômicos, cursores em `DAT/sync/SyncEngineTest.kt`
-- [ ] T134 [US7] Teste de integração contra Supabase local: 100 ciclos com dois aparelhos simulados (edição offline, conflito, exclusão, reconexão, lista sugerida nos dois) verificando as invariantes de contracts/sync-protocol.md (SC-007) e medindo que a alteração de um aparelho aparece no outro em ≤ 1 min com ambos online e o app em primeiro plano (SC-006) em `data/src/syncIntegrationTest/kotlin/br/app/contacerta/data/sync/SyncConvergenciaTest.kt` (source set e task `syncIntegrationTest` em `data/build.gradle.kts`)
-- [ ] T135 [P] [US7] Testar `AuthRepository` (envio e verificação do código, código errado/expirado, Google ID token, sessão expirada não bloqueia uso local) em `DAT/sync/AuthRepositoryTest.kt`
-- [ ] T136 [P] [US7] Compose UI test de login e sincronização (cenários US7-1, US7-2 e US7-6 com remoto falso: código de 6 dígitos, erro de código, indicador de estado, sincronizar agora, sair mantendo/apagando dados) em `AI/ui/conta/ContaFluxoTest.kt`
+- [X] T131 [P] [US7] Testes pgTAP de RLS, LWW, tombstone definitivo, unicidade por `nome_norm` e `revision` crescente em `supabase/tests/rls_e_sync.test.sql`
+- [X] T132 [P] [US7] Testar regras puras de LWW (updated_at, desempate por device_id, tombstone nunca reativa) e mescla por nome (U1) em `DT/sync/RegrasSyncTest.kt`
+- [X] T133 [P] [US7] Testar `SyncEngine` com remoto falso: ordem push/pull, lotes, `dirty` só limpo se não mudou, conflito 409 → mescla e reapontamento, pares de transferência atômicos, cursores em `DAT/sync/SyncEngineTest.kt`
+- [X] T134 [US7] Teste de integração contra Supabase local: 100 ciclos com dois aparelhos simulados (edição offline, conflito, exclusão, reconexão, lista sugerida nos dois) verificando as invariantes de contracts/sync-protocol.md (SC-007) e medindo que a alteração de um aparelho aparece no outro em ≤ 1 min com ambos online e o app em primeiro plano (SC-006) em `data/src/syncIntegrationTest/kotlin/br/app/contacerta/data/sync/SyncConvergenciaTest.kt` (source set e task `syncIntegrationTest` em `data/build.gradle.kts`)
+- [X] T135 [P] [US7] Testar `AuthRepository` (envio e verificação do código, código errado/expirado, Google ID token, sessão expirada não bloqueia uso local) em `DAT/sync/AuthRepositoryTest.kt`
+- [X] T136 [P] [US7] Compose UI test de login e sincronização (cenários US7-1, US7-2 e US7-6 com remoto falso: código de 6 dígitos, erro de código, indicador de estado, sincronizar agora, sair mantendo/apagando dados) em `AI/ui/conta/ContaFluxoTest.kt`
 
 ### Implementation for User Story 7
 
-- [ ] T137 [US7] Criar a migração `supabase/migrations/0001_esquema_inicial.sql` a partir de `specs/001-controle-financas-pessoais/contracts/supabase-schema.sql`
-- [ ] T138 [P] [US7] Implementar `RegrasSync` (LWW e mescla) em `D/sync/RegrasSync.kt`
-- [ ] T139 [P] [US7] Implementar cliente Supabase (Auth + Postgrest, Ktor OkHttp) e `SessaoCifrada` (sessão em arquivo cifrado com a chave do Keystore) em `DA/sync/SupabaseModule.kt` e `DA/sync/SessaoCifrada.kt`
-- [ ] T140 [US7] Implementar `AuthRepository` (OTP de 6 dígitos, reenvio após 60 s, Google via Credential Manager com nonce, sair mantendo ou apagando dados — US7-6) em `DA/sync/AuthRepository.kt`
-- [ ] T141 [US7] Criar entidades locais conforme data-model.md `SyncCursor.tabela`, `SyncCursor.ultima_revision`, `SyncLog.id`, `SyncLog.instante`, `SyncLog.resultado`, `SyncLog.codigo_erro` (retenção de 50 linhas) com migração Room 2→3 e teste em `DA/db/entity/SyncEntities.kt` e `DAI/db/MigracaoTest.kt`
-- [ ] T142 [US7] Implementar `SyncEngine` (push por tabela em lotes de 500, conflito de unicidade → mescla com reapontamento de `Lançamento.conta_id`, `Lançamento.conta_vinculada_id`, `Lançamento.categoria_id`, `Lançamento.subcategoria_id`, `Lançamento.grupo_id`, `Categoria.grupo_padrao_id`, `Subcategoria.categoria_id` conforme data-model.md; pull por `revision`; pares por `Lançamento.transferencia_id` em transação; primeiro login marca tudo `dirty`) em `DA/sync/SyncEngine.kt`
-- [ ] T143 [US7] Implementar `SyncWorker` e `SyncScheduler` (debounce de 5 s após gravações, periódico de 15 min, manual, backoff, ciclo completo imediato ao abrir/voltar ao app e pull a cada 30 s em primeiro plano — SC-006) em `DA/sync/SyncWorker.kt` e `DA/sync/SyncScheduler.kt`
-- [ ] T144 [US7] Implementar telas de login (e-mail → código de 6 dígitos com reenviar, botão Google) em `A/ui/conta/EntrarScreen.kt` e `A/ui/conta/EntrarViewModel.kt`
-- [ ] T145 [US7] Implementar "Conta e sincronização" (indicador Sincronizado/Sincronizando…/Pendente/Erro com data/hora, "Sincronizar agora", sair com manter/apagar dados, últimos erros do `SyncLog`) em `A/ui/conta/ContaSincronizacaoScreen.kt`
-- [ ] T146 [P] [US7] Screenshots Roborazzi de login e estados de sincronização em `AT/ui/conta/ContaScreenshotTest.kt`
-- [ ] T147 [US7] Documentar no mesmo PR (Princípio VI): guia `docs/guias/conta-e-sincronizacao.md`, seção correspondente do `README.md` e KDoc das APIs públicas novas de `:domain`/`:data` (SyncEngine, regras de conflito e mescla) e atualizar `docs/adr/0002-dados-locais-com-sincronizacao.md` se algo mudar
+- [X] T137 [US7] Criar a migração `supabase/migrations/0001_esquema_inicial.sql` a partir de `specs/001-controle-financas-pessoais/contracts/supabase-schema.sql`
+- [X] T138 [P] [US7] Implementar `RegrasSync` (LWW e mescla) em `D/sync/RegrasSync.kt`
+- [X] T139 [P] [US7] Implementar cliente Supabase (Auth + Postgrest, Ktor OkHttp) e `SessaoCifrada` (sessão em arquivo cifrado com a chave do Keystore) em `DA/sync/SupabaseModule.kt` e `DA/sync/SessaoCifrada.kt`
+- [X] T140 [US7] Implementar `AuthRepository` (OTP de 6 dígitos, reenvio após 60 s, Google via Credential Manager com nonce, sair mantendo ou apagando dados — US7-6) em `DA/sync/AuthRepository.kt`
+- [X] T141 [US7] Criar entidades locais conforme data-model.md `SyncCursor.tabela`, `SyncCursor.ultima_revision`, `SyncLog.id`, `SyncLog.instante`, `SyncLog.resultado`, `SyncLog.codigo_erro` (retenção de 50 linhas) com migração Room 2→3 e teste em `DA/db/entity/SyncEntities.kt` e `DAI/db/MigracaoTest.kt`
+- [X] T142 [US7] Implementar `SyncEngine` (push por tabela em lotes de 500, conflito de unicidade → mescla com reapontamento de `Lançamento.conta_id`, `Lançamento.conta_vinculada_id`, `Lançamento.categoria_id`, `Lançamento.subcategoria_id`, `Lançamento.grupo_id`, `Categoria.grupo_padrao_id`, `Subcategoria.categoria_id` conforme data-model.md; pull por `revision`; pares por `Lançamento.transferencia_id` em transação; primeiro login marca tudo `dirty`) em `DA/sync/SyncEngine.kt`
+- [X] T143 [US7] Implementar `SyncWorker` e `SyncScheduler` (debounce de 5 s após gravações, periódico de 15 min, manual, backoff, ciclo completo imediato ao abrir/voltar ao app e pull a cada 30 s em primeiro plano — SC-006) em `DA/sync/SyncWorker.kt` e `DA/sync/SyncScheduler.kt`
+- [X] T144 [US7] Implementar telas de login (e-mail → código de 6 dígitos com reenviar, botão Google) em `A/ui/conta/EntrarScreen.kt` e `A/ui/conta/EntrarViewModel.kt`
+- [X] T145 [US7] Implementar "Conta e sincronização" (indicador Sincronizado/Sincronizando…/Pendente/Erro com data/hora, "Sincronizar agora", sair com manter/apagar dados, últimos erros do `SyncLog`) em `A/ui/conta/ContaSincronizacaoScreen.kt`
+- [X] T146 [P] [US7] Screenshots Roborazzi de login e estados de sincronização em `AT/ui/conta/ContaScreenshotTest.kt`
+- [X] T147 [US7] Documentar no mesmo PR (Princípio VI): guia `docs/guias/conta-e-sincronizacao.md`, seção correspondente do `README.md` e KDoc das APIs públicas novas de `:domain`/`:data` (SyncEngine, regras de conflito e mescla) e atualizar `docs/adr/0002-dados-locais-com-sincronizacao.md` se algo mudar
 
 **Checkpoint**: US7 funcional de forma independente.
 

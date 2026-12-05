@@ -40,7 +40,27 @@ class MigracaoTest {
         }
     }
 
+    @Test
+    fun migra_de_2_para_3_com_tabelas_de_sincronizacao() {
+        helper.createDatabase(NOME_3, 2).use { v2 ->
+            v2.execSQL(
+                "INSERT INTO importacoes (id, nome_arquivo, iniciada_em, modo, abas_lidas, abas_ignoradas, importados, duplicados, " +
+                    "sem_data, sem_valor, contas_criadas, categorias_criadas, subcategorias_criadas, grupos_criados, desfeita) " +
+                    "VALUES ('i', 'a.csv', 1, 'ACRESCENTAR', '[]', '[]', 0, 0, 0, 0, '[]', '[]', '[]', '[]', 0)",
+            )
+        }
+        helper.runMigrationsAndValidate(NOME_3, 3, true).use { v3 ->
+            v3.query("SELECT COUNT(*) FROM importacoes").use { c ->
+                c.moveToFirst()
+                assertEquals(1, c.getInt(0))
+            }
+            v3.execSQL("INSERT INTO sync_cursor (tabela, ultima_revision) VALUES ('grupos', 10)")
+            v3.execSQL("INSERT INTO sync_log (instante, resultado, codigo_erro) VALUES (1, 'SUCESSO', NULL)")
+        }
+    }
+
     private companion object {
         const val NOME = "migracao-teste.db"
+        const val NOME_3 = "migracao-teste-3.db"
     }
 }

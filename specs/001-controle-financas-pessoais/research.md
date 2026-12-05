@@ -211,7 +211,7 @@ Racional, Alternativas consideradas. Nenhum item fica como NEEDS CLARIFICATION.
   testes instrumentados (migração Room, SQLCipher, UI) em emulador (ver R15: android-emulator-runner).
 - **Racional**: quality gates da constituição.
 
-## R15. Ajustes feitos durante a implementação (Fases 1 e 2, US1 a US6)
+## R15. Ajustes feitos durante a implementação (Fases 1 e 2, US1 a US7)
 
 Registro dos pontos em que a implementação precisou divergir do plano original, com o motivo.
 
@@ -243,4 +243,11 @@ Registro dos pontos em que a implementação precisou divergir do plano original
 | Ordem manual das contas | ordenação manual (data-model `Conta.ordem`) | `CadastroRepository.reordenarContas` pronto e testado; contas novas vão para o fim | A tela de arrastar para reordenar fica para o acabamento (Polish). |
 | Card de conta → lista filtrada | — | `NavegacaoLista` (singleton) leva o pedido; a lista aplica `FiltroLancamentos(contaId)` e o marca como atendido | A aba Lançamentos mantém o próprio estado; um argumento de rota quebraria a detecção das abas da barra inferior. |
 | Faixa Futuro da regra 50/30/20 | grupo "Futuro financeiro" | grupos com faixa FUTURO | O protótipo reconhece a faixa pelo nome do grupo; o app usa a faixa configurável de cada grupo (FR-015). Com a lista sugerida o resultado é o mesmo, conferido pelo golden. |
+| Migração da nuvem (T137) | `supabase/migrations/0001_esquema_inicial.sql` | `supabase/migrations/20261205000001_esquema_inicial.sql` | A CLI do Supabase só aplica migrações com prefixo de data e hora. |
+| Teste de convergência (T134) | source set `syncIntegrationTest` | arquivo em `data/src/syncIntegrationTest/kotlin`, somado aos testes de JVM só quando a tarefa `:data:syncIntegrationTest` é pedida, que lê as chaves de `npx supabase status -o env` | O AGP não oferece source sets de teste extras no módulo Android; assim o teste fica fora do build normal e as chaves locais nunca vão para o repositório. O aparelho A entra pelo código lido no Mailpit e o B por senha criada pela API admin. |
+| Pull em primeiro plano | `OneTimeWork` | `SyncScheduler.emPrimeiroPlano()` chama o `SyncEngine` direto enquanto a Activity está `STARTED` e acompanha a sessão (começa logo após o login) | Menor latência que agendar trabalhos a cada 30 s; o WorkManager continua para segundo plano, gravação e "Sincronizar agora". |
+| WorkManager com Hilt | — | `ContaCertaApp` implementa `Configuration.Provider` (`HiltWorkerFactory`) e o inicializador padrão é removido do manifesto; testes de JVM usam `android.app.Application` (`robolectric.properties`) | O `SyncWorker` recebe dependências do Hilt; os testes de tela não precisam do Keystore nem dos gatilhos. |
+| Sessão da nuvem | arquivo cifrado com a chave do Keystore | `SessaoCifrada` (`SessionManager`) + `CifraKeystore` compartilhada com o `KeyManager`; `MemoryCodeVerifierCache` | OTP e ID token não usam PKCE; assim nada além da sessão cifrada é gravado. |
+| Sair apagando dados | banco recriado vazio | `clearAllTables()` e volta à primeira abertura | Mesmo efeito, sem fechar e reabrir o banco injetado. |
+| Supabase local no emulador | — | `network_security_config` do build debug libera HTTP só para `10.0.2.2` e `localhost` | O release continua só com TLS (Princípio I). |
 | Alertas com "Ocultar valores" | — | valores em reais trocados por `R$ ••••` no texto | FR-034 vale também para os textos dos alertas. |
