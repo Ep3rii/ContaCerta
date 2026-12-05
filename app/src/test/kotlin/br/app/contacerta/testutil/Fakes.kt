@@ -220,6 +220,27 @@ class ResumoRepositoryFake(
 
     override fun observarAnosComDados(): Flow<List<Int>> =
         lancamentos.observarTodos().map { l -> l.map { it.data.year }.distinct().sortedDescending() }
+
+    override fun observarDespesasPorGrupo(periodo: Periodo): Flow<Map<Id, br.app.contacerta.domain.model.Money>> =
+        lancamentos.observarTodos().map { br.app.contacerta.domain.calc.Regra503020.despesasPorGrupo(it, periodo) }
+
+    override fun observarDespesasPorSubcategoria(
+        periodo: Periodo,
+        categoriaId: Id,
+    ): Flow<Map<Id?, br.app.contacerta.domain.model.Money>> =
+        lancamentos.observarTodos().map { br.app.contacerta.domain.calc.DetalheCategoria.despesasPorSubcategoria(it, periodo, categoriaId) }
+}
+
+/** Metas da regra 50/30/20 em memória. */
+class ConfigRepositoryFake : br.app.contacerta.domain.repo.ConfigRepository {
+    val config = MutableStateFlow(br.app.contacerta.domain.model.ConfigUsuario())
+
+    override fun observar(): Flow<br.app.contacerta.domain.model.ConfigUsuario> = config
+
+    override suspend fun salvar(config: br.app.contacerta.domain.model.ConfigUsuario) {
+        require(config.valida)
+        this.config.value = config
+    }
 }
 
 /** Consulta da US3 em memória, com as regras de [FiltroLancamentos] (o SQL real é comparado a elas no :data). */

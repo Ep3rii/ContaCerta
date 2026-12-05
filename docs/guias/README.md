@@ -10,3 +10,4 @@ Um guia por funcionalidade entregue. Cada guia é atualizado no mesmo PR que mud
 | [Consulta e filtros](consulta-e-filtros.md) | Busca sem acentos, filtros combinados, ordenação, cabeçalhos por dia e totais do rodapé | US3, FR-010–FR-012 |
 | [Importação e exportação](importacao-e-exportacao.md) | Importar .xlsx/.xls/.csv com resumo, acrescentar ou substituir, desfazer; exportar CSV e XLSX | US4, FR-022–FR-024 |
 | [Contas, categorias e grupos](contas-e-cadastros.md) | Aba Contas com saldo atual, cadastros editáveis, arquivar e excluir com destino | US5, FR-013–FR-016, FR-018 |
+| [Regra 50/30/20 e alertas](regra-50-30-20.md) | Faixas com meta e sinalização, alertas do período, detalhe por subcategoria e metas configuráveis | US6, FR-019–FR-021 |

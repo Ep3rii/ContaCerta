@@ -6,9 +6,11 @@ import br.app.contacerta.data.repo.LancamentoRepositoryImpl
 import br.app.contacerta.data.repo.ResumoContasRepositoryImpl
 import br.app.contacerta.data.repo.ResumoRepositoryImpl
 import br.app.contacerta.data.testutil.MetadadosFake
+import br.app.contacerta.domain.calc.DetalheCategoria
 import br.app.contacerta.domain.calc.GraficoMensal
 import br.app.contacerta.domain.calc.Periodo
 import br.app.contacerta.domain.calc.RankingCategorias
+import br.app.contacerta.domain.calc.Regra503020
 import br.app.contacerta.domain.calc.ResumoPeriodo
 import br.app.contacerta.domain.calc.ResumoPorConta
 import br.app.contacerta.domain.calc.SaldoConta
@@ -141,6 +143,27 @@ class ResumoDaoTest {
                     contas.observarSaldos(hoje).first(),
                     "saldo em $hoje",
                 )
+            }
+        }
+
+    @Test
+    fun `despesas por grupo e por subcategoria em SQL coincidem com o dominio (US6)`() =
+        runTest {
+            val r = Random(7)
+            massa().forEachIndexed { i, l ->
+                val sub = if (i % 3 == 0) null else "s${i % 4}"
+                lancamentos.salvar(l.copy(grupoId = "g${r.nextInt(3)}", subcategoriaId = sub))
+            }
+            val ativos = lancamentos.observarTodos().first()
+            listOf(Periodo.TODOS, Periodo(0, 2026), Periodo(3, 2026)).forEach { p ->
+                assertEquals(Regra503020.despesasPorGrupo(ativos, p), resumos.observarDespesasPorGrupo(p).first(), "grupos ${p.rotulo()}")
+                categorias.forEach { c ->
+                    assertEquals(
+                        DetalheCategoria.despesasPorSubcategoria(ativos, p, c.id),
+                        resumos.observarDespesasPorSubcategoria(p, c.id).first(),
+                        "subcategorias de ${c.nome} em ${p.rotulo()}",
+                    )
+                }
             }
         }
 

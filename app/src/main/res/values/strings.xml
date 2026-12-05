@@ -21,8 +21,6 @@
     <string name="onboarding_erro">Não foi possível preparar o app neste aparelho. Libere espaço e tente de novo.</string>
 
     <!-- Estados -->
-    <string name="em_breve_titulo">Em construção</string>
-    <string name="em_breve_texto">Esta tela chega nas próximas etapas do app.</string>
     <string name="tentar_novamente">Tentar novamente</string>
     <string name="valor_oculto">Valor oculto. Toque para mostrar</string>
 
@@ -290,4 +288,39 @@
     <string name="faixa_futuro">Futuro</string>
     <string name="faixa_nenhuma">Fora da regra</string>
     <string name="editar_item">Editar %1$s</string>
+
+    <!-- Regra 50/30/20 (US6) -->
+    <string name="regra_titulo">Regra 50/30/20</string>
+    <string name="regra_sem_receitas">Sem receitas no período para calcular a regra.</string>
+    <string name="regra_base">Base: receitas de %1$s</string>
+    <string name="regra_meta_max">meta até %1$d%%</string>
+    <string name="regra_meta_min">meta de pelo menos %1$d%%</string>
+    <string name="regra_dentro">Dentro da meta</string>
+    <string name="regra_fora">Fora da meta</string>
+    <string name="regra_ajustar_metas">Ajustar metas</string>
+    <string name="regra_faixa_desc">%1$s: %2$s, %3$s das receitas, %4$s, %5$s</string>
+    <string name="alertas_titulo">Alertas</string>
+    <string name="alerta_gastou_a_mais">Você gastou %1$s a mais do que recebeu neste período.</string>
+    <string name="alerta_sobrou">Sobraram %1$s depois de todas as despesas.</string>
+    <string name="alerta_maior_categoria">A maior despesa é %1$s, com %2$s do total gasto.</string>
+    <string name="alerta_futuro_abaixo">Você destinou apenas %1$s da renda ao futuro. A meta é %2$d%%.</string>
+    <string name="alerta_necessidades_acima">Necessidades consomem %1$s da renda, acima da meta de %2$d%%.</string>
+    <string name="alerta_neutro">Nenhum alerta para este período. Continue registrando seus lançamentos.</string>
+    <string name="categorias_despesas">Despesas por categoria</string>
+    <string name="categorias_sem_despesas">Nenhuma despesa registrada neste período.</string>
+    <string name="categoria_detalhe_abrir">Ver subcategorias de %1$s</string>
+    <string name="detalhe_titulo">%1$s</string>
+    <string name="detalhe_total">Total: %1$s</string>
+    <string name="detalhe_vazio">Nenhuma despesa nesta categoria no período.</string>
+    <string name="sem_subcategoria">Sem subcategoria</string>
+
+    <!-- Metas (US6-5) -->
+    <string name="mais_metas">Metas da regra 50/30/20</string>
+    <string name="mais_metas_desc">Ajuste os percentuais de Necessidades, Desejos e Futuro</string>
+    <string name="metas_titulo">Metas da regra 50/30/20</string>
+    <string name="metas_texto">Necessidades e Desejos atingem a meta quando ficam até o percentual; Futuro, quando chega a pelo menos o percentual. As três metas precisam somar 100%.</string>
+    <string name="metas_soma">Soma: %1$d%%</string>
+    <string name="metas_erro_soma">As metas precisam somar 100%% (agora somam %1$d%%).</string>
+    <string name="metas_padrao">Voltar para 50/30/20</string>
+    <string name="metas_salvas">Metas salvas</string>
 </resources>

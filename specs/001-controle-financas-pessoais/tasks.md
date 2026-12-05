@@ -265,20 +265,20 @@ antes da implementação.
 
 ### Tests for User Story 6 ⚠️
 
-- [ ] T120 [P] [US6] Testar regra M1 (base nas receitas, faixas por grupo, ≤/≥ meta, sem receitas) em `DT/calc/Regra503020Test.kt`
-- [ ] T121 [P] [US6] Testar regra A1 (ordem e textos dos alertas, mensagem neutra; inclui Receitas = 0 com Despesas > 0 — divergência D5 — e ausência dos alertas de metas sem receitas) em `DT/calc/AlertasTest.kt`
-- [ ] T122 [P] [US6] Testar detalhamento por subcategoria com "Sem subcategoria" (FR-021) e validação das metas (soma 100) em `DT/calc/DetalheCategoriaTest.kt`
-- [ ] T123 [P] [US6] Compose UI test da regra 50/30/20 (cenários US6-1 a US6-5: faixas e sinalização, sem receitas, alertas, detalhe por subcategoria, ajuste de metas com soma 100%) em `AI/ui/categorias/CategoriasFluxoTest.kt`
+- [X] T120 [P] [US6] Testar regra M1 (base nas receitas, faixas por grupo, ≤/≥ meta, sem receitas) em `DT/calc/Regra503020Test.kt`
+- [X] T121 [P] [US6] Testar regra A1 (ordem e textos dos alertas, mensagem neutra; inclui Receitas = 0 com Despesas > 0 — divergência D5 — e ausência dos alertas de metas sem receitas) em `DT/calc/AlertasTest.kt`
+- [X] T122 [P] [US6] Testar detalhamento por subcategoria com "Sem subcategoria" (FR-021) e validação das metas (soma 100) em `DT/calc/DetalheCategoriaTest.kt`
+- [X] T123 [P] [US6] Compose UI test da regra 50/30/20 (cenários US6-1 a US6-5: faixas e sinalização, sem receitas, alertas, detalhe por subcategoria, ajuste de metas com soma 100%) em `AI/ui/categorias/CategoriasFluxoTest.kt`
 
 ### Implementation for User Story 6
 
-- [ ] T124 [P] [US6] Implementar `Regra503020` (M1) e `Alertas` (A1) em `D/calc/Regra503020.kt` e `D/calc/Alertas.kt`
-- [ ] T125 [P] [US6] Implementar `DetalheCategoria` em `D/calc/DetalheCategoria.kt`
-- [ ] T126 [US6] Implementar `ConfigRepositoryImpl` com data-model.md `config_usuario.meta_necessidades_pct`, `config_usuario.meta_desejos_pct`, `config_usuario.meta_futuro_pct` (sincronizável, `dirty`) em `DA/repo/ConfigRepositoryImpl.kt`
-- [ ] T127 [US6] Implementar tela Categorias/50-30-20 (faixas com realizado, percentual, meta e sinalização; alertas; ranking; toque abre detalhe por subcategoria) em `A/ui/categorias/CategoriasScreen.kt`, `A/ui/categorias/DetalheCategoriaScreen.kt` e `A/ui/categorias/CategoriasViewModel.kt`
-- [ ] T128 [US6] Implementar ajuste de metas com validação de soma 100% em `A/ui/mais/MetasScreen.kt`
-- [ ] T129 [P] [US6] Screenshots Roborazzi da regra 50/30/20 (com e sem receitas) em `AT/ui/categorias/CategoriasScreenshotTest.kt`
-- [ ] T130 [US6] Documentar no mesmo PR (Princípio VI): guia `docs/guias/regra-50-30-20.md`, seção correspondente do `README.md` e KDoc das APIs públicas novas de `:domain`/`:data` (Regra503020, Alertas, DetalheCategoria)
+- [X] T124 [P] [US6] Implementar `Regra503020` (M1) e `Alertas` (A1) em `D/calc/Regra503020.kt` e `D/calc/Alertas.kt`
+- [X] T125 [P] [US6] Implementar `DetalheCategoria` em `D/calc/DetalheCategoria.kt`
+- [X] T126 [US6] Implementar `ConfigRepositoryImpl` com data-model.md `config_usuario.meta_necessidades_pct`, `config_usuario.meta_desejos_pct`, `config_usuario.meta_futuro_pct` (sincronizável, `dirty`) em `DA/repo/ConfigRepositoryImpl.kt`
+- [X] T127 [US6] Implementar tela Categorias/50-30-20 (faixas com realizado, percentual, meta e sinalização; alertas; ranking; toque abre detalhe por subcategoria) em `A/ui/categorias/CategoriasScreen.kt`, `A/ui/categorias/DetalheCategoriaScreen.kt` e `A/ui/categorias/CategoriasViewModel.kt`
+- [X] T128 [US6] Implementar ajuste de metas com validação de soma 100% em `A/ui/mais/MetasScreen.kt`
+- [X] T129 [P] [US6] Screenshots Roborazzi da regra 50/30/20 (com e sem receitas) em `AT/ui/categorias/CategoriasScreenshotTest.kt`
+- [X] T130 [US6] Documentar no mesmo PR (Princípio VI): guia `docs/guias/regra-50-30-20.md`, seção correspondente do `README.md` e KDoc das APIs públicas novas de `:domain`/`:data` (Regra503020, Alertas, DetalheCategoria)
 
 **Checkpoint**: US6 funcional de forma independente.
 

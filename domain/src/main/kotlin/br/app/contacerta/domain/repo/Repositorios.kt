@@ -166,6 +166,15 @@ interface ResumoRepository {
 
     /** Anos com lançamentos, do mais recente para o mais antigo. */
     fun observarAnosComDados(): Flow<List<Int>>
+
+    /** Despesas (saídas não-transferência) por grupo no [periodo] — base da regra 50/30/20 (M1). */
+    fun observarDespesasPorGrupo(periodo: Periodo): Flow<Map<Id, Money>>
+
+    /** Despesas da [categoriaId] no [periodo] por subcategoria; chave nula = sem subcategoria (FR-021). */
+    fun observarDespesasPorSubcategoria(
+        periodo: Periodo,
+        categoriaId: Id,
+    ): Flow<Map<Id?, Money>>
 }
 
 /** Movimento e saldo por conta (US5, FR-018), calculados no banco com as regras C1 e S1. */

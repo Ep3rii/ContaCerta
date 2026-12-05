@@ -13,7 +13,8 @@ gastos com a regra **50/30/20** — funcionando sem internet e com sincronizaç�
 > **visão geral do período** (US2: indicadores, gráficos e período global lembrado entre sessões) e
 > **consulta de lançamentos** (US3: busca sem acentos, filtros combinados, ordenação e totais) e
 > **importação e exportação** (US4: planilhas .xlsx, .xls e .csv com resumo e desfazer; CSV e XLSX) e
-> **contas e cadastros** (US5: saldo por conta, categorias, subcategorias e grupos editáveis).
+> **contas e cadastros** (US5: saldo por conta, categorias, subcategorias e grupos editáveis) e
+> **regra 50/30/20** (US6: faixas com metas configuráveis, alertas e detalhe por subcategoria).
 > Próximas etapas e progresso: [tasks.md](specs/001-controle-financas-pessoais/tasks.md).
 
 ## Instalar

@@ -49,12 +49,15 @@ import br.app.contacerta.ui.cadastros.CategoriasEditScreen
 import br.app.contacerta.ui.cadastros.ContaEditScreen
 import br.app.contacerta.ui.cadastros.ContaEditViewModel
 import br.app.contacerta.ui.cadastros.GruposEditScreen
-import br.app.contacerta.ui.components.EstadoVazio
+import br.app.contacerta.ui.categorias.CategoriasScreen
+import br.app.contacerta.ui.categorias.DetalheCategoriaScreen
+import br.app.contacerta.ui.categorias.DetalheCategoriaViewModel
 import br.app.contacerta.ui.contas.ContasScreen
 import br.app.contacerta.ui.importar.ImportarScreen
 import br.app.contacerta.ui.lancamentos.LancamentoFormScreen
 import br.app.contacerta.ui.lancamentos.LancamentosScreen
 import br.app.contacerta.ui.mais.MaisScreen
+import br.app.contacerta.ui.mais.MetasScreen
 import br.app.contacerta.ui.visaogeral.VisaoGeralScreen
 import kotlinx.coroutines.launch
 
@@ -86,6 +89,14 @@ object RotaCadastros {
     const val GRUPOS = "cadastros/grupos"
 
     fun conta(id: String?) = if (id == null) "conta" else "conta?${ContaEditViewModel.ARG_ID}=$id"
+}
+
+/** Rotas da regra 50/30/20 (US6). */
+object RotaRegra {
+    const val DETALHE = "detalhe-categoria/{${DetalheCategoriaViewModel.ARG_ID}}"
+    const val METAS = "metas"
+
+    fun detalhe(categoriaId: String) = "detalhe-categoria/$categoriaId"
 }
 
 /** Rota do formulário de lançamento: novo, edição (`id`) ou duplicação (`duplicarDe`). */
@@ -186,12 +197,23 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
             ) { ContaEditScreen(onConcluir = { navController.popBackStack() }) }
             composable(RotaCadastros.CATEGORIAS) { CategoriasEditScreen(onVoltar = { navController.popBackStack() }) }
             composable(RotaCadastros.GRUPOS) { GruposEditScreen(onVoltar = { navController.popBackStack() }) }
-            composable(Destino.CATEGORIAS.rota) { EmBreve() }
+            composable(Destino.CATEGORIAS.rota) {
+                CategoriasScreen(
+                    onAbrirCategoria = { navController.navigate(RotaRegra.detalhe(it)) },
+                    onAjustarMetas = { navController.navigate(RotaRegra.METAS) },
+                )
+            }
+            composable(
+                route = RotaRegra.DETALHE,
+                arguments = listOf(navArgument(DetalheCategoriaViewModel.ARG_ID) { type = NavType.StringType }),
+            ) { DetalheCategoriaScreen(onVoltar = { navController.popBackStack() }) }
+            composable(RotaRegra.METAS) { MetasScreen(onConcluir = { navController.popBackStack() }) }
             composable(Destino.MAIS.rota) {
                 MaisScreen(
                     onImportar = { navController.navigate(ROTA_IMPORTAR) },
                     onCategorias = { navController.navigate(RotaCadastros.CATEGORIAS) },
                     onGrupos = { navController.navigate(RotaCadastros.GRUPOS) },
+                    onMetas = { navController.navigate(RotaRegra.METAS) },
                 )
             }
             composable(ROTA_IMPORTAR) { ImportarScreen(onVoltar = { navController.popBackStack() }) }
@@ -236,11 +258,6 @@ private fun irPara(
         launchSingleTop = true
         restoreState = true
     }
-}
-
-@Composable
-private fun EmBreve() {
-    EstadoVazio(titulo = stringResource(R.string.em_breve_titulo), texto = stringResource(R.string.em_breve_texto))
 }
 
 /** Barra inferior com os 5 destinos principais (FR-038). */

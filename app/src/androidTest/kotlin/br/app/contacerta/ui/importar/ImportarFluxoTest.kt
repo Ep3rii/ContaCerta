@@ -73,8 +73,14 @@ class ImportarFluxoTest {
         compose.waitUntil(espera) { compose.onAllNodesWithTag(TagsImportar.ESCOLHER).fetchSemanticsNodes().isNotEmpty() }
     }
 
+    /**
+     * Espera o texto aparecer. Ao voltar do seletor de arquivos simulado, a activity pausa por um instante e a
+     * árvore do Compose some; nesse intervalo a busca lança exceção, e a espera simplesmente tenta de novo.
+     */
     private fun esperarTexto(texto: String) {
-        compose.waitUntil(espera) { compose.onAllNodesWithText(texto, substring = true).fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(espera) {
+            runCatching { compose.onAllNodesWithText(texto, substring = true).fetchSemanticsNodes().isNotEmpty() }.getOrDefault(false)
+        }
     }
 
     private fun voltar() {

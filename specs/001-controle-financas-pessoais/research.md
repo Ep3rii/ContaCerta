@@ -211,7 +211,7 @@ Racional, Alternativas consideradas. Nenhum item fica como NEEDS CLARIFICATION.
   testes instrumentados (migração Room, SQLCipher, UI) em emulador (ver R15: android-emulator-runner).
 - **Racional**: quality gates da constituição.
 
-## R15. Ajustes feitos durante a implementação (Fases 1 e 2, US1 a US5)
+## R15. Ajustes feitos durante a implementação (Fases 1 e 2, US1 a US6)
 
 Registro dos pontos em que a implementação precisou divergir do plano original, com o motivo.
 
@@ -242,3 +242,5 @@ Registro dos pontos em que a implementação precisou divergir do plano original
 | Mudança do tipo da categoria | — | recalcula `eh_transferencia` e o tipo (L1) dos lançamentos sem marcá-los para sincronizar | São campos derivados; cada aparelho recalcula ao receber a categoria (US7). |
 | Ordem manual das contas | ordenação manual (data-model `Conta.ordem`) | `CadastroRepository.reordenarContas` pronto e testado; contas novas vão para o fim | A tela de arrastar para reordenar fica para o acabamento (Polish). |
 | Card de conta → lista filtrada | — | `NavegacaoLista` (singleton) leva o pedido; a lista aplica `FiltroLancamentos(contaId)` e o marca como atendido | A aba Lançamentos mantém o próprio estado; um argumento de rota quebraria a detecção das abas da barra inferior. |
+| Faixa Futuro da regra 50/30/20 | grupo "Futuro financeiro" | grupos com faixa FUTURO | O protótipo reconhece a faixa pelo nome do grupo; o app usa a faixa configurável de cada grupo (FR-015). Com a lista sugerida o resultado é o mesmo, conferido pelo golden. |
+| Alertas com "Ocultar valores" | — | valores em reais trocados por `R$ ••••` no texto | FR-034 vale também para os textos dos alertas. |
