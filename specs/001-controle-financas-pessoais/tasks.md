@@ -171,19 +171,19 @@ antes da implementação.
 
 ### Tests for User Story 3 ⚠️
 
-- [ ] T074 [P] [US3] Testar regra F1 (texto sem acentos, conta, categoria, grupo, mês, intervalo de datas, combinação com período global, totais sem transferências, ordenação e inversão) em `DT/filter/FiltroLancamentosTest.kt`
-- [ ] T075 [P] [US3] Testar a consulta paginada do `LancamentoDao` com filtros e a busca por `descricao_norm` em `DAT/db/LancamentoFiltroDaoTest.kt`
-- [ ] T076 [P] [US3] Testar `LancamentosViewModel` (aplicar, limpar filtros mantendo o período global, ordenação) em `AT/ui/lancamentos/LancamentosViewModelTest.kt`
-- [ ] T077 [P] [US3] Compose UI test da consulta (cenários US3-1 a US3-5: busca sem acentos, filtros combinados, rodapé, ordenar/inverter, limpar filtros) em `AI/ui/lancamentos/FiltrosFluxoTest.kt`
+- [X] T074 [P] [US3] Testar regra F1 (texto sem acentos, conta, categoria, grupo, mês, intervalo de datas, combinação com período global, totais sem transferências, ordenação e inversão) em `DT/filter/FiltroLancamentosTest.kt`
+- [X] T075 [P] [US3] Testar a consulta paginada do `LancamentoDao` com filtros e a busca por `descricao_norm` em `DAT/db/LancamentoFiltroDaoTest.kt`
+- [X] T076 [P] [US3] Testar `LancamentosViewModel` (aplicar, limpar filtros mantendo o período global, ordenação) em `AT/ui/lancamentos/LancamentosViewModelTest.kt`
+- [X] T077 [P] [US3] Compose UI test da consulta (cenários US3-1 a US3-5: busca sem acentos, filtros combinados, rodapé, ordenar/inverter, limpar filtros) em `AI/ui/lancamentos/FiltrosFluxoTest.kt`
 
 ### Implementation for User Story 3
 
-- [ ] T078 [P] [US3] Implementar `FiltroLancamentos`, `Ordenacao` e `TotaisFiltro` em `D/filter/FiltroLancamentos.kt`
-- [ ] T079 [US3] Implementar consultas paginadas (Paging 3) com filtros dinâmicos e somatório do rodapé em `DA/db/dao/LancamentoFiltroDao.kt` e `DA/repo/LancamentoRepositoryImpl.kt`
-- [ ] T080 [US3] Evoluir `LancamentosViewModel` com filtros, ordenação e `PagingData` em `A/ui/lancamentos/LancamentosViewModel.kt`
-- [ ] T081 [US3] Evoluir `LancamentosScreen`: busca, painel de filtros, "Limpar filtros", cabeçalhos por dia, rodapé com quantidade e totais em `A/ui/lancamentos/LancamentosScreen.kt` e `A/ui/lancamentos/FiltrosSheet.kt`
-- [ ] T082 [P] [US3] Screenshots Roborazzi da lista filtrada e do painel de filtros em `AT/ui/lancamentos/FiltrosScreenshotTest.kt`
-- [ ] T083 [US3] Documentar no mesmo PR (Princípio VI): guia `docs/guias/consulta-e-filtros.md`, seção correspondente do `README.md` e KDoc das APIs públicas novas de `:domain`/`:data` (FiltroLancamentos, LancamentoFiltroDao)
+- [X] T078 [P] [US3] Implementar `FiltroLancamentos`, `Ordenacao` e `TotaisFiltro` em `D/filter/FiltroLancamentos.kt`
+- [X] T079 [US3] Implementar consultas paginadas (Paging 3) com filtros dinâmicos e somatório do rodapé em `DA/db/dao/LancamentoFiltroDao.kt` e `DA/repo/LancamentoRepositoryImpl.kt`
+- [X] T080 [US3] Evoluir `LancamentosViewModel` com filtros, ordenação e `PagingData` em `A/ui/lancamentos/LancamentosViewModel.kt`
+- [X] T081 [US3] Evoluir `LancamentosScreen`: busca, painel de filtros, "Limpar filtros", cabeçalhos por dia, rodapé com quantidade e totais em `A/ui/lancamentos/LancamentosScreen.kt` e `A/ui/lancamentos/FiltrosSheet.kt`
+- [X] T082 [P] [US3] Screenshots Roborazzi da lista filtrada e do painel de filtros em `AT/ui/lancamentos/FiltrosScreenshotTest.kt`
+- [X] T083 [US3] Documentar no mesmo PR (Princípio VI): guia `docs/guias/consulta-e-filtros.md`, seção correspondente do `README.md` e KDoc das APIs públicas novas de `:domain`/`:data` (FiltroLancamentos, LancamentoFiltroDao)
 
 **Checkpoint**: US3 funcional de forma independente.
 

@@ -35,3 +35,6 @@ Thumbs.db
 
 # Configurações locais do agente
 .claude/settings.local.json
+
+# Saída de compilação de IDEs/editores (ex.: extensão Kotlin do VS Code)
+bin/

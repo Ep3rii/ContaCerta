@@ -2,18 +2,27 @@ package br.app.contacerta.ui.lancamentos
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.paging.PagingData
+import androidx.paging.cachedIn
+import androidx.paging.insertSeparators
+import androidx.paging.map
+import br.app.contacerta.data.repo.ConsultaLancamentosRepository
 import br.app.contacerta.di.Hoje
 import br.app.contacerta.domain.calc.Periodo
+import br.app.contacerta.domain.filter.CampoOrdenacao
+import br.app.contacerta.domain.filter.FiltroLancamentos
+import br.app.contacerta.domain.filter.Ordenacao
+import br.app.contacerta.domain.filter.TotaisFiltro
 import br.app.contacerta.domain.lancamento.ExcluirLancamento
 import br.app.contacerta.domain.model.Categoria
 import br.app.contacerta.domain.model.Conta
+import br.app.contacerta.domain.model.Grupo
 import br.app.contacerta.domain.model.Id
 import br.app.contacerta.domain.model.Lancamento
 import br.app.contacerta.domain.model.Money
 import br.app.contacerta.domain.model.TipoLancamento
 import br.app.contacerta.domain.repo.CadastroRepository
 import br.app.contacerta.domain.repo.FalhaDeGravacaoException
-import br.app.contacerta.domain.repo.LancamentoRepository
 import br.app.contacerta.ui.periodo.ControlePeriodo
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -24,9 +33,12 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 import timber.log.Timber
@@ -47,18 +59,36 @@ data class ItemLancamento(
     val transferenciaDePara: Pair<String, String>? = null,
 )
 
+/** Elemento da lista paginada: cabeçalho de dia (US3-6) ou lançamento. */
+sealed interface LinhaLista {
+    data class Cabecalho(
+        val data: LocalDate,
+    ) : LinhaLista
+
+    data class Item(
+        val item: ItemLancamento,
+    ) : LinhaLista
+}
+
+/** Estado da tela de lançamentos (US1 + US3). Os itens chegam paginados em [LancamentosViewModel.linhas]. */
 data class ListaUiState(
     val carregando: Boolean = true,
-    val itens: List<ItemLancamento> = emptyList(),
     val semContas: Boolean = false,
     val confirmandoExclusao: ItemLancamento? = null,
     val periodo: Periodo = Periodo.TODOS,
     val anos: List<Int> = emptyList(),
-    /** Há lançamentos em outros períodos, mas nenhum no período escolhido. */
-    val vazioSoNoPeriodo: Boolean = false,
+    val filtro: FiltroLancamentos = FiltroLancamentos.VAZIO,
+    val ordenacao: Ordenacao = Ordenacao.PADRAO,
+    val totais: TotaisFiltro = TotaisFiltro(0, Money.ZERO, Money.ZERO),
+    val contas: List<Conta> = emptyList(),
+    val categorias: List<Categoria> = emptyList(),
+    val grupos: List<Grupo> = emptyList(),
     /** Falha ao ler o banco; a tela oferece "Tentar novamente". */
     val erro: Boolean = false,
-)
+) {
+    /** Existe algum lançamento em algum período (para escolher a mensagem de lista vazia). */
+    val temLancamentos: Boolean get() = anos.isNotEmpty()
+}
 
 sealed interface EventoLista {
     data class Excluido(
@@ -69,59 +99,100 @@ sealed interface EventoLista {
     data object FalhaExclusao : EventoLista
 }
 
-/** Lista básica de lançamentos (US1): mais recentes primeiro, com editar, duplicar e excluir. */
+/** Critérios da consulta que, ao mudar, recarregam a lista paginada. */
+private data class Consulta(
+    val filtro: FiltroLancamentos,
+    val ordenacao: Ordenacao,
+    val periodo: Periodo,
+)
+
+/**
+ * Lista de lançamentos (US1, US3): período global, busca, filtros combinados, ordenação, totais do rodapé
+ * e paginação com cabeçalhos por dia. Editar, duplicar e excluir continuam como na US1.
+ */
 @OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
 class LancamentosViewModel
     @Inject
     constructor(
-        lancamentos: LancamentoRepository,
-        cadastros: CadastroRepository,
+        private val consulta: ConsultaLancamentosRepository,
+        private val cadastros: CadastroRepository,
         private val excluirLancamento: ExcluirLancamento,
         private val hoje: Hoje,
         private val controlePeriodo: ControlePeriodo,
     ) : ViewModel() {
         private val confirmando = MutableStateFlow<ItemLancamento?>(null)
+        private val criterios = MutableStateFlow(FiltroLancamentos.VAZIO to Ordenacao.PADRAO)
+        private val tentativa = MutableStateFlow(0)
         private val _eventos = Channel<EventoLista>(Channel.BUFFERED)
         val eventos = _eventos.receiveAsFlow()
 
-        private val tentativa = MutableStateFlow(0)
+        private val consultaAtual: Flow<Consulta> =
+            combine(criterios, controlePeriodo.estado) { (f, o), ep -> Consulta(f, o, ep.periodo) }.distinctUntilChanged()
+
+        private val nomes: Flow<Pair<Map<Id, String>, Map<Id, String>>> =
+            combine(cadastros.observarContas(), cadastros.observarCategorias()) { c, cat ->
+                c.associate { it.id to it.nome } to cat.associate { it.id to it.nome }
+            }
+
+        /** Linhas paginadas da lista; cabeçalhos de dia só na ordenação por data. */
+        val linhas: Flow<PagingData<LinhaLista>> =
+            combine(tentativa, consultaAtual) { _, c -> c }
+                .flatMapLatest { c ->
+                    combine(consulta.paginar(c.filtro, c.periodo, c.ordenacao), nomes) { pagina, (contas, categorias) ->
+                        val dia = hoje.data()
+                        val itens = pagina.map { LinhaLista.Item(paraItem(it, contas, categorias, dia)) as LinhaLista }
+                        if (c.ordenacao.campo == CampoOrdenacao.DATA) comCabecalhos(itens) else itens
+                    }
+                }.cachedIn(viewModelScope)
 
         val estado: StateFlow<ListaUiState> =
             tentativa
-                .flatMapLatest { lista(lancamentos, cadastros) }
+                .flatMapLatest { estadoDaTela() }
                 .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), ListaUiState())
 
-        private fun lista(
-            lancamentos: LancamentoRepository,
-            cadastros: CadastroRepository,
-        ): Flow<ListaUiState> =
+        private fun estadoDaTela(): Flow<ListaUiState> =
             combine(
-                lancamentos.observarTodos(),
-                cadastros.observarContas(),
-                cadastros.observarCategorias(),
-                confirmando,
+                consultaAtual.flatMapLatest { c -> consulta.observarTotais(c.filtro, c.periodo).map { c to it } },
+                combine(cadastros.observarContas(), cadastros.observarCategorias(), cadastros.observarGrupos(), ::Triple),
                 controlePeriodo.estado,
-            ) { lista, contas, categorias, conf, ep ->
-                // US2-6: a lista respeita o período global escolhido em qualquer tela.
-                val doPeriodo = lista.filter { ep.periodo.contem(it.data) }
+                confirmando,
+            ) { (c, totais), (contas, categorias, grupos), ep, conf ->
                 ListaUiState(
                     carregando = false,
-                    itens = paraItens(doPeriodo, contas, categorias, hoje.data()),
                     semContas = contas.none { !it.arquivada },
                     confirmandoExclusao = conf,
                     periodo = ep.periodo,
                     anos = ep.anos,
-                    vazioSoNoPeriodo = doPeriodo.isEmpty() && lista.isNotEmpty(),
+                    filtro = c.filtro,
+                    ordenacao = c.ordenacao,
+                    totais = totais,
+                    contas = contas,
+                    categorias = categorias,
+                    grupos = grupos,
                 )
+            }.catch { e ->
+                Timber.w(e, "Falha ao carregar lançamentos")
+                emit(ListaUiState(carregando = false, erro = true))
             }
-                .catch { e ->
-                    Timber.w(e, "Falha ao carregar lançamentos")
-                    emit(ListaUiState(carregando = false, erro = true))
-                }
 
         fun tentarNovamente() {
             tentativa.value++
+        }
+
+        /** Altera o filtro (busca e painel de filtros). */
+        fun filtrar(transformacao: (FiltroLancamentos) -> FiltroLancamentos) {
+            criterios.update { (f, o) -> transformacao(f) to o }
+        }
+
+        /** "Limpar filtros": volta tudo ao padrão, mantendo o período global (US3-5). */
+        fun limparFiltros() {
+            criterios.update { (_, o) -> FiltroLancamentos.VAZIO to o }
+        }
+
+        /** Ordena pelo campo; repetir o mesmo campo inverte o sentido (US3-4). */
+        fun ordenarPor(campo: CampoOrdenacao) {
+            criterios.update { (f, o) -> f to o.alternar(campo) }
         }
 
         fun escolherMes(mes: Int) {
@@ -157,54 +228,41 @@ class LancamentosViewModel
         companion object {
             private const val STOP_TIMEOUT_MS = 5_000L
 
-            /** Converte lançamentos em itens de lista, juntando os dois lados de cada transferência. */
-            fun paraItens(
-                lista: List<Lancamento>,
-                contas: List<Conta>,
-                categorias: List<Categoria>,
-                hoje: LocalDate,
-            ): List<ItemLancamento> {
-                val nomeConta = contas.associate { it.id to it.nome }
-                val nomeCategoria = categorias.associate { it.id to it.nome }
-                val vistos = mutableSetOf<Id>()
-                return lista.mapNotNull { l ->
-                    val tid = l.transferenciaId
-                    if (tid != null && !vistos.add(tid)) return@mapNotNull null
-                    val conta = nomeConta[l.contaId].orEmpty()
-                    val categoria = nomeCategoria[l.categoriaId].orEmpty()
-                    if (tid != null) {
-                        val lados = lista.filter { it.transferenciaId == tid }
-                        val saida = lados.firstOrNull { it.transfSaida.isPositive } ?: l
-                        val origem = nomeConta[saida.contaId].orEmpty()
-                        val destino = nomeConta[saida.contaVinculadaId].orEmpty()
-                        ItemLancamento(
-                            id = saida.id,
-                            data = saida.data,
-                            descricao = saida.descricao,
-                            detalhe = categoria,
-                            valor = saida.transfSaida,
-                            tipo = TipoItem.TRANSFERENCIA,
-                            futuro = saida.data > hoje,
-                            transferenciaDePara = origem to destino,
-                        )
-                    } else {
-                        val tipo =
-                            when {
-                                l.ehTransferencia -> TipoItem.TRANSFERENCIA
-                                l.tipo == TipoLancamento.MISTO -> TipoItem.MISTO
-                                l.tipo == TipoLancamento.ENTRADA -> TipoItem.ENTRADA
-                                else -> TipoItem.SAIDA
-                            }
-                        val valor =
-                            when (tipo) {
-                                TipoItem.ENTRADA -> l.entrada
-                                TipoItem.SAIDA -> l.saida
-                                TipoItem.MISTO -> l.entrada - l.saida
-                                TipoItem.TRANSFERENCIA -> l.transfEntrada + l.entrada + l.transfSaida + l.saida
-                            }
-                        ItemLancamento(l.id, l.data, l.descricao, "$categoria • $conta", valor, tipo, l.data > hoje)
-                    }
+            /** Insere um cabeçalho antes do primeiro lançamento de cada dia. */
+            fun comCabecalhos(itens: PagingData<LinhaLista>): PagingData<LinhaLista> =
+                itens.insertSeparators { antes, depois ->
+                    val dDepois = (depois as? LinhaLista.Item)?.item?.data ?: return@insertSeparators null
+                    val dAntes = (antes as? LinhaLista.Item)?.item?.data
+                    if (dAntes != dDepois) LinhaLista.Cabecalho(dDepois) else null
                 }
+
+            /**
+             * Converte um lançamento em item de lista. Numa transferência, mostra origem → destino: no lado de
+             * saída, a conta do lançamento é a origem; no lado de recebimento, é o destino.
+             */
+            fun paraItem(
+                l: Lancamento,
+                nomeConta: Map<Id, String>,
+                nomeCategoria: Map<Id, String>,
+                hoje: LocalDate,
+            ): ItemLancamento {
+                val conta = nomeConta[l.contaId].orEmpty()
+                val categoria = nomeCategoria[l.categoriaId].orEmpty()
+                val futuro = l.data > hoje
+                if (l.ehTransferencia) {
+                    val recebe = (l.transfEntrada + l.entrada).isPositive
+                    val vinculada = nomeConta[l.contaVinculadaId].orEmpty()
+                    val dePara = if (recebe) vinculada to conta else conta to vinculada
+                    val valor = if (recebe) l.transfEntrada + l.entrada else l.transfSaida + l.saida
+                    return ItemLancamento(l.id, l.data, l.descricao, categoria, valor, TipoItem.TRANSFERENCIA, futuro, dePara)
+                }
+                val (tipo, valor) =
+                    when (l.tipo) {
+                        TipoLancamento.MISTO -> TipoItem.MISTO to (l.entrada - l.saida)
+                        TipoLancamento.ENTRADA -> TipoItem.ENTRADA to l.entrada
+                        else -> TipoItem.SAIDA to l.saida
+                    }
+                return ItemLancamento(l.id, l.data, l.descricao, "$categoria • $conta", valor, tipo, futuro)
             }
         }
     }

@@ -1,8 +1,10 @@
 package br.app.contacerta.ui.components
 
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
@@ -64,6 +66,7 @@ fun CampoData(
     rotulo: String,
     erro: String?,
     modifier: Modifier = Modifier,
+    onLimpar: (() -> Unit)? = null,
 ) {
     var aberto by remember { mutableStateOf(false) }
     OutlinedTextField(
@@ -74,8 +77,15 @@ fun CampoData(
         isError = erro != null,
         supportingText = erro?.let { { Text(it) } },
         trailingIcon = {
-            IconButton(onClick = { aberto = true }) {
-                Icon(Icons.Filled.DateRange, contentDescription = stringResource(R.string.selecionar_data))
+            Row {
+                if (onLimpar != null && data != null) {
+                    IconButton(onClick = onLimpar) {
+                        Icon(Icons.Filled.Clear, contentDescription = stringResource(R.string.limpar_data, rotulo))
+                    }
+                }
+                IconButton(onClick = { aberto = true }) {
+                    Icon(Icons.Filled.DateRange, contentDescription = stringResource(R.string.selecionar_data))
+                }
             }
         },
         singleLine = true,

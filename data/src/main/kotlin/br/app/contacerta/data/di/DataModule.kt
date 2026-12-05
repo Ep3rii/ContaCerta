@@ -8,6 +8,8 @@ import br.app.contacerta.data.db.ContaCertaDatabase
 import br.app.contacerta.data.db.DatabaseFactory
 import br.app.contacerta.data.prefs.PreferenciasRepositoryImpl
 import br.app.contacerta.data.repo.CadastroRepositoryImpl
+import br.app.contacerta.data.repo.ConsultaLancamentosRepository
+import br.app.contacerta.data.repo.ConsultaLancamentosRepositoryImpl
 import br.app.contacerta.data.repo.LancamentoRepositoryImpl
 import br.app.contacerta.data.repo.ResumoRepositoryImpl
 import br.app.contacerta.data.security.KeyManager
@@ -78,4 +80,9 @@ object DataModule {
     @Provides
     @Singleton
     fun resumoRepository(db: ContaCertaDatabase): ResumoRepository = ResumoRepositoryImpl(db)
+
+    /** Lista filtrada e paginada (US3). */
+    @Provides
+    @Singleton
+    fun consultaLancamentos(db: ContaCertaDatabase): ConsultaLancamentosRepository = ConsultaLancamentosRepositoryImpl(db)
 }

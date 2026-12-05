@@ -10,7 +10,8 @@ gastos com a regra **50/30/20** — funcionando sem internet e com sincronizaç�
 
 > **Status**: em desenvolvimento. Pronto: base do app (banco criptografado, lista sugerida),
 > **lançamentos** (US1: entradas, saídas e transferências com editar, duplicar, excluir e desfazer) e
-> **visão geral do período** (US2: indicadores, gráficos e período global lembrado entre sessões).
+> **visão geral do período** (US2: indicadores, gráficos e período global lembrado entre sessões) e
+> **consulta de lançamentos** (US3: busca sem acentos, filtros combinados, ordenação e totais).
 > Próximas etapas e progresso: [tasks.md](specs/001-controle-financas-pessoais/tasks.md).
 
 ## Instalar

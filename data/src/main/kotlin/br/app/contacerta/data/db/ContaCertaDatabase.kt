@@ -9,6 +9,7 @@ import br.app.contacerta.data.db.dao.ConfigUsuarioDao
 import br.app.contacerta.data.db.dao.ContaDao
 import br.app.contacerta.data.db.dao.GrupoDao
 import br.app.contacerta.data.db.dao.LancamentoDao
+import br.app.contacerta.data.db.dao.LancamentoFiltroDao
 import br.app.contacerta.data.db.dao.ResumoDao
 import br.app.contacerta.data.db.dao.SubcategoriaDao
 import br.app.contacerta.data.db.entity.CategoriaEntity
@@ -53,6 +54,9 @@ abstract class ContaCertaDatabase : RoomDatabase() {
 
     /** Consultas agregadas de resumo (regras R1, S1, C1 e M1 do data-model.md). */
     abstract fun resumoDao(): ResumoDao
+
+    /** DAO da lista filtrada e paginada (US3). */
+    abstract fun lancamentoFiltroDao(): LancamentoFiltroDao
 }
 
 /** Cria o banco criptografado com SQLCipher (research R3). */

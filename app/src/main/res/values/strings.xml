@@ -101,4 +101,33 @@
     <string name="vg_sem_dados_titulo">Nada para mostrar neste período</string>
     <string name="vg_sem_dados_texto">Registre lançamentos ou escolha outro período.</string>
     <string name="vg_sem_despesas">Nenhuma despesa registrada neste período.</string>
+
+    <!-- Consulta e filtros (US3) -->
+    <string name="buscar">Buscar na descrição</string>
+    <string name="limpar_busca">Limpar busca</string>
+    <string name="filtros">Filtros</string>
+    <string name="filtros_ativos">Filtros (%1$d)</string>
+    <string name="limpar_filtros">Limpar filtros</string>
+    <string name="fechar">Fechar</string>
+    <string name="ordenar_por">Ordenar por</string>
+    <string name="ordem_data">Data</string>
+    <string name="ordem_entrada">Entrada</string>
+    <string name="ordem_saida">Saída</string>
+    <string name="ordem_crescente">crescente</string>
+    <string name="ordem_decrescente">decrescente</string>
+    <string name="filtro_todas">Todas</string>
+    <string name="filtro_todos">Todos</string>
+    <string name="filtro_mes">Mês</string>
+    <string name="filtro_data_inicial">Data inicial</string>
+    <string name="filtro_data_final">Data final</string>
+    <string name="limpar_data">Limpar %1$s</string>
+    <string name="sem_resultados_titulo">Nenhum lançamento encontrado</string>
+    <string name="sem_resultados_texto">Nenhum lançamento atende aos filtros escolhidos.</string>
+    <plurals name="encontrados">
+        <item quantity="one">%1$d encontrado</item>
+        <item quantity="other">%1$d encontrados</item>
+    </plurals>
+    <string name="rodape_entradas">Entradas %1$s</string>
+    <string name="rodape_saidas">Saídas %1$s</string>
+    <string name="rodape_saldo">Saldo</string>
 </resources>

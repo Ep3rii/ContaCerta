@@ -49,8 +49,8 @@ As regras derivam da [constituição](../../.specify/memory/constitution.md), se
 
 ## Configurações do repositório
 
-Aplicadas pelo script [`scripts/setup-github.ps1`](../../scripts/setup-github.ps1) (o repositório
-público é `Ep3rii/ContaCerta`):
+Aplicadas pelo script [`scripts/setup-github.ps1`](../../scripts/setup-github.ps1) (repositório
+`Ep3rii/ContaCerta`, privado durante o desenvolvimento):
 
 | Configuração | Valor | Motivo |
 |--------------|-------|--------|

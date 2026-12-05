@@ -1,5 +1,7 @@
 package br.app.contacerta.testutil
 
+import androidx.paging.PagingData
+import br.app.contacerta.data.repo.ConsultaLancamentosRepository
 import br.app.contacerta.domain.calc.GraficoAno
 import br.app.contacerta.domain.calc.GraficoMensal
 import br.app.contacerta.domain.calc.Periodo
@@ -7,6 +9,9 @@ import br.app.contacerta.domain.calc.RankingCategorias
 import br.app.contacerta.domain.calc.Resumo
 import br.app.contacerta.domain.calc.ResumoPeriodo
 import br.app.contacerta.domain.calc.TotalCategoria
+import br.app.contacerta.domain.filter.FiltroLancamentos
+import br.app.contacerta.domain.filter.Ordenacao
+import br.app.contacerta.domain.filter.TotaisFiltro
 import br.app.contacerta.domain.model.Categoria
 import br.app.contacerta.domain.model.Conta
 import br.app.contacerta.domain.model.FaixaRegra
@@ -25,6 +30,7 @@ import br.app.contacerta.domain.repo.ResumoRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
 object Dados {
@@ -142,4 +148,34 @@ class ResumoRepositoryFake(
 
     override fun observarAnosComDados(): Flow<List<Int>> =
         lancamentos.observarTodos().map { l -> l.map { it.data.year }.distinct().sortedDescending() }
+}
+
+/** Consulta da US3 em memória, com as regras de [FiltroLancamentos] (o SQL real é comparado a elas no :data). */
+class ConsultaLancamentosRepositoryFake(
+    private val lancamentos: LancamentoRepositoryFake,
+) : ConsultaLancamentosRepository {
+    var falhar = false
+
+    private fun todos(): Flow<List<Lancamento>> =
+        lancamentos.observarTodos().map {
+            check(!falhar) { "falha simulada" }
+            it
+        }
+
+    override fun paginar(
+        filtro: FiltroLancamentos,
+        periodo: Periodo,
+        ordenacao: Ordenacao,
+    ): Flow<PagingData<Lancamento>> = todos().map { PagingData.from(FiltroLancamentos.aplicar(it, filtro, periodo, ordenacao)) }
+
+    override fun observarTotais(
+        filtro: FiltroLancamentos,
+        periodo: Periodo,
+    ): Flow<TotaisFiltro> = todos().map { FiltroLancamentos.totais(FiltroLancamentos.aplicar(it, filtro, periodo, Ordenacao.PADRAO)) }
+
+    override suspend fun listar(
+        filtro: FiltroLancamentos,
+        periodo: Periodo,
+        ordenacao: Ordenacao,
+    ): List<Lancamento> = FiltroLancamentos.aplicar(lancamentos.observarTodos().first(), filtro, periodo, ordenacao)
 }
