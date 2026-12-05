@@ -24,6 +24,8 @@ As regras derivam da [constituição](../../.specify/memory/constitution.md), se
                           [Release] release-please abre/atualiza PR de release
                                              │ (auto-merge)
                                    tag vX.Y.Z + CHANGELOG.md + GitHub Release
+                                             │
+                          [Release / publicar] ambiente "producao": APK e AAB assinados no Release
 ```
 
 ## Workflows
@@ -33,7 +35,7 @@ As regras derivam da [constituição](../../.specify/memory/constitution.md), se
 | [`ci.yml`](../../.github/workflows/ci.yml) | PR, push na `main`, manual | Quality gates. O job `ci-ok` agrega todos e é o único check exigido. |
 | [`auto-pr.yml`](../../.github/workflows/auto-pr.yml) | push em `NNN-*`, `feat/**`, `fix/**`, `docs/**`, `refactor/**`, `test/**`, `chore/**`, `ci/**` | Cria o PR (se não existir) com título Conventional Commits, links para spec/plan/tasks, lista de commits e template; habilita auto-merge squash. |
 | [`labeler.yml`](../../.github/workflows/labeler.yml) | PR aberto/atualizado | Aplica rótulos `spec`, `documentacao`, `android`, `testes`, `ci` conforme [`labeler.yml`](../../.github/labeler.yml). |
-| [`release.yml`](../../.github/workflows/release.yml) | push na `main` | release-please: calcula a próxima versão semântica, mantém o `CHANGELOG.md` e cria a release; o PR de release também entra por auto-merge. |
+| [`release.yml`](../../.github/workflows/release.yml) | push na `main`, manual | release-please: calcula a próxima versão semântica, mantém o `CHANGELOG.md` e a versão do app e cria a release; o PR de release também entra por auto-merge. Em seguida, o job `publicar` (ambiente `producao`) anexa o APK e o AAB assinados. Detalhes em [releases-e-deploy.md](releases-e-deploy.md). |
 | [`dependabot-automerge.yml`](../../.github/workflows/dependabot-automerge.yml) | PR do Dependabot | Liga auto-merge para atualizações patch/minor. Major exige revisão manual. |
 
 ### Quality gates do CI
@@ -47,7 +49,8 @@ As regras derivam da [constituição](../../.specify/memory/constitution.md), se
 
 ## Configurações do repositório
 
-Aplicadas pelo script [`scripts/setup-github.ps1`](../../scripts/setup-github.ps1):
+Aplicadas pelo script [`scripts/setup-github.ps1`](../../scripts/setup-github.ps1) (o repositório
+público é `Ep3rii/ContaCerta`):
 
 | Configuração | Valor | Motivo |
 |--------------|-------|--------|
@@ -58,6 +61,9 @@ Aplicadas pelo script [`scripts/setup-github.ps1`](../../scripts/setup-github.ps
 | Proteção da `main` | check `ci-ok` obrigatório, histórico linear, conversas resolvidas, sem force-push/exclusão | Nada entra sem passar nos quality gates. |
 | Revisão obrigatória | Não (decisão do projeto) | Merge automático com CI verde. Para exigir aprovação, defina `required_approving_review_count: 1` na proteção. |
 | Token padrão do Actions | Somente leitura | Princípio do menor privilégio; cada workflow declara o que precisa. |
+| Ambiente `producao` | Usado só pelo job de publicação; guarda os secrets de assinatura | Chave de assinatura isolada do restante dos workflows. |
+| Sobre (*About*) | Descrição, tópicos e link para as Releases; Wiki e Projects desligados | Documentação vive no repositório (`docs/`). |
+| Relato privado de vulnerabilidades | Ligado | Ver [SECURITY.md](../../SECURITY.md). |
 
 > Proteção de branch em repositório **privado** de conta pessoal requer GitHub Pro. Em conta gratuita,
 > use repositório público ou aceite rodar sem proteção (o CI continua rodando, mas não bloqueia).
@@ -75,6 +81,10 @@ usam um token próprio:
 5. Salve no repositório: `gh secret set AUTOMATION_TOKEN` (cole o token quando pedido).
 
 Nunca coloque o token em arquivos do projeto.
+
+Os secrets de **assinatura do app** (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`,
+`ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`) ficam no ambiente `producao`; o passo a passo está em
+[releases-e-deploy.md](releases-e-deploy.md#configuração-única-da-assinatura).
 
 ## Convenções
 

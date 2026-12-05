@@ -8,6 +8,17 @@ plugins {
     alias(libs.plugins.kover)
 }
 
+// Versão do app: o release-please atualiza a linha marcada a cada release (docs/processo/releases-e-deploy.md).
+val versaoApp = "0.1.0" // x-release-please-version
+
+// versionCode derivado da versão semântica: 1.2.3 → 10203 (sempre cresce entre releases).
+val codigoVersao =
+    versaoApp.split(".").map(String::toInt).let { (major, minor, patch) -> major * 10_000 + minor * 100 + patch }
+
+// Assinatura de produção: só existe no workflow de Release (secrets do ambiente "producao").
+// Sem essas variáveis, o build release sai sem assinatura (usado pelo CI apenas para validar).
+val keystoreProducao: String? = System.getenv("CONTACERTA_KEYSTORE_FILE")
+
 android {
     namespace = "br.app.contacerta"
     compileSdk {
@@ -21,15 +32,27 @@ android {
         applicationId = "br.app.contacerta"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = codigoVersao
+        versionName = versaoApp
         testInstrumentationRunner = "br.app.contacerta.HiltTestRunner"
+    }
+
+    signingConfigs {
+        if (keystoreProducao != null) {
+            create("producao") {
+                storeFile = file(keystoreProducao)
+                storePassword = System.getenv("CONTACERTA_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("CONTACERTA_KEY_ALIAS")
+                keyPassword = System.getenv("CONTACERTA_KEY_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            if (keystoreProducao != null) signingConfig = signingConfigs.getByName("producao")
         }
     }
 

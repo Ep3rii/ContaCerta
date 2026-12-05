@@ -1,5 +1,9 @@
 # ContaCerta
 
+[![CI](https://github.com/Ep3rii/ContaCerta/actions/workflows/ci.yml/badge.svg)](https://github.com/Ep3rii/ContaCerta/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Ep3rii/ContaCerta?include_prereleases&label=vers%C3%A3o)](https://github.com/Ep3rii/ContaCerta/releases)
+![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3ddc84)
+
 App **Android** de controle de finanças pessoais: registre entradas, saídas e transferências entre
 suas contas, acompanhe receitas × despesas por período, veja para onde vai seu dinheiro e compare seus
 gastos com a regra **50/30/20** — funcionando sem internet e com sincronização opcional na nuvem.
@@ -8,6 +12,13 @@ gastos com a regra **50/30/20** — funcionando sem internet e com sincronizaç�
 > **lançamentos** (US1: entradas, saídas e transferências com editar, duplicar, excluir e desfazer) e
 > **visão geral do período** (US2: indicadores, gráficos e período global lembrado entre sessões).
 > Próximas etapas e progresso: [tasks.md](specs/001-controle-financas-pessoais/tasks.md).
+
+## Instalar
+
+Baixe o `ContaCerta-vX.Y.Z.apk` da versão mais recente em
+[Releases](https://github.com/Ep3rii/ContaCerta/releases) e abra no aparelho (Android 8.0 ou mais
+novo). Cada arquivo vem com o SHA-256 para conferência. Como as versões são geradas e publicadas:
+[docs/processo/releases-e-deploy.md](docs/processo/releases-e-deploy.md).
 
 ## Como rodar
 
@@ -58,7 +69,7 @@ Supabase (Auth + PostgreSQL com RLS) · minSdk 26. Justificativas em [docs/adr](
 specs/               Uma pasta por funcionalidade (spec.md, plan.md, tasks.md, ...)
 docs/
   adr/               Registros de decisões de arquitetura
-  processo/          Automação do GitHub e fluxo de trabalho
+  processo/          Automação do GitHub, releases e fluxo de trabalho
 .github/             CI, PR automático, auto-merge, release, Dependabot, templates
 scripts/             Scripts de configuração (ex.: setup-github.ps1)
 domain/              regras de negócio em Kotlin puro (cálculos em centavos)
@@ -76,7 +87,9 @@ docs/referencia/     protótipo de referência e divergências decididas
 - **PR automático e auto-merge**: todo push em branch de trabalho abre um PR; ele é integrado por
   squash automaticamente quando o CI passa. Veja
   [docs/processo/automacao-github.md](docs/processo/automacao-github.md).
-- **Versões e CHANGELOG** gerados automaticamente a partir de Conventional Commits.
+- **Versões, CHANGELOG e APK assinado** gerados automaticamente a partir de Conventional Commits.
+  Veja [docs/processo/releases-e-deploy.md](docs/processo/releases-e-deploy.md).
+- **Segurança**: relate vulnerabilidades de forma privada, conforme [SECURITY.md](SECURITY.md).
 
 ## Princípios (resumo)
 
