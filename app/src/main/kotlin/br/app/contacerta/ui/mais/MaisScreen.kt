@@ -8,6 +8,7 @@ import androidx.compose.material.icons.filled.Category
 import androidx.compose.material.icons.filled.Cloud
 import androidx.compose.material.icons.filled.DonutLarge
 import androidx.compose.material.icons.filled.Percent
+import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.UploadFile
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -27,9 +28,10 @@ object TagsMais {
     const val GRUPOS = "mais_grupos"
     const val METAS = "mais_metas"
     const val CONTA = "mais_conta"
+    const val SEGURANCA = "mais_seguranca"
 }
 
-/** Aba "Mais": cadastros e funções de apoio (segurança e backup chegam nas próximas etapas). */
+/** Aba "Mais": cadastros e funções de apoio (cadastros, conta, importação, segurança e backup). */
 @Composable
 fun MaisScreen(
     onImportar: () -> Unit,
@@ -37,6 +39,7 @@ fun MaisScreen(
     onGrupos: () -> Unit = {},
     onMetas: () -> Unit = {},
     onConta: () -> Unit = {},
+    onSeguranca: () -> Unit = {},
 ) {
     Column(Modifier.fillMaxSize()) {
         Item(R.string.mais_conta, R.string.mais_conta_desc, Icons.Filled.Cloud, TagsMais.CONTA, onConta)
@@ -44,6 +47,7 @@ fun MaisScreen(
         Item(R.string.mais_grupos, R.string.mais_grupos_desc, Icons.Filled.DonutLarge, TagsMais.GRUPOS, onGrupos)
         Item(R.string.mais_metas, R.string.mais_metas_desc, Icons.Filled.Percent, TagsMais.METAS, onMetas)
         Item(R.string.mais_importar, R.string.mais_importar_desc, Icons.Filled.UploadFile, TagsMais.IMPORTAR, onImportar)
+        Item(R.string.mais_seguranca, R.string.mais_seguranca_desc, Icons.Filled.Security, TagsMais.SEGURANCA, onSeguranca)
     }
 }
 

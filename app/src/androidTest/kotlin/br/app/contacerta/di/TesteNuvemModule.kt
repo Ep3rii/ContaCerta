@@ -81,4 +81,12 @@ class ProvedorTeste : ProvedorAuth {
     override suspend fun sair() {
         sessao.value = SessaoNuvem.Desconectado
     }
+
+    override suspend fun encerrarSessaoLocal() {
+        sessao.value = SessaoNuvem.Desconectado
+    }
+
+    override suspend fun excluirConta() {
+        sessao.value = SessaoNuvem.Desconectado
+    }
 }

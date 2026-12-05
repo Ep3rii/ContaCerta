@@ -9,9 +9,12 @@ import io.github.jan.supabase.auth.providers.builtin.IDToken
 import io.github.jan.supabase.auth.providers.builtin.OTP
 import io.github.jan.supabase.auth.status.SessionStatus
 import io.github.jan.supabase.exceptions.RestException
+import io.github.jan.supabase.functions.functions
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
 import timber.log.Timber
 import java.io.IOException
 
@@ -75,6 +78,21 @@ class SupabaseProvedorAuth(
         }
     }
 
+    override suspend fun encerrarSessaoLocal() {
+        nuvem.cliente?.auth?.clearSession()
+    }
+
+    override suspend fun excluirConta() {
+        val cliente = nuvem.cliente ?: throw FalhaRemotaException(RemotoSupabase.CODIGO_SEM_NUVEM)
+        if (cliente.auth.currentSessionOrNull() == null) throw SessaoExpiradaException()
+        try {
+            cliente.functions.invoke("delete-account", buildJsonObject { put("confirmacao", "EXCLUIR") })
+        } catch (e: RestException) {
+            throw if (e.statusCode == HTTP_NAO_AUTORIZADO) SessaoExpiradaException() else FalhaRemotaException("EXCLUIR_${e.statusCode}", e)
+        }
+        cliente.auth.clearSession()
+    }
+
     private suspend fun comAuth(bloco: suspend (io.github.jan.supabase.auth.Auth) -> Unit) {
         val auth = nuvem.cliente?.auth ?: throw FalhaRemotaException(RemotoSupabase.CODIGO_SEM_NUVEM)
         try {
@@ -97,5 +115,6 @@ class SupabaseProvedorAuth(
     private companion object {
         const val HTTP_LIMITE = 429
         const val HTTP_PROIBIDO = 403
+        const val HTTP_NAO_AUTORIZADO = 401
     }
 }

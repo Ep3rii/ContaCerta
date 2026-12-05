@@ -2,9 +2,12 @@ package br.app.contacerta.data.di
 
 import android.content.Context
 import br.app.contacerta.data.BuildConfig
+import br.app.contacerta.data.backup.RestaurarBackup
 import br.app.contacerta.data.db.ContaCertaDatabase
+import br.app.contacerta.data.repo.ApagarDadosLocais
 import br.app.contacerta.data.sync.AuthRepository
 import br.app.contacerta.data.sync.ConfigNuvem
+import br.app.contacerta.data.sync.ExcluirContaRepository
 import br.app.contacerta.data.sync.NuvemSupabase
 import br.app.contacerta.data.sync.ProvedorAuth
 import br.app.contacerta.data.sync.RemotoSupabase
@@ -53,6 +56,30 @@ object SyncModule {
         db: ContaCertaDatabase,
         engine: SyncEngine,
     ): StatusSyncRepository = StatusSyncRepository(db, engine)
+
+    /** "Apagar todos os dados deste aparelho" (FR-035a). */
+    @Provides
+    @Singleton
+    fun apagarDadosLocais(
+        db: ContaCertaDatabase,
+        preferencias: PreferenciasRepository,
+        provedor: ProvedorAuth,
+    ): ApagarDadosLocais = ApagarDadosLocais(db, preferencias, provedor)
+
+    /** "Excluir minha conta" (FR-035). */
+    @Provides
+    @Singleton
+    fun excluirConta(
+        provedor: ProvedorAuth,
+        apagar: ApagarDadosLocais,
+    ): ExcluirContaRepository = ExcluirContaRepository(provedor, apagar)
+
+    /** Restauração do backup (FR-025a). */
+    @Provides
+    fun restaurarBackup(
+        db: ContaCertaDatabase,
+        meta: MetadadosEscrita,
+    ): RestaurarBackup = RestaurarBackup(db, meta)
 
     /** Login e saída. */
     @Provides

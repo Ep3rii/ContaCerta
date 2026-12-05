@@ -6,6 +6,7 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
+import br.app.contacerta.data.db.dao.BackupDao
 import br.app.contacerta.data.db.dao.CategoriaDao
 import br.app.contacerta.data.db.dao.ConfigUsuarioDao
 import br.app.contacerta.data.db.dao.ContaDao
@@ -99,6 +100,9 @@ abstract class ContaCertaDatabase : RoomDatabase() {
 
     /** Pendentes, marcações e reapontamentos do motor de sincronização (US7). */
     abstract fun syncLocalDao(): SyncLocalDao
+
+    /** Backup completo (US8). */
+    abstract fun backupDao(): BackupDao
 }
 
 /** Cria o banco criptografado com SQLCipher (research R3). */

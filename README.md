@@ -37,6 +37,7 @@ Pré-requisitos: JDK 21 (os testes com Robolectric exigem 21; o app é compilado
 ./gradlew connectedDebugAndroidTest             # testes instrumentados (emulador ou aparelho)
 npx supabase start && npx supabase test db      # nuvem local + testes de RLS e sincronização (Docker)
 ./gradlew :data:syncIntegrationTest             # convergência de dois aparelhos contra o Supabase local
+node --test supabase/functions/delete-account/index.test.ts   # Edge Function de exclusão de conta
 ```
 
 Sincronização com o Supabase local: [docs/guias/conta-e-sincronizacao.md](docs/guias/conta-e-sincronizacao.md#para-desenvolvedores).

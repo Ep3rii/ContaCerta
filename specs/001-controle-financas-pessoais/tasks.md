@@ -325,26 +325,26 @@ antes da implementação.
 
 ### Tests for User Story 8 ⚠️
 
-- [ ] T148 [P] [US8] Testar cifra do backup (PBKDF2 600k + AES-256-GCM; senha errada falha sem alterar nada) em `DAT/backup/BackupCriptoTest.kt`
-- [ ] T149 [P] [US8] Testar formato e restauração (manifesto, versão, validação antes de gravar, substituir tudo com tombstones, mesclar com dedupe e U1, rollback em erro; ida-e-volta em banco limpo) conforme contracts/backup-format.md em `DAT/backup/BackupRestauracaoTest.kt`
-- [ ] T150 [P] [US8] Testar política de bloqueio (tempos 0/30/60/300/900 s, padrão 60, processo recriado exige desbloqueio) em `AT/seguranca/BloqueioPolicyTest.kt`
-- [ ] T151 [P] [US8] Testar a Edge Function `delete-account` (200, 400, 401; apaga só as linhas do usuário) em `supabase/functions/delete-account/index.test.ts`
-- [ ] T152 [P] [US8] Compose UI test de Segurança (cenários US8-1 a US8-6: bloqueio ao voltar, ocultar valores, gerar e restaurar backup com/sem senha, excluir conta com dupla confirmação, apagar dados deste aparelho) em `AI/ui/seguranca/SegurancaFluxoTest.kt`
-- [ ] T153 [P] [US8] Testar "Apagar todos os dados deste aparelho" (FR-035a: apaga banco, preferências exceto `device_id`, sessão e importações; não chama a nuvem) em `DAT/repo/ApagarDadosLocaisTest.kt`
+- [X] T148 [P] [US8] Testar cifra do backup (PBKDF2 600k + AES-256-GCM; senha errada falha sem alterar nada) em `DAT/backup/BackupCriptoTest.kt`
+- [X] T149 [P] [US8] Testar formato e restauração (manifesto, versão, validação antes de gravar, substituir tudo com tombstones, mesclar com dedupe e U1, rollback em erro; ida-e-volta em banco limpo) conforme contracts/backup-format.md em `DAT/backup/BackupRestauracaoTest.kt`
+- [X] T150 [P] [US8] Testar política de bloqueio (tempos 0/30/60/300/900 s, padrão 60, processo recriado exige desbloqueio) em `AT/seguranca/BloqueioPolicyTest.kt`
+- [X] T151 [P] [US8] Testar a Edge Function `delete-account` (200, 400, 401; apaga só as linhas do usuário) em `supabase/functions/delete-account/index.test.ts`
+- [X] T152 [P] [US8] Compose UI test de Segurança (cenários US8-1 a US8-6: bloqueio ao voltar, ocultar valores, gerar e restaurar backup com/sem senha, excluir conta com dupla confirmação, apagar dados deste aparelho) em `AI/ui/seguranca/SegurancaFluxoTest.kt`
+- [X] T153 [P] [US8] Testar "Apagar todos os dados deste aparelho" (FR-035a: apaga banco, preferências exceto `device_id`, sessão e importações; não chama a nuvem) em `DAT/repo/ApagarDadosLocaisTest.kt`
 
 ### Implementation for User Story 8
 
-- [ ] T154 [US8] Implementar `BloqueioApp` com `ProcessLifecycleOwner` e `BiometricPrompt` (forte ou credencial; API 26–29 com fallback) usando data-model.md `Preferências.bloqueio_ativo` e `Preferências.tempo_bloqueio_s` em `A/seguranca/BloqueioApp.kt` e `A/seguranca/TelaBloqueio.kt`
-- [ ] T155 [US8] Proteger a miniatura dos recentes (`setRecentsScreenshotEnabled(false)` API 33+, `FLAG_SECURE` API 26–32) em `A/MainActivity.kt` (FR-034)
-- [ ] T156 [US8] Implementar "Ocultar valores" global a partir de data-model.md `Preferências.ocultar_valores` (`R$ ••••`, tocar para revelar) em `A/ui/components/ValorMonetario.kt`
-- [ ] T157 [P] [US8] Implementar `BackupCripto` em `DA/backup/BackupCripto.kt` (ADR 0004)
-- [ ] T158 [US8] Implementar `BackupWriter` e `BackupReader`/`RestaurarBackup` (ZIP `.contacerta`, manifesto, modos substituir/mesclar — FR-025a) em `DA/backup/BackupWriter.kt` e `DA/backup/RestaurarBackup.kt`
-- [ ] T159 [US8] Implementar a Edge Function `supabase/functions/delete-account/index.ts` conforme contracts/edge-functions.md
-- [ ] T160 [US8] Implementar "Excluir minha conta" (dupla confirmação, exige conexão, apaga dados locais só após 200) em `DA/sync/ExcluirContaRepository.kt` e `A/ui/conta/ExcluirContaDialog.kt`
-- [ ] T161 [US8] Implementar "Apagar todos os dados deste aparelho" (FR-035a, US8-6: dupla confirmação, funciona sem conta e offline, recria banco vazio e volta ao onboarding) em `DA/repo/ApagarDadosLocais.kt` e `A/ui/seguranca/ApagarDadosDialog.kt`
-- [ ] T162 [US8] Implementar tela Segurança (bloqueio e tempo, ocultar valores, backup com/sem senha e aviso, restaurar com escolha de modo, aviso sobre perda da chave, apagar dados deste aparelho) em `A/ui/seguranca/SegurancaScreen.kt` e `A/ui/seguranca/SegurancaViewModel.kt`
-- [ ] T163 [P] [US8] Screenshots Roborazzi de Segurança e tela de bloqueio em `AT/ui/seguranca/SegurancaScreenshotTest.kt`
-- [ ] T164 [US8] Documentar no mesmo PR (Princípio VI): guia `docs/guias/seguranca-e-backup.md`, seção correspondente do `README.md` e KDoc das APIs públicas novas de `:domain`/`:data` (formato conforme contracts/backup-format.md, BackupCripto, bloqueio) e atualizar `docs/adr/0004-criptografia-e-backup.md` se algo mudar
+- [X] T154 [US8] Implementar `BloqueioApp` com `ProcessLifecycleOwner` e `BiometricPrompt` (forte ou credencial; API 26–29 com fallback) usando data-model.md `Preferências.bloqueio_ativo` e `Preferências.tempo_bloqueio_s` em `A/seguranca/BloqueioApp.kt` e `A/seguranca/TelaBloqueio.kt`
+- [X] T155 [US8] Proteger a miniatura dos recentes (`setRecentsScreenshotEnabled(false)` API 33+, `FLAG_SECURE` API 26–32) em `A/MainActivity.kt` (FR-034)
+- [X] T156 [US8] Implementar "Ocultar valores" global a partir de data-model.md `Preferências.ocultar_valores` (`R$ ••••`, tocar para revelar) em `A/ui/components/ValorMonetario.kt`
+- [X] T157 [P] [US8] Implementar `BackupCripto` em `DA/backup/BackupCripto.kt` (ADR 0004)
+- [X] T158 [US8] Implementar `BackupWriter` e `BackupReader`/`RestaurarBackup` (ZIP `.contacerta`, manifesto, modos substituir/mesclar — FR-025a) em `DA/backup/BackupWriter.kt` e `DA/backup/RestaurarBackup.kt`
+- [X] T159 [US8] Implementar a Edge Function `supabase/functions/delete-account/index.ts` conforme contracts/edge-functions.md
+- [X] T160 [US8] Implementar "Excluir minha conta" (dupla confirmação, exige conexão, apaga dados locais só após 200) em `DA/sync/ExcluirContaRepository.kt` e `A/ui/conta/ExcluirContaDialog.kt`
+- [X] T161 [US8] Implementar "Apagar todos os dados deste aparelho" (FR-035a, US8-6: dupla confirmação, funciona sem conta e offline, recria banco vazio e volta ao onboarding) em `DA/repo/ApagarDadosLocais.kt` e `A/ui/seguranca/ApagarDadosDialog.kt`
+- [X] T162 [US8] Implementar tela Segurança (bloqueio e tempo, ocultar valores, backup com/sem senha e aviso, restaurar com escolha de modo, aviso sobre perda da chave, apagar dados deste aparelho) em `A/ui/seguranca/SegurancaScreen.kt` e `A/ui/seguranca/SegurancaViewModel.kt`
+- [X] T163 [P] [US8] Screenshots Roborazzi de Segurança e tela de bloqueio em `AT/ui/seguranca/SegurancaScreenshotTest.kt`
+- [X] T164 [US8] Documentar no mesmo PR (Princípio VI): guia `docs/guias/seguranca-e-backup.md`, seção correspondente do `README.md` e KDoc das APIs públicas novas de `:domain`/`:data` (formato conforme contracts/backup-format.md, BackupCripto, bloqueio) e atualizar `docs/adr/0004-criptografia-e-backup.md` se algo mudar
 
 **Checkpoint**: todas as user stories funcionais.
 

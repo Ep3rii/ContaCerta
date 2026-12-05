@@ -44,8 +44,8 @@ Requisitos: FR-025, FR-025a, US8-3. Decisão em [research.md](../research.md) (R
 }
 ```
 
-- Campos iguais aos de [data-model.md](../data-model.md); valores em **centavos inteiros**; datas
-  ISO `aaaa-mm-dd`; instantes em epoch ms.
+- Campos iguais aos de [data-model.md](../data-model.md) e ao JSON da sincronização; valores em
+  **centavos inteiros**; datas ISO `aaaa-mm-dd`; instantes em ISO-8601 UTC com milissegundos (ver R15).
 - Inclui tombstones (`deleted_at`) para que o modo "substituir tudo" não ressuscite registros.
 - Não inclui: sessão, tokens, e-mail, preferências do aparelho, histórico de importações.
 

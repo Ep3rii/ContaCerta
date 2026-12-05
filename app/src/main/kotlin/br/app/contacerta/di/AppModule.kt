@@ -1,12 +1,17 @@
 package br.app.contacerta.di
 
+import br.app.contacerta.BuildConfig
 import br.app.contacerta.arquivos.ArquivosDoAparelho
 import br.app.contacerta.arquivos.ArquivosDoAparelhoImpl
+import br.app.contacerta.data.backup.BackupWriter
+import br.app.contacerta.data.db.ContaCertaDatabase
 import br.app.contacerta.domain.lancamento.CarregarFormulario
 import br.app.contacerta.domain.lancamento.DesfazerExclusao
 import br.app.contacerta.domain.lancamento.ExcluirLancamento
 import br.app.contacerta.domain.lancamento.SalvarLancamento
 import br.app.contacerta.domain.repo.LancamentoRepository
+import br.app.contacerta.seguranca.Autenticador
+import br.app.contacerta.seguranca.AutenticadorBiometrico
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -58,4 +63,20 @@ object AppModule {
 abstract class ArquivosModule {
     @Binds
     abstract fun arquivos(impl: ArquivosDoAparelhoImpl): ArquivosDoAparelho
+}
+
+/** Autenticação pelo sistema (bloqueio do app); os testes de UI trocam por uma falsa. */
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class AutenticadorModule {
+    @Binds
+    abstract fun autenticador(impl: AutenticadorBiometrico): Autenticador
+}
+
+/** Backup completo com a versão do app no manifesto. */
+@Module
+@InstallIn(SingletonComponent::class)
+object BackupModule {
+    @Provides
+    fun backupWriter(db: ContaCertaDatabase): BackupWriter = BackupWriter(db, BuildConfig.VERSION_NAME)
 }

@@ -12,3 +12,4 @@ Um guia por funcionalidade entregue. Cada guia é atualizado no mesmo PR que mud
 | [Contas, categorias e grupos](contas-e-cadastros.md) | Aba Contas com saldo atual, cadastros editáveis, arquivar e excluir com destino | US5, FR-013–FR-016, FR-018 |
 | [Regra 50/30/20 e alertas](regra-50-30-20.md) | Faixas com meta e sinalização, alertas do período, detalhe por subcategoria e metas configuráveis | US6, FR-019–FR-021 |
 | [Conta e sincronização](conta-e-sincronizacao.md) | Login por código de 6 dígitos (Google opcional), sincronização automática e manual, estado, conflitos e sair mantendo ou apagando dados | US7, FR-028–FR-031 |
+| [Segurança, backup e controle dos dados](seguranca-e-backup.md) | Bloqueio por biometria, ocultar valores, recentes protegidos, backup com ou sem senha, restaurar (mesclar ou substituir), apagar dados do aparelho e excluir conta | US8, FR-025, FR-025a, FR-032–FR-035a |

@@ -52,4 +52,13 @@ interface ProvedorAuth {
 
     /** Encerra a sessão; sem rede, ao menos apaga a sessão deste aparelho. */
     suspend fun sair()
+
+    /** Apaga só a sessão deste aparelho, sem chamar a nuvem (FR-035a). */
+    suspend fun encerrarSessaoLocal()
+
+    /**
+     * Exclui a conta e todos os dados na nuvem (Edge Function `delete-account`, FR-035).
+     * @throws SessaoExpiradaException sem sessão válida; `IOException` sem rede; [FalhaRemotaException] se falhar.
+     */
+    suspend fun excluirConta()
 }

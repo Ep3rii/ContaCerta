@@ -60,6 +60,7 @@ import br.app.contacerta.ui.lancamentos.LancamentoFormScreen
 import br.app.contacerta.ui.lancamentos.LancamentosScreen
 import br.app.contacerta.ui.mais.MaisScreen
 import br.app.contacerta.ui.mais.MetasScreen
+import br.app.contacerta.ui.seguranca.SegurancaScreen
 import br.app.contacerta.ui.visaogeral.VisaoGeralScreen
 import kotlinx.coroutines.launch
 
@@ -106,6 +107,9 @@ object RotaConta {
     const val CONTA = "nuvem/conta"
     const val ENTRAR = "nuvem/entrar"
 }
+
+/** Rota da tela de Segurança e backup (US8). */
+const val ROTA_SEGURANCA = "seguranca"
 
 /** Rota do formulário de lançamento: novo, edição (`id`) ou duplicação (`duplicarDe`). */
 object RotaFormulario {
@@ -223,8 +227,10 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
                     onGrupos = { navController.navigate(RotaCadastros.GRUPOS) },
                     onMetas = { navController.navigate(RotaRegra.METAS) },
                     onConta = { navController.navigate(RotaConta.CONTA) },
+                    onSeguranca = { navController.navigate(ROTA_SEGURANCA) },
                 )
             }
+            composable(ROTA_SEGURANCA) { SegurancaScreen(onVoltar = { navController.popBackStack() }) }
             composable(RotaConta.CONTA) {
                 ContaSincronizacaoScreen(
                     onEntrar = { navController.navigate(RotaConta.ENTRAR) },

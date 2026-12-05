@@ -38,8 +38,10 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import br.app.contacerta.R
 import br.app.contacerta.data.sync.IndicadorSync
+import br.app.contacerta.data.sync.ResultadoExclusao
 import br.app.contacerta.data.sync.SessaoNuvem
 import br.app.contacerta.data.sync.SyncEngine
+import br.app.contacerta.ui.seguranca.DuplaConfirmacaoDialog
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -54,6 +56,8 @@ object TagsConta {
     const val SAIR_APAGAR = "conta_sair_apagar"
     const val APAGAR_CONFIRMAR = "conta_apagar_confirmar"
     const val ERROS = "conta_erros"
+    const val EXCLUIR = "conta_excluir"
+    const val FALHA_EXCLUSAO = "conta_falha_exclusao"
 }
 
 /** Tela "Conta e sincronização" (T145). */
@@ -64,7 +68,7 @@ fun ContaSincronizacaoScreen(
     viewModel: ContaSincronizacaoViewModel = hiltViewModel(),
 ) {
     val estado by viewModel.estado.collectAsStateWithLifecycle()
-    ContaSincronizacaoConteudo(estado, onEntrar, viewModel::sincronizarAgora, viewModel::sair, onVoltar)
+    ContaSincronizacaoConteudo(estado, onEntrar, viewModel::sincronizarAgora, viewModel::sair, onVoltar, viewModel::excluir)
 }
 
 /** Conteúdo sem ViewModel (usado nos screenshots). */
@@ -76,6 +80,7 @@ fun ContaSincronizacaoConteudo(
     onSincronizar: () -> Unit,
     onSair: (apagarDados: Boolean) -> Unit,
     onVoltar: () -> Unit,
+    onExcluir: () -> Unit = {},
 ) {
     Scaffold(
         topBar = {
@@ -97,7 +102,10 @@ fun ContaSincronizacaoConteudo(
             when {
                 !estado.nuvemDisponivel -> Text(stringResource(R.string.conta_indisponivel))
                 sessao == SessaoNuvem.Carregando -> Text(stringResource(R.string.conta_carregando))
-                sessao is SessaoNuvem.Conectado -> Conectado(estado, sessao, onSincronizar, onSair)
+                sessao is SessaoNuvem.Conectado -> {
+                    Conectado(estado, sessao, onSincronizar, onSair)
+                    ExcluirConta(estado, onExcluir)
+                }
                 else -> {
                     Text(stringResource(R.string.conta_desconectado))
                     Button(onClick = onEntrar, modifier = Modifier.fillMaxWidth().testTag(TagsConta.ENTRAR)) {
@@ -156,6 +164,51 @@ private fun Conectado(
 }
 
 private enum class DialogoSair { NENHUM, ESCOLHER, CONFIRMAR_APAGAR }
+
+@Composable
+private fun ExcluirConta(
+    estado: ContaUiState,
+    onExcluir: () -> Unit,
+) {
+    var confirmar by remember { mutableStateOf(false) }
+    TextButton(
+        onClick = { confirmar = true },
+        enabled = !estado.excluindo,
+        modifier = Modifier.fillMaxWidth().testTag(TagsConta.EXCLUIR),
+    ) {
+        Text(
+            stringResource(if (estado.excluindo) R.string.conta_excluindo else R.string.conta_excluir),
+            color = MaterialTheme.colorScheme.error,
+        )
+    }
+    estado.falhaExclusao?.let { falha ->
+        Text(
+            stringResource(
+                when (falha) {
+                    ResultadoExclusao.SEM_REDE -> R.string.conta_excluir_sem_rede
+                    ResultadoExclusao.SESSAO_EXPIRADA -> R.string.conta_excluir_sessao
+                    else -> R.string.conta_excluir_falha
+                },
+            ),
+            color = MaterialTheme.colorScheme.error,
+            modifier = Modifier.testTag(TagsConta.FALHA_EXCLUSAO).semantics { liveRegion = LiveRegionMode.Polite },
+        )
+    }
+    if (confirmar) {
+        DuplaConfirmacaoDialog(
+            R.string.conta_excluir_titulo,
+            R.string.conta_excluir_texto,
+            R.string.conta_excluir_confirmar_titulo,
+            R.string.conta_excluir_confirmar_texto,
+            R.string.conta_excluir_confirmar,
+            onConfirmar = {
+                confirmar = false
+                onExcluir()
+            },
+            onCancelar = { confirmar = false },
+        )
+    }
+}
 
 @Composable
 private fun DialogosSair(

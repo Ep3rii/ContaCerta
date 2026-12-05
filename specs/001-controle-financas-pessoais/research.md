@@ -211,7 +211,7 @@ Racional, Alternativas consideradas. Nenhum item fica como NEEDS CLARIFICATION.
   testes instrumentados (migração Room, SQLCipher, UI) em emulador (ver R15: android-emulator-runner).
 - **Racional**: quality gates da constituição.
 
-## R15. Ajustes feitos durante a implementação (Fases 1 e 2, US1 a US7)
+## R15. Ajustes feitos durante a implementação (Fases 1 e 2, US1 a US8)
 
 Registro dos pontos em que a implementação precisou divergir do plano original, com o motivo.
 
@@ -250,4 +250,11 @@ Registro dos pontos em que a implementação precisou divergir do plano original
 | Sessão da nuvem | arquivo cifrado com a chave do Keystore | `SessaoCifrada` (`SessionManager`) + `CifraKeystore` compartilhada com o `KeyManager`; `MemoryCodeVerifierCache` | OTP e ID token não usam PKCE; assim nada além da sessão cifrada é gravado. |
 | Sair apagando dados | banco recriado vazio | `clearAllTables()` e volta à primeira abertura | Mesmo efeito, sem fechar e reabrir o banco injetado. |
 | Supabase local no emulador | — | `network_security_config` do build debug libera HTTP só para `10.0.2.2` e `localhost` | O release continua só com TLS (Princípio I). |
+| Instantes no backup | epoch ms | ISO-8601 UTC com ms (mesmo JSON da sincronização, `CodecSync`) | Um único codificador para nuvem e backup; o contrato foi atualizado. |
+| Exclusão de conta (T159) | apagar as linhas tabela por tabela e depois o usuário | `DELETE /auth/v1/admin/users/{id}` com a service role; as linhas saem por `on delete cascade` (referências entre tabelas são deferrable) | Mesmo resultado numa única transação, sem SQL extra; a função não tem dependências (só `fetch`). |
+| Teste da Edge Function (T151) | Deno | `node --test` (Node 26 executa TypeScript) contra o Supabase local | Deno não está instalado no ambiente; o teste usa só `node:test`, `fetch` e as chaves de `npx supabase status`. |
+| Bloqueio nas APIs 26–29 | biometria forte ou credencial | biometria fraca ou credencial | A combinação `BIOMETRIC_STRONG` + `DEVICE_CREDENTIAL` não é suportada nas APIs 28–29. |
+| Tela de bloqueio | substituir o conteúdo | camada opaca por cima, com o app composto por baixo e sem semântica | Substituir o conteúdo descartava a navegação: após desbloquear, o usuário voltava à tela inicial (achado do `SegurancaFluxoTest`). |
+| Ocultar valores (T156) | novo componente | o `ValorMonetario` existente (desde a US2) + controle na tela de Segurança | Já mascarava `R$ ••••` com toque para revelar. |
+| Restauração do backup pela interface | — | o seletor de arquivos não é automatizado no teste instrumentado; ida e volta, senha e modos ficam no `BackupRestauracaoTest` | O seletor do sistema fica fora do processo do app. |
 | Alertas com "Ocultar valores" | — | valores em reais trocados por `R$ ••••` no texto | FR-034 vale também para os textos dos alertas. |

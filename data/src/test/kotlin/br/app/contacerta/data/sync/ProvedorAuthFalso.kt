@@ -14,6 +14,9 @@ class ProvedorAuthFalso(
     val enviados = mutableListOf<String>()
     var googleRecebido: Pair<String, String>? = null
     var saidas = 0
+    var sessoesLocaisEncerradas = 0
+    var exclusoes = 0
+    var falhaExclusao: Exception? = null
 
     override val sessao = MutableStateFlow<SessaoNuvem>(SessaoNuvem.Desconectado)
 
@@ -47,6 +50,18 @@ class ProvedorAuthFalso(
 
     override suspend fun sair() {
         saidas++
+        sessao.value = SessaoNuvem.Desconectado
+    }
+
+    override suspend fun encerrarSessaoLocal() {
+        sessoesLocaisEncerradas++
+        sessao.value = SessaoNuvem.Desconectado
+    }
+
+    override suspend fun excluirConta() {
+        rede()
+        falhaExclusao?.let { throw it }
+        exclusoes++
         sessao.value = SessaoNuvem.Desconectado
     }
 }
