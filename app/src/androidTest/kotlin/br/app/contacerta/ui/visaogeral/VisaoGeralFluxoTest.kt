@@ -13,6 +13,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import br.app.contacerta.MainActivity
 import br.app.contacerta.ui.components.TagsPeriodo
+import br.app.contacerta.ui.fecharTeclado
 import br.app.contacerta.ui.lancamentos.TagsFormulario
 import br.app.contacerta.ui.navigation.TAG_NOVO_LANCAMENTO
 import dagger.hilt.android.testing.HiltAndroidRule
@@ -47,11 +48,14 @@ class VisaoGeralFluxoTest {
         compose.onNodeWithTag(TAG_NOVO_LANCAMENTO).performClick()
         compose.waitUntil(espera) { compose.onAllNodesWithTag(TagsFormulario.SALVAR).fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag(TagsFormulario.DESCRICAO).performTextInput(descricao)
-        compose.onNodeWithTag(TagsFormulario.CATEGORIA).performClick()
+        compose.fecharTeclado()
+        compose.onNodeWithTag(TagsFormulario.CATEGORIA).performScrollTo().performClick()
         compose.onNode(hasText("Alimentação") and hasClickAction()).performClick()
         compose.onNodeWithTag(TagsFormulario.VALOR).performTextInput(valor)
+        compose.fecharTeclado()
         compose.onNodeWithTag(TagsFormulario.SALVAR).performScrollTo().performClick()
         compose.waitUntil(espera) { compose.onAllNodesWithTag(TagsFormulario.SALVAR).fetchSemanticsNodes().isEmpty() }
+        compose.fecharTeclado()
     }
 
     @Test

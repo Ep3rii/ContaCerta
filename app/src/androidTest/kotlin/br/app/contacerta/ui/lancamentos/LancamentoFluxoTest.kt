@@ -17,6 +17,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import br.app.contacerta.MainActivity
+import br.app.contacerta.ui.fecharTeclado
 import br.app.contacerta.ui.navigation.TAG_NOVO_LANCAMENTO
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
@@ -56,21 +57,26 @@ class LancamentoFluxoTest {
         tag: String,
         opcao: String,
     ) {
-        compose.onNodeWithTag(tag).performClick()
+        compose.fecharTeclado()
+        compose.onNodeWithTag(tag).performScrollTo().performClick()
         compose.onNode(hasText(opcao) and hasClickAction()).performClick()
     }
 
     private fun salvarEVoltarParaLista() {
+        compose.fecharTeclado()
         compose.onNodeWithTag(TagsFormulario.SALVAR).performScrollTo().performClick()
         compose.waitUntil(espera) { compose.onAllNodesWithTag(TagsFormulario.SALVAR).fetchSemanticsNodes().isEmpty() }
+        compose.fecharTeclado()
     }
 
     @Test
     fun salvarSemCamposMostraErrosNoCampo() {
         abrirFormulario()
         compose.onNodeWithTag(TagsFormulario.SALVAR).performScrollTo().performClick()
-        compose.onAllNodesWithText("Campo obrigatório")[0].assertIsDisplayed()
-        compose.onNodeWithTag(TagsFormulario.SALVAR).assertIsDisplayed()
+        // O formulário continua aberto, com erro no campo (o foco pode abrir o teclado).
+        compose.fecharTeclado()
+        compose.onAllNodesWithText("Campo obrigatório")[0].performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag(TagsFormulario.SALVAR).performScrollTo().assertIsDisplayed()
     }
 
     @Test

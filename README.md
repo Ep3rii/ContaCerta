@@ -22,7 +22,7 @@ novo). Cada arquivo vem com o SHA-256 para conferência. Como as versões são g
 
 ## Como rodar
 
-Pré-requisitos: JDK 17 ou mais novo e Android SDK (Android Studio). Copie
+Pré-requisitos: JDK 21 (os testes com Robolectric exigem 21; o app é compilado para Java 17) e Android SDK (Android Studio). Copie
 [`local.properties.example`](local.properties.example) para `local.properties` e ajuste `sdk.dir`
 (as chaves do Supabase só são necessárias a partir da sincronização).
 
