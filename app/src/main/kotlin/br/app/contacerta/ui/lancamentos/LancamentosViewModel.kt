@@ -6,7 +6,11 @@ import androidx.paging.PagingData
 import androidx.paging.cachedIn
 import androidx.paging.insertSeparators
 import androidx.paging.map
+import br.app.contacerta.arquivos.ArquivosDoAparelho
 import br.app.contacerta.data.repo.ConsultaLancamentosRepository
+import br.app.contacerta.data.repo.ExportacaoRepository
+import br.app.contacerta.data.repo.FormatoExportacao
+import br.app.contacerta.di.Agora
 import br.app.contacerta.di.Hoje
 import br.app.contacerta.domain.calc.Periodo
 import br.app.contacerta.domain.filter.CampoOrdenacao
@@ -25,6 +29,7 @@ import br.app.contacerta.domain.repo.CadastroRepository
 import br.app.contacerta.domain.repo.FalhaDeGravacaoException
 import br.app.contacerta.ui.periodo.ControlePeriodo
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -34,14 +39,18 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.datetime.LocalDate
 import timber.log.Timber
+import java.io.IOException
+import java.io.OutputStream
 import javax.inject.Inject
 
 /** Como o valor de um item é exibido. */
@@ -97,6 +106,20 @@ sealed interface EventoLista {
 
     /** Não foi possível excluir (ex.: armazenamento cheio). */
     data object FalhaExclusao : EventoLista
+
+    /** Arquivo exportado e salvo onde o usuário escolheu (FR-024). */
+    data class Exportado(
+        val linhas: Int,
+    ) : EventoLista
+
+    /** Arquivo pronto para o compartilhamento do Android. */
+    data class Compartilhar(
+        val uri: String,
+        val tipoMime: String,
+    ) : EventoLista
+
+    /** Não foi possível exportar. */
+    data object FalhaExportacao : EventoLista
 }
 
 /** Critérios da consulta que, ao mudar, recarregam a lista paginada. */
@@ -120,6 +143,9 @@ class LancamentosViewModel
         private val excluirLancamento: ExcluirLancamento,
         private val hoje: Hoje,
         private val controlePeriodo: ControlePeriodo,
+        private val exportacao: ExportacaoRepository,
+        private val arquivos: ArquivosDoAparelho,
+        private val agora: Agora,
     ) : ViewModel() {
         private val confirmando = MutableStateFlow<ItemLancamento?>(null)
         private val criterios = MutableStateFlow(FiltroLancamentos.VAZIO to Ordenacao.PADRAO)
@@ -222,6 +248,51 @@ class LancamentosViewModel
                     Timber.w(e, "Falha ao excluir lançamento")
                     _eventos.send(EventoLista.FalhaExclusao)
                 }
+            }
+        }
+
+        /** Nome sugerido para o arquivo exportado (contracts/file-formats.md). */
+        fun nomeSugerido(formato: FormatoExportacao): String = ExportacaoRepository.nomeSugerido(formato, agora.dataHora())
+
+        /** Exporta a lista atual para o documento [uri] criado pelo usuário ("Salvar em arquivo"). */
+        fun exportarPara(
+            formato: FormatoExportacao,
+            uri: String,
+        ) {
+            viewModelScope.launch {
+                exportando {
+                    val linhas = arquivos.abrirSaida(uri).use { saida -> exportar(formato, saida) }
+                    _eventos.send(EventoLista.Exportado(linhas))
+                }
+            }
+        }
+
+        /** Exporta a lista atual para um arquivo temporário e pede o compartilhamento do Android. */
+        fun compartilhar(formato: FormatoExportacao) {
+            viewModelScope.launch {
+                exportando {
+                    val arquivo = arquivos.novoArquivoParaCompartilhar(nomeSugerido(formato))
+                    withContext(Dispatchers.IO) { arquivo.outputStream().use { exportar(formato, it) } }
+                    _eventos.send(EventoLista.Compartilhar(arquivos.uriParaCompartilhar(arquivo), formato.tipoMime))
+                }
+            }
+        }
+
+        private suspend fun exportar(
+            formato: FormatoExportacao,
+            saida: OutputStream,
+        ): Int {
+            val (filtro, ordenacao) = criterios.value
+            val periodo = controlePeriodo.estado.first().periodo
+            return exportacao.exportar(formato, filtro, periodo, ordenacao, saida)
+        }
+
+        private suspend fun exportando(bloco: suspend () -> Unit) {
+            try {
+                bloco()
+            } catch (e: IOException) {
+                Timber.w(e, "Falha ao exportar")
+                _eventos.send(EventoLista.FalhaExportacao)
             }
         }
 

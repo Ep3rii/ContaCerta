@@ -1,0 +1,102 @@
+# Importação e exportação de planilhas
+
+Guia da User Story 4 da [spec 001](../../specs/001-controle-financas-pessoais/spec.md): trazer o histórico
+da planilha "Finanças Pessoal" (ou de qualquer planilha no mesmo formato) e levar a lista filtrada para o
+Excel. O formato exato está em [contracts/file-formats.md](../../specs/001-controle-financas-pessoais/contracts/file-formats.md).
+
+## Importar
+
+Abra **Mais → Importar planilha** e toque em **Escolher arquivo**. O seletor de arquivos do Android aceita
+`.xlsx`, `.xls` e `.csv`, do aparelho ou de apps como Google Drive.
+
+1. **Leitura**: o app lê o arquivo mostrando quantas linhas já leu. **Cancelar** interrompe sem alterar nada.
+2. **Modo** (só se você já tiver lançamentos):
+   - **Acrescentar (sem duplicados)**: mantém o que você tem e ignora lançamentos iguais aos que já existem
+     ou repetidos no próprio arquivo (mesma data, conta, descrição e os quatro valores).
+   - **Substituir tudo**: exclui todos os lançamentos atuais e grava os da planilha. Contas, categorias e
+     grupos são mantidos. Pede uma confirmação explícita e **não pode ser desfeito**; faça um backup antes
+     se tiver dúvida.
+3. **Resumo**: antes de gravar, o app mostra lançamentos a importar, duplicados ignorados, linhas sem data,
+   sem valor ou com valor inválido, abas lidas e ignoradas e os cadastros que serão criados. **Importar**
+   grava tudo de uma vez; se algo falhar, nada é alterado.
+
+### Quais abas e colunas são lidas
+
+- Uma aba é lida se a **primeira linha** tem as colunas **Data** e **Descrição** (sem diferenciar acentos e
+  maiúsculas). Abas de resumo, gráficos ou com o cabeçalho em outra linha são ignoradas e listadas no
+  resumo.
+- Colunas reconhecidas: Data, Conta, Descrição, Categoria, Subcategoria, Entrada, Saída, Transf. Entrada,
+  Transf. Saída, Conta Vinculada e Grupo (ou "Grupo 50/30/20"). Outras colunas são ignoradas.
+- Colunas que faltam recebem um padrão: conta = nome da aba, categoria = "Não Classificado", grupo = "A
+  classificar". Descrição vazia vira "(sem descrição)".
+
+### Datas e valores
+
+| Aceito | Exemplos |
+| --- | --- |
+| Datas | `10/03/2026`, `10-03-26`, `2026-03-10`, células de data do Excel, número serial (`46091`) |
+| Valores | `R$ 1.234,56`, `1.234,56`, `1234,56`, `1234.56`, `-487,30`, `(487,30)`, números das células |
+
+Valores negativos viram positivos (a coluna já diz se é entrada ou saída). Mais de duas casas decimais são
+arredondadas para centavos. São ignoradas e contadas no resumo: linhas sem data válida (ex.: `31/02/2026`),
+linhas sem nenhum valor e linhas com valor ilegível ou acima de R$ 999.999.999,99. Linhas totalmente vazias
+são puladas.
+
+### Cadastros novos
+
+Contas, categorias, subcategorias e grupos que ainda não existem são criados e aparecem no resumo. A
+comparação ignora acentos e maiúsculas: "nubank" na planilha usa a conta "Nubank" que você já tem.
+Categorias novas aceitam entrada e saída, exceto "TRANSF ENTRADA" e "TRANSF SAIDA", que são de
+transferência. Grupos com nome da regra 50/30/20 (ex.: "Necessidades", "Dívida") entram na faixa
+correspondente.
+
+### Desfazer a última importação
+
+Depois de importar no modo **acrescentar**, a tela de importação mostra **Desfazer última importação**.
+Confirmando, o app exclui todos os lançamentos criados por ela (inclusive os que você editou depois) e as
+contas, categorias, subcategorias e grupos que ela criou e que não estejam em uso. Só a última importação
+pode ser desfeita, e importações no modo **substituir tudo** não oferecem essa opção. As exclusões são
+sincronizadas como qualquer outra.
+
+### Quando o arquivo não pode ser lido
+
+Arquivo corrompido, protegido por senha ou sem nenhuma aba com Data e Descrição: o app explica o formato
+esperado e **nada é alterado**.
+
+## Exportar
+
+Na aba **Lançamentos**, toque no ícone de download e escolha **Exportar CSV** ou **Exportar XLSX**. Depois,
+**Salvar em arquivo** (você escolhe a pasta) ou **Compartilhar** (e-mail, Drive, WhatsApp etc.).
+
+- O arquivo contém **a lista que está na tela**: período global, busca, filtros e ordenação.
+- Uma transferência feita no app sai em **duas linhas**, uma para cada conta.
+- Nome sugerido: `contacerta-lancamentos-AAAAMMDD-HHMM.csv` (ou `.xlsx`).
+
+| Formato | Como abre no Excel |
+| --- | --- |
+| CSV | `;` como separador, UTF-8 com BOM, datas `dd/mm/aaaa`, valores `1234,56` (sem símbolo nem milhar), zero como célula vazia. Abre direto no Excel em português. |
+| XLSX | Aba "Lançamentos" com as mesmas colunas, datas como datas, valores como números com duas casas, cabeçalho em negrito e congelado. |
+
+Colunas: Data, Conta, Descrição, Categoria, Subcategoria, Entrada, Saída, Transf Entrada, Transf Saída,
+Conta Vinculada, Grupo 50/30/20. Um arquivo exportado pode ser importado de volta: no modo acrescentar,
+nada é duplicado.
+
+## Desempenho
+
+Uma planilha de 10.000 linhas é lida e gravada em poucos segundos (o teste exige menos de 30 s). Arquivos
+.xlsx e .csv são lidos linha a linha, com memória constante; um .xls (formato antigo, até 65.536 linhas por
+aba) é carregado inteiro.
+
+## Para desenvolvedores
+
+- Regras: `domain/.../importacao/` — `MapeamentoColunas` (I1), `ParserLinha` (I2), `LeituraPlanilha` e
+  `PlanoImportacao` (I3, I4, FR-023), `DedupeKey` (I3); exportação em `domain/.../exportacao/LinhaExportacao`.
+- Arquivos: `data/.../files/` (leitores e escritores, ADR 0003) e `data/.../repo/ImportacaoRepository.kt`,
+  `ExportacaoRepository.kt`. Tabela local `importacoes` (banco versão 2, migração automática).
+- Tela: `app/.../ui/importar/`, `app/.../ui/lancamentos/ExportarMenu.kt`, `app/.../arquivos/ArquivosDoAparelho.kt`
+  (seletor de arquivos e `FileProvider`).
+- Fixtures: `data/src/test/resources/fixtures/` geradas por `scripts/gerar-fixtures.mjs` e salvas pelo Excel
+  com `scripts/converter-fixtures-excel.ps1` (que remove nome de usuário e caminhos dos arquivos).
+- Testes: `MapeamentoColunasTest`, `ParserLinhaTest`, `PlanoImportacaoTest`, `XlsxReaderTest`,
+  `XlsCsvReaderTest`, `ExportacaoTest`, `ImportacaoRepositoryTest`, `ExportacaoRepositoryTest`,
+  `ImportarViewModelTest`, `ImportarScreenshotTest`, `MigracaoTest` e `ImportarFluxoTest` (instrumentado).

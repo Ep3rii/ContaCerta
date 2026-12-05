@@ -1,11 +1,16 @@
 package br.app.contacerta.ui.lancamentos
 
+import android.content.Intent
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -39,6 +44,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -54,6 +61,7 @@ import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.paging.compose.itemKey
 import br.app.contacerta.R
+import br.app.contacerta.data.repo.FormatoExportacao
 import br.app.contacerta.domain.filter.CampoOrdenacao
 import br.app.contacerta.domain.format.DataBr
 import br.app.contacerta.domain.format.MoedaBr
@@ -88,16 +96,40 @@ fun LancamentosScreen(
     onNovo: () -> Unit,
     onEditar: (String) -> Unit,
     onDuplicar: (String) -> Unit,
+    onMensagem: (String) -> Unit = {},
     viewModel: LancamentosViewModel = hiltViewModel(),
 ) {
     val estado by viewModel.estado.collectAsStateWithLifecycle()
     val linhas = viewModel.linhas.collectAsLazyPagingItems()
     var painelAberto by rememberSaveable { mutableStateOf(false) }
+    val contexto = LocalContext.current
+    val recursos = LocalResources.current
+    val salvarCsv =
+        rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(FormatoExportacao.CSV.tipoMime)) { uri ->
+            uri?.let { viewModel.exportarPara(FormatoExportacao.CSV, it.toString()) }
+        }
+    val salvarXlsx =
+        rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(FormatoExportacao.XLSX.tipoMime)) { uri ->
+            uri?.let { viewModel.exportarPara(FormatoExportacao.XLSX, it.toString()) }
+        }
     LaunchedEffect(viewModel) {
         viewModel.eventos.collect { evento ->
             when (evento) {
                 is EventoLista.Excluido -> onExcluido(evento.excluidos)
                 EventoLista.FalhaExclusao -> onFalha()
+                is EventoLista.Exportado ->
+                    onMensagem(
+                        recursos.getQuantityString(R.plurals.exportar_concluido, evento.linhas, evento.linhas),
+                    )
+                EventoLista.FalhaExportacao -> onMensagem(recursos.getString(R.string.exportar_erro))
+                is EventoLista.Compartilhar -> {
+                    val envio =
+                        Intent(Intent.ACTION_SEND)
+                            .setType(evento.tipoMime)
+                            .putExtra(Intent.EXTRA_STREAM, Uri.parse(evento.uri))
+                            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                    contexto.startActivity(Intent.createChooser(envio, recursos.getString(R.string.exportar_compartilhar)))
+                }
             }
         }
     }
@@ -109,6 +141,15 @@ fun LancamentosScreen(
             onOrdenar = viewModel::ordenarPor,
             onAbrirFiltros = { painelAberto = true },
             onLimpar = viewModel::limparFiltros,
+            acoes = {
+                ExportarMenu(
+                    onSalvar = { f ->
+                        val nome = viewModel.nomeSugerido(f)
+                        if (f == FormatoExportacao.CSV) salvarCsv.launch(nome) else salvarXlsx.launch(nome)
+                    },
+                    onCompartilhar = viewModel::compartilhar,
+                )
+            },
         )
         Box(Modifier.weight(1f)) {
             LancamentosConteudo(
@@ -148,6 +189,7 @@ fun BarraConsulta(
     onOrdenar: (CampoOrdenacao) -> Unit,
     onAbrirFiltros: () -> Unit,
     onLimpar: () -> Unit,
+    acoes: @Composable () -> Unit = {},
 ) {
     val f = estado.filtro
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -211,6 +253,8 @@ fun BarraConsulta(
                     Text(stringResource(R.string.limpar_filtros))
                 }
             }
+            Spacer(Modifier.weight(1f))
+            acoes()
         }
     }
 }

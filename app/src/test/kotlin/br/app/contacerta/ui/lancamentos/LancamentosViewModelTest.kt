@@ -2,6 +2,8 @@ package br.app.contacerta.ui.lancamentos
 
 import androidx.paging.PagingData
 import androidx.paging.testing.asSnapshot
+import br.app.contacerta.data.repo.FormatoExportacao
+import br.app.contacerta.di.Agora
 import br.app.contacerta.di.Hoje
 import br.app.contacerta.domain.filter.CampoOrdenacao
 import br.app.contacerta.domain.filter.FiltroLancamentos
@@ -10,9 +12,11 @@ import br.app.contacerta.domain.lancamento.ExcluirLancamento
 import br.app.contacerta.domain.model.Lancamento
 import br.app.contacerta.domain.model.Money
 import br.app.contacerta.domain.model.TipoLancamento
+import br.app.contacerta.testutil.ArquivosFake
 import br.app.contacerta.testutil.CadastroRepositoryFake
 import br.app.contacerta.testutil.ConsultaLancamentosRepositoryFake
 import br.app.contacerta.testutil.Dados
+import br.app.contacerta.testutil.ExportacaoRepositoryFake
 import br.app.contacerta.testutil.LancamentoRepositoryFake
 import br.app.contacerta.testutil.PreferenciasRepositoryFake
 import br.app.contacerta.testutil.ResumoRepositoryFake
@@ -29,6 +33,7 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalDateTime
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
@@ -79,10 +84,22 @@ class LancamentosViewModelTest {
 
     private val consulta = ConsultaLancamentosRepositoryFake(lancamentos)
     private val cadastros = CadastroRepositoryFake()
+    private val exportacao = ExportacaoRepositoryFake(consulta)
+    private val arquivos = ArquivosFake()
 
     private fun TestScope.criarVm(): LancamentosViewModel {
         val periodo = ControlePeriodo(PreferenciasRepositoryFake(), ResumoRepositoryFake(lancamentos, cadastros), Hoje { hoje })
-        val vm = LancamentosViewModel(consulta, cadastros, ExcluirLancamento(lancamentos), Hoje { hoje }, periodo)
+        val vm =
+            LancamentosViewModel(
+                consulta,
+                cadastros,
+                ExcluirLancamento(lancamentos),
+                Hoje { hoje },
+                periodo,
+                exportacao,
+                arquivos,
+                Agora { LocalDateTime(2026, 3, 15, 9, 30) },
+            )
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.estado.collect {} }
         return vm
     }
@@ -254,5 +271,37 @@ class LancamentosViewModelTest {
             vm.tentarNovamente()
             assertFalse(vm.estado.value.erro)
             assertEquals(1, vm.estado.value.totais.quantidade)
+        }
+
+    @Test
+    fun `exportar usa a lista atual e avisa a quantidade`() =
+        runTest {
+            lancamentos.salvar(l("mar", data = LocalDate(2026, 3, 10), saida = 1).copy(descricao = "Padaria"))
+            lancamentos.salvar(l("abr", data = LocalDate(2026, 4, 10), saida = 1).copy(descricao = "Feira"))
+            val vm = criarVm()
+            vm.escolherMes(3)
+            vm.filtrar { it.copy(texto = "pad") }
+            assertEquals("contacerta-lancamentos-20260315-0930.csv", vm.nomeSugerido(FormatoExportacao.CSV))
+            vm.exportarPara(FormatoExportacao.CSV, "content://destino")
+            assertEquals(EventoLista.Exportado(1), vm.eventos.first())
+            assertEquals("Padaria", arquivos.salvos.getValue("content://destino").toString())
+            val (formato, filtro, periodo) = exportacao.chamadas.single()
+            assertEquals(FormatoExportacao.CSV, formato)
+            assertEquals("pad", filtro.texto)
+            assertEquals(3, periodo.mes)
+        }
+
+    @Test
+    fun `compartilhar gera arquivo e pede o compartilhamento, falha vira aviso`() =
+        runTest {
+            lancamentos.salvar(l("a", saida = 1))
+            val vm = criarVm()
+            vm.compartilhar(FormatoExportacao.XLSX)
+            val evento = assertIs<EventoLista.Compartilhar>(vm.eventos.first())
+            assertEquals("content://teste/contacerta-lancamentos-20260315-0930.xlsx", evento.uri)
+            assertEquals(FormatoExportacao.XLSX.tipoMime, evento.tipoMime)
+            exportacao.falhar = true
+            vm.exportarPara(FormatoExportacao.CSV, "content://x")
+            assertEquals(EventoLista.FalhaExportacao, vm.eventos.first())
         }
 }

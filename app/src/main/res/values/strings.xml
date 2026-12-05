@@ -130,4 +130,78 @@
     <string name="rodape_entradas">Entradas %1$s</string>
     <string name="rodape_saidas">Saídas %1$s</string>
     <string name="rodape_saldo">Saldo</string>
+
+    <!-- Mais -->
+    <string name="mais_importar">Importar planilha</string>
+    <string name="mais_importar_desc">Traga lançamentos de arquivos .xlsx, .xls ou .csv</string>
+
+    <!-- Importação (US4) -->
+    <string name="importar_titulo">Importar planilha</string>
+    <string name="importar_texto">Escolha um arquivo .xlsx, .xls ou .csv. São lidas as abas cuja primeira linha tem as colunas \"Data\" e \"Descrição\". Nada é gravado antes de você conferir o resumo.</string>
+    <string name="importar_escolher">Escolher arquivo</string>
+    <string name="importar_lendo">Lendo o arquivo…</string>
+    <plurals name="importar_linhas_lidas">
+        <item quantity="one">%1$d linha lida</item>
+        <item quantity="other">%1$d linhas lidas</item>
+    </plurals>
+    <string name="importar_modo_titulo">Você já tem lançamentos</string>
+    <string name="importar_modo_texto">Como usar os lançamentos de \"%1$s\"?</string>
+    <string name="importar_acrescentar">Acrescentar (sem duplicados)</string>
+    <string name="importar_acrescentar_desc">Mantém o que você já tem e ignora lançamentos iguais (mesma data, conta, descrição e valores).</string>
+    <string name="importar_substituir">Substituir tudo</string>
+    <string name="importar_substituir_desc">Exclui todos os lançamentos atuais e grava os da planilha. Não pode ser desfeito.</string>
+    <string name="importar_resumo_titulo">Resumo de \"%1$s\"</string>
+    <string name="importar_a_importar">Lançamentos a importar</string>
+    <string name="importar_duplicados">Duplicados ignorados</string>
+    <string name="importar_sem_data">Linhas sem data válida</string>
+    <string name="importar_sem_valor">Linhas sem valor</string>
+    <string name="importar_invalidas">Linhas com valor inválido</string>
+    <string name="importar_abas_lidas">Abas lidas: %1$s</string>
+    <string name="importar_abas_ignoradas">Abas ignoradas (sem as colunas Data e Descrição): %1$s</string>
+    <string name="importar_contas_criadas">Contas que serão criadas: %1$s</string>
+    <string name="importar_categorias_criadas">Categorias que serão criadas: %1$s</string>
+    <string name="importar_subcategorias_criadas">Subcategorias que serão criadas: %1$s</string>
+    <string name="importar_grupos_criados">Grupos que serão criados: %1$s</string>
+    <string name="importar_modo_acrescentar_info">Modo: acrescentar, sem duplicados</string>
+    <string name="importar_modo_substituir_info">Modo: substituir tudo</string>
+    <string name="importar_confirmar">Importar</string>
+    <string name="importar_nada">Nenhum lançamento novo para importar.</string>
+    <string name="importar_substituir_confirmacao_titulo">Substituir tudo?</string>
+    <plurals name="importar_substituir_confirmacao_texto">
+        <item quantity="one">%1$d lançamento atual será excluído e substituído pelos da planilha. Isto não pode ser desfeito; se quiser, faça um backup antes.</item>
+        <item quantity="other">Todos os lançamentos atuais serão excluídos e substituídos pelos %1$d da planilha. Isto não pode ser desfeito; se quiser, faça um backup antes.</item>
+    </plurals>
+    <string name="importar_gravando">Gravando…</string>
+    <plurals name="importar_concluida">
+        <item quantity="one">%1$d lançamento importado</item>
+        <item quantity="other">%1$d lançamentos importados</item>
+    </plurals>
+    <string name="importar_outra">Importar outro arquivo</string>
+    <string name="importar_erro_formato_titulo">Não foi possível ler este arquivo</string>
+    <string name="importar_erro_formato_texto">Use uma planilha .xlsx, .xls ou .csv. A primeira linha de cada aba deve ter as colunas \"Data\" e \"Descrição\"; as demais (Conta, Categoria, Subcategoria, Entrada, Saída, Transf Entrada, Transf Saída, Conta Vinculada, Grupo) são opcionais. Nada foi alterado.</string>
+    <string name="importar_erro_sem_abas_titulo">Nenhuma aba compatível</string>
+    <string name="importar_erro_gravacao">Não foi possível gravar no aparelho. Libere espaço e tente de novo. Nada foi alterado.</string>
+    <string name="importar_ultima">Última importação: \"%1$s\" em %2$s</string>
+    <string name="importar_desfazer">Desfazer última importação</string>
+    <string name="importar_desfazer_titulo">Desfazer a importação?</string>
+    <plurals name="importar_desfazer_texto">
+        <item quantity="one">O %1$d lançamento criado por ela será excluído, inclusive se tiver sido editado, junto com as contas e categorias que ela criou e que não estão em uso.</item>
+        <item quantity="other">Os %1$d lançamentos criados por ela serão excluídos, inclusive os editados depois, junto com as contas e categorias que ela criou e que não estão em uso.</item>
+    </plurals>
+    <string name="importar_desfeita">Importação desfeita</string>
+    <string name="importar_desfazer_erro">Não foi possível desfazer. Libere espaço e tente de novo.</string>
+
+    <!-- Exportação (US4) -->
+    <string name="exportar">Exportar</string>
+    <string name="exportar_csv">Exportar CSV</string>
+    <string name="exportar_xlsx">Exportar XLSX</string>
+    <string name="exportar_como_titulo">Exportar %1$s</string>
+    <string name="exportar_como_texto">A lista atual (período, busca e filtros) vai para o arquivo.</string>
+    <string name="exportar_salvar">Salvar em arquivo</string>
+    <string name="exportar_compartilhar">Compartilhar</string>
+    <plurals name="exportar_concluido">
+        <item quantity="one">%1$d lançamento exportado</item>
+        <item quantity="other">%1$d lançamentos exportados</item>
+    </plurals>
+    <string name="exportar_erro">Não foi possível exportar. Libere espaço e tente de novo.</string>
 </resources>

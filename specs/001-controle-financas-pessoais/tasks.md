@@ -197,32 +197,32 @@ antes da implementação.
 
 ### Tests for User Story 4 ⚠️
 
-- [ ] T084 [P] [US4] Criar fixtures reais em `data/src/test/resources/fixtures/` (xlsx com abas válidas/inválidas/resumo, xls, csv com `;` e `,`, Windows-1252, datas seriais, `R$`, negativos, linhas sem data/valor, 10.000 e 50.000 linhas geradas por script em `scripts/gerar-fixtures.kts`)
-- [ ] T085 [P] [US4] Testar mapeamento de colunas e abas válidas (regra I1, contracts/file-formats.md) em `DT/importacao/MapeamentoColunasTest.kt`
-- [ ] T086 [P] [US4] Testar parsing de linhas, padrões, linhas ignoradas e cadastros novos com tipo (regra I2) em `DT/importacao/ParserLinhaTest.kt`
-- [ ] T087 [P] [US4] Testar plano de importação: duplicados (I3) no banco e no próprio arquivo, modos acrescentar/substituir, resumo do FR-023 em `DT/importacao/PlanoImportacaoTest.kt`
-- [ ] T088 [P] [US4] Testar `XlsxReader` (sharedStrings, inlineStr, datas por estilo, streaming com memória constante, cancelamento) em `DAT/files/XlsxReaderTest.kt`
-- [ ] T089 [P] [US4] Testar `XlsReader` (HSSF) e `CsvReader` (separador, BOM, aspas, Windows-1252) em `DAT/files/XlsCsvReaderTest.kt`
-- [ ] T090 [P] [US4] Testar `CsvWriter` (cabeçalho exato, BOM, `;`, CRLF, `1234,56`, transferência em duas linhas) e `XlsxWriter` (datas e números) e ida-e-volta (reimportar → 0 importados) em `DAT/files/ExportacaoTest.kt`
-- [ ] T091 [P] [US4] Testar importação atômica (cancelar/falhar não altera nada — I4), desfazer última importação (FR-023a) e tempo < 30 s para 10.000 linhas em `DAT/repo/ImportacaoRepositoryTest.kt`
-- [ ] T092 [P] [US4] Compose UI test da importação e exportação (cenários US4-1 a US4-9: seleção de arquivo com fixture, resumo, acrescentar/substituir com confirmação, erro de formato, desfazer última importação, exportar CSV) em `AI/ui/importar/ImportarFluxoTest.kt`
+- [X] T084 [P] [US4] Criar fixtures reais em `data/src/test/resources/fixtures/` (xlsx com abas válidas/inválidas/resumo, xls, csv com `;` e `,`, Windows-1252, datas seriais, `R$`, negativos, linhas sem data/valor, 10.000 e 50.000 linhas geradas por script em `scripts/gerar-fixtures.kts`)
+- [X] T085 [P] [US4] Testar mapeamento de colunas e abas válidas (regra I1, contracts/file-formats.md) em `DT/importacao/MapeamentoColunasTest.kt`
+- [X] T086 [P] [US4] Testar parsing de linhas, padrões, linhas ignoradas e cadastros novos com tipo (regra I2) em `DT/importacao/ParserLinhaTest.kt`
+- [X] T087 [P] [US4] Testar plano de importação: duplicados (I3) no banco e no próprio arquivo, modos acrescentar/substituir, resumo do FR-023 em `DT/importacao/PlanoImportacaoTest.kt`
+- [X] T088 [P] [US4] Testar `XlsxReader` (sharedStrings, inlineStr, datas por estilo, streaming com memória constante, cancelamento) em `DAT/files/XlsxReaderTest.kt`
+- [X] T089 [P] [US4] Testar `XlsReader` (HSSF) e `CsvReader` (separador, BOM, aspas, Windows-1252) em `DAT/files/XlsCsvReaderTest.kt`
+- [X] T090 [P] [US4] Testar `CsvWriter` (cabeçalho exato, BOM, `;`, CRLF, `1234,56`, transferência em duas linhas) e `XlsxWriter` (datas e números) e ida-e-volta (reimportar → 0 importados) em `DAT/files/ExportacaoTest.kt`
+- [X] T091 [P] [US4] Testar importação atômica (cancelar/falhar não altera nada — I4), desfazer última importação (FR-023a) e tempo < 30 s para 10.000 linhas em `DAT/repo/ImportacaoRepositoryTest.kt`
+- [X] T092 [P] [US4] Compose UI test da importação e exportação (cenários US4-1 a US4-9: seleção de arquivo com fixture, resumo, acrescentar/substituir com confirmação, erro de formato, desfazer última importação, exportar CSV) em `AI/ui/importar/ImportarFluxoTest.kt`
 
 ### Implementation for User Story 4
 
-- [ ] T093 [P] [US4] Implementar `MapeamentoColunas` (I1) em `D/importacao/MapeamentoColunas.kt`
-- [ ] T094 [P] [US4] Implementar `ParserLinha` (I2) em `D/importacao/ParserLinha.kt`, preenchendo data-model.md `Lançamento.origem` = `IMPORTACAO` e `Lançamento.importacao_id`
-- [ ] T095 [US4] Implementar `PlanoImportacao` e `ResumoImportacao` (I3, FR-023) em `D/importacao/PlanoImportacao.kt`
-- [ ] T096 [P] [US4] Implementar `XlsxReader` em streaming (ZIP + `XmlPullParser`) em `DA/files/XlsxReader.kt` (ADR 0003)
-- [ ] T097 [P] [US4] Implementar `XlsReader` com POI HSSF em `DA/files/XlsReader.kt`
-- [ ] T098 [P] [US4] Implementar `CsvReader` em `DA/files/CsvReader.kt`
-- [ ] T099 [P] [US4] Implementar `CsvWriter` e `XlsxWriter` mínimo em `DA/files/CsvWriter.kt` e `DA/files/XlsxWriter.kt`
-- [ ] T100 [US4] Criar entidade local `ImportacaoEntity` e DAO conforme data-model.md `Importacao.id`, `Importacao.nome_arquivo`, `Importacao.iniciada_em`, `Importacao.modo`, `Importacao.abas_lidas`, `Importacao.abas_ignoradas`, `Importacao.importados`, `Importacao.duplicados`, `Importacao.sem_data`, `Importacao.sem_valor`, `Importacao.contas_criadas`, `Importacao.categorias_criadas`, `Importacao.subcategorias_criadas`, `Importacao.grupos_criados`, `Importacao.desfeita` em `DA/db/entity/ImportacaoEntity.kt` e `DA/db/dao/ImportacaoDao.kt` (migração Room 1→2 com teste em `DAI/db/MigracaoTest.kt`)
-- [ ] T101 [US4] Implementar `ImportacaoRepositoryImpl` (ler em `Dispatchers.IO`, progresso por linha, cancelamento, gravação em uma transação, substituir tudo como tombstones, mescla de cadastros por nome — U1, desfazer só a última `ACRESCENTAR`) em `DA/repo/ImportacaoRepositoryImpl.kt`
-- [ ] T102 [US4] Implementar `ExportacaoRepositoryImpl` (lista filtrada atual → CSV/XLSX, nomes sugeridos) e `FileProvider` em `DA/repo/ExportacaoRepositoryImpl.kt` e `app/src/main/res/xml/file_paths.xml`
-- [ ] T103 [US4] Implementar `ImportarScreen` e `ImportarViewModel` (seletor de arquivos, progresso cancelável, escolha acrescentar/substituir com confirmação, resumo antes de confirmar, erro de formato, "Desfazer última importação") em `A/ui/importar/`
-- [ ] T104 [US4] Adicionar ações "Exportar CSV" e "Exportar XLSX" (salvar via SAF ou compartilhar) à lista de lançamentos em `A/ui/lancamentos/ExportarMenu.kt`
-- [ ] T105 [P] [US4] Screenshots Roborazzi de importação (progresso, resumo, erro) em `AT/ui/importar/ImportarScreenshotTest.kt`
-- [ ] T106 [US4] Documentar no mesmo PR (Princípio VI): guia `docs/guias/importacao-e-exportacao.md`, seção correspondente do `README.md` e KDoc das APIs públicas novas de `:domain`/`:data` (formatos aceitos conforme contracts/file-formats.md, leitores e escritores)
+- [X] T093 [P] [US4] Implementar `MapeamentoColunas` (I1) em `D/importacao/MapeamentoColunas.kt`
+- [X] T094 [P] [US4] Implementar `ParserLinha` (I2) em `D/importacao/ParserLinha.kt`, preenchendo data-model.md `Lançamento.origem` = `IMPORTACAO` e `Lançamento.importacao_id`
+- [X] T095 [US4] Implementar `PlanoImportacao` e `ResumoImportacao` (I3, FR-023) em `D/importacao/PlanoImportacao.kt`
+- [X] T096 [P] [US4] Implementar `XlsxReader` em streaming (ZIP + `XmlPullParser`) em `DA/files/XlsxReader.kt` (ADR 0003)
+- [X] T097 [P] [US4] Implementar `XlsReader` com POI HSSF em `DA/files/XlsReader.kt`
+- [X] T098 [P] [US4] Implementar `CsvReader` em `DA/files/CsvReader.kt`
+- [X] T099 [P] [US4] Implementar `CsvWriter` e `XlsxWriter` mínimo em `DA/files/CsvWriter.kt` e `DA/files/XlsxWriter.kt`
+- [X] T100 [US4] Criar entidade local `ImportacaoEntity` e DAO conforme data-model.md `Importacao.id`, `Importacao.nome_arquivo`, `Importacao.iniciada_em`, `Importacao.modo`, `Importacao.abas_lidas`, `Importacao.abas_ignoradas`, `Importacao.importados`, `Importacao.duplicados`, `Importacao.sem_data`, `Importacao.sem_valor`, `Importacao.contas_criadas`, `Importacao.categorias_criadas`, `Importacao.subcategorias_criadas`, `Importacao.grupos_criados`, `Importacao.desfeita` em `DA/db/entity/ImportacaoEntity.kt` e `DA/db/dao/ImportacaoDao.kt` (migração Room 1→2 com teste em `DAI/db/MigracaoTest.kt`)
+- [X] T101 [US4] Implementar `ImportacaoRepositoryImpl` (ler em `Dispatchers.IO`, progresso por linha, cancelamento, gravação em uma transação, substituir tudo como tombstones, mescla de cadastros por nome — U1, desfazer só a última `ACRESCENTAR`) em `DA/repo/ImportacaoRepositoryImpl.kt`
+- [X] T102 [US4] Implementar `ExportacaoRepositoryImpl` (lista filtrada atual → CSV/XLSX, nomes sugeridos) e `FileProvider` em `DA/repo/ExportacaoRepositoryImpl.kt` e `app/src/main/res/xml/file_paths.xml`
+- [X] T103 [US4] Implementar `ImportarScreen` e `ImportarViewModel` (seletor de arquivos, progresso cancelável, escolha acrescentar/substituir com confirmação, resumo antes de confirmar, erro de formato, "Desfazer última importação") em `A/ui/importar/`
+- [X] T104 [US4] Adicionar ações "Exportar CSV" e "Exportar XLSX" (salvar via SAF ou compartilhar) à lista de lançamentos em `A/ui/lancamentos/ExportarMenu.kt`
+- [X] T105 [P] [US4] Screenshots Roborazzi de importação (progresso, resumo, erro) em `AT/ui/importar/ImportarScreenshotTest.kt`
+- [X] T106 [US4] Documentar no mesmo PR (Princípio VI): guia `docs/guias/importacao-e-exportacao.md`, seção correspondente do `README.md` e KDoc das APIs públicas novas de `:domain`/`:data` (formatos aceitos conforme contracts/file-formats.md, leitores e escritores)
 
 **Checkpoint**: US4 funcional de forma independente.
 

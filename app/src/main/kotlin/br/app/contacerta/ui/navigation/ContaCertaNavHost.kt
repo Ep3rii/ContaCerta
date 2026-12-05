@@ -46,8 +46,10 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import br.app.contacerta.R
 import br.app.contacerta.ui.components.EstadoVazio
+import br.app.contacerta.ui.importar.ImportarScreen
 import br.app.contacerta.ui.lancamentos.LancamentoFormScreen
 import br.app.contacerta.ui.lancamentos.LancamentosScreen
+import br.app.contacerta.ui.mais.MaisScreen
 import br.app.contacerta.ui.visaogeral.VisaoGeralScreen
 import kotlinx.coroutines.launch
 
@@ -66,6 +68,9 @@ enum class Destino(
     CATEGORIAS("categorias", R.string.nav_categorias, Icons.Filled.PieChart),
     MAIS("mais", R.string.nav_mais, Icons.Filled.MoreHoriz),
 }
+
+/** Rota da importação de planilhas (US4), aberta pela aba Mais. */
+const val ROTA_IMPORTAR = "importar"
 
 /** Rota do formulário de lançamento: novo, edição (`id`) ou duplicação (`duplicarDe`). */
 object RotaFormulario {
@@ -145,11 +150,18 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
                     onNovo = { navController.navigate(RotaFormulario.novo()) },
                     onEditar = { navController.navigate(RotaFormulario.editar(it)) },
                     onDuplicar = { navController.navigate(RotaFormulario.duplicar(it)) },
+                    onMensagem = { m ->
+                        escopo.launch {
+                            snackbar.currentSnackbarData?.dismiss()
+                            snackbar.showSnackbar(m)
+                        }
+                    },
                 )
             }
             composable(Destino.CONTAS.rota) { EmBreve() }
             composable(Destino.CATEGORIAS.rota) { EmBreve() }
-            composable(Destino.MAIS.rota) { EmBreve() }
+            composable(Destino.MAIS.rota) { MaisScreen(onImportar = { navController.navigate(ROTA_IMPORTAR) }) }
+            composable(ROTA_IMPORTAR) { ImportarScreen(onVoltar = { navController.popBackStack() }) }
             composable(
                 route = RotaFormulario.PADRAO,
                 arguments =

@@ -1,13 +1,18 @@
 package br.app.contacerta.data.db
 
 import android.content.Context
+import androidx.room.AutoMigration
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.TypeConverters
 import br.app.contacerta.data.db.dao.CategoriaDao
 import br.app.contacerta.data.db.dao.ConfigUsuarioDao
 import br.app.contacerta.data.db.dao.ContaDao
+import br.app.contacerta.data.db.dao.ExportacaoDao
+import br.app.contacerta.data.db.dao.GravacaoImportacaoDao
 import br.app.contacerta.data.db.dao.GrupoDao
+import br.app.contacerta.data.db.dao.ImportacaoDao
 import br.app.contacerta.data.db.dao.LancamentoDao
 import br.app.contacerta.data.db.dao.LancamentoFiltroDao
 import br.app.contacerta.data.db.dao.ResumoDao
@@ -15,12 +20,17 @@ import br.app.contacerta.data.db.dao.SubcategoriaDao
 import br.app.contacerta.data.db.entity.CategoriaEntity
 import br.app.contacerta.data.db.entity.ConfigUsuarioEntity
 import br.app.contacerta.data.db.entity.ContaEntity
+import br.app.contacerta.data.db.entity.ConversoresListas
 import br.app.contacerta.data.db.entity.GrupoEntity
+import br.app.contacerta.data.db.entity.ImportacaoEntity
 import br.app.contacerta.data.db.entity.LancamentoEntity
 import br.app.contacerta.data.db.entity.SubcategoriaEntity
 import net.zetetic.database.sqlcipher.SupportOpenHelperFactory
 
-/** Banco local, fonte de verdade do aparelho (Princípio I). Versão 1 = fundação. */
+/**
+ * Banco local, fonte de verdade do aparelho (Princípio I).
+ * Versões: 1 = fundação; 2 = tabela `importacoes` (US4, migração automática).
+ */
 @Database(
     entities = [
         ContaEntity::class,
@@ -29,10 +39,13 @@ import net.zetetic.database.sqlcipher.SupportOpenHelperFactory
         SubcategoriaEntity::class,
         LancamentoEntity::class,
         ConfigUsuarioEntity::class,
+        ImportacaoEntity::class,
     ],
-    version = 1,
+    version = 2,
     exportSchema = true,
+    autoMigrations = [AutoMigration(from = 1, to = 2)],
 )
+@TypeConverters(ConversoresListas::class)
 abstract class ContaCertaDatabase : RoomDatabase() {
     /** Acesso às contas. */
     abstract fun contaDao(): ContaDao
@@ -57,6 +70,15 @@ abstract class ContaCertaDatabase : RoomDatabase() {
 
     /** DAO da lista filtrada e paginada (US3). */
     abstract fun lancamentoFiltroDao(): LancamentoFiltroDao
+
+    /** Registro das importações e estado atual para o plano (US4). */
+    abstract fun importacaoDao(): ImportacaoDao
+
+    /** Gravação em lote e desfazer da importação (US4). */
+    abstract fun gravacaoImportacaoDao(): GravacaoImportacaoDao
+
+    /** Consultas da exportação (US4). */
+    abstract fun exportacaoDao(): ExportacaoDao
 }
 
 /** Cria o banco criptografado com SQLCipher (research R3). */

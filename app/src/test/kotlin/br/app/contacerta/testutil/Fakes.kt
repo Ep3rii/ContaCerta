@@ -179,3 +179,56 @@ class ConsultaLancamentosRepositoryFake(
         ordenacao: Ordenacao,
     ): List<Lancamento> = FiltroLancamentos.aplicar(lancamentos.observarTodos().first(), filtro, periodo, ordenacao)
 }
+
+/** Arquivos do aparelho em pastas temporárias. */
+class ArquivosFake(
+    private val pasta: java.io.File = kotlin.io.path.createTempDirectory("arquivos").toFile(),
+) : br.app.contacerta.arquivos.ArquivosDoAparelho {
+    /** Conteúdo do arquivo "escolhido" no seletor, por uri. */
+    val documentos = mutableMapOf<String, Pair<String, ByteArray>>()
+
+    /** Documentos criados pelo "Salvar em arquivo", por uri. */
+    val salvos = mutableMapOf<String, java.io.ByteArrayOutputStream>()
+    var descartados = 0
+
+    override suspend fun copiarParaCache(uri: String): br.app.contacerta.arquivos.ArquivoEscolhido {
+        val (nome, bytes) = documentos[uri] ?: throw java.io.FileNotFoundException(uri)
+        val f = java.io.File.createTempFile("imp", ".tmp", pasta).apply { writeBytes(bytes) }
+        return br.app.contacerta.arquivos.ArquivoEscolhido(f, nome)
+    }
+
+    override suspend fun abrirSaida(uri: String): java.io.OutputStream = java.io.ByteArrayOutputStream().also { salvos[uri] = it }
+
+    override fun novoArquivoParaCompartilhar(nome: String): java.io.File = java.io.File(pasta, nome)
+
+    override fun uriParaCompartilhar(arquivo: java.io.File): String = "content://teste/${arquivo.name}"
+
+    override fun descartar(arquivo: br.app.contacerta.arquivos.ArquivoEscolhido) {
+        descartados++
+        arquivo.arquivo.delete()
+    }
+}
+
+private const val SEPARADOR_LINHAS = "|"
+
+/** Exportação que grava uma linha por lançamento da consulta, para conferir filtro, período e ordenação usados. */
+class ExportacaoRepositoryFake(
+    private val consulta: ConsultaLancamentosRepository,
+) : br.app.contacerta.data.repo.ExportacaoRepository {
+    var falhar = false
+    val chamadas = mutableListOf<Triple<br.app.contacerta.data.repo.FormatoExportacao, FiltroLancamentos, Periodo>>()
+
+    override suspend fun exportar(
+        formato: br.app.contacerta.data.repo.FormatoExportacao,
+        filtro: FiltroLancamentos,
+        periodo: Periodo,
+        ordenacao: Ordenacao,
+        saida: java.io.OutputStream,
+    ): Int {
+        if (falhar) throw java.io.IOException("disco cheio")
+        chamadas += Triple(formato, filtro, periodo)
+        val lista = consulta.listar(filtro, periodo, ordenacao)
+        saida.write(lista.joinToString(SEPARADOR_LINHAS) { it.descricao }.toByteArray())
+        return lista.size
+    }
+}

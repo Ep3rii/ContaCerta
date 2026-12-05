@@ -211,14 +211,14 @@ Racional, Alternativas consideradas. Nenhum item fica como NEEDS CLARIFICATION.
   testes instrumentados (migração Room, SQLCipher, UI) em emulador (ver R15: android-emulator-runner).
 - **Racional**: quality gates da constituição.
 
-## R15. Ajustes feitos durante a implementação (Fases 1, 2, US1 e US2)
+## R15. Ajustes feitos durante a implementação (Fases 1 e 2, US1 a US4)
 
 Registro dos pontos em que a implementação precisou divergir do plano original, com o motivo.
 
 | Item | Plano | Implementado | Motivo |
 | --- | --- | --- | --- |
 | Kotlin | 2.x (última) | 2.4.21 | Hilt 2.61 (última estável) ainda não lê metadados do Kotlin 2.5 (`hiltJavaCompile` falha). Subir para 2.5 quando o Hilt suportar. |
-| JVM | toolchain 17 | bytecode 17, sem toolchain | Evita baixar um JDK 17 extra; o build roda em JDK 17+ (CI usa 17, máquina local 21). |
+| JVM | toolchain 17 | bytecode 17, sem toolchain; JDK 21 para rodar o build | O Robolectric só simula os SDKs Android recentes com Java 21; o bytecode do app continua alvo 17. CI e Release usam JDK 21. |
 | compileSdk | 36 | 37.1 (`release(37) { minorApiLevel = 1 }`) | Compose Foundation 1.13 exige compilar contra a API 37.1. `targetSdk` continua 36. |
 | Injeção de dados | `DatabaseModule` + `RepositoryModule` (T032) | um único `DataModule` | Menos arquivos para o mesmo conteúdo; os testes instrumentados substituem só ele (`@TestInstallIn`). |
 | Caminho do projeto | — | `android.overridePathCheck=true` em `gradle.properties` | O caminho local contém "é"; o AGP recusa caminhos não ASCII sem essa opção, e o build foi verificado com ela. |
@@ -231,4 +231,10 @@ Registro dos pontos em que a implementação precisou divergir do plano original
 | Linhas de código | 120 colunas | 140 colunas (padrão do `ktlint_official`) | Com 120, o formatador quebrava expressões no meio e piorava a leitura. |
 | `hiltViewModel` | `androidx.hilt:hilt-navigation-compose` | `androidx.hilt:hilt-lifecycle-viewmodel-compose` | A função mudou de pacote; a antiga está obsoleta. |
 | Fonte ampliada | — | rótulos curtos (barra de navegação, meses, indicadores) com `TextAutoSize`; legendas e rankings com nome e valor em linhas separadas | Verificado com screenshot em 200% num aparelho de 360dp (FR-037). |
-
+| Testes da lista paginada | `asSnapshot()` sobre o fluxo do ViewModel | `flowOf(fluxo.first()).asSnapshot()` | O `asSnapshot()` espera o fluxo de origem terminar; os fluxos do ViewModel são infinitos. |
+| Leitura de .xlsx | `ZipInputStream` | `ZipFile` sobre uma cópia no cache | `sharedStrings.xml` e `styles.xml` podem vir depois das abas no ZIP (ADR 0003). |
+| Apache POI | versão não definida | 5.5.1 | Linha 5.x: bytecode Java 8, a mais usada no Android (ADR 0003). |
+| Fixtures da importação (T084) | `scripts/gerar-fixtures.kts` | `scripts/gerar-fixtures.mjs` (SheetJS do protótipo) + `scripts/converter-fixtures-excel.ps1` (salva .xlsx e .xls pelo próprio Excel, sem dados pessoais) | O Node já gera o golden test; o .xls (BIFF8) só pode ser gravado por um programa real, e o SheetJS do protótipo não grava .xls. Planilhas de 10.000 e 50.000 linhas são geradas pelos testes em tempo de execução. |
+| Onde fica a importação | não definido | aba "Mais" → "Importar planilha" | É a aba de funções de apoio (backup, segurança e nuvem chegam nas próximas histórias). |
+| "Substituir tudo" | — | exclui todos os lançamentos (como exclusões sincronizáveis) e mantém os cadastros | A spec fala em substituir lançamentos; contas e categorias continuam em uso por outros aparelhos. |
+| Descrição vazia na importação | — | "(sem descrição)" | Mesmo comportamento do protótipo; a linha não é perdida. |

@@ -10,6 +10,10 @@ import br.app.contacerta.data.prefs.PreferenciasRepositoryImpl
 import br.app.contacerta.data.repo.CadastroRepositoryImpl
 import br.app.contacerta.data.repo.ConsultaLancamentosRepository
 import br.app.contacerta.data.repo.ConsultaLancamentosRepositoryImpl
+import br.app.contacerta.data.repo.ExportacaoRepository
+import br.app.contacerta.data.repo.ExportacaoRepositoryImpl
+import br.app.contacerta.data.repo.ImportacaoRepository
+import br.app.contacerta.data.repo.ImportacaoRepositoryImpl
 import br.app.contacerta.data.repo.LancamentoRepositoryImpl
 import br.app.contacerta.data.repo.ResumoRepositoryImpl
 import br.app.contacerta.data.security.KeyManager
@@ -85,4 +89,20 @@ object DataModule {
     @Provides
     @Singleton
     fun consultaLancamentos(db: ContaCertaDatabase): ConsultaLancamentosRepository = ConsultaLancamentosRepositoryImpl(db)
+
+    /** Importação de planilhas (US4). */
+    @Provides
+    @Singleton
+    fun importacao(
+        db: ContaCertaDatabase,
+        meta: MetadadosEscrita,
+    ): ImportacaoRepository = ImportacaoRepositoryImpl(db, meta)
+
+    /** Exportação da lista filtrada em CSV/XLSX (US4). */
+    @Provides
+    @Singleton
+    fun exportacao(
+        db: ContaCertaDatabase,
+        consulta: ConsultaLancamentosRepository,
+    ): ExportacaoRepository = ExportacaoRepositoryImpl(db, consulta)
 }

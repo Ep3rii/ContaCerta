@@ -73,6 +73,7 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.timber)
+    implementation(libs.poi)
 
     testImplementation(libs.junit4)
     testImplementation(libs.kotlin.test)

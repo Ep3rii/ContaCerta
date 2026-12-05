@@ -31,7 +31,7 @@ class MoedaBrTest {
         assertEquals(Money(-48_730), MoedaBr.interpretar("-487,30"))
         assertEquals(Money(-48_730), MoedaBr.interpretar("(487,30)"))
         assertEquals(Money(100_000_000), MoedaBr.interpretar("1.000.000"))
-        assertEquals(Money(50), MoedaBr.interpretar("R\$ 0,50"))
+        assertEquals(Money(50), MoedaBr.interpretar("R\$\u00a00,50"))
     }
 
     @Test
