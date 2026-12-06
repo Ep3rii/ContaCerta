@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/Ep3rii/ContaCerta/compare/v0.2.0...v0.3.0) (2026-12-06)
+
+
+### Novidades
+
+* controle financas pessoais ([#8](https://github.com/Ep3rii/ContaCerta/issues/8)) ([96df19c](https://github.com/Ep3rii/ContaCerta/commit/96df19ce8928db6c6245055bd45a92dc4f82a777))
+
 ## [0.2.0](https://github.com/Ep3rii/ContaCerta/compare/v0.1.0...v0.2.0) (2026-12-05)
 
 
