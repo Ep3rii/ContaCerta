@@ -16,14 +16,14 @@ import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.printToString
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.printToString
 import br.app.contacerta.MainActivity
 import br.app.contacerta.ui.cadastros.TagsCadastros
 import br.app.contacerta.ui.cadastros.TagsContaEdit
@@ -121,8 +121,7 @@ class ContasFluxoTest {
                 runCatching { compose.waitUntil(espera) { !aberto() } }
             }
         }
-        check(!aberto()) { "o formulário não fechou ao salvar:
-" + compose.onRoot().printToString() }
+        check(!aberto()) { "o formulário não fechou ao salvar: " + compose.onRoot().printToString() }
     }
 
     private fun novaConta(
