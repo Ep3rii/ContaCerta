@@ -20,6 +20,16 @@ modo "substituir tudo" ou "mesclar" (FR-025, FR-025a).
   chave PBKDF2-HMAC-SHA256 (600.000 iterações, salt de 16 bytes). Restauração valida tudo antes e
   aplica em uma transação.
 
+- **Implementação (US8, 2026-12-05)**:
+  - Os registros do backup usam o mesmo JSON da sincronização: instantes em ISO-8601 UTC (e não epoch
+    ms), datas `aaaa-mm-dd`, valores em centavos.
+  - Nas APIs 26–29, o bloqueio aceita biometria fraca ou credencial (a combinação forte + credencial
+    não existe nelas).
+  - Enquanto bloqueado, o app continua composto por baixo de uma camada opaca e sem semântica, para não
+    perder a navegação.
+  - A exclusão de conta apaga o usuário do Auth; as linhas do app saem por `on delete cascade`, numa
+    transação.
+
 ## Alternativas consideradas
 
 | Alternativa | Por que não |

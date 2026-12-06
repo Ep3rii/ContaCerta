@@ -8,6 +8,8 @@ import br.app.contacerta.data.db.DatabaseFactory
 import br.app.contacerta.data.di.DataModule
 import br.app.contacerta.data.prefs.PreferenciasRepositoryImpl
 import br.app.contacerta.data.repo.CadastroRepositoryImpl
+import br.app.contacerta.data.repo.ConsultaLancamentosRepository
+import br.app.contacerta.data.repo.ConsultaLancamentosRepositoryImpl
 import br.app.contacerta.data.repo.LancamentoRepositoryImpl
 import br.app.contacerta.data.repo.ResumoRepositoryImpl
 import br.app.contacerta.data.util.MetadadosEscrita
@@ -71,4 +73,8 @@ object TesteDataModule {
     @Provides
     @Singleton
     fun resumos(db: ContaCertaDatabase): ResumoRepository = ResumoRepositoryImpl(db)
+
+    @Provides
+    @Singleton
+    fun consulta(db: ContaCertaDatabase): ConsultaLancamentosRepository = ConsultaLancamentosRepositoryImpl(db)
 }

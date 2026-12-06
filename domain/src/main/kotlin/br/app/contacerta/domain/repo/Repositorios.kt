@@ -3,6 +3,7 @@ package br.app.contacerta.domain.repo
 import br.app.contacerta.domain.calc.GraficoAno
 import br.app.contacerta.domain.calc.Periodo
 import br.app.contacerta.domain.calc.Resumo
+import br.app.contacerta.domain.calc.ResumoConta
 import br.app.contacerta.domain.calc.TotalCategoria
 import br.app.contacerta.domain.model.Categoria
 import br.app.contacerta.domain.model.ConfigUsuario
@@ -10,14 +11,27 @@ import br.app.contacerta.domain.model.Conta
 import br.app.contacerta.domain.model.Grupo
 import br.app.contacerta.domain.model.Id
 import br.app.contacerta.domain.model.Lancamento
+import br.app.contacerta.domain.model.Money
 import br.app.contacerta.domain.model.Preferencias
 import br.app.contacerta.domain.model.Subcategoria
 import kotlinx.coroutines.flow.Flow
+import kotlinx.datetime.LocalDate
 
 /** Já existe um cadastro ativo com o mesmo nome normalizado (FR-030a). */
 class NomeDuplicadoException(
     val nome: String,
 ) : IllegalArgumentException("Já existe um cadastro chamado \"$nome\"")
+
+/** Tipos de cadastro que lançamentos usam (FR-013 a FR-016). */
+enum class TipoCadastro { CONTA, CATEGORIA, SUBCATEGORIA, GRUPO }
+
+/**
+ * O cadastro tem [quantidade] lançamentos e não pode ser excluído sem um destino para eles (FR-016).
+ * Alternativa: arquivar, que preserva o histórico.
+ */
+class CadastroEmUsoException(
+    val quantidade: Int,
+) : IllegalStateException("Cadastro usado por $quantidade lançamento(s): escolha um destino ou arquive")
 
 /** Falha ao gravar no armazenamento local (ex.: armazenamento cheio). */
 class FalhaDeGravacaoException(
@@ -94,6 +108,28 @@ interface CadastroRepository {
 
     /** Grava (cria ou atualiza) uma subcategoria. @throws NomeDuplicadoException se o nome normalizado já existir (FR-030a). */
     suspend fun salvarSubcategoria(subcategoria: Subcategoria)
+
+    /** Quantos lançamentos ativos usam o cadastro (numa conta, também como conta vinculada). */
+    suspend fun contarUsos(
+        tipo: TipoCadastro,
+        id: Id,
+    ): Int
+
+    /**
+     * Exclui o cadastro (FR-016). Se houver lançamentos, eles passam para [destinoId] antes da exclusão:
+     * conta, categoria e grupo exigem destino; numa subcategoria, `null` deixa os lançamentos sem subcategoria.
+     * Excluir uma categoria exclui também as subcategorias dela; excluir um grupo troca o grupo padrão das
+     * categorias que o usavam pelo destino.
+     * @throws CadastroEmUsoException se houver lançamentos e faltar o destino obrigatório.
+     */
+    suspend fun excluir(
+        tipo: TipoCadastro,
+        id: Id,
+        destinoId: Id?,
+    )
+
+    /** Grava a ordem manual das contas: a primeira de [ids] fica em primeiro. */
+    suspend fun reordenarContas(ids: List<Id>)
 }
 
 /** Metas 50/30/20 (sincronizáveis). */
@@ -130,4 +166,22 @@ interface ResumoRepository {
 
     /** Anos com lançamentos, do mais recente para o mais antigo. */
     fun observarAnosComDados(): Flow<List<Int>>
+
+    /** Despesas (saídas não-transferência) por grupo no [periodo] — base da regra 50/30/20 (M1). */
+    fun observarDespesasPorGrupo(periodo: Periodo): Flow<Map<Id, Money>>
+
+    /** Despesas da [categoriaId] no [periodo] por subcategoria; chave nula = sem subcategoria (FR-021). */
+    fun observarDespesasPorSubcategoria(
+        periodo: Periodo,
+        categoriaId: Id,
+    ): Flow<Map<Id?, Money>>
+}
+
+/** Movimento e saldo por conta (US5, FR-018), calculados no banco com as regras C1 e S1. */
+interface ResumoContasRepository {
+    /** Movimento de cada conta no [periodo]; contas sem movimento não aparecem. */
+    fun observarResumoPorConta(periodo: Periodo): Flow<Map<Id, ResumoConta>>
+
+    /** Saldo atual de cada conta até [hoje], inclusive (datas futuras ficam de fora). */
+    fun observarSaldos(hoje: LocalDate): Flow<Map<Id, Money>>
 }

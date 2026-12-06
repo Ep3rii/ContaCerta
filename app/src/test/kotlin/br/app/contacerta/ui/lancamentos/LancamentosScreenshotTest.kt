@@ -1,7 +1,12 @@
 package br.app.contacerta.ui.lancamentos
 
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
+import androidx.paging.LoadState
+import androidx.paging.LoadStates
+import androidx.paging.PagingData
+import androidx.paging.compose.collectAsLazyPagingItems
 import br.app.contacerta.domain.lancamento.CampoLancamento
 import br.app.contacerta.domain.lancamento.ErroCampo
 import br.app.contacerta.domain.lancamento.FormularioLancamento
@@ -11,6 +16,7 @@ import br.app.contacerta.testutil.Dados
 import br.app.contacerta.ui.theme.ContaCertaTheme
 import com.github.takahirom.roborazzi.RoborazziOptions
 import com.github.takahirom.roborazzi.captureRoboImage
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.datetime.LocalDate
 import org.junit.Rule
 import org.junit.Test
@@ -24,6 +30,28 @@ import org.robolectric.annotation.GraphicsMode
  * mudanças reais de layout passam bem disso.
  */
 val OPCOES = RoborazziOptions(compareOptions = RoborazziOptions.CompareOptions(changeThreshold = 0.01f))
+
+private val CARREGADO =
+    LoadStates(refresh = LoadState.NotLoading(true), prepend = LoadState.NotLoading(true), append = LoadState.NotLoading(true))
+
+/** Linhas da lista com cabeçalho antes do primeiro item de cada dia, como no ViewModel. */
+fun linhasComCabecalhos(itens: List<ItemLancamento>): List<LinhaLista> =
+    itens.fold(mutableListOf<LinhaLista>()) { acc, item ->
+        val anterior = (acc.lastOrNull() as? LinhaLista.Item)?.item?.data
+        if (anterior != item.data) acc += LinhaLista.Cabecalho(item.data)
+        acc += LinhaLista.Item(item)
+        acc
+    }
+
+/** [LancamentosConteudo] com as [linhas] já carregadas (sem banco nem ViewModel). */
+@Composable
+fun ListaParaScreenshot(
+    estado: ListaUiState,
+    linhas: List<LinhaLista>,
+) {
+    val paginas = flowOf(PagingData.from(linhas, sourceLoadStates = CARREGADO)).collectAsLazyPagingItems()
+    LancamentosConteudo(estado, paginas, {}, {}, {}, {})
+}
 
 /** T054 — screenshots da lista (vazio, carregado) e do formulário (carregado, erro). */
 @RunWith(RobolectricTestRunner::class)
@@ -74,6 +102,9 @@ class LancamentosScreenshotTest {
             ),
         )
 
+    private val ordenados = itens.sortedByDescending { it.data }
+    private val carregado = ListaUiState(carregando = false, anos = listOf(2026))
+
     private fun capturar(
         nome: String,
         escuro: Boolean = false,
@@ -84,22 +115,17 @@ class LancamentosScreenshotTest {
     }
 
     @Test
-    fun listaVazia() = capturar("lista_vazia") { LancamentosConteudo(ListaUiState(carregando = false), {}, {}, {}, {}) }
+    fun listaVazia() = capturar("lista_vazia") { ListaParaScreenshot(ListaUiState(carregando = false), emptyList()) }
 
     @Test
-    fun listaErro() = capturar("lista_erro") { LancamentosConteudo(ListaUiState(carregando = false, erro = true), {}, {}, {}, {}) }
+    fun listaErro() = capturar("lista_erro") { ListaParaScreenshot(ListaUiState(carregando = false, erro = true), emptyList()) }
 
     @Test
-    fun listaCarregada() =
-        capturar("lista_carregada") {
-            LancamentosConteudo(ListaUiState(false, itens), {}, {}, {}, {})
-        }
+    fun listaCarregada() = capturar("lista_carregada") { ListaParaScreenshot(carregado, linhasComCabecalhos(ordenados)) }
 
     @Test
     fun listaCarregadaEscuro() =
-        capturar("lista_carregada_escuro", escuro = true) {
-            LancamentosConteudo(ListaUiState(false, itens), {}, {}, {}, {})
-        }
+        capturar("lista_carregada_escuro", escuro = true) { ListaParaScreenshot(carregado, linhasComCabecalhos(ordenados)) }
 
     private val form =
         FormUiState(

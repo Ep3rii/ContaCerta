@@ -1,5 +1,6 @@
 package br.app.contacerta.domain.seed
 
+import br.app.contacerta.domain.filter.TextoNormalizado
 import br.app.contacerta.domain.model.Categoria
 import br.app.contacerta.domain.model.Conta
 import br.app.contacerta.domain.model.FaixaRegra
@@ -125,6 +126,19 @@ object ListaSugerida {
                 },
         )
     }
+
+    /**
+     * Faixa da regra 50/30/20 de um grupo pelo nome (ex.: "Dívida" → Necessidades), comparando sem acentos e
+     * maiúsculas. Nomes fora da lista sugerida ficam fora da regra ([FaixaRegra.NENHUMA]). Usado ao criar grupos
+     * na importação (regra I2).
+     */
+    fun faixaDoGrupo(nome: String): FaixaRegra {
+        val chave = TextoNormalizado.normalizar(nome)
+        return grupos.firstOrNull { (n, _) -> TextoNormalizado.normalizar(n) == chave }?.second ?: FaixaRegra.NENHUMA
+    }
+
+    /** Cor da paleta das contas sugeridas para a conta de posição [indice] (repete após o fim da paleta). */
+    fun cor(indice: Int): Int = cores[Math.floorMod(indice, cores.size)]
 
     /** Ícone padrão por tipo de conta. */
     fun iconePara(tipo: TipoConta): String =

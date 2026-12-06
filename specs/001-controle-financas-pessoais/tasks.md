@@ -171,19 +171,19 @@ antes da implementação.
 
 ### Tests for User Story 3 ⚠️
 
-- [ ] T074 [P] [US3] Testar regra F1 (texto sem acentos, conta, categoria, grupo, mês, intervalo de datas, combinação com período global, totais sem transferências, ordenação e inversão) em `DT/filter/FiltroLancamentosTest.kt`
-- [ ] T075 [P] [US3] Testar a consulta paginada do `LancamentoDao` com filtros e a busca por `descricao_norm` em `DAT/db/LancamentoFiltroDaoTest.kt`
-- [ ] T076 [P] [US3] Testar `LancamentosViewModel` (aplicar, limpar filtros mantendo o período global, ordenação) em `AT/ui/lancamentos/LancamentosViewModelTest.kt`
-- [ ] T077 [P] [US3] Compose UI test da consulta (cenários US3-1 a US3-5: busca sem acentos, filtros combinados, rodapé, ordenar/inverter, limpar filtros) em `AI/ui/lancamentos/FiltrosFluxoTest.kt`
+- [X] T074 [P] [US3] Testar regra F1 (texto sem acentos, conta, categoria, grupo, mês, intervalo de datas, combinação com período global, totais sem transferências, ordenação e inversão) em `DT/filter/FiltroLancamentosTest.kt`
+- [X] T075 [P] [US3] Testar a consulta paginada do `LancamentoDao` com filtros e a busca por `descricao_norm` em `DAT/db/LancamentoFiltroDaoTest.kt`
+- [X] T076 [P] [US3] Testar `LancamentosViewModel` (aplicar, limpar filtros mantendo o período global, ordenação) em `AT/ui/lancamentos/LancamentosViewModelTest.kt`
+- [X] T077 [P] [US3] Compose UI test da consulta (cenários US3-1 a US3-5: busca sem acentos, filtros combinados, rodapé, ordenar/inverter, limpar filtros) em `AI/ui/lancamentos/FiltrosFluxoTest.kt`
 
 ### Implementation for User Story 3
 
-- [ ] T078 [P] [US3] Implementar `FiltroLancamentos`, `Ordenacao` e `TotaisFiltro` em `D/filter/FiltroLancamentos.kt`
-- [ ] T079 [US3] Implementar consultas paginadas (Paging 3) com filtros dinâmicos e somatório do rodapé em `DA/db/dao/LancamentoFiltroDao.kt` e `DA/repo/LancamentoRepositoryImpl.kt`
-- [ ] T080 [US3] Evoluir `LancamentosViewModel` com filtros, ordenação e `PagingData` em `A/ui/lancamentos/LancamentosViewModel.kt`
-- [ ] T081 [US3] Evoluir `LancamentosScreen`: busca, painel de filtros, "Limpar filtros", cabeçalhos por dia, rodapé com quantidade e totais em `A/ui/lancamentos/LancamentosScreen.kt` e `A/ui/lancamentos/FiltrosSheet.kt`
-- [ ] T082 [P] [US3] Screenshots Roborazzi da lista filtrada e do painel de filtros em `AT/ui/lancamentos/FiltrosScreenshotTest.kt`
-- [ ] T083 [US3] Documentar no mesmo PR (Princípio VI): guia `docs/guias/consulta-e-filtros.md`, seção correspondente do `README.md` e KDoc das APIs públicas novas de `:domain`/`:data` (FiltroLancamentos, LancamentoFiltroDao)
+- [X] T078 [P] [US3] Implementar `FiltroLancamentos`, `Ordenacao` e `TotaisFiltro` em `D/filter/FiltroLancamentos.kt`
+- [X] T079 [US3] Implementar consultas paginadas (Paging 3) com filtros dinâmicos e somatório do rodapé em `DA/db/dao/LancamentoFiltroDao.kt` e `DA/repo/LancamentoRepositoryImpl.kt`
+- [X] T080 [US3] Evoluir `LancamentosViewModel` com filtros, ordenação e `PagingData` em `A/ui/lancamentos/LancamentosViewModel.kt`
+- [X] T081 [US3] Evoluir `LancamentosScreen`: busca, painel de filtros, "Limpar filtros", cabeçalhos por dia, rodapé com quantidade e totais em `A/ui/lancamentos/LancamentosScreen.kt` e `A/ui/lancamentos/FiltrosSheet.kt`
+- [X] T082 [P] [US3] Screenshots Roborazzi da lista filtrada e do painel de filtros em `AT/ui/lancamentos/FiltrosScreenshotTest.kt`
+- [X] T083 [US3] Documentar no mesmo PR (Princípio VI): guia `docs/guias/consulta-e-filtros.md`, seção correspondente do `README.md` e KDoc das APIs públicas novas de `:domain`/`:data` (FiltroLancamentos, LancamentoFiltroDao)
 
 **Checkpoint**: US3 funcional de forma independente.
 
@@ -197,32 +197,32 @@ antes da implementação.
 
 ### Tests for User Story 4 ⚠️
 
-- [ ] T084 [P] [US4] Criar fixtures reais em `data/src/test/resources/fixtures/` (xlsx com abas válidas/inválidas/resumo, xls, csv com `;` e `,`, Windows-1252, datas seriais, `R$`, negativos, linhas sem data/valor, 10.000 e 50.000 linhas geradas por script em `scripts/gerar-fixtures.kts`)
-- [ ] T085 [P] [US4] Testar mapeamento de colunas e abas válidas (regra I1, contracts/file-formats.md) em `DT/importacao/MapeamentoColunasTest.kt`
-- [ ] T086 [P] [US4] Testar parsing de linhas, padrões, linhas ignoradas e cadastros novos com tipo (regra I2) em `DT/importacao/ParserLinhaTest.kt`
-- [ ] T087 [P] [US4] Testar plano de importação: duplicados (I3) no banco e no próprio arquivo, modos acrescentar/substituir, resumo do FR-023 em `DT/importacao/PlanoImportacaoTest.kt`
-- [ ] T088 [P] [US4] Testar `XlsxReader` (sharedStrings, inlineStr, datas por estilo, streaming com memória constante, cancelamento) em `DAT/files/XlsxReaderTest.kt`
-- [ ] T089 [P] [US4] Testar `XlsReader` (HSSF) e `CsvReader` (separador, BOM, aspas, Windows-1252) em `DAT/files/XlsCsvReaderTest.kt`
-- [ ] T090 [P] [US4] Testar `CsvWriter` (cabeçalho exato, BOM, `;`, CRLF, `1234,56`, transferência em duas linhas) e `XlsxWriter` (datas e números) e ida-e-volta (reimportar → 0 importados) em `DAT/files/ExportacaoTest.kt`
-- [ ] T091 [P] [US4] Testar importação atômica (cancelar/falhar não altera nada — I4), desfazer última importação (FR-023a) e tempo < 30 s para 10.000 linhas em `DAT/repo/ImportacaoRepositoryTest.kt`
-- [ ] T092 [P] [US4] Compose UI test da importação e exportação (cenários US4-1 a US4-9: seleção de arquivo com fixture, resumo, acrescentar/substituir com confirmação, erro de formato, desfazer última importação, exportar CSV) em `AI/ui/importar/ImportarFluxoTest.kt`
+- [X] T084 [P] [US4] Criar fixtures reais em `data/src/test/resources/fixtures/` (xlsx com abas válidas/inválidas/resumo, xls, csv com `;` e `,`, Windows-1252, datas seriais, `R$`, negativos, linhas sem data/valor, 10.000 e 50.000 linhas geradas por script em `scripts/gerar-fixtures.kts`)
+- [X] T085 [P] [US4] Testar mapeamento de colunas e abas válidas (regra I1, contracts/file-formats.md) em `DT/importacao/MapeamentoColunasTest.kt`
+- [X] T086 [P] [US4] Testar parsing de linhas, padrões, linhas ignoradas e cadastros novos com tipo (regra I2) em `DT/importacao/ParserLinhaTest.kt`
+- [X] T087 [P] [US4] Testar plano de importação: duplicados (I3) no banco e no próprio arquivo, modos acrescentar/substituir, resumo do FR-023 em `DT/importacao/PlanoImportacaoTest.kt`
+- [X] T088 [P] [US4] Testar `XlsxReader` (sharedStrings, inlineStr, datas por estilo, streaming com memória constante, cancelamento) em `DAT/files/XlsxReaderTest.kt`
+- [X] T089 [P] [US4] Testar `XlsReader` (HSSF) e `CsvReader` (separador, BOM, aspas, Windows-1252) em `DAT/files/XlsCsvReaderTest.kt`
+- [X] T090 [P] [US4] Testar `CsvWriter` (cabeçalho exato, BOM, `;`, CRLF, `1234,56`, transferência em duas linhas) e `XlsxWriter` (datas e números) e ida-e-volta (reimportar → 0 importados) em `DAT/files/ExportacaoTest.kt`
+- [X] T091 [P] [US4] Testar importação atômica (cancelar/falhar não altera nada — I4), desfazer última importação (FR-023a) e tempo < 30 s para 10.000 linhas em `DAT/repo/ImportacaoRepositoryTest.kt`
+- [X] T092 [P] [US4] Compose UI test da importação e exportação (cenários US4-1 a US4-9: seleção de arquivo com fixture, resumo, acrescentar/substituir com confirmação, erro de formato, desfazer última importação, exportar CSV) em `AI/ui/importar/ImportarFluxoTest.kt`
 
 ### Implementation for User Story 4
 
-- [ ] T093 [P] [US4] Implementar `MapeamentoColunas` (I1) em `D/importacao/MapeamentoColunas.kt`
-- [ ] T094 [P] [US4] Implementar `ParserLinha` (I2) em `D/importacao/ParserLinha.kt`, preenchendo data-model.md `Lançamento.origem` = `IMPORTACAO` e `Lançamento.importacao_id`
-- [ ] T095 [US4] Implementar `PlanoImportacao` e `ResumoImportacao` (I3, FR-023) em `D/importacao/PlanoImportacao.kt`
-- [ ] T096 [P] [US4] Implementar `XlsxReader` em streaming (ZIP + `XmlPullParser`) em `DA/files/XlsxReader.kt` (ADR 0003)
-- [ ] T097 [P] [US4] Implementar `XlsReader` com POI HSSF em `DA/files/XlsReader.kt`
-- [ ] T098 [P] [US4] Implementar `CsvReader` em `DA/files/CsvReader.kt`
-- [ ] T099 [P] [US4] Implementar `CsvWriter` e `XlsxWriter` mínimo em `DA/files/CsvWriter.kt` e `DA/files/XlsxWriter.kt`
-- [ ] T100 [US4] Criar entidade local `ImportacaoEntity` e DAO conforme data-model.md `Importacao.id`, `Importacao.nome_arquivo`, `Importacao.iniciada_em`, `Importacao.modo`, `Importacao.abas_lidas`, `Importacao.abas_ignoradas`, `Importacao.importados`, `Importacao.duplicados`, `Importacao.sem_data`, `Importacao.sem_valor`, `Importacao.contas_criadas`, `Importacao.categorias_criadas`, `Importacao.subcategorias_criadas`, `Importacao.grupos_criados`, `Importacao.desfeita` em `DA/db/entity/ImportacaoEntity.kt` e `DA/db/dao/ImportacaoDao.kt` (migração Room 1→2 com teste em `DAI/db/MigracaoTest.kt`)
-- [ ] T101 [US4] Implementar `ImportacaoRepositoryImpl` (ler em `Dispatchers.IO`, progresso por linha, cancelamento, gravação em uma transação, substituir tudo como tombstones, mescla de cadastros por nome — U1, desfazer só a última `ACRESCENTAR`) em `DA/repo/ImportacaoRepositoryImpl.kt`
-- [ ] T102 [US4] Implementar `ExportacaoRepositoryImpl` (lista filtrada atual → CSV/XLSX, nomes sugeridos) e `FileProvider` em `DA/repo/ExportacaoRepositoryImpl.kt` e `app/src/main/res/xml/file_paths.xml`
-- [ ] T103 [US4] Implementar `ImportarScreen` e `ImportarViewModel` (seletor de arquivos, progresso cancelável, escolha acrescentar/substituir com confirmação, resumo antes de confirmar, erro de formato, "Desfazer última importação") em `A/ui/importar/`
-- [ ] T104 [US4] Adicionar ações "Exportar CSV" e "Exportar XLSX" (salvar via SAF ou compartilhar) à lista de lançamentos em `A/ui/lancamentos/ExportarMenu.kt`
-- [ ] T105 [P] [US4] Screenshots Roborazzi de importação (progresso, resumo, erro) em `AT/ui/importar/ImportarScreenshotTest.kt`
-- [ ] T106 [US4] Documentar no mesmo PR (Princípio VI): guia `docs/guias/importacao-e-exportacao.md`, seção correspondente do `README.md` e KDoc das APIs públicas novas de `:domain`/`:data` (formatos aceitos conforme contracts/file-formats.md, leitores e escritores)
+- [X] T093 [P] [US4] Implementar `MapeamentoColunas` (I1) em `D/importacao/MapeamentoColunas.kt`
+- [X] T094 [P] [US4] Implementar `ParserLinha` (I2) em `D/importacao/ParserLinha.kt`, preenchendo data-model.md `Lançamento.origem` = `IMPORTACAO` e `Lançamento.importacao_id`
+- [X] T095 [US4] Implementar `PlanoImportacao` e `ResumoImportacao` (I3, FR-023) em `D/importacao/PlanoImportacao.kt`
+- [X] T096 [P] [US4] Implementar `XlsxReader` em streaming (ZIP + `XmlPullParser`) em `DA/files/XlsxReader.kt` (ADR 0003)
+- [X] T097 [P] [US4] Implementar `XlsReader` com POI HSSF em `DA/files/XlsReader.kt`
+- [X] T098 [P] [US4] Implementar `CsvReader` em `DA/files/CsvReader.kt`
+- [X] T099 [P] [US4] Implementar `CsvWriter` e `XlsxWriter` mínimo em `DA/files/CsvWriter.kt` e `DA/files/XlsxWriter.kt`
+- [X] T100 [US4] Criar entidade local `ImportacaoEntity` e DAO conforme data-model.md `Importacao.id`, `Importacao.nome_arquivo`, `Importacao.iniciada_em`, `Importacao.modo`, `Importacao.abas_lidas`, `Importacao.abas_ignoradas`, `Importacao.importados`, `Importacao.duplicados`, `Importacao.sem_data`, `Importacao.sem_valor`, `Importacao.contas_criadas`, `Importacao.categorias_criadas`, `Importacao.subcategorias_criadas`, `Importacao.grupos_criados`, `Importacao.desfeita` em `DA/db/entity/ImportacaoEntity.kt` e `DA/db/dao/ImportacaoDao.kt` (migração Room 1→2 com teste em `DAI/db/MigracaoTest.kt`)
+- [X] T101 [US4] Implementar `ImportacaoRepositoryImpl` (ler em `Dispatchers.IO`, progresso por linha, cancelamento, gravação em uma transação, substituir tudo como tombstones, mescla de cadastros por nome — U1, desfazer só a última `ACRESCENTAR`) em `DA/repo/ImportacaoRepositoryImpl.kt`
+- [X] T102 [US4] Implementar `ExportacaoRepositoryImpl` (lista filtrada atual → CSV/XLSX, nomes sugeridos) e `FileProvider` em `DA/repo/ExportacaoRepositoryImpl.kt` e `app/src/main/res/xml/file_paths.xml`
+- [X] T103 [US4] Implementar `ImportarScreen` e `ImportarViewModel` (seletor de arquivos, progresso cancelável, escolha acrescentar/substituir com confirmação, resumo antes de confirmar, erro de formato, "Desfazer última importação") em `A/ui/importar/`
+- [X] T104 [US4] Adicionar ações "Exportar CSV" e "Exportar XLSX" (salvar via SAF ou compartilhar) à lista de lançamentos em `A/ui/lancamentos/ExportarMenu.kt`
+- [X] T105 [P] [US4] Screenshots Roborazzi de importação (progresso, resumo, erro) em `AT/ui/importar/ImportarScreenshotTest.kt`
+- [X] T106 [US4] Documentar no mesmo PR (Princípio VI): guia `docs/guias/importacao-e-exportacao.md`, seção correspondente do `README.md` e KDoc das APIs públicas novas de `:domain`/`:data` (formatos aceitos conforme contracts/file-formats.md, leitores e escritores)
 
 **Checkpoint**: US4 funcional de forma independente.
 
@@ -236,22 +236,22 @@ antes da implementação.
 
 ### Tests for User Story 5 ⚠️
 
-- [ ] T107 [P] [US5] Testar regra S1 (saldo atual até hoje, datas futuras fora) e C1 (por conta e período) em `DT/calc/ContasTest.kt`
-- [ ] T108 [P] [US5] Testar exclusão com destino (FR-016), arquivamento, renomear (lançamentos exibem o novo nome), unicidade por `nome_norm` e mudança de tipo da categoria recalculando `eh_transferencia` em lote em `DAT/repo/CadastroRepositoryTest.kt`
-- [ ] T109 [P] [US5] Testar `ContasViewModel` e `CadastrosViewModel` em `AT/ui/contas/ContasViewModelTest.kt`
-- [ ] T110 [P] [US5] Compose UI test de Contas e Cadastros (cenários US5-1 a US5-6: lista sugerida ou vazia, criar/renomear/arquivar conta, excluir categoria em uso com destino, grupo padrão, card abre lista filtrada) em `AI/ui/contas/ContasFluxoTest.kt`
+- [X] T107 [P] [US5] Testar regra S1 (saldo atual até hoje, datas futuras fora) e C1 (por conta e período) em `DT/calc/ContasTest.kt`
+- [X] T108 [P] [US5] Testar exclusão com destino (FR-016), arquivamento, renomear (lançamentos exibem o novo nome), unicidade por `nome_norm` e mudança de tipo da categoria recalculando `eh_transferencia` em lote em `DAT/repo/CadastroRepositoryTest.kt`
+- [X] T109 [P] [US5] Testar `ContasViewModel` e `CadastrosViewModel` em `AT/ui/contas/ContasViewModelTest.kt`
+- [X] T110 [P] [US5] Compose UI test de Contas e Cadastros (cenários US5-1 a US5-6: lista sugerida ou vazia, criar/renomear/arquivar conta, excluir categoria em uso com destino, grupo padrão, card abre lista filtrada) em `AI/ui/contas/ContasFluxoTest.kt`
 
 ### Implementation for User Story 5
 
-- [ ] T111 [P] [US5] Implementar `SaldoConta` (S1) e `ResumoPorConta` (C1) em `D/calc/Contas.kt`
-- [ ] T112 [US5] Completar `CadastroRepositoryImpl`: arquivar/excluir com destino, ordem, `Categoria.grupo_padrao_id` e `Categoria.tipo` (data-model.md) com recálculo de `Lançamento.eh_transferencia` em lote em `DA/repo/CadastroRepositoryImpl.kt`
-- [ ] T113 [US5] Implementar consultas por conta (entradas, saídas, recebidas, enviadas, saldo) em `DA/db/dao/ContaResumoDao.kt`
-- [ ] T114 [US5] Implementar tela Contas (consolidado + card por conta; toque abre a lista filtrada pela conta — US5-6) em `A/ui/contas/ContasScreen.kt` e `A/ui/contas/ContasViewModel.kt`
-- [ ] T115 [US5] Implementar edição de conta (nome, tipo, saldo inicial, cor, ícone, arquivar, excluir com destino) conforme data-model.md `Conta.tipo`, `Conta.saldo_inicial`, `Conta.cor`, `Conta.icone` em `A/ui/cadastros/ContaEditScreen.kt`
-- [ ] T116 [US5] Implementar gestão de categorias e subcategorias (tipo, grupo padrão, arquivar, excluir com destino) em `A/ui/cadastros/CategoriasEditScreen.kt`
-- [ ] T117 [US5] Implementar gestão de grupos com faixa 50/30/20 (data-model.md `Grupo.faixa`) em `A/ui/cadastros/GruposEditScreen.kt`
-- [ ] T118 [P] [US5] Screenshots Roborazzi de Contas e Cadastros em `AT/ui/contas/ContasScreenshotTest.kt`
-- [ ] T119 [US5] Documentar no mesmo PR (Princípio VI): guia `docs/guias/contas-e-cadastros.md`, seção correspondente do `README.md` e KDoc das APIs públicas novas de `:domain`/`:data` (SaldoConta, ResumoPorConta, CadastroRepository)
+- [X] T111 [P] [US5] Implementar `SaldoConta` (S1) e `ResumoPorConta` (C1) em `D/calc/Contas.kt`
+- [X] T112 [US5] Completar `CadastroRepositoryImpl`: arquivar/excluir com destino, ordem, `Categoria.grupo_padrao_id` e `Categoria.tipo` (data-model.md) com recálculo de `Lançamento.eh_transferencia` em lote em `DA/repo/CadastroRepositoryImpl.kt`
+- [X] T113 [US5] Implementar consultas por conta (entradas, saídas, recebidas, enviadas, saldo) em `DA/db/dao/ContaResumoDao.kt`
+- [X] T114 [US5] Implementar tela Contas (consolidado + card por conta; toque abre a lista filtrada pela conta — US5-6) em `A/ui/contas/ContasScreen.kt` e `A/ui/contas/ContasViewModel.kt`
+- [X] T115 [US5] Implementar edição de conta (nome, tipo, saldo inicial, cor, ícone, arquivar, excluir com destino) conforme data-model.md `Conta.tipo`, `Conta.saldo_inicial`, `Conta.cor`, `Conta.icone` em `A/ui/cadastros/ContaEditScreen.kt`
+- [X] T116 [US5] Implementar gestão de categorias e subcategorias (tipo, grupo padrão, arquivar, excluir com destino) em `A/ui/cadastros/CategoriasEditScreen.kt`
+- [X] T117 [US5] Implementar gestão de grupos com faixa 50/30/20 (data-model.md `Grupo.faixa`) em `A/ui/cadastros/GruposEditScreen.kt`
+- [X] T118 [P] [US5] Screenshots Roborazzi de Contas e Cadastros em `AT/ui/contas/ContasScreenshotTest.kt`
+- [X] T119 [US5] Documentar no mesmo PR (Princípio VI): guia `docs/guias/contas-e-cadastros.md`, seção correspondente do `README.md` e KDoc das APIs públicas novas de `:domain`/`:data` (SaldoConta, ResumoPorConta, CadastroRepository)
 
 **Checkpoint**: US5 funcional de forma independente.
 
@@ -265,20 +265,20 @@ antes da implementação.
 
 ### Tests for User Story 6 ⚠️
 
-- [ ] T120 [P] [US6] Testar regra M1 (base nas receitas, faixas por grupo, ≤/≥ meta, sem receitas) em `DT/calc/Regra503020Test.kt`
-- [ ] T121 [P] [US6] Testar regra A1 (ordem e textos dos alertas, mensagem neutra; inclui Receitas = 0 com Despesas > 0 — divergência D5 — e ausência dos alertas de metas sem receitas) em `DT/calc/AlertasTest.kt`
-- [ ] T122 [P] [US6] Testar detalhamento por subcategoria com "Sem subcategoria" (FR-021) e validação das metas (soma 100) em `DT/calc/DetalheCategoriaTest.kt`
-- [ ] T123 [P] [US6] Compose UI test da regra 50/30/20 (cenários US6-1 a US6-5: faixas e sinalização, sem receitas, alertas, detalhe por subcategoria, ajuste de metas com soma 100%) em `AI/ui/categorias/CategoriasFluxoTest.kt`
+- [X] T120 [P] [US6] Testar regra M1 (base nas receitas, faixas por grupo, ≤/≥ meta, sem receitas) em `DT/calc/Regra503020Test.kt`
+- [X] T121 [P] [US6] Testar regra A1 (ordem e textos dos alertas, mensagem neutra; inclui Receitas = 0 com Despesas > 0 — divergência D5 — e ausência dos alertas de metas sem receitas) em `DT/calc/AlertasTest.kt`
+- [X] T122 [P] [US6] Testar detalhamento por subcategoria com "Sem subcategoria" (FR-021) e validação das metas (soma 100) em `DT/calc/DetalheCategoriaTest.kt`
+- [X] T123 [P] [US6] Compose UI test da regra 50/30/20 (cenários US6-1 a US6-5: faixas e sinalização, sem receitas, alertas, detalhe por subcategoria, ajuste de metas com soma 100%) em `AI/ui/categorias/CategoriasFluxoTest.kt`
 
 ### Implementation for User Story 6
 
-- [ ] T124 [P] [US6] Implementar `Regra503020` (M1) e `Alertas` (A1) em `D/calc/Regra503020.kt` e `D/calc/Alertas.kt`
-- [ ] T125 [P] [US6] Implementar `DetalheCategoria` em `D/calc/DetalheCategoria.kt`
-- [ ] T126 [US6] Implementar `ConfigRepositoryImpl` com data-model.md `config_usuario.meta_necessidades_pct`, `config_usuario.meta_desejos_pct`, `config_usuario.meta_futuro_pct` (sincronizável, `dirty`) em `DA/repo/ConfigRepositoryImpl.kt`
-- [ ] T127 [US6] Implementar tela Categorias/50-30-20 (faixas com realizado, percentual, meta e sinalização; alertas; ranking; toque abre detalhe por subcategoria) em `A/ui/categorias/CategoriasScreen.kt`, `A/ui/categorias/DetalheCategoriaScreen.kt` e `A/ui/categorias/CategoriasViewModel.kt`
-- [ ] T128 [US6] Implementar ajuste de metas com validação de soma 100% em `A/ui/mais/MetasScreen.kt`
-- [ ] T129 [P] [US6] Screenshots Roborazzi da regra 50/30/20 (com e sem receitas) em `AT/ui/categorias/CategoriasScreenshotTest.kt`
-- [ ] T130 [US6] Documentar no mesmo PR (Princípio VI): guia `docs/guias/regra-50-30-20.md`, seção correspondente do `README.md` e KDoc das APIs públicas novas de `:domain`/`:data` (Regra503020, Alertas, DetalheCategoria)
+- [X] T124 [P] [US6] Implementar `Regra503020` (M1) e `Alertas` (A1) em `D/calc/Regra503020.kt` e `D/calc/Alertas.kt`
+- [X] T125 [P] [US6] Implementar `DetalheCategoria` em `D/calc/DetalheCategoria.kt`
+- [X] T126 [US6] Implementar `ConfigRepositoryImpl` com data-model.md `config_usuario.meta_necessidades_pct`, `config_usuario.meta_desejos_pct`, `config_usuario.meta_futuro_pct` (sincronizável, `dirty`) em `DA/repo/ConfigRepositoryImpl.kt`
+- [X] T127 [US6] Implementar tela Categorias/50-30-20 (faixas com realizado, percentual, meta e sinalização; alertas; ranking; toque abre detalhe por subcategoria) em `A/ui/categorias/CategoriasScreen.kt`, `A/ui/categorias/DetalheCategoriaScreen.kt` e `A/ui/categorias/CategoriasViewModel.kt`
+- [X] T128 [US6] Implementar ajuste de metas com validação de soma 100% em `A/ui/mais/MetasScreen.kt`
+- [X] T129 [P] [US6] Screenshots Roborazzi da regra 50/30/20 (com e sem receitas) em `AT/ui/categorias/CategoriasScreenshotTest.kt`
+- [X] T130 [US6] Documentar no mesmo PR (Princípio VI): guia `docs/guias/regra-50-30-20.md`, seção correspondente do `README.md` e KDoc das APIs públicas novas de `:domain`/`:data` (Regra503020, Alertas, DetalheCategoria)
 
 **Checkpoint**: US6 funcional de forma independente.
 
@@ -292,26 +292,26 @@ antes da implementação.
 
 ### Tests for User Story 7 ⚠️
 
-- [ ] T131 [P] [US7] Testes pgTAP de RLS, LWW, tombstone definitivo, unicidade por `nome_norm` e `revision` crescente em `supabase/tests/rls_e_sync.test.sql`
-- [ ] T132 [P] [US7] Testar regras puras de LWW (updated_at, desempate por device_id, tombstone nunca reativa) e mescla por nome (U1) em `DT/sync/RegrasSyncTest.kt`
-- [ ] T133 [P] [US7] Testar `SyncEngine` com remoto falso: ordem push/pull, lotes, `dirty` só limpo se não mudou, conflito 409 → mescla e reapontamento, pares de transferência atômicos, cursores em `DAT/sync/SyncEngineTest.kt`
-- [ ] T134 [US7] Teste de integração contra Supabase local: 100 ciclos com dois aparelhos simulados (edição offline, conflito, exclusão, reconexão, lista sugerida nos dois) verificando as invariantes de contracts/sync-protocol.md (SC-007) e medindo que a alteração de um aparelho aparece no outro em ≤ 1 min com ambos online e o app em primeiro plano (SC-006) em `data/src/syncIntegrationTest/kotlin/br/app/contacerta/data/sync/SyncConvergenciaTest.kt` (source set e task `syncIntegrationTest` em `data/build.gradle.kts`)
-- [ ] T135 [P] [US7] Testar `AuthRepository` (envio e verificação do código, código errado/expirado, Google ID token, sessão expirada não bloqueia uso local) em `DAT/sync/AuthRepositoryTest.kt`
-- [ ] T136 [P] [US7] Compose UI test de login e sincronização (cenários US7-1, US7-2 e US7-6 com remoto falso: código de 6 dígitos, erro de código, indicador de estado, sincronizar agora, sair mantendo/apagando dados) em `AI/ui/conta/ContaFluxoTest.kt`
+- [X] T131 [P] [US7] Testes pgTAP de RLS, LWW, tombstone definitivo, unicidade por `nome_norm` e `revision` crescente em `supabase/tests/rls_e_sync.test.sql`
+- [X] T132 [P] [US7] Testar regras puras de LWW (updated_at, desempate por device_id, tombstone nunca reativa) e mescla por nome (U1) em `DT/sync/RegrasSyncTest.kt`
+- [X] T133 [P] [US7] Testar `SyncEngine` com remoto falso: ordem push/pull, lotes, `dirty` só limpo se não mudou, conflito 409 → mescla e reapontamento, pares de transferência atômicos, cursores em `DAT/sync/SyncEngineTest.kt`
+- [X] T134 [US7] Teste de integração contra Supabase local: 100 ciclos com dois aparelhos simulados (edição offline, conflito, exclusão, reconexão, lista sugerida nos dois) verificando as invariantes de contracts/sync-protocol.md (SC-007) e medindo que a alteração de um aparelho aparece no outro em ≤ 1 min com ambos online e o app em primeiro plano (SC-006) em `data/src/syncIntegrationTest/kotlin/br/app/contacerta/data/sync/SyncConvergenciaTest.kt` (source set e task `syncIntegrationTest` em `data/build.gradle.kts`)
+- [X] T135 [P] [US7] Testar `AuthRepository` (envio e verificação do código, código errado/expirado, Google ID token, sessão expirada não bloqueia uso local) em `DAT/sync/AuthRepositoryTest.kt`
+- [X] T136 [P] [US7] Compose UI test de login e sincronização (cenários US7-1, US7-2 e US7-6 com remoto falso: código de 6 dígitos, erro de código, indicador de estado, sincronizar agora, sair mantendo/apagando dados) em `AI/ui/conta/ContaFluxoTest.kt`
 
 ### Implementation for User Story 7
 
-- [ ] T137 [US7] Criar a migração `supabase/migrations/0001_esquema_inicial.sql` a partir de `specs/001-controle-financas-pessoais/contracts/supabase-schema.sql`
-- [ ] T138 [P] [US7] Implementar `RegrasSync` (LWW e mescla) em `D/sync/RegrasSync.kt`
-- [ ] T139 [P] [US7] Implementar cliente Supabase (Auth + Postgrest, Ktor OkHttp) e `SessaoCifrada` (sessão em arquivo cifrado com a chave do Keystore) em `DA/sync/SupabaseModule.kt` e `DA/sync/SessaoCifrada.kt`
-- [ ] T140 [US7] Implementar `AuthRepository` (OTP de 6 dígitos, reenvio após 60 s, Google via Credential Manager com nonce, sair mantendo ou apagando dados — US7-6) em `DA/sync/AuthRepository.kt`
-- [ ] T141 [US7] Criar entidades locais conforme data-model.md `SyncCursor.tabela`, `SyncCursor.ultima_revision`, `SyncLog.id`, `SyncLog.instante`, `SyncLog.resultado`, `SyncLog.codigo_erro` (retenção de 50 linhas) com migração Room 2→3 e teste em `DA/db/entity/SyncEntities.kt` e `DAI/db/MigracaoTest.kt`
-- [ ] T142 [US7] Implementar `SyncEngine` (push por tabela em lotes de 500, conflito de unicidade → mescla com reapontamento de `Lançamento.conta_id`, `Lançamento.conta_vinculada_id`, `Lançamento.categoria_id`, `Lançamento.subcategoria_id`, `Lançamento.grupo_id`, `Categoria.grupo_padrao_id`, `Subcategoria.categoria_id` conforme data-model.md; pull por `revision`; pares por `Lançamento.transferencia_id` em transação; primeiro login marca tudo `dirty`) em `DA/sync/SyncEngine.kt`
-- [ ] T143 [US7] Implementar `SyncWorker` e `SyncScheduler` (debounce de 5 s após gravações, periódico de 15 min, manual, backoff, ciclo completo imediato ao abrir/voltar ao app e pull a cada 30 s em primeiro plano — SC-006) em `DA/sync/SyncWorker.kt` e `DA/sync/SyncScheduler.kt`
-- [ ] T144 [US7] Implementar telas de login (e-mail → código de 6 dígitos com reenviar, botão Google) em `A/ui/conta/EntrarScreen.kt` e `A/ui/conta/EntrarViewModel.kt`
-- [ ] T145 [US7] Implementar "Conta e sincronização" (indicador Sincronizado/Sincronizando…/Pendente/Erro com data/hora, "Sincronizar agora", sair com manter/apagar dados, últimos erros do `SyncLog`) em `A/ui/conta/ContaSincronizacaoScreen.kt`
-- [ ] T146 [P] [US7] Screenshots Roborazzi de login e estados de sincronização em `AT/ui/conta/ContaScreenshotTest.kt`
-- [ ] T147 [US7] Documentar no mesmo PR (Princípio VI): guia `docs/guias/conta-e-sincronizacao.md`, seção correspondente do `README.md` e KDoc das APIs públicas novas de `:domain`/`:data` (SyncEngine, regras de conflito e mescla) e atualizar `docs/adr/0002-dados-locais-com-sincronizacao.md` se algo mudar
+- [X] T137 [US7] Criar a migração `supabase/migrations/0001_esquema_inicial.sql` a partir de `specs/001-controle-financas-pessoais/contracts/supabase-schema.sql`
+- [X] T138 [P] [US7] Implementar `RegrasSync` (LWW e mescla) em `D/sync/RegrasSync.kt`
+- [X] T139 [P] [US7] Implementar cliente Supabase (Auth + Postgrest, Ktor OkHttp) e `SessaoCifrada` (sessão em arquivo cifrado com a chave do Keystore) em `DA/sync/SupabaseModule.kt` e `DA/sync/SessaoCifrada.kt`
+- [X] T140 [US7] Implementar `AuthRepository` (OTP de 6 dígitos, reenvio após 60 s, Google via Credential Manager com nonce, sair mantendo ou apagando dados — US7-6) em `DA/sync/AuthRepository.kt`
+- [X] T141 [US7] Criar entidades locais conforme data-model.md `SyncCursor.tabela`, `SyncCursor.ultima_revision`, `SyncLog.id`, `SyncLog.instante`, `SyncLog.resultado`, `SyncLog.codigo_erro` (retenção de 50 linhas) com migração Room 2→3 e teste em `DA/db/entity/SyncEntities.kt` e `DAI/db/MigracaoTest.kt`
+- [X] T142 [US7] Implementar `SyncEngine` (push por tabela em lotes de 500, conflito de unicidade → mescla com reapontamento de `Lançamento.conta_id`, `Lançamento.conta_vinculada_id`, `Lançamento.categoria_id`, `Lançamento.subcategoria_id`, `Lançamento.grupo_id`, `Categoria.grupo_padrao_id`, `Subcategoria.categoria_id` conforme data-model.md; pull por `revision`; pares por `Lançamento.transferencia_id` em transação; primeiro login marca tudo `dirty`) em `DA/sync/SyncEngine.kt`
+- [X] T143 [US7] Implementar `SyncWorker` e `SyncScheduler` (debounce de 5 s após gravações, periódico de 15 min, manual, backoff, ciclo completo imediato ao abrir/voltar ao app e pull a cada 30 s em primeiro plano — SC-006) em `DA/sync/SyncWorker.kt` e `DA/sync/SyncScheduler.kt`
+- [X] T144 [US7] Implementar telas de login (e-mail → código de 6 dígitos com reenviar, botão Google) em `A/ui/conta/EntrarScreen.kt` e `A/ui/conta/EntrarViewModel.kt`
+- [X] T145 [US7] Implementar "Conta e sincronização" (indicador Sincronizado/Sincronizando…/Pendente/Erro com data/hora, "Sincronizar agora", sair com manter/apagar dados, últimos erros do `SyncLog`) em `A/ui/conta/ContaSincronizacaoScreen.kt`
+- [X] T146 [P] [US7] Screenshots Roborazzi de login e estados de sincronização em `AT/ui/conta/ContaScreenshotTest.kt`
+- [X] T147 [US7] Documentar no mesmo PR (Princípio VI): guia `docs/guias/conta-e-sincronizacao.md`, seção correspondente do `README.md` e KDoc das APIs públicas novas de `:domain`/`:data` (SyncEngine, regras de conflito e mescla) e atualizar `docs/adr/0002-dados-locais-com-sincronizacao.md` se algo mudar
 
 **Checkpoint**: US7 funcional de forma independente.
 
@@ -325,26 +325,26 @@ antes da implementação.
 
 ### Tests for User Story 8 ⚠️
 
-- [ ] T148 [P] [US8] Testar cifra do backup (PBKDF2 600k + AES-256-GCM; senha errada falha sem alterar nada) em `DAT/backup/BackupCriptoTest.kt`
-- [ ] T149 [P] [US8] Testar formato e restauração (manifesto, versão, validação antes de gravar, substituir tudo com tombstones, mesclar com dedupe e U1, rollback em erro; ida-e-volta em banco limpo) conforme contracts/backup-format.md em `DAT/backup/BackupRestauracaoTest.kt`
-- [ ] T150 [P] [US8] Testar política de bloqueio (tempos 0/30/60/300/900 s, padrão 60, processo recriado exige desbloqueio) em `AT/seguranca/BloqueioPolicyTest.kt`
-- [ ] T151 [P] [US8] Testar a Edge Function `delete-account` (200, 400, 401; apaga só as linhas do usuário) em `supabase/functions/delete-account/index.test.ts`
-- [ ] T152 [P] [US8] Compose UI test de Segurança (cenários US8-1 a US8-6: bloqueio ao voltar, ocultar valores, gerar e restaurar backup com/sem senha, excluir conta com dupla confirmação, apagar dados deste aparelho) em `AI/ui/seguranca/SegurancaFluxoTest.kt`
-- [ ] T153 [P] [US8] Testar "Apagar todos os dados deste aparelho" (FR-035a: apaga banco, preferências exceto `device_id`, sessão e importações; não chama a nuvem) em `DAT/repo/ApagarDadosLocaisTest.kt`
+- [X] T148 [P] [US8] Testar cifra do backup (PBKDF2 600k + AES-256-GCM; senha errada falha sem alterar nada) em `DAT/backup/BackupCriptoTest.kt`
+- [X] T149 [P] [US8] Testar formato e restauração (manifesto, versão, validação antes de gravar, substituir tudo com tombstones, mesclar com dedupe e U1, rollback em erro; ida-e-volta em banco limpo) conforme contracts/backup-format.md em `DAT/backup/BackupRestauracaoTest.kt`
+- [X] T150 [P] [US8] Testar política de bloqueio (tempos 0/30/60/300/900 s, padrão 60, processo recriado exige desbloqueio) em `AT/seguranca/BloqueioPolicyTest.kt`
+- [X] T151 [P] [US8] Testar a Edge Function `delete-account` (200, 400, 401; apaga só as linhas do usuário) em `supabase/functions/delete-account/index.test.ts`
+- [X] T152 [P] [US8] Compose UI test de Segurança (cenários US8-1 a US8-6: bloqueio ao voltar, ocultar valores, gerar e restaurar backup com/sem senha, excluir conta com dupla confirmação, apagar dados deste aparelho) em `AI/ui/seguranca/SegurancaFluxoTest.kt`
+- [X] T153 [P] [US8] Testar "Apagar todos os dados deste aparelho" (FR-035a: apaga banco, preferências exceto `device_id`, sessão e importações; não chama a nuvem) em `DAT/repo/ApagarDadosLocaisTest.kt`
 
 ### Implementation for User Story 8
 
-- [ ] T154 [US8] Implementar `BloqueioApp` com `ProcessLifecycleOwner` e `BiometricPrompt` (forte ou credencial; API 26–29 com fallback) usando data-model.md `Preferências.bloqueio_ativo` e `Preferências.tempo_bloqueio_s` em `A/seguranca/BloqueioApp.kt` e `A/seguranca/TelaBloqueio.kt`
-- [ ] T155 [US8] Proteger a miniatura dos recentes (`setRecentsScreenshotEnabled(false)` API 33+, `FLAG_SECURE` API 26–32) em `A/MainActivity.kt` (FR-034)
-- [ ] T156 [US8] Implementar "Ocultar valores" global a partir de data-model.md `Preferências.ocultar_valores` (`R$ ••••`, tocar para revelar) em `A/ui/components/ValorMonetario.kt`
-- [ ] T157 [P] [US8] Implementar `BackupCripto` em `DA/backup/BackupCripto.kt` (ADR 0004)
-- [ ] T158 [US8] Implementar `BackupWriter` e `BackupReader`/`RestaurarBackup` (ZIP `.contacerta`, manifesto, modos substituir/mesclar — FR-025a) em `DA/backup/BackupWriter.kt` e `DA/backup/RestaurarBackup.kt`
-- [ ] T159 [US8] Implementar a Edge Function `supabase/functions/delete-account/index.ts` conforme contracts/edge-functions.md
-- [ ] T160 [US8] Implementar "Excluir minha conta" (dupla confirmação, exige conexão, apaga dados locais só após 200) em `DA/sync/ExcluirContaRepository.kt` e `A/ui/conta/ExcluirContaDialog.kt`
-- [ ] T161 [US8] Implementar "Apagar todos os dados deste aparelho" (FR-035a, US8-6: dupla confirmação, funciona sem conta e offline, recria banco vazio e volta ao onboarding) em `DA/repo/ApagarDadosLocais.kt` e `A/ui/seguranca/ApagarDadosDialog.kt`
-- [ ] T162 [US8] Implementar tela Segurança (bloqueio e tempo, ocultar valores, backup com/sem senha e aviso, restaurar com escolha de modo, aviso sobre perda da chave, apagar dados deste aparelho) em `A/ui/seguranca/SegurancaScreen.kt` e `A/ui/seguranca/SegurancaViewModel.kt`
-- [ ] T163 [P] [US8] Screenshots Roborazzi de Segurança e tela de bloqueio em `AT/ui/seguranca/SegurancaScreenshotTest.kt`
-- [ ] T164 [US8] Documentar no mesmo PR (Princípio VI): guia `docs/guias/seguranca-e-backup.md`, seção correspondente do `README.md` e KDoc das APIs públicas novas de `:domain`/`:data` (formato conforme contracts/backup-format.md, BackupCripto, bloqueio) e atualizar `docs/adr/0004-criptografia-e-backup.md` se algo mudar
+- [X] T154 [US8] Implementar `BloqueioApp` com `ProcessLifecycleOwner` e `BiometricPrompt` (forte ou credencial; API 26–29 com fallback) usando data-model.md `Preferências.bloqueio_ativo` e `Preferências.tempo_bloqueio_s` em `A/seguranca/BloqueioApp.kt` e `A/seguranca/TelaBloqueio.kt`
+- [X] T155 [US8] Proteger a miniatura dos recentes (`setRecentsScreenshotEnabled(false)` API 33+, `FLAG_SECURE` API 26–32) em `A/MainActivity.kt` (FR-034)
+- [X] T156 [US8] Implementar "Ocultar valores" global a partir de data-model.md `Preferências.ocultar_valores` (`R$ ••••`, tocar para revelar) em `A/ui/components/ValorMonetario.kt`
+- [X] T157 [P] [US8] Implementar `BackupCripto` em `DA/backup/BackupCripto.kt` (ADR 0004)
+- [X] T158 [US8] Implementar `BackupWriter` e `BackupReader`/`RestaurarBackup` (ZIP `.contacerta`, manifesto, modos substituir/mesclar — FR-025a) em `DA/backup/BackupWriter.kt` e `DA/backup/RestaurarBackup.kt`
+- [X] T159 [US8] Implementar a Edge Function `supabase/functions/delete-account/index.ts` conforme contracts/edge-functions.md
+- [X] T160 [US8] Implementar "Excluir minha conta" (dupla confirmação, exige conexão, apaga dados locais só após 200) em `DA/sync/ExcluirContaRepository.kt` e `A/ui/conta/ExcluirContaDialog.kt`
+- [X] T161 [US8] Implementar "Apagar todos os dados deste aparelho" (FR-035a, US8-6: dupla confirmação, funciona sem conta e offline, recria banco vazio e volta ao onboarding) em `DA/repo/ApagarDadosLocais.kt` e `A/ui/seguranca/ApagarDadosDialog.kt`
+- [X] T162 [US8] Implementar tela Segurança (bloqueio e tempo, ocultar valores, backup com/sem senha e aviso, restaurar com escolha de modo, aviso sobre perda da chave, apagar dados deste aparelho) em `A/ui/seguranca/SegurancaScreen.kt` e `A/ui/seguranca/SegurancaViewModel.kt`
+- [X] T163 [P] [US8] Screenshots Roborazzi de Segurança e tela de bloqueio em `AT/ui/seguranca/SegurancaScreenshotTest.kt`
+- [X] T164 [US8] Documentar no mesmo PR (Princípio VI): guia `docs/guias/seguranca-e-backup.md`, seção correspondente do `README.md` e KDoc das APIs públicas novas de `:domain`/`:data` (formato conforme contracts/backup-format.md, BackupCripto, bloqueio) e atualizar `docs/adr/0004-criptografia-e-backup.md` se algo mudar
 
 **Checkpoint**: todas as user stories funcionais.
 

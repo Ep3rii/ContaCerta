@@ -1,0 +1,66 @@
+package br.app.contacerta.data.db
+
+import androidx.room.testing.MigrationTestHelper
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import kotlin.test.assertEquals
+
+/** T100 — migração do banco 1 → 2 (tabela `importacoes`) preserva os dados existentes. */
+@RunWith(AndroidJUnit4::class)
+class MigracaoTest {
+    @get:Rule
+    val helper = MigrationTestHelper(InstrumentationRegistry.getInstrumentation(), ContaCertaDatabase::class.java)
+
+    @Test
+    fun migra_de_1_para_2_mantendo_lancamentos() {
+        helper.createDatabase(NOME, 1).use { v1 ->
+            v1.execSQL(
+                "INSERT INTO contas (id, nome, nome_norm, tipo, saldo_inicial, cor, icone, arquivada, ordem, " +
+                    "created_at, updated_at, device_id, dirty) " +
+                    "VALUES ('c', 'Nubank', 'nubank', 'CORRENTE', 0, 0, 'banco', 0, 0, 1, 1, 'd', 1)",
+            )
+            v1.execSQL(
+                "INSERT INTO lancamentos (id, data, tipo, conta_id, descricao, descricao_norm, categoria_id, grupo_id, entrada, saida, " +
+                    "transf_entrada, transf_saida, origem, eh_transferencia, dedupe_key, created_at, updated_at, device_id, dirty) " +
+                    "VALUES ('l', 20522, 'SAIDA', 'c', 'Mercado', 'mercado', 'cat', 'g', 0, 4873, 0, 0, 'MANUAL', 0, 'k', 1, 1, 'd', 1)",
+            )
+        }
+        helper.runMigrationsAndValidate(NOME, 2, true).use { v2 ->
+            v2.query("SELECT saida FROM lancamentos WHERE id = 'l'").use { c ->
+                c.moveToFirst()
+                assertEquals(4873L, c.getLong(0))
+            }
+            v2.query("SELECT COUNT(*) FROM importacoes").use { c ->
+                c.moveToFirst()
+                assertEquals(0, c.getInt(0))
+            }
+        }
+    }
+
+    @Test
+    fun migra_de_2_para_3_com_tabelas_de_sincronizacao() {
+        helper.createDatabase(NOME_3, 2).use { v2 ->
+            v2.execSQL(
+                "INSERT INTO importacoes (id, nome_arquivo, iniciada_em, modo, abas_lidas, abas_ignoradas, importados, duplicados, " +
+                    "sem_data, sem_valor, contas_criadas, categorias_criadas, subcategorias_criadas, grupos_criados, desfeita) " +
+                    "VALUES ('i', 'a.csv', 1, 'ACRESCENTAR', '[]', '[]', 0, 0, 0, 0, '[]', '[]', '[]', '[]', 0)",
+            )
+        }
+        helper.runMigrationsAndValidate(NOME_3, 3, true).use { v3 ->
+            v3.query("SELECT COUNT(*) FROM importacoes").use { c ->
+                c.moveToFirst()
+                assertEquals(1, c.getInt(0))
+            }
+            v3.execSQL("INSERT INTO sync_cursor (tabela, ultima_revision) VALUES ('grupos', 10)")
+            v3.execSQL("INSERT INTO sync_log (instante, resultado, codigo_erro) VALUES (1, 'SUCESSO', NULL)")
+        }
+    }
+
+    private companion object {
+        const val NOME = "migracao-teste.db"
+        const val NOME_3 = "migracao-teste-3.db"
+    }
+}

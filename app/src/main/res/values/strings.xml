@@ -21,8 +21,6 @@
     <string name="onboarding_erro">Não foi possível preparar o app neste aparelho. Libere espaço e tente de novo.</string>
 
     <!-- Estados -->
-    <string name="em_breve_titulo">Em construção</string>
-    <string name="em_breve_texto">Esta tela chega nas próximas etapas do app.</string>
     <string name="tentar_novamente">Tentar novamente</string>
     <string name="valor_oculto">Valor oculto. Toque para mostrar</string>
 
@@ -101,4 +99,368 @@
     <string name="vg_sem_dados_titulo">Nada para mostrar neste período</string>
     <string name="vg_sem_dados_texto">Registre lançamentos ou escolha outro período.</string>
     <string name="vg_sem_despesas">Nenhuma despesa registrada neste período.</string>
+
+    <!-- Consulta e filtros (US3) -->
+    <string name="buscar">Buscar na descrição</string>
+    <string name="limpar_busca">Limpar busca</string>
+    <string name="filtros">Filtros</string>
+    <string name="filtros_ativos">Filtros (%1$d)</string>
+    <string name="limpar_filtros">Limpar filtros</string>
+    <string name="fechar">Fechar</string>
+    <string name="ordenar_por">Ordenar por</string>
+    <string name="ordem_data">Data</string>
+    <string name="ordem_entrada">Entrada</string>
+    <string name="ordem_saida">Saída</string>
+    <string name="ordem_crescente">crescente</string>
+    <string name="ordem_decrescente">decrescente</string>
+    <string name="filtro_todas">Todas</string>
+    <string name="filtro_todos">Todos</string>
+    <string name="filtro_mes">Mês</string>
+    <string name="filtro_data_inicial">Data inicial</string>
+    <string name="filtro_data_final">Data final</string>
+    <string name="limpar_data">Limpar %1$s</string>
+    <string name="sem_resultados_titulo">Nenhum lançamento encontrado</string>
+    <string name="sem_resultados_texto">Nenhum lançamento atende aos filtros escolhidos.</string>
+    <plurals name="encontrados">
+        <item quantity="one">%1$d encontrado</item>
+        <item quantity="other">%1$d encontrados</item>
+    </plurals>
+    <string name="rodape_entradas">Entradas %1$s</string>
+    <string name="rodape_saidas">Saídas %1$s</string>
+    <string name="rodape_saldo">Saldo</string>
+
+    <!-- Mais -->
+    <string name="mais_importar">Importar planilha</string>
+    <string name="mais_importar_desc">Traga lançamentos de arquivos .xlsx, .xls ou .csv</string>
+
+    <!-- Importação (US4) -->
+    <string name="importar_titulo">Importar planilha</string>
+    <string name="importar_texto">Escolha um arquivo .xlsx, .xls ou .csv. São lidas as abas cuja primeira linha tem as colunas \"Data\" e \"Descrição\". Nada é gravado antes de você conferir o resumo.</string>
+    <string name="importar_escolher">Escolher arquivo</string>
+    <string name="importar_lendo">Lendo o arquivo…</string>
+    <plurals name="importar_linhas_lidas">
+        <item quantity="one">%1$d linha lida</item>
+        <item quantity="other">%1$d linhas lidas</item>
+    </plurals>
+    <string name="importar_modo_titulo">Você já tem lançamentos</string>
+    <string name="importar_modo_texto">Como usar os lançamentos de \"%1$s\"?</string>
+    <string name="importar_acrescentar">Acrescentar (sem duplicados)</string>
+    <string name="importar_acrescentar_desc">Mantém o que você já tem e ignora lançamentos iguais (mesma data, conta, descrição e valores).</string>
+    <string name="importar_substituir">Substituir tudo</string>
+    <string name="importar_substituir_desc">Exclui todos os lançamentos atuais e grava os da planilha. Não pode ser desfeito.</string>
+    <string name="importar_resumo_titulo">Resumo de \"%1$s\"</string>
+    <string name="importar_a_importar">Lançamentos a importar</string>
+    <string name="importar_duplicados">Duplicados ignorados</string>
+    <string name="importar_sem_data">Linhas sem data válida</string>
+    <string name="importar_sem_valor">Linhas sem valor</string>
+    <string name="importar_invalidas">Linhas com valor inválido</string>
+    <string name="importar_abas_lidas">Abas lidas: %1$s</string>
+    <string name="importar_abas_ignoradas">Abas ignoradas (sem as colunas Data e Descrição): %1$s</string>
+    <string name="importar_contas_criadas">Contas que serão criadas: %1$s</string>
+    <string name="importar_categorias_criadas">Categorias que serão criadas: %1$s</string>
+    <string name="importar_subcategorias_criadas">Subcategorias que serão criadas: %1$s</string>
+    <string name="importar_grupos_criados">Grupos que serão criados: %1$s</string>
+    <string name="importar_modo_acrescentar_info">Modo: acrescentar, sem duplicados</string>
+    <string name="importar_modo_substituir_info">Modo: substituir tudo</string>
+    <string name="importar_confirmar">Importar</string>
+    <string name="importar_nada">Nenhum lançamento novo para importar.</string>
+    <string name="importar_substituir_confirmacao_titulo">Substituir tudo?</string>
+    <plurals name="importar_substituir_confirmacao_texto">
+        <item quantity="one">%1$d lançamento atual será excluído e substituído pelos da planilha. Isto não pode ser desfeito; se quiser, faça um backup antes.</item>
+        <item quantity="other">Todos os lançamentos atuais serão excluídos e substituídos pelos %1$d da planilha. Isto não pode ser desfeito; se quiser, faça um backup antes.</item>
+    </plurals>
+    <string name="importar_gravando">Gravando…</string>
+    <plurals name="importar_concluida">
+        <item quantity="one">%1$d lançamento importado</item>
+        <item quantity="other">%1$d lançamentos importados</item>
+    </plurals>
+    <string name="importar_outra">Importar outro arquivo</string>
+    <string name="importar_erro_formato_titulo">Não foi possível ler este arquivo</string>
+    <string name="importar_erro_formato_texto">Use uma planilha .xlsx, .xls ou .csv. A primeira linha de cada aba deve ter as colunas \"Data\" e \"Descrição\"; as demais (Conta, Categoria, Subcategoria, Entrada, Saída, Transf Entrada, Transf Saída, Conta Vinculada, Grupo) são opcionais. Nada foi alterado.</string>
+    <string name="importar_erro_sem_abas_titulo">Nenhuma aba compatível</string>
+    <string name="importar_erro_gravacao">Não foi possível gravar no aparelho. Libere espaço e tente de novo. Nada foi alterado.</string>
+    <string name="importar_ultima">Última importação: \"%1$s\" em %2$s</string>
+    <string name="importar_desfazer">Desfazer última importação</string>
+    <string name="importar_desfazer_titulo">Desfazer a importação?</string>
+    <plurals name="importar_desfazer_texto">
+        <item quantity="one">O %1$d lançamento criado por ela será excluído, inclusive se tiver sido editado, junto com as contas e categorias que ela criou e que não estão em uso.</item>
+        <item quantity="other">Os %1$d lançamentos criados por ela serão excluídos, inclusive os editados depois, junto com as contas e categorias que ela criou e que não estão em uso.</item>
+    </plurals>
+    <string name="importar_desfeita">Importação desfeita</string>
+    <string name="importar_desfazer_erro">Não foi possível desfazer. Libere espaço e tente de novo.</string>
+
+    <!-- Exportação (US4) -->
+    <string name="exportar">Exportar</string>
+    <string name="exportar_csv">Exportar CSV</string>
+    <string name="exportar_xlsx">Exportar XLSX</string>
+    <string name="exportar_como_titulo">Exportar %1$s</string>
+    <string name="exportar_como_texto">A lista atual (período, busca e filtros) vai para o arquivo.</string>
+    <string name="exportar_salvar">Salvar em arquivo</string>
+    <string name="exportar_compartilhar">Compartilhar</string>
+    <plurals name="exportar_concluido">
+        <item quantity="one">%1$d lançamento exportado</item>
+        <item quantity="other">%1$d lançamentos exportados</item>
+    </plurals>
+    <string name="exportar_erro">Não foi possível exportar. Libere espaço e tente de novo.</string>
+
+    <!-- Contas (US5) -->
+    <string name="contas_consolidado">Todas as contas</string>
+    <string name="contas_resultado">Resultado</string>
+    <string name="contas_entradas">Entradas</string>
+    <string name="contas_saidas">Saídas</string>
+    <string name="contas_recebidas">Transf. recebidas</string>
+    <string name="contas_enviadas">Transf. enviadas</string>
+    <string name="contas_saldo_atual">Saldo atual</string>
+    <plurals name="contas_lancamentos">
+        <item quantity="one">%1$d lançamento no período</item>
+        <item quantity="other">%1$d lançamentos no período</item>
+    </plurals>
+    <string name="contas_nova">Nova conta</string>
+    <string name="contas_editar">Editar %1$s</string>
+    <string name="contas_abrir">Ver lançamentos de %1$s</string>
+    <string name="contas_arquivadas">Arquivadas (%1$d)</string>
+    <string name="contas_arquivada">arquivada</string>
+    <string name="contas_vazio_titulo">Nenhuma conta</string>
+    <string name="contas_vazio_texto">Cadastre suas contas bancárias, carteira e cartões para lançar e ver o saldo de cada uma.</string>
+
+    <!-- Edição de conta (US5) -->
+    <string name="conta_nova_titulo">Nova conta</string>
+    <string name="conta_editar_titulo">Editar conta</string>
+    <string name="conta_nome">Nome</string>
+    <string name="conta_tipo">Tipo</string>
+    <string name="conta_saldo_inicial">Saldo inicial</string>
+    <string name="conta_cor">Cor</string>
+    <string name="conta_icone">Ícone</string>
+    <string name="conta_arquivada">Arquivada (some dos formulários, mantém o histórico)</string>
+    <string name="tipo_conta_corrente">Conta corrente</string>
+    <string name="tipo_conta_poupanca">Poupança</string>
+    <string name="tipo_conta_investimento">Investimento</string>
+    <string name="tipo_conta_carteira">Carteira</string>
+    <string name="tipo_conta_cartao">Cartão / outros</string>
+    <string name="cor_numero">Cor %1$d</string>
+    <string name="icone_banco">Banco</string>
+    <string name="icone_poupanca">Poupança</string>
+    <string name="icone_investimento">Investimento</string>
+    <string name="icone_carteira">Carteira</string>
+    <string name="icone_cartao">Cartão</string>
+    <string name="erro_nome_duplicado">Já existe um cadastro com esse nome</string>
+
+    <!-- Exclusão de cadastros (FR-016) -->
+    <string name="cadastro_excluir_titulo">Excluir \"%1$s\"?</string>
+    <string name="cadastro_excluir_sem_uso">Nenhum lançamento usa este cadastro.</string>
+    <plurals name="cadastro_excluir_em_uso">
+        <item quantity="one">%1$d lançamento usa este cadastro. Escolha para onde ele vai, ou arquive em vez de excluir.</item>
+        <item quantity="other">%1$d lançamentos usam este cadastro. Escolha para onde eles vão, ou arquive em vez de excluir.</item>
+    </plurals>
+    <string name="cadastro_destino">Mover lançamentos para</string>
+    <string name="cadastro_sem_subcategoria">Sem subcategoria</string>
+    <string name="cadastro_arquivar">Arquivar</string>
+    <string name="cadastro_desarquivar">Desarquivar</string>
+    <string name="cadastro_erro_gravacao">Não foi possível gravar no aparelho. Libere espaço e tente de novo.</string>
+
+    <!-- Categorias e grupos (US5) -->
+    <string name="mais_categorias">Categorias e subcategorias</string>
+    <string name="mais_categorias_desc">Tipo, grupo padrão, arquivar e excluir</string>
+    <string name="mais_grupos">Grupos e regra 50/30/20</string>
+    <string name="mais_grupos_desc">Defina a faixa de cada grupo</string>
+    <string name="categorias_titulo">Categorias</string>
+    <string name="categorias_nova">Nova categoria</string>
+    <string name="categoria_nova_titulo">Nova categoria</string>
+    <string name="categoria_editar_titulo">Editar categoria</string>
+    <string name="categoria_tipo">Tipo</string>
+    <string name="categoria_grupo_padrao">Grupo padrão</string>
+    <string name="categoria_arquivada">Arquivada</string>
+    <string name="tipo_categoria_receita">Receita</string>
+    <string name="tipo_categoria_despesa">Despesa</string>
+    <string name="tipo_categoria_transferencia">Transferência</string>
+    <string name="tipo_categoria_ambos">Receita e despesa</string>
+    <string name="subcategorias">Subcategorias</string>
+    <string name="subcategoria_nova">Nova subcategoria</string>
+    <string name="subcategoria_editar_titulo">Subcategoria</string>
+    <string name="grupos_titulo">Grupos</string>
+    <string name="grupos_novo">Novo grupo</string>
+    <string name="grupo_novo_titulo">Novo grupo</string>
+    <string name="grupo_editar_titulo">Editar grupo</string>
+    <string name="grupo_faixa">Faixa da regra 50/30/20</string>
+    <string name="grupo_arquivado">Arquivado</string>
+    <string name="faixa_necessidades">Necessidades</string>
+    <string name="faixa_desejos">Desejos</string>
+    <string name="faixa_futuro">Futuro</string>
+    <string name="faixa_nenhuma">Fora da regra</string>
+    <string name="editar_item">Editar %1$s</string>
+
+    <!-- Regra 50/30/20 (US6) -->
+    <string name="regra_titulo">Regra 50/30/20</string>
+    <string name="regra_sem_receitas">Sem receitas no período para calcular a regra.</string>
+    <string name="regra_base">Base: receitas de %1$s</string>
+    <string name="regra_meta_max">meta até %1$d%%</string>
+    <string name="regra_meta_min">meta de pelo menos %1$d%%</string>
+    <string name="regra_dentro">Dentro da meta</string>
+    <string name="regra_fora">Fora da meta</string>
+    <string name="regra_ajustar_metas">Ajustar metas</string>
+    <string name="regra_faixa_desc">%1$s: %2$s, %3$s das receitas, %4$s, %5$s</string>
+    <string name="alertas_titulo">Alertas</string>
+    <string name="alerta_gastou_a_mais">Você gastou %1$s a mais do que recebeu neste período.</string>
+    <string name="alerta_sobrou">Sobraram %1$s depois de todas as despesas.</string>
+    <string name="alerta_maior_categoria">A maior despesa é %1$s, com %2$s do total gasto.</string>
+    <string name="alerta_futuro_abaixo">Você destinou apenas %1$s da renda ao futuro. A meta é %2$d%%.</string>
+    <string name="alerta_necessidades_acima">Necessidades consomem %1$s da renda, acima da meta de %2$d%%.</string>
+    <string name="alerta_neutro">Nenhum alerta para este período. Continue registrando seus lançamentos.</string>
+    <string name="categorias_despesas">Despesas por categoria</string>
+    <string name="categorias_sem_despesas">Nenhuma despesa registrada neste período.</string>
+    <string name="categoria_detalhe_abrir">Ver subcategorias de %1$s</string>
+    <string name="detalhe_titulo">%1$s</string>
+    <string name="detalhe_total">Total: %1$s</string>
+    <string name="detalhe_vazio">Nenhuma despesa nesta categoria no período.</string>
+    <string name="sem_subcategoria">Sem subcategoria</string>
+
+    <!-- Metas (US6-5) -->
+    <string name="mais_metas">Metas da regra 50/30/20</string>
+    <string name="mais_metas_desc">Ajuste os percentuais de Necessidades, Desejos e Futuro</string>
+    <string name="metas_titulo">Metas da regra 50/30/20</string>
+    <string name="metas_texto">Necessidades e Desejos atingem a meta quando ficam até o percentual; Futuro, quando chega a pelo menos o percentual. As três metas precisam somar 100%.</string>
+    <string name="metas_soma">Soma: %1$d%%</string>
+    <string name="metas_erro_soma">As metas precisam somar 100%% (agora somam %1$d%%).</string>
+    <string name="metas_padrao">Voltar para 50/30/20</string>
+    <string name="metas_salvas">Metas salvas</string>
+    <!-- Conta e sincronização (US7) -->
+    <string name="mais_conta">Conta e sincronização</string>
+    <string name="mais_conta_desc">Entre para guardar seus dados na nuvem e usar em outros aparelhos</string>
+    <string name="conta_titulo">Conta e sincronização</string>
+    <string name="conta_indisponivel">Esta versão do app não tem a sincronização na nuvem configurada. Seus dados ficam só neste aparelho.</string>
+    <string name="conta_desconectado">Sem conta, tudo funciona normalmente e fica guardado só neste aparelho. Entrando, seus lançamentos, contas, categorias, grupos e metas são copiados para a nuvem e sincronizados entre seus aparelhos Android.</string>
+    <string name="conta_entrar">Entrar</string>
+    <string name="conta_conectado_como">Conectado como %1$s</string>
+    <string name="conta_conectado">Conectado</string>
+    <string name="conta_carregando">Verificando a conta…</string>
+    <string name="conta_estado_sincronizado">Sincronizado</string>
+    <string name="conta_estado_sincronizando">Sincronizando…</string>
+    <string name="conta_estado_pendente">Pendente</string>
+    <plurals name="conta_estado_pendente_n">
+        <item quantity="one">Pendente (%1$d alteração a enviar)</item>
+        <item quantity="other">Pendente (%1$d alterações a enviar)</item>
+    </plurals>
+    <string name="conta_estado_erro">Erro</string>
+    <string name="conta_estado_sessao">Erro: entre novamente</string>
+    <string name="conta_ultima_sync">Última sincronização: %1$s</string>
+    <string name="conta_nunca_sincronizado">Ainda não sincronizado</string>
+    <string name="conta_sincronizar_agora">Sincronizar agora</string>
+    <string name="conta_sair">Sair da conta</string>
+    <string name="conta_sair_titulo">Sair da conta?</string>
+    <string name="conta_sair_texto">Você pode manter os dados neste aparelho (continuam disponíveis sem conta) ou apagá-los daqui. Os dados na nuvem não são apagados.</string>
+    <string name="conta_sair_manter">Sair e manter os dados</string>
+    <string name="conta_sair_apagar">Sair e apagar os dados deste aparelho</string>
+    <string name="conta_apagar_confirmar_titulo">Apagar os dados deste aparelho?</string>
+    <string name="conta_apagar_confirmar_texto">Lançamentos, contas, categorias e grupos deste aparelho serão apagados. Alterações que ainda não foram enviadas (%1$d) serão perdidas.</string>
+    <string name="conta_apagar_confirmar">Apagar e sair</string>
+    <string name="conta_ultimos_erros">Últimos erros</string>
+    <string name="conta_erro_sessao">Sessão expirada: entre novamente</string>
+    <string name="conta_erro_sem_rede">Sem conexão</string>
+    <string name="conta_erro_conflito">Conflito de nomes não resolvido</string>
+    <string name="conta_erro_servidor">Erro no servidor (%1$s)</string>
+
+    <string name="entrar_titulo">Entrar</string>
+    <string name="entrar_email">E-mail</string>
+    <string name="entrar_enviar_codigo">Enviar código</string>
+    <string name="entrar_codigo_enviado">Enviamos um código de 6 dígitos para %1$s. Digite-o abaixo.</string>
+    <string name="entrar_codigo">Código de 6 dígitos</string>
+    <string name="entrar_confirmar">Confirmar</string>
+    <string name="entrar_reenviar">Reenviar código</string>
+    <string name="entrar_reenviar_em">Reenviar em %1$d s</string>
+    <string name="entrar_trocar_email">Usar outro e-mail</string>
+    <string name="entrar_ou">ou</string>
+    <string name="entrar_google">Entrar com Google</string>
+    <string name="entrar_google_indisponivel">Entrar com Google ainda não está disponível nesta versão.</string>
+    <string name="entrar_erro_email">Digite um e-mail válido.</string>
+    <string name="entrar_erro_codigo_formato">O código tem 6 dígitos.</string>
+    <string name="entrar_erro_codigo">Código errado ou expirado. Confira ou peça um novo.</string>
+    <string name="entrar_erro_aguarde">Aguarde para pedir um novo código.</string>
+    <string name="entrar_erro_limite">Muitos pedidos de código. Tente de novo em alguns minutos.</string>
+    <string name="entrar_erro_rede">Sem conexão. Você pode continuar usando o app e entrar depois.</string>
+    <string name="entrar_erro_indisponivel">Não foi possível entrar agora. Tente mais tarde.</string>
+    <string name="entrar_aviso_local">Você pode continuar usando o app sem conta.</string>
+    <!-- Segurança, backup e controle dos dados (US8) -->
+    <string name="mais_seguranca">Segurança e backup</string>
+    <string name="mais_seguranca_desc">Bloqueio, ocultar valores, backup completo e apagar dados</string>
+    <string name="seg_titulo">Segurança e backup</string>
+    <string name="seg_secao_protecao">Proteção</string>
+    <string name="seg_bloqueio">Bloquear o app</string>
+    <string name="seg_bloqueio_desc">Exige biometria ou o bloqueio de tela do aparelho ao abrir o app</string>
+    <string name="seg_bloqueio_indisponivel">Configure um bloqueio de tela (PIN, padrão, senha ou biometria) no aparelho para usar esta opção.</string>
+    <string name="seg_tempo">Bloquear após</string>
+    <string name="seg_tempo_0">Imediatamente</string>
+    <string name="seg_tempo_30">30 segundos</string>
+    <string name="seg_tempo_60">1 minuto</string>
+    <string name="seg_tempo_300">5 minutos</string>
+    <string name="seg_tempo_900">15 minutos</string>
+    <string name="seg_ocultar">Ocultar valores</string>
+    <string name="seg_ocultar_desc">Mostra R$ •••• até você tocar no valor</string>
+    <string name="seg_secao_backup">Backup</string>
+    <string name="seg_gerar_backup">Gerar backup completo</string>
+    <string name="seg_gerar_backup_desc">Todos os lançamentos, contas, categorias, grupos e metas em um arquivo .contacerta</string>
+    <string name="seg_restaurar_backup">Restaurar backup</string>
+    <string name="seg_restaurar_backup_desc">Abre um arquivo .contacerta gerado pelo app</string>
+    <string name="seg_aviso_chave">Os dados deste aparelho são criptografados com uma chave guardada no próprio aparelho. Se ele for restaurado de fábrica, os dados só voltam pela conta na nuvem ou por um backup.</string>
+    <string name="seg_secao_dados">Dados deste aparelho</string>
+    <string name="seg_apagar_dados">Apagar todos os dados deste aparelho</string>
+    <string name="seg_apagar_dados_desc">Lançamentos, cadastros, configurações e histórico de importações. Os dados na nuvem não são apagados.</string>
+
+    <string name="backup_titulo">Gerar backup</string>
+    <string name="backup_com_senha">Proteger com senha</string>
+    <string name="backup_sem_senha">Sem senha</string>
+    <string name="backup_senha">Senha (mínimo 8 caracteres)</string>
+    <string name="backup_senha_confirmar">Repita a senha</string>
+    <string name="backup_aviso_senha">Guarde a senha: sem ela o backup não pode ser restaurado, e ela não pode ser recuperada.</string>
+    <string name="backup_aviso_sem_senha">Este arquivo terá todos os seus dados financeiros sem proteção.</string>
+    <string name="backup_erro_senha_curta">A senha precisa ter pelo menos 8 caracteres.</string>
+    <string name="backup_erro_senha_diferente">As senhas não conferem.</string>
+    <string name="backup_escolher_local">Escolher onde salvar</string>
+    <string name="backup_gerando">Gerando backup…</string>
+    <string name="backup_salvo">Backup salvo</string>
+    <string name="backup_erro_salvar">Não foi possível salvar o backup.</string>
+
+    <string name="restaurar_titulo">Restaurar backup</string>
+    <string name="restaurar_lendo">Lendo o backup…</string>
+    <string name="restaurar_senha_titulo">Backup protegido</string>
+    <string name="restaurar_senha_texto">Digite a senha usada ao gerar este backup.</string>
+    <string name="restaurar_senha">Senha</string>
+    <string name="restaurar_senha_incorreta">Senha incorreta ou arquivo danificado. Nada foi alterado.</string>
+    <string name="restaurar_modo_titulo">Você já tem dados neste aparelho</string>
+    <string name="restaurar_modo_texto">O backup tem %1$d lançamentos. Como aplicar?</string>
+    <string name="restaurar_mesclar">Mesclar</string>
+    <string name="restaurar_mesclar_desc">Acrescenta o que falta, sem duplicar, e junta cadastros com o mesmo nome</string>
+    <string name="restaurar_substituir">Substituir tudo</string>
+    <string name="restaurar_substituir_desc">Os dados deste aparelho passam a ser iguais aos do backup</string>
+    <string name="restaurar_substituir_confirmar_titulo">Substituir tudo?</string>
+    <string name="restaurar_substituir_confirmar_texto">Tudo o que não estiver no backup será excluído deste aparelho e, com conta ativa, dos outros aparelhos. Isso não pode ser desfeito.</string>
+    <string name="restaurar_substituir_confirmar">Substituir</string>
+    <string name="restaurar_concluido">Backup restaurado: %1$d lançamentos gravados, %2$d já existiam.</string>
+    <string name="restaurar_erro_nao_backup">Este arquivo não é um backup do ContaCerta. Nada foi alterado.</string>
+    <string name="restaurar_erro_versao">Este backup foi gerado por uma versão mais nova do app. Atualize o app para restaurá-lo.</string>
+    <string name="restaurar_erro_conteudo">O backup está danificado ou incompleto. Nada foi alterado.</string>
+    <string name="restaurar_erro_leitura">Não foi possível ler o arquivo. Nada foi alterado.</string>
+
+    <string name="apagar_titulo">Apagar todos os dados deste aparelho?</string>
+    <string name="apagar_texto">Lançamentos, contas, categorias, grupos, metas, configurações e histórico de importações serão apagados deste aparelho e a sessão da conta será encerrada. Os dados na nuvem continuam lá.</string>
+    <string name="apagar_continuar">Continuar</string>
+    <string name="apagar_confirmar_titulo">Tem certeza?</string>
+    <string name="apagar_confirmar_texto">Isso não pode ser desfeito. Faça um backup antes, se quiser guardar os dados.</string>
+    <string name="apagar_confirmar">Apagar tudo</string>
+
+    <string name="conta_excluir">Excluir minha conta</string>
+    <string name="conta_excluir_titulo">Excluir sua conta?</string>
+    <string name="conta_excluir_texto">Sua conta e todos os dados na nuvem e neste aparelho serão apagados. Outros aparelhos conectados perderão a sincronização.</string>
+    <string name="conta_excluir_confirmar_titulo">Excluir definitivamente?</string>
+    <string name="conta_excluir_confirmar_texto">Isso não pode ser desfeito.</string>
+    <string name="conta_excluir_confirmar">Excluir definitivamente</string>
+    <string name="conta_excluir_sem_rede">É preciso estar conectado para excluir a conta.</string>
+    <string name="conta_excluir_sessao">Entre novamente para excluir a conta.</string>
+    <string name="conta_excluir_falha">Não foi possível excluir a conta agora. Nada foi apagado; tente de novo.</string>
+    <string name="conta_excluindo">Excluindo a conta…</string>
+
+    <string name="bloqueio_titulo">ContaCerta bloqueado</string>
+    <string name="bloqueio_texto">Desbloqueie para ver seus dados.</string>
+    <string name="bloqueio_desbloquear">Desbloquear</string>
+    <string name="bloqueio_prompt_titulo">Desbloquear o ContaCerta</string>
+    <string name="bloqueio_prompt_subtitulo">Use a biometria ou o bloqueio de tela do aparelho</string>
 </resources>

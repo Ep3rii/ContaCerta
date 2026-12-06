@@ -1,31 +1,59 @@
 package br.app.contacerta
 
+import android.os.Build
 import android.os.Bundle
-import androidx.activity.ComponentActivity
+import android.view.WindowManager
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.fragment.app.FragmentActivity
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import br.app.contacerta.data.sync.SyncScheduler
 import br.app.contacerta.domain.model.Tema
+import br.app.contacerta.seguranca.Autenticador
+import br.app.contacerta.seguranca.BloqueioApp
+import br.app.contacerta.seguranca.EstadoBloqueio
+import br.app.contacerta.seguranca.TelaBloqueio
 import br.app.contacerta.ui.components.LocalOcultarValores
 import br.app.contacerta.ui.navigation.ContaCertaNavHost
 import br.app.contacerta.ui.onboarding.OnboardingScreen
 import br.app.contacerta.ui.theme.ContaCertaTheme
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 @AndroidEntryPoint
-class MainActivity : ComponentActivity() {
+class MainActivity : FragmentActivity() {
     private val viewModel: MainViewModel by viewModels()
+
+    @Inject lateinit var syncScheduler: SyncScheduler
+
+    @Inject lateinit var bloqueio: BloqueioApp
+
+    @Inject lateinit var autenticador: Autenticador
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        protegerNosRecentes()
+        bloqueio.iniciar()
         enableEdgeToEdge()
+        // Com conta ativa: ciclo completo ao abrir/voltar ao app e pull a cada 30 s enquanto visível (SC-006).
+        lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.STARTED) { syncScheduler.emPrimeiroPlano() } }
         setContent {
             val prefs by viewModel.preferencias.collectAsStateWithLifecycle()
+            val estadoBloqueio by bloqueio.estado.collectAsStateWithLifecycle()
             val escuro =
                 when (prefs?.tema) {
                     Tema.CLARO -> false
@@ -35,14 +63,40 @@ class MainActivity : ComponentActivity() {
             ContaCertaTheme(escuro = escuro) {
                 CompositionLocalProvider(LocalOcultarValores provides (prefs?.ocultarValores == true)) {
                     Surface {
-                        when {
-                            prefs == null -> Unit
-                            prefs?.primeiraAberturaConcluida == false -> OnboardingScreen()
-                            else -> ContaCertaNavHost()
+                        val bloqueado = estadoBloqueio != EstadoBloqueio.LIVRE
+                        // O app continua composto por baixo (a navegação não se perde ao desbloquear), mas sem
+                        // semântica para o TalkBack e coberto por uma camada opaca que não deixa passar toques.
+                        Box(if (bloqueado) Modifier.fillMaxSize().clearAndSetSemantics {} else Modifier.fillMaxSize()) {
+                            when {
+                                prefs == null -> Unit
+                                prefs?.primeiraAberturaConcluida == false -> OnboardingScreen()
+                                else -> ContaCertaNavHost()
+                            }
+                        }
+                        if (bloqueado) {
+                            Surface(Modifier.fillMaxSize()) {
+                                if (estadoBloqueio == EstadoBloqueio.BLOQUEADO) {
+                                    LaunchedEffect(Unit) { pedirDesbloqueio() }
+                                    TelaBloqueio(onDesbloquear = ::pedirDesbloqueio)
+                                }
+                            }
                         }
                     }
                 }
             }
+        }
+    }
+
+    private fun pedirDesbloqueio() {
+        autenticador.autenticar(this) { ok -> if (ok) bloqueio.desbloquear() }
+    }
+
+    /** FR-034: a miniatura dos apps recentes não mostra o conteúdo (API 33+); antes disso, `FLAG_SECURE`. */
+    private fun protegerNosRecentes() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            setRecentsScreenshotEnabled(false)
+        } else {
+            window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
         }
     }
 }
