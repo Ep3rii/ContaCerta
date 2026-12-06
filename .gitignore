@@ -32,6 +32,8 @@ Thumbs.db
 *.xls
 !**/src/test/resources/**/*.xlsx
 !**/src/test/resources/**/*.xls
+# Cópias das fixtures (sem dados pessoais) usadas pelos testes instrumentados
+!app/src/androidTest/assets/*.xlsx
 
 # Configurações locais do agente
 .claude/settings.local.json
