@@ -8,14 +8,11 @@ App **Android** de controle de finanças pessoais: registre entradas, saídas e 
 suas contas, acompanhe receitas × despesas por período, veja para onde vai seu dinheiro e compare seus
 gastos com a regra **50/30/20** — funcionando sem internet e com sincronização opcional na nuvem.
 
-> **Status**: em desenvolvimento. Pronto: base do app (banco criptografado, lista sugerida),
-> **lançamentos** (US1: entradas, saídas e transferências com editar, duplicar, excluir e desfazer) e
-> **visão geral do período** (US2: indicadores, gráficos e período global lembrado entre sessões) e
-> **consulta de lançamentos** (US3: busca sem acentos, filtros combinados, ordenação e totais) e
-> **importação e exportação** (US4: planilhas .xlsx, .xls e .csv com resumo e desfazer; CSV e XLSX) e
-> **contas e cadastros** (US5: saldo por conta, categorias, subcategorias e grupos editáveis) e
-> **regra 50/30/20** (US6: faixas com metas configuráveis, alertas e detalhe por subcategoria).
-> Próximas etapas e progresso: [tasks.md](specs/001-controle-financas-pessoais/tasks.md).
+> **Status**: v1 completa: as oito histórias da [spec 001](specs/001-controle-financas-pessoais/spec.md)
+> estão implementadas, testadas e documentadas, da US1 (lançamentos) à US8 (segurança, backup e exclusão
+> de conta). Em andamento: acabamento (desempenho medido com Macrobenchmark, acessibilidade e validação
+> final do roteiro do [quickstart](specs/001-controle-financas-pessoais/quickstart.md)). Progresso:
+> [tasks.md](specs/001-controle-financas-pessoais/tasks.md).
 
 ## Instalar
 
@@ -35,6 +32,8 @@ Pré-requisitos: JDK 21 (os testes com Robolectric exigem 21; o app é compilado
 ./gradlew testDebugUnitTest :domain:test        # testes de domínio, dados e UI (JVM)
 ./gradlew ktlintCheck detekt lint koverVerify   # quality gates da constituição
 ./gradlew connectedDebugAndroidTest             # testes instrumentados (emulador ou aparelho)
+./gradlew :benchmark:connectedBenchmarkReleaseAndroidTest   # Macrobenchmark (aparelho ou emulador dedicado)
+./gradlew :app:generateBaselineProfile          # gera o Baseline Profile da abertura e das abas
 npx supabase start && npx supabase test db      # nuvem local + testes de RLS e sincronização (Docker)
 ./gradlew :data:syncIntegrationTest             # convergência de dois aparelhos contra o Supabase local
 node --test supabase/functions/delete-account/index.test.ts   # Edge Function de exclusão de conta
@@ -67,8 +66,9 @@ Detalhes, critérios de aceite e requisitos: [spec 001](specs/001-controle-finan
 
 ## Stack técnica
 
-Kotlin · Jetpack Compose (Material 3) · Hilt · Room (SQLite criptografado) · WorkManager ·
-Supabase (Auth + PostgreSQL com RLS) · minSdk 26. Justificativas em [docs/adr](docs/adr/).
+Kotlin · Jetpack Compose (Material 3) · Hilt · Room (SQLite criptografado com SQLCipher) · WorkManager ·
+Supabase (Auth + PostgreSQL com RLS + Edge Function) · Apache POI · Macrobenchmark e Baseline Profile ·
+minSdk 26. Justificativas em [docs/adr](docs/adr/).
 
 ## Estrutura do repositório
 
@@ -84,8 +84,9 @@ scripts/             Scripts de configuração (ex.: setup-github.ps1)
 domain/              regras de negócio em Kotlin puro (cálculos em centavos)
 data/                banco local (Room + SQLCipher), preferências e repositórios
 app/                 interface Android (Jetpack Compose)
-supabase/            configuração da nuvem (esquema e funções chegam na sincronização)
-docs/guias/          guias de uso de cada funcionalidade
+benchmark/           Macrobenchmark (abertura, lista, filtro) e gerador do Baseline Profile
+supabase/            nuvem: migrações SQL, testes pgTAP e a Edge Function delete-account
+docs/guias/          guias de uso de cada funcionalidade e a verificação de privacidade
 docs/referencia/     protótipo de referência e divergências decididas
 ```
 

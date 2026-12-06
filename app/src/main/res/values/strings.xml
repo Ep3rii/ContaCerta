@@ -463,4 +463,19 @@
     <string name="bloqueio_desbloquear">Desbloquear</string>
     <string name="bloqueio_prompt_titulo">Desbloquear o ContaCerta</string>
     <string name="bloqueio_prompt_subtitulo">Use a biometria ou o bloqueio de tela do aparelho</string>
+    <!-- Mais e Sobre (T167, FR-038) -->
+    <string name="mais_secao_conta">Conta e proteção</string>
+    <string name="mais_secao_cadastros">Cadastros e metas</string>
+    <string name="mais_secao_dados">Planilhas</string>
+    <string name="mais_exportar">Exportar lançamentos</string>
+    <string name="mais_exportar_desc">CSV ou XLSX com a lista atual (período, busca e filtros)</string>
+    <string name="mais_sobre">Sobre o ContaCerta</string>
+    <string name="mais_sobre_desc">Versão, privacidade e bibliotecas usadas</string>
+    <string name="sobre_titulo">Sobre</string>
+    <string name="sobre_versao">Versão %1$s</string>
+    <string name="sobre_descricao">Controle de finanças pessoais que funciona sem internet. Os dados ficam criptografados no aparelho e, se você entrar com uma conta, são sincronizados com segurança entre os seus aparelhos Android.</string>
+    <string name="sobre_privacidade_titulo">Privacidade</string>
+    <string name="sobre_privacidade">O ContaCerta não tem anúncios nem rastreamento. Descrições, valores e nomes de contas nunca são enviados a terceiros: com conta ativa, vão apenas para a sua área privada na nuvem do app, protegida por usuário.</string>
+    <string name="sobre_bibliotecas_titulo">Bibliotecas de código aberto</string>
+    <string name="sobre_bibliotecas">AndroidX e Jetpack Compose, Kotlin e kotlinx, Dagger Hilt, Room, SQLCipher, Apache POI, supabase-kt, Ktor, OkHttp e Timber, sob as licenças Apache 2.0, BSD ou MIT de cada projeto.</string>
 </resources>

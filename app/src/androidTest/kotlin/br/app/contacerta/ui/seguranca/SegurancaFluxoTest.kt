@@ -1,5 +1,9 @@
 package br.app.contacerta.ui.seguranca
 
+import android.app.Activity
+import android.app.Instrumentation
+import android.content.Intent
+import android.net.Uri
 import android.util.Log
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -13,13 +17,18 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import androidx.lifecycle.Lifecycle
+import androidx.test.espresso.intent.Intents
+import androidx.test.espresso.intent.Intents.intending
+import androidx.test.espresso.intent.matcher.IntentMatchers.hasAction
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.work.Configuration
 import androidx.work.testing.SynchronousExecutor
 import androidx.work.testing.WorkManagerTestInitHelper
 import br.app.contacerta.MainActivity
+import br.app.contacerta.data.backup.BackupWriter
 import br.app.contacerta.di.AutenticadorFalso
 import br.app.contacerta.di.TesteNuvemModule
 import br.app.contacerta.seguranca.TAG_DESBLOQUEAR
@@ -29,9 +38,12 @@ import br.app.contacerta.ui.fecharTeclado
 import br.app.contacerta.ui.mais.TagsMais
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
+import kotlinx.coroutines.runBlocking
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
+import java.io.File
+import javax.inject.Inject
 
 /**
  * T152 — Segurança de ponta a ponta (US8-1, US8-2, US8-3 geração, US8-4, US8-6) com autenticador e nuvem falsos.
@@ -46,6 +58,8 @@ class SegurancaFluxoTest {
     val compose = createAndroidComposeRule<MainActivity>()
 
     private val espera = 10_000L
+
+    @Inject lateinit var writer: BackupWriter
 
     @Before
     fun setUp() {
@@ -72,7 +86,7 @@ class SegurancaFluxoTest {
     private fun abrirMais(tag: String) {
         compose.onNode(hasText("Mais") and hasClickAction()).performClick()
         esperarTag(tag)
-        compose.onNodeWithTag(tag).performClick()
+        compose.onNodeWithTag(tag).performScrollTo().performClick()
     }
 
     @Test
@@ -161,6 +175,42 @@ class SegurancaFluxoTest {
         esperarTag(TagsApagar.CONFIRMAR)
         compose.onNodeWithTag(TagsApagar.CONFIRMAR).performClick()
         esperarTexto("Usar lista sugerida")
+    }
+
+    @Test
+    fun restaurarBackupProtegidoPedeSenhaEMescla() {
+        // Backup do próprio aparelho (lista sugerida) gravado num arquivo, como se viesse do Drive.
+        val arquivo = File(InstrumentationRegistry.getInstrumentation().targetContext.cacheDir, "teste.contacerta")
+        runBlocking { arquivo.outputStream().use { writer.gerar(it, "senha-forte".toCharArray()) } }
+        Intents.init()
+        try {
+            intending(hasAction(Intent.ACTION_OPEN_DOCUMENT))
+                .respondWith(Instrumentation.ActivityResult(Activity.RESULT_OK, Intent().setData(Uri.fromFile(arquivo))))
+            abrirMais(TagsMais.SEGURANCA)
+            esperarTag(TagsSeguranca.RESTAURAR)
+            compose.onNodeWithTag(TagsSeguranca.RESTAURAR).performScrollTo().performClick()
+
+            esperarTagComTolerancia(TagsBackup.RESTAURAR_SENHA)
+            compose.onNodeWithTag(TagsBackup.RESTAURAR_SENHA).performTextInput("senha-errada")
+            compose.onNodeWithTag(TagsBackup.RESTAURAR_OK).performClick()
+            esperarTexto("Senha incorreta")
+
+            compose.onNodeWithTag(TagsBackup.RESTAURAR_SENHA).performTextClearance()
+            compose.onNodeWithTag(TagsBackup.RESTAURAR_SENHA).performTextInput("senha-forte")
+            compose.onNodeWithTag(TagsBackup.RESTAURAR_OK).performClick()
+            // O aparelho já tem dados: escolher o modo.
+            esperarTag(TagsBackup.MESCLAR)
+            compose.onNodeWithTag(TagsBackup.MESCLAR).performClick()
+            esperarTag(TagsBackup.RESULTADO)
+            compose.onNodeWithText("Backup restaurado", substring = true).assertExists()
+        } finally {
+            Intents.release()
+        }
+    }
+
+    /** Ao voltar do seletor simulado, a árvore do Compose some por um instante; a espera tenta de novo. */
+    private fun esperarTagComTolerancia(tag: String) {
+        compose.waitUntil(espera) { runCatching { compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty() }.getOrDefault(false) }
     }
 
     private companion object {

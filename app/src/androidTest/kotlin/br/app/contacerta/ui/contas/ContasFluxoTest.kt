@@ -81,7 +81,7 @@ class ContasFluxoTest {
     ) {
         compose.fecharTeclado()
         if (rolar) compose.onNodeWithTag(tag).performScrollTo()
-        compose.onNodeWithTag(tag).performClick()
+        compose.onNodeWithTag(tag).performScrollTo().performClick()
         // A opção do menu é a última composta (o campo pode mostrar o mesmo texto).
         val item = compose.onAllNodes(hasText(opcao) and hasClickAction()).onLast()
         if (rolar) item.performScrollTo()
@@ -164,7 +164,7 @@ class ContasFluxoTest {
     fun excluirCategoriaEmUsoComDestino() {
         lancarSaida(null, "Saúde", "45")
         aba("Mais")
-        compose.onNodeWithTag(TagsMais.CATEGORIAS).performClick()
+        compose.onNodeWithTag(TagsMais.CATEGORIAS).performScrollTo().performClick()
         rolarAte("Saúde")
         compose.onNode(hasText("Saúde", substring = true) and hasClickAction()).performClick()
         esperarTag(TagsCadastros.EXCLUIR)
@@ -183,7 +183,7 @@ class ContasFluxoTest {
     @Test
     fun grupoPadraoPreSelecionaNoFormulario() {
         aba("Mais")
-        compose.onNodeWithTag(TagsMais.CATEGORIAS).performClick()
+        compose.onNodeWithTag(TagsMais.CATEGORIAS).performScrollTo().performClick()
         rolarAte("Saúde")
         compose.onNode(hasText("Saúde", substring = true) and hasClickAction()).performClick()
         esperarTag(TagsCadastros.GRUPO_PADRAO)

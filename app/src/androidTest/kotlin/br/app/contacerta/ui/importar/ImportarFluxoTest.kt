@@ -69,7 +69,7 @@ class ImportarFluxoTest {
 
     private fun abrirImportacao() {
         compose.onNode(hasText("Mais") and hasClickAction()).performClick()
-        compose.onNodeWithTag(TagsMais.IMPORTAR).performClick()
+        compose.onNodeWithTag(TagsMais.IMPORTAR).performScrollTo().performClick()
         compose.waitUntil(espera) { compose.onAllNodesWithTag(TagsImportar.ESCOLHER).fetchSemanticsNodes().isNotEmpty() }
     }
 
@@ -182,5 +182,13 @@ class ImportarFluxoTest {
         )
         // 9 lançamentos; as duas linhas de transferência importadas não formam par do app, então saem como estão.
         assertEquals(10, linhas.size)
+    }
+
+    @Test
+    fun exportarPeloMaisAbreOMenuDaLista() {
+        compose.onNode(hasText("Mais") and hasClickAction()).performClick()
+        compose.onNodeWithTag(TagsMais.EXPORTAR).performScrollTo().performClick()
+        compose.waitUntil(espera) { compose.onAllNodesWithTag(TagsExportar.CSV).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag(TagsExportar.XLSX).assertExists()
     }
 }
