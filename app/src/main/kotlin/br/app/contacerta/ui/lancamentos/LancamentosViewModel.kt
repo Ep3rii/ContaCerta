@@ -185,6 +185,12 @@ class LancamentosViewModel
             }
         }
 
+        /** `true` quando a aba Mais pediu para abrir o menu "Exportar". */
+        val exportacaoPendente: StateFlow<Boolean> = navegacao.exportacaoPendente
+
+        /** O menu "Exportar" foi aberto pelo pedido da aba Mais. */
+        fun exportacaoAtendida() = navegacao.exportacaoAtendida()
+
         val estado: StateFlow<ListaUiState> =
             tentativa
                 .flatMapLatest { estadoDaTela() }

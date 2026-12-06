@@ -44,6 +44,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import br.app.contacerta.BuildConfig
 import br.app.contacerta.R
 import br.app.contacerta.ui.cadastros.CategoriasEditScreen
 import br.app.contacerta.ui.cadastros.ContaEditScreen
@@ -58,8 +59,11 @@ import br.app.contacerta.ui.contas.ContasScreen
 import br.app.contacerta.ui.importar.ImportarScreen
 import br.app.contacerta.ui.lancamentos.LancamentoFormScreen
 import br.app.contacerta.ui.lancamentos.LancamentosScreen
+import br.app.contacerta.ui.mais.AcoesMais
 import br.app.contacerta.ui.mais.MaisScreen
+import br.app.contacerta.ui.mais.MaisViewModel
 import br.app.contacerta.ui.mais.MetasScreen
+import br.app.contacerta.ui.mais.SobreScreen
 import br.app.contacerta.ui.seguranca.SegurancaScreen
 import br.app.contacerta.ui.visaogeral.VisaoGeralScreen
 import kotlinx.coroutines.launch
@@ -110,6 +114,9 @@ object RotaConta {
 
 /** Rota da tela de Segurança e backup (US8). */
 const val ROTA_SEGURANCA = "seguranca"
+
+/** Rota da tela Sobre. */
+const val ROTA_SOBRE = "sobre"
 
 /** Rota do formulário de lançamento: novo, edição (`id`) ou duplicação (`duplicarDe`). */
 object RotaFormulario {
@@ -221,16 +228,25 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
             ) { DetalheCategoriaScreen(onVoltar = { navController.popBackStack() }) }
             composable(RotaRegra.METAS) { MetasScreen(onConcluir = { navController.popBackStack() }) }
             composable(Destino.MAIS.rota) {
+                val mais: MaisViewModel = hiltViewModel()
                 MaisScreen(
-                    onImportar = { navController.navigate(ROTA_IMPORTAR) },
-                    onCategorias = { navController.navigate(RotaCadastros.CATEGORIAS) },
-                    onGrupos = { navController.navigate(RotaCadastros.GRUPOS) },
-                    onMetas = { navController.navigate(RotaRegra.METAS) },
-                    onConta = { navController.navigate(RotaConta.CONTA) },
-                    onSeguranca = { navController.navigate(ROTA_SEGURANCA) },
+                    AcoesMais(
+                        onImportar = { navController.navigate(ROTA_IMPORTAR) },
+                        onExportar = {
+                            mais.pedirExportacao()
+                            irPara(navController, Destino.LANCAMENTOS)
+                        },
+                        onCategorias = { navController.navigate(RotaCadastros.CATEGORIAS) },
+                        onGrupos = { navController.navigate(RotaCadastros.GRUPOS) },
+                        onMetas = { navController.navigate(RotaRegra.METAS) },
+                        onConta = { navController.navigate(RotaConta.CONTA) },
+                        onSeguranca = { navController.navigate(ROTA_SEGURANCA) },
+                        onSobre = { navController.navigate(ROTA_SOBRE) },
+                    ),
                 )
             }
             composable(ROTA_SEGURANCA) { SegurancaScreen(onVoltar = { navController.popBackStack() }) }
+            composable(ROTA_SOBRE) { SobreScreen(BuildConfig.VERSION_NAME, onVoltar = { navController.popBackStack() }) }
             composable(RotaConta.CONTA) {
                 ContaSincronizacaoScreen(
                     onEntrar = { navController.navigate(RotaConta.ENTRAR) },

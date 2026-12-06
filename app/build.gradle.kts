@@ -6,6 +6,7 @@ plugins {
     alias(libs.plugins.hilt)
     alias(libs.plugins.roborazzi)
     alias(libs.plugins.kover)
+    alias(libs.plugins.baselineprofile)
 }
 
 // Versão do app: o release-please atualiza a linha marcada a cada release (docs/processo/releases-e-deploy.md).
@@ -16,7 +17,7 @@ val codigoVersao =
     versaoApp.split(".").map(String::toInt).let { (major, minor, patch) -> major * 10_000 + minor * 100 + patch }
 
 // Assinatura de produção: só existe no workflow de Release (secrets do ambiente "producao").
-// Sem essas variáveis, o build release sai sem assinatura (usado pelo CI apenas para validar).
+// Sem essas variáveis, o build release é assinado com a chave de debug (validação e benchmark).
 val keystoreProducao: String? = System.getenv("CONTACERTA_KEYSTORE_FILE")
 
 android {
@@ -52,7 +53,10 @@ android {
         release {
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            if (keystoreProducao != null) signingConfig = signingConfigs.getByName("producao")
+            // Sem a chave de produção (máquina local e CI), assina com a chave de debug para que o build
+            // release (e o benchmarkRelease do Macrobenchmark) possa ser instalado. Releases publicados
+            // sempre usam a chave "producao" do workflow de Release.
+            signingConfig = signingConfigs.getByName(if (keystoreProducao != null) "producao" else "debug")
         }
     }
 
@@ -103,6 +107,8 @@ dependencies {
     implementation(libs.hilt.work)
     ksp(libs.androidx.hilt.compiler)
     implementation(libs.work.runtime)
+    implementation(libs.profileinstaller)
+    baselineProfile(project(":benchmark"))
     implementation(libs.timber)
 
     testImplementation(libs.junit4)
@@ -119,6 +125,7 @@ dependencies {
 
     androidTestImplementation(platform(libs.compose.bom))
     androidTestImplementation(libs.compose.ui.test.junit4)
+    androidTestImplementation(libs.compose.ui.test.junit4.accessibility)
     androidTestImplementation(libs.androidx.test.junit)
     androidTestImplementation(libs.androidx.test.runner)
     androidTestImplementation(libs.espresso.intents)

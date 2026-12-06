@@ -10,6 +10,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import androidx.test.platform.app.InstrumentationRegistry
@@ -61,7 +62,7 @@ class ContaFluxoTest {
     private fun abrirConta() {
         compose.onNode(hasText("Mais") and hasClickAction()).performClick()
         esperarTag(TagsMais.CONTA)
-        compose.onNodeWithTag(TagsMais.CONTA).performClick()
+        compose.onNodeWithTag(TagsMais.CONTA).performScrollTo().performClick()
     }
 
     private fun entrar(codigo: String = TesteNuvemModule.CODIGO_TESTE) {

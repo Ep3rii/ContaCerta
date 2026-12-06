@@ -11,6 +11,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -38,8 +39,16 @@ object TagsExportar {
 fun ExportarMenu(
     onSalvar: (FormatoExportacao) -> Unit,
     onCompartilhar: (FormatoExportacao) -> Unit,
+    abrirAgora: Boolean = false,
+    onAberto: () -> Unit = {},
 ) {
     var menuAberto by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(abrirAgora) {
+        if (abrirAgora) {
+            menuAberto = true
+            onAberto()
+        }
+    }
     var formato by rememberSaveable { mutableStateOf<FormatoExportacao?>(null) }
     Box {
         IconButton(onClick = { menuAberto = true }, modifier = Modifier.testTag(TagsExportar.MENU)) {

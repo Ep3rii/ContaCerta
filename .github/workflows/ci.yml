@@ -173,6 +173,13 @@ jobs:
         run: supabase start
       - name: Testes de banco (pgTAP)
         run: supabase test db
+      - uses: actions/setup-node@v4
+        if: hashFiles('supabase/functions/**/*.test.ts') != ''
+        with:
+          node-version: "24"
+      - name: Testes das Edge Functions
+        if: hashFiles('supabase/functions/**/*.test.ts') != ''
+        run: node --test supabase/functions/*/index.test.ts
       - uses: actions/setup-java@v4
         if: hashFiles('data/src/syncIntegrationTest/**') != ''
         with:
