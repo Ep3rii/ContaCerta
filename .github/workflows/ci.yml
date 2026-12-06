@@ -100,7 +100,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
       - name: Formatação e análise estática (ktlint, detekt, Android Lint)
         run: ./gradlew ktlintCheck detekt lint --stacktrace
       - name: Testes unitários, screenshots (Roborazzi) e cobertura (Kover)
@@ -140,7 +140,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
       - name: connectedDebugAndroidTest no emulador (API 34)
         uses: reactivecircus/android-emulator-runner@v2
         with:
