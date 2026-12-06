@@ -28,6 +28,14 @@ isolamento por usuário (FR-032) e exclusão total da conta (FR-035).
   - Login: código OTP de 6 dígitos por e-mail (expira em 10 min) ou Google via Credential Manager.
   - Exclusão de conta pela Edge Function `delete-account` (única lógica de servidor).
   - Sem Supabase Realtime na v1: polling a cada 30 s em primeiro plano atende o SC-006.
+- **Implementação (US7, 2026-12-05)**:
+  - O motor roda no próprio processo. O WorkManager cuida dos gatilhos em segundo plano (gravação +5 s,
+    periódico de 15 min, manual). Com o app em primeiro plano, o motor é chamado direto (ciclo ao
+    abrir e pull a cada 30 s).
+  - Uma exclusão local que perde para uma edição remota mais nova não ressuscita o registro: o
+    tombstone é reemitido com `updated_at` posterior e enviado no mesmo ciclo.
+  - Login com Google implementado e desativado enquanto não houver `GOOGLE_WEB_CLIENT_ID` (e o
+    provedor no Supabase).
 
 ## Alternativas consideradas
 

@@ -3,12 +3,17 @@ package br.app.contacerta.data.db
 import androidx.test.core.app.ApplicationProvider
 import br.app.contacerta.data.repo.CadastroRepositoryImpl
 import br.app.contacerta.data.repo.LancamentoRepositoryImpl
+import br.app.contacerta.data.repo.ResumoContasRepositoryImpl
 import br.app.contacerta.data.repo.ResumoRepositoryImpl
 import br.app.contacerta.data.testutil.MetadadosFake
+import br.app.contacerta.domain.calc.DetalheCategoria
 import br.app.contacerta.domain.calc.GraficoMensal
 import br.app.contacerta.domain.calc.Periodo
 import br.app.contacerta.domain.calc.RankingCategorias
+import br.app.contacerta.domain.calc.Regra503020
 import br.app.contacerta.domain.calc.ResumoPeriodo
+import br.app.contacerta.domain.calc.ResumoPorConta
+import br.app.contacerta.domain.calc.SaldoConta
 import br.app.contacerta.domain.model.Categoria
 import br.app.contacerta.domain.model.Conta
 import br.app.contacerta.domain.model.Lancamento
@@ -117,6 +122,49 @@ class ResumoDaoTest {
                 )
             }
             assertEquals(ativos.map { it.data.year }.distinct().sortedDescending(), resumos.observarAnosComDados().first())
+        }
+
+    @Test
+    fun `por conta e saldo atual em SQL coincidem com o dominio (T113)`() =
+        runTest {
+            val contaA = Conta("a", "Conta a", TipoConta.CORRENTE, saldoInicial = Money(-1_234), cor = 0, icone = "banco")
+            val contaB = Conta("b", "Conta b", TipoConta.CORRENTE, cor = 0, icone = "banco")
+            CadastroRepositoryImpl(db, MetadadosFake()).salvarConta(contaA)
+            massa().forEach { lancamentos.salvar(it) }
+            lancamentos.excluir("l7")
+            val ativos = lancamentos.observarTodos().first()
+            val contas = ResumoContasRepositoryImpl(db)
+            listOf(Periodo.TODOS, Periodo(0, 2026), Periodo(3, 2026), Periodo(2, 2028), Periodo(6, 2030)).forEach { p ->
+                assertEquals(ResumoPorConta.calcular(ativos, p), contas.observarResumoPorConta(p).first(), "por conta ${p.rotulo()}")
+            }
+            listOf(LocalDate(2024, 1, 1), LocalDate(2026, 3, 10), LocalDate(2026, 3, 31), LocalDate(2030, 1, 1)).forEach { hoje ->
+                assertEquals(
+                    mapOf("a" to SaldoConta.calcular(contaA, ativos, hoje), "b" to SaldoConta.calcular(contaB, ativos, hoje)),
+                    contas.observarSaldos(hoje).first(),
+                    "saldo em $hoje",
+                )
+            }
+        }
+
+    @Test
+    fun `despesas por grupo e por subcategoria em SQL coincidem com o dominio (US6)`() =
+        runTest {
+            val r = Random(7)
+            massa().forEachIndexed { i, l ->
+                val sub = if (i % 3 == 0) null else "s${i % 4}"
+                lancamentos.salvar(l.copy(grupoId = "g${r.nextInt(3)}", subcategoriaId = sub))
+            }
+            val ativos = lancamentos.observarTodos().first()
+            listOf(Periodo.TODOS, Periodo(0, 2026), Periodo(3, 2026)).forEach { p ->
+                assertEquals(Regra503020.despesasPorGrupo(ativos, p), resumos.observarDespesasPorGrupo(p).first(), "grupos ${p.rotulo()}")
+                categorias.forEach { c ->
+                    assertEquals(
+                        DetalheCategoria.despesasPorSubcategoria(ativos, p, c.id),
+                        resumos.observarDespesasPorSubcategoria(p, c.id).first(),
+                        "subcategorias de ${c.nome} em ${p.rotulo()}",
+                    )
+                }
+            }
         }
 
     @Test

@@ -45,9 +45,22 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import br.app.contacerta.R
-import br.app.contacerta.ui.components.EstadoVazio
+import br.app.contacerta.ui.cadastros.CategoriasEditScreen
+import br.app.contacerta.ui.cadastros.ContaEditScreen
+import br.app.contacerta.ui.cadastros.ContaEditViewModel
+import br.app.contacerta.ui.cadastros.GruposEditScreen
+import br.app.contacerta.ui.categorias.CategoriasScreen
+import br.app.contacerta.ui.categorias.DetalheCategoriaScreen
+import br.app.contacerta.ui.categorias.DetalheCategoriaViewModel
+import br.app.contacerta.ui.conta.ContaSincronizacaoScreen
+import br.app.contacerta.ui.conta.EntrarScreen
+import br.app.contacerta.ui.contas.ContasScreen
+import br.app.contacerta.ui.importar.ImportarScreen
 import br.app.contacerta.ui.lancamentos.LancamentoFormScreen
 import br.app.contacerta.ui.lancamentos.LancamentosScreen
+import br.app.contacerta.ui.mais.MaisScreen
+import br.app.contacerta.ui.mais.MetasScreen
+import br.app.contacerta.ui.seguranca.SegurancaScreen
 import br.app.contacerta.ui.visaogeral.VisaoGeralScreen
 import kotlinx.coroutines.launch
 
@@ -66,6 +79,37 @@ enum class Destino(
     CATEGORIAS("categorias", R.string.nav_categorias, Icons.Filled.PieChart),
     MAIS("mais", R.string.nav_mais, Icons.Filled.MoreHoriz),
 }
+
+/** Rota da importação de planilhas (US4), aberta pela aba Mais. */
+const val ROTA_IMPORTAR = "importar"
+
+/** Rotas da gestão de cadastros (US5). */
+object RotaCadastros {
+    const val CONTA = "conta?${ContaEditViewModel.ARG_ID}={${ContaEditViewModel.ARG_ID}}"
+
+    // Prefixo próprio: "categorias" já é a rota da aba Categorias da barra inferior.
+    const val CATEGORIAS = "cadastros/categorias"
+    const val GRUPOS = "cadastros/grupos"
+
+    fun conta(id: String?) = if (id == null) "conta" else "conta?${ContaEditViewModel.ARG_ID}=$id"
+}
+
+/** Rotas da regra 50/30/20 (US6). */
+object RotaRegra {
+    const val DETALHE = "detalhe-categoria/{${DetalheCategoriaViewModel.ARG_ID}}"
+    const val METAS = "metas"
+
+    fun detalhe(categoriaId: String) = "detalhe-categoria/$categoriaId"
+}
+
+/** Rotas da conta na nuvem (US7). */
+object RotaConta {
+    const val CONTA = "nuvem/conta"
+    const val ENTRAR = "nuvem/entrar"
+}
+
+/** Rota da tela de Segurança e backup (US8). */
+const val ROTA_SEGURANCA = "seguranca"
 
 /** Rota do formulário de lançamento: novo, edição (`id`) ou duplicação (`duplicarDe`). */
 object RotaFormulario {
@@ -97,13 +141,7 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
         snackbarHost = { SnackbarHost(snackbar) },
         bottomBar = {
             if (naRaiz) {
-                BarraNavegacao(rotaAtual) { d ->
-                    navController.navigate(d.rota) {
-                        popUpTo(navController.graph.findStartDestination().id) { saveState = true }
-                        launchSingleTop = true
-                        restoreState = true
-                    }
-                }
+                BarraNavegacao(rotaAtual) { d -> irPara(navController, d) }
             }
         },
         floatingActionButton = {
@@ -145,11 +183,64 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
                     onNovo = { navController.navigate(RotaFormulario.novo()) },
                     onEditar = { navController.navigate(RotaFormulario.editar(it)) },
                     onDuplicar = { navController.navigate(RotaFormulario.duplicar(it)) },
+                    onMensagem = { m ->
+                        escopo.launch {
+                            snackbar.currentSnackbarData?.dismiss()
+                            snackbar.showSnackbar(m)
+                        }
+                    },
                 )
             }
-            composable(Destino.CONTAS.rota) { EmBreve() }
-            composable(Destino.CATEGORIAS.rota) { EmBreve() }
-            composable(Destino.MAIS.rota) { EmBreve() }
+            composable(Destino.CONTAS.rota) {
+                ContasScreen(
+                    onAbrirLancamentos = { irPara(navController, Destino.LANCAMENTOS) },
+                    onEditarConta = { navController.navigate(RotaCadastros.conta(it)) },
+                )
+            }
+            composable(
+                route = RotaCadastros.CONTA,
+                arguments =
+                    listOf(
+                        navArgument(ContaEditViewModel.ARG_ID) {
+                            type = NavType.StringType
+                            nullable = true
+                        },
+                    ),
+            ) { ContaEditScreen(onConcluir = { navController.popBackStack() }) }
+            composable(RotaCadastros.CATEGORIAS) { CategoriasEditScreen(onVoltar = { navController.popBackStack() }) }
+            composable(RotaCadastros.GRUPOS) { GruposEditScreen(onVoltar = { navController.popBackStack() }) }
+            composable(Destino.CATEGORIAS.rota) {
+                CategoriasScreen(
+                    onAbrirCategoria = { navController.navigate(RotaRegra.detalhe(it)) },
+                    onAjustarMetas = { navController.navigate(RotaRegra.METAS) },
+                )
+            }
+            composable(
+                route = RotaRegra.DETALHE,
+                arguments = listOf(navArgument(DetalheCategoriaViewModel.ARG_ID) { type = NavType.StringType }),
+            ) { DetalheCategoriaScreen(onVoltar = { navController.popBackStack() }) }
+            composable(RotaRegra.METAS) { MetasScreen(onConcluir = { navController.popBackStack() }) }
+            composable(Destino.MAIS.rota) {
+                MaisScreen(
+                    onImportar = { navController.navigate(ROTA_IMPORTAR) },
+                    onCategorias = { navController.navigate(RotaCadastros.CATEGORIAS) },
+                    onGrupos = { navController.navigate(RotaCadastros.GRUPOS) },
+                    onMetas = { navController.navigate(RotaRegra.METAS) },
+                    onConta = { navController.navigate(RotaConta.CONTA) },
+                    onSeguranca = { navController.navigate(ROTA_SEGURANCA) },
+                )
+            }
+            composable(ROTA_SEGURANCA) { SegurancaScreen(onVoltar = { navController.popBackStack() }) }
+            composable(RotaConta.CONTA) {
+                ContaSincronizacaoScreen(
+                    onEntrar = { navController.navigate(RotaConta.ENTRAR) },
+                    onVoltar = { navController.popBackStack() },
+                )
+            }
+            composable(RotaConta.ENTRAR) {
+                EntrarScreen(onConcluido = { navController.popBackStack() }, onVoltar = { navController.popBackStack() })
+            }
+            composable(ROTA_IMPORTAR) { ImportarScreen(onVoltar = { navController.popBackStack() }) }
             composable(
                 route = RotaFormulario.PADRAO,
                 arguments =
@@ -181,9 +272,16 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
     }
 }
 
-@Composable
-private fun EmBreve() {
-    EstadoVazio(titulo = stringResource(R.string.em_breve_titulo), texto = stringResource(R.string.em_breve_texto))
+/** Navega para um destino da barra inferior, preservando o estado das outras abas. */
+private fun irPara(
+    navController: NavHostController,
+    destino: Destino,
+) {
+    navController.navigate(destino.rota) {
+        popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+        launchSingleTop = true
+        restoreState = true
+    }
 }
 
 /** Barra inferior com os 5 destinos principais (FR-038). */

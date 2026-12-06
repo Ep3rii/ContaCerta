@@ -25,6 +25,12 @@ data class CategoriaLinha(
     val valor: Long,
 )
 
+/** Total de despesas por um id (grupo ou subcategoria; nulo = sem subcategoria). */
+data class TotalPorIdLinha(
+    val id: String?,
+    val valor: Long,
+)
+
 /**
  * Agregações em SQL (research R11) sobre lançamentos ativos, usando `eh_transferencia` materializado.
  * Datas são `epochDay`; o mês/ano sai de `strftime` sobre `data * 86400` segundos (UTC, sem fuso).
@@ -96,4 +102,34 @@ interface ResumoDao {
         """,
     )
     fun observarAnos(): Flow<List<Int>>
+
+    /** Despesas por grupo entre [inicio] e [fim] (epochDay), sem transferências — base da regra M1. */
+    @Query(
+        """
+        SELECT grupo_id AS id, SUM(saida) AS valor
+        FROM lancamentos
+        WHERE deleted_at IS NULL AND eh_transferencia = 0 AND saida > 0 AND data BETWEEN :inicio AND :fim
+        GROUP BY grupo_id
+        """,
+    )
+    fun observarDespesasPorGrupo(
+        inicio: Int,
+        fim: Int,
+    ): Flow<List<TotalPorIdLinha>>
+
+    /** Despesas da [categoriaId] por subcategoria (id nulo = sem subcategoria) — FR-021. */
+    @Query(
+        """
+        SELECT subcategoria_id AS id, SUM(saida) AS valor
+        FROM lancamentos
+        WHERE deleted_at IS NULL AND eh_transferencia = 0 AND saida > 0 AND categoria_id = :categoriaId
+            AND data BETWEEN :inicio AND :fim
+        GROUP BY subcategoria_id
+        """,
+    )
+    fun observarDespesasPorSubcategoria(
+        categoriaId: String,
+        inicio: Int,
+        fim: Int,
+    ): Flow<List<TotalPorIdLinha>>
 }

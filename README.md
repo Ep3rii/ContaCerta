@@ -10,7 +10,11 @@ gastos com a regra **50/30/20** — funcionando sem internet e com sincronizaç�
 
 > **Status**: em desenvolvimento. Pronto: base do app (banco criptografado, lista sugerida),
 > **lançamentos** (US1: entradas, saídas e transferências com editar, duplicar, excluir e desfazer) e
-> **visão geral do período** (US2: indicadores, gráficos e período global lembrado entre sessões).
+> **visão geral do período** (US2: indicadores, gráficos e período global lembrado entre sessões) e
+> **consulta de lançamentos** (US3: busca sem acentos, filtros combinados, ordenação e totais) e
+> **importação e exportação** (US4: planilhas .xlsx, .xls e .csv com resumo e desfazer; CSV e XLSX) e
+> **contas e cadastros** (US5: saldo por conta, categorias, subcategorias e grupos editáveis) e
+> **regra 50/30/20** (US6: faixas com metas configuráveis, alertas e detalhe por subcategoria).
 > Próximas etapas e progresso: [tasks.md](specs/001-controle-financas-pessoais/tasks.md).
 
 ## Instalar
@@ -24,14 +28,19 @@ novo). Cada arquivo vem com o SHA-256 para conferência. Como as versões são g
 
 Pré-requisitos: JDK 21 (os testes com Robolectric exigem 21; o app é compilado para Java 17) e Android SDK (Android Studio). Copie
 [`local.properties.example`](local.properties.example) para `local.properties` e ajuste `sdk.dir`
-(as chaves do Supabase só são necessárias a partir da sincronização).
+(as chaves do Supabase só são necessárias para a sincronização; sem elas o app funciona só no aparelho).
 
 ```bash
 ./gradlew assembleDebug                         # gera app/build/outputs/apk/debug/app-debug.apk
 ./gradlew testDebugUnitTest :domain:test        # testes de domínio, dados e UI (JVM)
 ./gradlew ktlintCheck detekt lint koverVerify   # quality gates da constituição
 ./gradlew connectedDebugAndroidTest             # testes instrumentados (emulador ou aparelho)
+npx supabase start && npx supabase test db      # nuvem local + testes de RLS e sincronização (Docker)
+./gradlew :data:syncIntegrationTest             # convergência de dois aparelhos contra o Supabase local
+node --test supabase/functions/delete-account/index.test.ts   # Edge Function de exclusão de conta
 ```
+
+Sincronização com o Supabase local: [docs/guias/conta-e-sincronizacao.md](docs/guias/conta-e-sincronizacao.md#para-desenvolvedores).
 
 Guias de uso por funcionalidade: [docs/guias/](docs/guias/).
 

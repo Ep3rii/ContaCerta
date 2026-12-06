@@ -1,8 +1,10 @@
 package br.app.contacerta.ui.components
 
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
@@ -31,7 +33,10 @@ private const val MILIS_POR_DIA = 86_400_000L
 /** "999.999.999.999,99" tem 18 caracteres; acima disso nenhum valor é aceito pela validação. */
 private const val MAX_CARACTERES_VALOR = 18
 
-/** Campo de valor que aceita vírgula decimal (FR-005). O texto é interpretado por `MoedaBr` ao salvar. */
+/**
+ * Campo de valor que aceita vírgula decimal (FR-005). O texto é interpretado por `MoedaBr` ao salvar.
+ * Com [permiteNegativo], aceita um "-" no início (ex.: saldo inicial de uma conta no vermelho).
+ */
 @Composable
 fun CampoMoeda(
     texto: String,
@@ -39,11 +44,13 @@ fun CampoMoeda(
     rotulo: String,
     erro: String?,
     modifier: Modifier = Modifier,
+    permiteNegativo: Boolean = false,
 ) {
     OutlinedTextField(
         value = texto,
         onValueChange = { novo ->
-            onTextoChange(novo.filter { it.isDigit() || it == ',' || it == '.' }.take(MAX_CARACTERES_VALOR))
+            val sinal = if (permiteNegativo && novo.trimStart().startsWith("-")) "-" else ""
+            onTextoChange(sinal + novo.filter { it.isDigit() || it == ',' || it == '.' }.take(MAX_CARACTERES_VALOR))
         },
         label = { Text(rotulo) },
         prefix = { Text("R$ ") },
@@ -64,6 +71,7 @@ fun CampoData(
     rotulo: String,
     erro: String?,
     modifier: Modifier = Modifier,
+    onLimpar: (() -> Unit)? = null,
 ) {
     var aberto by remember { mutableStateOf(false) }
     OutlinedTextField(
@@ -74,8 +82,15 @@ fun CampoData(
         isError = erro != null,
         supportingText = erro?.let { { Text(it) } },
         trailingIcon = {
-            IconButton(onClick = { aberto = true }) {
-                Icon(Icons.Filled.DateRange, contentDescription = stringResource(R.string.selecionar_data))
+            Row {
+                if (onLimpar != null && data != null) {
+                    IconButton(onClick = onLimpar) {
+                        Icon(Icons.Filled.Clear, contentDescription = stringResource(R.string.limpar_data, rotulo))
+                    }
+                }
+                IconButton(onClick = { aberto = true }) {
+                    Icon(Icons.Filled.DateRange, contentDescription = stringResource(R.string.selecionar_data))
+                }
             }
         },
         singleLine = true,

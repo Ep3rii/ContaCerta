@@ -6,6 +6,7 @@ import br.app.contacerta.domain.calc.Periodo
 import br.app.contacerta.domain.calc.Resumo
 import br.app.contacerta.domain.calc.TotalCategoria
 import br.app.contacerta.domain.calc.TotalMes
+import br.app.contacerta.domain.model.Id
 import br.app.contacerta.domain.model.Money
 import br.app.contacerta.domain.repo.ResumoRepository
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -62,6 +63,19 @@ class ResumoRepositoryImpl(
     }
 
     override fun observarAnosComDados(): Flow<List<Int>> = dao.observarAnos()
+
+    override fun observarDespesasPorGrupo(periodo: Periodo): Flow<Map<Id, Money>> {
+        val (ini, fim) = limites(periodo)
+        return dao.observarDespesasPorGrupo(ini, fim).map { l -> l.associate { requireNotNull(it.id) to Money(it.valor) } }
+    }
+
+    override fun observarDespesasPorSubcategoria(
+        periodo: Periodo,
+        categoriaId: Id,
+    ): Flow<Map<Id?, Money>> {
+        val (ini, fim) = limites(periodo)
+        return dao.observarDespesasPorSubcategoria(categoriaId, ini, fim).map { l -> l.associate { it.id to Money(it.valor) } }
+    }
 
     private fun limites(periodo: Periodo): Pair<Int, Int> {
         val intervalo = periodo.intervalo() ?: return Int.MIN_VALUE to Int.MAX_VALUE
