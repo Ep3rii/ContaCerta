@@ -81,7 +81,7 @@ class ContasFluxoTest {
     ) {
         compose.fecharTeclado()
         if (rolar) compose.onNodeWithTag(tag).performScrollTo()
-        compose.onNodeWithTag(tag).performScrollTo().performClick()
+        compose.onNodeWithTag(tag).performClick()
         // A opção do menu é a última composta (o campo pode mostrar o mesmo texto).
         val item = compose.onAllNodes(hasText(opcao) and hasClickAction()).onLast()
         if (rolar) item.performScrollTo()
