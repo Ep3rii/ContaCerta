@@ -13,7 +13,7 @@ PR integrado na main (título em Conventional Commits)
 [Release] release-please abre/atualiza o PR "chore: release X.Y.Z"
         │   ├── CHANGELOG.md com as novidades em português
         │   └── app/build.gradle.kts com a nova versão
-        │ auto-merge quando o CI passa
+        │ merge manual (squash) depois do CI verde
         ▼
 tag vX.Y.Z + GitHub Release
         │

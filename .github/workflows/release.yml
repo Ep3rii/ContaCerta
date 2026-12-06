@@ -2,7 +2,8 @@
 #
 # 1. release-please lê os Conventional Commits integrados na main e mantém um PR de release
 #    ("chore: release X.Y.Z") com a nova versão no CHANGELOG.md e em app/build.gradle.kts.
-# 2. Quando esse PR é integrado (auto-merge), o release-please cria a tag vX.Y.Z e o GitHub Release.
+# 2. Quando esse PR é integrado (merge manual, depois do CI verde), o release-please cria a tag vX.Y.Z
+#    e o GitHub Release.
 # 3. O job "publicar" (ambiente de deployment "producao") gera o APK e o AAB assinados e os anexa
 #    ao Release, com o SHA-256 de cada arquivo.
 name: Release
@@ -48,12 +49,6 @@ jobs:
           token: ${{ secrets.AUTOMATION_TOKEN }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
-      - name: Habilitar auto-merge no PR de release
-        if: steps.release.outputs.pr != '' && steps.release.outputs.pr != null
-        env:
-          GH_TOKEN: ${{ secrets.AUTOMATION_TOKEN }}
-          PR: ${{ fromJSON(steps.release.outputs.pr || '{"number":0}').number }}
-        run: gh pr merge "$PR" --auto --squash --delete-branch --repo "$GITHUB_REPOSITORY"
 
   publicar:
     name: Publicar APK e AAB assinados

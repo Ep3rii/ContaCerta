@@ -1,7 +1,7 @@
 ﻿<#
 .SYNOPSIS
   Cria o repositório ContaCerta no GitHub e aplica as regras de automação
-  (squash + auto-merge, proteção da main, rótulos).
+  (somente squash, sem auto-merge, proteção da main, rótulos).
 
 .DESCRIPTION
   Executar UMA vez, na raiz do projeto, quando as especificações estiverem aprovadas.
@@ -50,9 +50,9 @@ git push -u origin main
 $repo = gh repo view --json nameWithOwner --jq .nameWithOwner
 
 # 3. Configurações de merge ------------------------------------------------------
-Write-Step "Configurando merge: somente squash, auto-merge, apagar branch após merge"
+Write-Step "Configurando merge: somente squash, sem auto-merge, apagar branch após merge"
 Invoke-GhJson PATCH "repos/$repo" @{
-  allow_auto_merge            = $true
+  allow_auto_merge            = $false  # merge manual com CI verde (constituição 1.1.0)
   allow_squash_merge          = $true
   allow_merge_commit          = $false
   allow_rebase_merge          = $false
@@ -130,5 +130,5 @@ Passo manual obrigatório (você mesmo, fora deste script):
 
 Depois, para iniciar o desenvolvimento:
       git switch -c 001-controle-financas-pessoais
-      git push -u origin 001-controle-financas-pessoais   # abre o PR e liga o auto-merge
+      git push -u origin 001-controle-financas-pessoais   # abre o PR (merge manual com CI verde)
 "@

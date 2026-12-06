@@ -1,6 +1,12 @@
 <!--
 Sync Impact Report
-- Version change: (template) → 1.0.0
+- Version change: 1.0.0 → 1.1.0 (2026-12-06)
+- Seção alterada: Fluxo de Desenvolvimento e Qualidade — "Merge" e "Dependências": o auto-merge do
+  GitHub foi desativado (o CI completo em todo PR atrasava a integração); o merge por squash passa a ser
+  feito pelo mantenedor ou pelo agente, sempre depois do `ci-ok` verde.
+- Migração: auto-pr.yml e release.yml deixam de ligar o auto-merge; dependabot-automerge.yml removido;
+  docs/processo e scripts/setup-github.ps1 atualizados.
+- Versão anterior: (template) → 1.0.0
 - Princípios definidos: I–VII (todos novos)
 - Seções adicionadas: Restrições Técnicas e de Plataforma; Fluxo de Desenvolvimento e Qualidade; Governance
 - Seções removidas: nenhuma
@@ -130,12 +136,13 @@ pelo usuário.
   4. Build `assembleDebug` e `bundleRelease` (sem assinatura de produção).
   5. Verificação de documentação: PR que altera `app/src/main` sem alterar `docs/`,
      `specs/` ou `CHANGELOG` recebe aviso; mudanças de comportamento sem doc falham.
-- **Merge**: auto-merge habilitado; o PR é integrado por *squash* automaticamente
-  quando todos os checks passam e não há conversas pendentes. Branch apagada após merge.
+- **Merge**: sem auto-merge do GitHub. O PR é integrado por *squash* pelo mantenedor ou pelo
+  agente (autorizado a integrar sozinho cada implementação bem-sucedida), sempre depois do `ci-ok`
+  verde e sem conversas pendentes. Branch apagada após merge.
 - **Releases**: versão semântica gerada automaticamente a partir dos commits
   (release-please), com CHANGELOG e artefatos anexados à release.
-- **Dependências**: Dependabot semanal para Gradle e GitHub Actions;
-  atualizações patch/minor com CI verde entram por auto-merge.
+- **Dependências**: Dependabot semanal para Gradle e GitHub Actions; cada PR é integrado
+  manualmente depois do CI verde (majors exigem conferência das notas de versão).
 
 ## Governance
 
@@ -149,4 +156,4 @@ pelo usuário.
   princípios; MINOR para novos princípios/seções; PATCH para esclarecimentos.
 - Revisão de conformidade a cada release minor.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-04 | **Last Amended**: 2026-12-04
+**Version**: 1.1.0 | **Ratified**: 2026-12-04 | **Last Amended**: 2026-12-06
