@@ -16,9 +16,17 @@ verificação a cada dependência nova e antes de cada release.
 | Seletor de arquivos e compartilhamento do Android | Só quando você importa, exporta ou salva um backup | O arquivo que você escolheu, para o destino que você escolheu |
 
 Como foi conferido:
-- as únicas URLs no código (`rg '"https?://'`) são os namespaces XML do escritor de .xlsx;
+- no código do app (`rg '"https?://' */src/main`), as únicas URLs são os namespaces XML do escritor
+  de .xlsx (fora de `src/main` só aparecem endereços do Supabase local e de teste, que não entram no APK);
 - todo acesso à rede passa por `NuvemSupabase` (Ktor + OkHttp);
-- o manifesto pede só `INTERNET` e `ACCESS_NETWORK_STATE`;
+- de rede, o app pede só `INTERNET` e `ACCESS_NETWORK_STATE` (`app/src/main/AndroidManifest.xml`). O
+  manifesto final do APK também herda das bibliotecas permissões que **não dão acesso a dados nem à
+  rede**:
+  - `WAKE_LOCK`, `RECEIVE_BOOT_COMPLETED` e `FOREGROUND_SERVICE`, do WorkManager, para a sincronização
+    em segundo plano;
+  - `USE_BIOMETRIC` e `USE_FINGERPRINT`, do androidx.biometric, para o bloqueio do app;
+  - `br.app.contacerta.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`, do core-ktx, uma permissão interna do
+    próprio app.
 - no release, o tráfego é só por TLS (`network_security_config`). O build debug aceita HTTP apenas para o
   Supabase local (`10.0.2.2` e `localhost`).
 
