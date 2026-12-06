@@ -133,6 +133,7 @@ fun LancamentosScreen(
             }
         }
     }
+    val exportarAgora by viewModel.exportacaoPendente.collectAsStateWithLifecycle()
     Column(Modifier.fillMaxSize()) {
         SeletorPeriodoBar(estado.periodo, estado.anos, viewModel::escolherMes, viewModel::escolherAno)
         BarraConsulta(
@@ -148,6 +149,8 @@ fun LancamentosScreen(
                         if (f == FormatoExportacao.CSV) salvarCsv.launch(nome) else salvarXlsx.launch(nome)
                     },
                     onCompartilhar = viewModel::compartilhar,
+                    abrirAgora = exportarAgora,
+                    onAberto = viewModel::exportacaoAtendida,
                 )
             },
         )

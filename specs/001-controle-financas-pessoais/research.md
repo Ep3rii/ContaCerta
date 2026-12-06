@@ -211,7 +211,7 @@ Racional, Alternativas consideradas. Nenhum item fica como NEEDS CLARIFICATION.
   testes instrumentados (migração Room, SQLCipher, UI) em emulador (ver R15: android-emulator-runner).
 - **Racional**: quality gates da constituição.
 
-## R15. Ajustes feitos durante a implementação (Fases 1 e 2, US1 a US8)
+## R15. Ajustes feitos durante a implementação (Fases 1 e 2, US1 a US8 e acabamento)
 
 Registro dos pontos em que a implementação precisou divergir do plano original, com o motivo.
 
@@ -257,4 +257,8 @@ Registro dos pontos em que a implementação precisou divergir do plano original
 | Tela de bloqueio | substituir o conteúdo | camada opaca por cima, com o app composto por baixo e sem semântica | Substituir o conteúdo descartava a navegação: após desbloquear, o usuário voltava à tela inicial (achado do `SegurancaFluxoTest`). |
 | Ocultar valores (T156) | novo componente | o `ValorMonetario` existente (desde a US2) + controle na tela de Segurança | Já mascarava `R$ ••••` com toque para revelar. |
 | Restauração do backup pela interface | — | o seletor de arquivos não é automatizado no teste instrumentado; ida e volta, senha e modos ficam no `BackupRestauracaoTest` | O seletor do sistema fica fora do processo do app. |
+| Dados para o Macrobenchmark (T165) | planilha de teste grande | `SemeadorBenchmark` (receiver só no source set `benchmarkRelease`, protegido pela permissão `DUMP`) grava 10.000 lançamentos numa transação | O Macrobenchmark roda em outro processo e não alcança o banco; o seletor de arquivos do sistema é frágil para automação. O semeador nunca entra no APK publicado, então não é "dado de exemplo" (decisão de 2026-12-04). |
+| Assinatura do build release sem a chave de produção | sem assinatura | chave de debug | O `benchmarkRelease` herda a assinatura do release e precisa ser instalável; releases publicados continuam com a chave "producao". |
+| Acessibilidade (T166) | Accessibility Scanner manual | `AcessibilidadeTest` com `enableAccessibilityChecks()` (Accessibility Test Framework) percorrendo as telas principais | Verificação repetível no CI; a leitura real com TalkBack continua no roteiro manual. |
+| Aba Mais (T167) | lista simples | seções (Conta e proteção, Cadastros e metas, Planilhas) + Sobre; "Exportar" abre o menu da lista de Lançamentos | A exportação usa a lista filtrada (FR-024), que fica na aba Lançamentos; `NavegacaoLista` leva o pedido. |
 | Alertas com "Ocultar valores" | — | valores em reais trocados por `R$ ••••` no texto | FR-034 vale também para os textos dos alertas. |

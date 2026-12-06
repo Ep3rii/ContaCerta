@@ -355,10 +355,10 @@ antes da implementação.
 **Purpose**: desempenho, acessibilidade, documentação e validação final.
 
 - [ ] T165 [P] Criar módulo `:benchmark` com Macrobenchmark (abertura a frio < 2 s, filtro < 300 ms, rolagem sem jank com 10.000 lançamentos — SC-005) e gerar Baseline Profile em `benchmark/src/main/kotlin/br/app/contacerta/benchmark/`
-- [ ] T166 [P] Revisão de acessibilidade (Accessibility Scanner, TalkBack nos gráficos, fonte 200%, contraste AA, alvos ≥ 48dp — SC-009, FR-037) com correções em `A/ui/`
-- [ ] T167 [P] Tela "Sobre" e menu "Mais" completo (Importar/Exportar, Cadastros, Conta e sincronização, Segurança, Sobre — FR-038) em `A/ui/mais/MaisScreen.kt`
-- [ ] T168 [P] Revisão final da documentação (a atualização acontece em cada história): conferir `README.md` (status, como rodar), `CHANGELOG.md` gerado pelos commits, índice `docs/guias/README.md` e KDoc completo das APIs públicas de `:domain` e `:data` (Princípio VI)
-- [ ] T169 Verificar que nenhum dado financeiro sai do app (revisar logs, dependências e requisições — FR-036) e registrar a verificação em `docs/guias/privacidade.md`
+- [X] T166 [P] Revisão de acessibilidade (Accessibility Scanner, TalkBack nos gráficos, fonte 200%, contraste AA, alvos ≥ 48dp — SC-009, FR-037) com correções em `A/ui/`
+- [X] T167 [P] Tela "Sobre" e menu "Mais" completo (Importar/Exportar, Cadastros, Conta e sincronização, Segurança, Sobre — FR-038) em `A/ui/mais/MaisScreen.kt`
+- [X] T168 [P] Revisão final da documentação (a atualização acontece em cada história): conferir `README.md` (status, como rodar), `CHANGELOG.md` gerado pelos commits, índice `docs/guias/README.md` e KDoc completo das APIs públicas de `:domain` e `:data` (Princípio VI)
+- [X] T169 Verificar que nenhum dado financeiro sai do app (revisar logs, dependências e requisições — FR-036) e registrar a verificação em `docs/guias/privacidade.md`
 - [ ] T170 Rodar `koverVerify`, detekt, ktlint e Lint sem erros e executar todo o roteiro de [quickstart.md](quickstart.md), registrando o resultado em `specs/001-controle-financas-pessoais/checklists/validacao.md`
 
 ---

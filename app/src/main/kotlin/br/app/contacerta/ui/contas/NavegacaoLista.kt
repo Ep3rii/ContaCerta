@@ -7,7 +7,8 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Pedido de abrir a lista de lançamentos já filtrada por uma conta (US5-6). A aba Contas registra o pedido e
+ * Pedidos para a aba Lançamentos vindos de outras abas: abrir a lista já filtrada por uma conta (US5-6) ou
+ * abrir o menu "Exportar" (aba Mais). A aba Contas registra o pedido e
  * navega; a lista aplica o filtro e marca o pedido como atendido.
  */
 @Singleton
@@ -27,5 +28,20 @@ class NavegacaoLista
         /** A lista aplicou o filtro. */
         fun atendido() {
             pendente.value = null
+        }
+
+        private val exportacao = MutableStateFlow(false)
+
+        /** `true` quando o menu "Exportar" da lista deve abrir sozinho (pedido vindo da aba Mais — FR-038). */
+        val exportacaoPendente: StateFlow<Boolean> = exportacao
+
+        /** Pede para a lista abrir o menu "Exportar". */
+        fun pedirExportacao() {
+            exportacao.value = true
+        }
+
+        /** O menu foi aberto. */
+        fun exportacaoAtendida() {
+            exportacao.value = false
         }
     }
