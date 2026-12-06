@@ -11,8 +11,10 @@ disable-model-invocation: false
 
 ## Regras
 
-- **Nunca** fazer `git push`, abrir PR ou mexer em remotos: o push dispara o PR automático e o
-  auto-merge (docs/processo/automacao-github.md) e é decisão do usuário.
+- Este hook só faz o commit local; não faz `git push` nem mexe em remotos. O push (que abre o PR
+  automático) e o merge depois do CI verde vêm em seguida, feitos pelo agente quando a implementação
+  passou nos gates (autorização do usuário de 2026-12-06; docs/processo/automacao-github.md). Nunca usar
+  `gh pr merge --auto`.
 - Se o `/speckit-verify` desta mesma execução escreveu `VERIFY: REPROVADO` → **não commitar**; dizer que o
   trabalho ficou não commitado até os gates passarem.
 - Nunca commitar na `main`. Se a branch atual for `main` → parar e orientar a rodar `/speckit-preflight`.
@@ -38,5 +40,5 @@ disable-model-invocation: false
      `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`
 5. `git add -A` e `git commit` com a mensagem (via arquivo temporário ou here-string, preservando
    quebras de linha).
-6. Mostrar o hash curto, o assunto e lembrar: "Para abrir o PR, faça `git push -u origin <branch>`
-   quando quiser".
+6. Mostrar o hash curto e o assunto. O agente segue com o push da branch (abre o PR automático) e, com o
+   CI verde, faz o merge por squash, sem `--auto`.

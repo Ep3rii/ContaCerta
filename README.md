@@ -79,7 +79,7 @@ specs/               Uma pasta por funcionalidade (spec.md, plan.md, tasks.md, .
 docs/
   adr/               Registros de decisões de arquitetura
   processo/          Automação do GitHub, releases e fluxo de trabalho
-.github/             CI, PR automático, auto-merge, release, Dependabot, templates
+.github/             CI, PR automático, release, Dependabot, templates
 scripts/             Scripts de configuração (ex.: setup-github.ps1)
 domain/              regras de negócio em Kotlin puro (cálculos em centavos)
 data/                banco local (Room + SQLCipher), preferências e repositórios
@@ -94,8 +94,8 @@ docs/referencia/     protótipo de referência e divergências decididas
 
 - **Spec-Driven Development** com o [GitHub Spec Kit](https://github.com/github/spec-kit):
   constituição → spec → plano → tarefas → implementação. Veja [CONTRIBUTING.md](CONTRIBUTING.md).
-- **PR automático e auto-merge**: todo push em branch de trabalho abre um PR; ele é integrado por
-  squash automaticamente quando o CI passa. Veja
+- **PR automático**: todo push em branch de trabalho abre um PR; ele é integrado por squash
+  depois do CI verde (sem auto-merge do GitHub). Veja
   [docs/processo/automacao-github.md](docs/processo/automacao-github.md).
 - **Versões, CHANGELOG e APK assinado** gerados automaticamente a partir de Conventional Commits.
   Veja [docs/processo/releases-e-deploy.md](docs/processo/releases-e-deploy.md).
