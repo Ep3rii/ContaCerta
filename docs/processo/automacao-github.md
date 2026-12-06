@@ -11,7 +11,7 @@ As regras derivam da [constituição](../../.specify/memory/constitution.md), se
  /speckit-specify ──► branch NNN-nome ──► commits (Conventional Commits)
                                              │ git push
                                              ▼
-                          [Auto PR] abre PR para main + liga auto-merge (squash)
+                          [Auto PR] abre PR para main e aplica rótulos
                                              │
                           [Rótulos do PR] rotula por área alterada
                                              │
@@ -19,10 +19,10 @@ As regras derivam da [constituição](../../.specify/memory/constitution.md), se
                                              │
                                        ci-ok verde + conversas resolvidas
                                              │
-                                   GitHub integra (squash) e apaga a branch
+                    merge manual (squash) pelo mantenedor ou pelo agente; branch apagada
                                              │
                           [Release] release-please abre/atualiza PR de release
-                                             │ (auto-merge)
+                                             │ (merge manual com CI verde)
                                    tag vX.Y.Z + CHANGELOG.md + GitHub Release
                                              │
                           [Release / publicar] ambiente "producao": APK e AAB assinados no Release
@@ -33,10 +33,9 @@ As regras derivam da [constituição](../../.specify/memory/constitution.md), se
 | Arquivo | Gatilho | O que faz |
 |---------|---------|-----------|
 | [`ci.yml`](../../.github/workflows/ci.yml) | PR, push na `main`, manual | Quality gates. O job `ci-ok` agrega todos e é o único check exigido. |
-| [`auto-pr.yml`](../../.github/workflows/auto-pr.yml) | push em `NNN-*`, `feat/**`, `fix/**`, `docs/**`, `refactor/**`, `test/**`, `chore/**`, `ci/**` | Cria o PR (se não existir) com título Conventional Commits, links para spec/plan/tasks, lista de commits e template; habilita auto-merge squash. |
+| [`auto-pr.yml`](../../.github/workflows/auto-pr.yml) | push em `NNN-*`, `feat/**`, `fix/**`, `docs/**`, `refactor/**`, `test/**`, `chore/**`, `ci/**` | Cria o PR (se não existir) com título Conventional Commits, links para spec/plan/tasks, lista de commits e template. Não liga auto-merge (desativado no repositório). |
 | [`labeler.yml`](../../.github/workflows/labeler.yml) | PR aberto/atualizado | Aplica rótulos `spec`, `documentacao`, `android`, `testes`, `ci` conforme [`labeler.yml`](../../.github/labeler.yml). |
-| [`release.yml`](../../.github/workflows/release.yml) | push na `main`, manual | release-please: calcula a próxima versão semântica, mantém o `CHANGELOG.md` e a versão do app e cria a release; o PR de release também entra por auto-merge. Em seguida, o job `publicar` (ambiente `producao`) anexa o APK e o AAB assinados. Detalhes em [releases-e-deploy.md](releases-e-deploy.md). |
-| [`dependabot-automerge.yml`](../../.github/workflows/dependabot-automerge.yml) | PR do Dependabot | Liga auto-merge para atualizações patch/minor. Major exige revisão manual. |
+| [`release.yml`](../../.github/workflows/release.yml) | push na `main`, manual | release-please: calcula a próxima versão semântica, mantém o `CHANGELOG.md` e a versão do app e cria a release; o PR de release é integrado manualmente, depois do CI verde. Em seguida, o job `publicar` (ambiente `producao`) anexa o APK e o AAB assinados. Detalhes em [releases-e-deploy.md](releases-e-deploy.md). |
 
 ### Quality gates do CI
 
@@ -56,10 +55,10 @@ Aplicadas pelo script [`scripts/setup-github.ps1`](../../scripts/setup-github.ps
 |--------------|-------|--------|
 | Métodos de merge | Somente **squash** | Histórico linear: 1 PR = 1 commit na `main`. |
 | Título do squash | Título do PR | Garante Conventional Commits na `main`. |
-| Auto-merge | Habilitado | Integra sozinho quando os checks passam. |
+| Auto-merge | **Desativado** (2026-12-06) | Todo PR roda o CI completo; esperar por ele atrasava. O merge é feito pelo mantenedor ou pelo agente, só com `ci-ok` verde (constituição 1.1.0). |
 | Apagar branch após merge | Sim | Repositório limpo. |
 | Proteção da `main` | check `ci-ok` obrigatório, histórico linear, conversas resolvidas, sem force-push/exclusão | Nada entra sem passar nos quality gates. |
-| Revisão obrigatória | Não (decisão do projeto) | Merge automático com CI verde. Para exigir aprovação, defina `required_approving_review_count: 1` na proteção. |
+| Revisão obrigatória | Não (decisão do projeto) | O agente pode integrar sozinho implementações bem-sucedidas com CI verde. Para exigir aprovação, defina `required_approving_review_count: 1` na proteção. |
 | Token padrão do Actions | Somente leitura | Princípio do menor privilégio; cada workflow declara o que precisa. |
 | Ambiente `producao` | Usado só pelo job de publicação; guarda os secrets de assinatura | Chave de assinatura isolada do restante dos workflows. |
 | Sobre (*About*) | Descrição, tópicos e link para as Releases; Wiki e Projects desligados | Documentação vive no repositório (`docs/`). |
@@ -71,7 +70,7 @@ Aplicadas pelo script [`scripts/setup-github.ps1`](../../scripts/setup-github.ps
 ## Secret `AUTOMATION_TOKEN`
 
 PRs criados pelo `GITHUB_TOKEN` padrão **não disparam** outros workflows (limitação de segurança do
-GitHub) — o CI não rodaria e o auto-merge nunca aconteceria. Por isso `auto-pr.yml` e `release.yml`
+GitHub) — o CI não rodaria no PR. Por isso `auto-pr.yml` e `release.yml`
 usam um token próprio:
 
 1. GitHub → *Settings* → *Developer settings* → *Fine-grained tokens* → *Generate new token*.
@@ -89,7 +88,7 @@ Os secrets de **assinatura do app** (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTOR
 ## Gatilho `pull_request_target`
 
 Desde dezembro de 2026 o GitHub bloqueia por padrão `pull_request_target` em repositórios públicos
-(os runs terminam em `startup_failure`). Por isso `labeler.yml` e `dependabot-automerge.yml` usam
+(os runs terminam em `startup_failure`). Por isso o `labeler.yml` usa
 `pull_request`. Não volte a usar `pull_request_target` sem uma política de Actions que o permita e sem
 avaliar o risco de expor secrets a PRs de forks.
 
@@ -102,10 +101,12 @@ avaliar o risco de expor secrets a PRs de forks.
   `perf:` · `build:` · `ci:` · `chore:` · `feat!:` ou rodapé `BREAKING CHANGE:` (major).
 - **Descrição do PR**: segue [`pull_request_template.md`](../../.github/pull_request_template.md).
 
-## Como desligar o auto-merge de um PR específico
+## Como integrar um PR
+
+Depois do `ci-ok` verde:
 
 ```powershell
-gh pr merge --disable-auto <numero-do-pr>
+gh pr merge <numero-do-pr> --squash --delete-branch
 ```
 
-Ou marque o PR como *Draft* — PRs em rascunho não são integrados.
+Para segurar um PR, marque-o como *Draft*: rascunhos não são integrados.

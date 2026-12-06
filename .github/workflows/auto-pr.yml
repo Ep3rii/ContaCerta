@@ -1,6 +1,6 @@
-# Abre automaticamente um PR para `main` quando uma branch de trabalho recebe push,
-# aplica rótulos e habilita o auto-merge (squash). O merge acontece sozinho quando o
-# check `ci-ok` passa e não há conversas pendentes.
+# Abre automaticamente um PR para `main` quando uma branch de trabalho recebe push e aplica
+# rótulos. O merge (squash) é feito pelo mantenedor ou pelo agente depois do CI verde: o auto-merge do
+# repositório está desativado (constituição 1.1.0).
 #
 # IMPORTANTE: requer o secret AUTOMATION_TOKEN (fine-grained PAT ou token de GitHub App
 # com Contents + Pull requests: read/write). PRs criados com o GITHUB_TOKEN padrão NÃO
@@ -24,7 +24,7 @@ permissions:
 
 jobs:
   open-pr:
-    name: Abrir/atualizar PR e habilitar auto-merge
+    name: Abrir/atualizar PR
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -73,11 +73,3 @@ jobs:
           url=$(gh pr create --base main --head "$BRANCH" --title "$title" --body-file "$body_file")
           echo "PR criado: $url"
           echo "PR_NUMBER=$(basename "$url")" >> "$GITHUB_ENV"
-
-      - name: Habilitar auto-merge (squash + apagar branch)
-        shell: bash
-        env:
-          GH_TOKEN: ${{ secrets.AUTOMATION_TOKEN }}
-        run: |
-          gh pr merge "$PR_NUMBER" --auto --squash --delete-branch
-          echo "Auto-merge habilitado no PR #$PR_NUMBER."
