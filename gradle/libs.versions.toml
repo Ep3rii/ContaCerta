@@ -1,6 +1,6 @@
 [versions]
 agp = "9.5.3"
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 ksp = "2.3.15"
 compileSdk = "37"
 compileSdkMinor = "1"
@@ -29,7 +29,7 @@ profileinstaller = "1.4.1"
 supabase = "3.9.0"
 ktor = "3.6.2"
 coroutines = "1.11.0"
-datetime = "0.7.1"
+datetime = "0.8.0"
 serialization = "1.13.0"
 timber = "5.0.1"
 # Apache POI só com o módulo HSSF (.xls). Linha 5.x: bytecode Java 8, a mais testada no Android (ADR 0003).
