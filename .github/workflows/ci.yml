@@ -173,7 +173,7 @@ jobs:
         run: supabase start
       - name: Testes de banco (pgTAP)
         run: supabase test db
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: hashFiles('supabase/functions/**/*.test.ts') != ''
         with:
           node-version: "24"
