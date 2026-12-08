@@ -16,6 +16,7 @@ import br.app.contacerta.ui.components.TagsPeriodo
 import br.app.contacerta.ui.fecharTeclado
 import br.app.contacerta.ui.lancamentos.TagsFormulario
 import br.app.contacerta.ui.navigation.TAG_NOVO_LANCAMENTO
+import br.app.contacerta.ui.salvarFormulario
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import org.junit.Before
@@ -52,10 +53,7 @@ class VisaoGeralFluxoTest {
         compose.onNodeWithTag(TagsFormulario.CATEGORIA).performScrollTo().performClick()
         compose.onNode(hasText("Alimentação") and hasClickAction()).performClick()
         compose.onNodeWithTag(TagsFormulario.VALOR).performTextInput(valor)
-        compose.fecharTeclado()
-        compose.onNodeWithTag(TagsFormulario.SALVAR).performScrollTo().performClick()
-        compose.waitUntil(espera) { compose.onAllNodesWithTag(TagsFormulario.SALVAR).fetchSemanticsNodes().isEmpty() }
-        compose.fecharTeclado()
+        compose.salvarFormulario()
     }
 
     @Test

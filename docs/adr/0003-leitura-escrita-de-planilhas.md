@@ -14,7 +14,9 @@ A spec 001 exige importar .xlsx, .xls e .csv da planilha "Finanças Pessoal" (FR
   escolhido é copiado para o cache do app antes da leitura: no .xlsx, `sharedStrings.xml` e `styles.xml`
   podem vir depois das abas dentro do ZIP, e o `ZipInputStream` só lê em sequência.
 - **.xls (leitura)**: Apache POI 5.5.1, apenas o módulo `poi` (HSSF). A linha 5.x é compilada para Java 8 e
-  é a mais usada no Android; a 6.0 ainda não foi avaliada.
+  é a mais usada no Android. A 6.0 foi avaliada em 2026-12-07 e não foi adotada: é compilada para Java 17 e
+  usa métodos ausentes no Android 8 (API 26), inclusive no código que abre o .xls (`POIFSFileSystem`,
+  `DocumentInputStream`). Só adotar depois de testar a importação de .xls num aparelho ou emulador API 26.
 - **.csv (leitura e escrita)**: código próprio (detecção de separador, BOM, aspas RFC 4180,
   fallback Windows-1252).
 - **.xlsx (escrita)**: escritor mínimo próprio (ZIP + XML com estilos de data e número).
