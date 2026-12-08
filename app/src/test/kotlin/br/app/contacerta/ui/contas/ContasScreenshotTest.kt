@@ -2,8 +2,12 @@ package br.app.contacerta.ui.contas
 
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.unit.Density
+import br.app.contacerta.data.arquivonuvem.VinculoNuvem
 import br.app.contacerta.domain.calc.Periodo
 import br.app.contacerta.domain.calc.ResumoConta
 import br.app.contacerta.domain.model.Conta
@@ -17,14 +21,18 @@ import br.app.contacerta.ui.cadastros.ContaEditConteudo
 import br.app.contacerta.ui.cadastros.ContaEditUiState
 import br.app.contacerta.ui.cadastros.GruposConteudo
 import br.app.contacerta.ui.lancamentos.OPCOES
+import br.app.contacerta.ui.sincronizacao.CartaoSincronizacaoConteudo
+import br.app.contacerta.ui.sincronizacao.SincronizacaoUiState
 import br.app.contacerta.ui.theme.ContaCertaTheme
 import com.github.takahirom.roborazzi.captureRoboImage
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import java.util.TimeZone
 
 /** T118 — screenshots da aba Contas, da edição de conta e das telas de categorias e grupos. */
 @RunWith(RobolectricTestRunner::class)
@@ -62,6 +70,16 @@ class ContasScreenshotTest {
                 ),
         )
 
+    @Before
+    fun fuso() = TimeZone.setDefault(TimeZone.getTimeZone("America/Sao_Paulo"))
+
+    // 10/03/2026 14:30 em São Paulo.
+    private val ligada =
+        SincronizacaoUiState(
+            carregando = false,
+            vinculo = VinculoNuvem("content://x", "contacerta.contacerta", "Google Drive", "", "", 1, 1_773_163_800_000L),
+        )
+
     private fun capturar(
         nome: String,
         escuro: Boolean = false,
@@ -72,16 +90,32 @@ class ContasScreenshotTest {
     }
 
     @Test
-    fun contas() = capturar("contas") { ContasConteudo(estado, {}, {}) }
+    fun contas() = capturar("contas") { ContasConteudo(estado) { CartaoSincronizacaoConteudo(ligada) } }
+
+    /** Fonte do sistema em 200% num aparelho estreito. */
+    @Test
+    @Config(qualifiers = "w360dp-h1600dp-xxhdpi")
+    fun fonteAmpliada() =
+        capturar("contas_fonte_200") {
+            CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, fontScale = 2f)) {
+                ContasConteudo(estado) { CartaoSincronizacaoConteudo(ligada) }
+            }
+        }
 
     @Test
-    fun contasEscuro() = capturar("contas_escuro", escuro = true) { ContasConteudo(estado, {}, {}) }
+    fun movimento() = capturar("contas_movimento") { MovimentoContasConteudo(estado) }
+
+    @Test
+    fun contasEscuro() =
+        capturar("contas_escuro", escuro = true) {
+            ContasConteudo(estado) { CartaoSincronizacaoConteudo(SincronizacaoUiState(carregando = false)) }
+        }
 
     @Test
     fun reordenar() = capturar("contas_reordenar") { ReordenarContas(listOf(nubank, carteira, Dados.inter), {}, {}) }
 
     @Test
-    fun contasVazia() = capturar("contas_vazia") { ContasConteudo(ContasUiState(carregando = false), {}, {}) }
+    fun contasVazia() = capturar("contas_vazia") { ContasConteudo(ContasUiState(carregando = false)) }
 
     @Test
     fun editarConta() =

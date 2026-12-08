@@ -37,6 +37,9 @@ Nova transação, Relatórios, Regra 50/30/20 e Contas seguem a referência, com
   substitui a rosca e o ranking do FR-009 da feature 001. O gráfico mensal continua com os 12 meses do ano.
 - **FR-007**: A sugestão da tela 50/30/20 leva a uma nova saída, e não a uma transferência como na referência:
   transferências entre contas próprias ficam fora da regra (FR-008 da feature 001).
+- **FR-008**: A aba Contas mostra o saldo atual de cada conta. As entradas, saídas e transferências do período
+  (US5-5 da feature 001) ficam em "Entradas e saídas por conta", aberta por ela. Enquanto a sincronização for manual,
+  o cartão diz "atualização manual" e o botão, "Atualizar agora".
 
 ## Funções novas da referência
 

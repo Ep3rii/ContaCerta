@@ -41,9 +41,20 @@ class SincronizacaoViewModel
         private var senhaPendente: String? = null
 
         init {
+            recarregar()
+        }
+
+        /** Confere o vínculo de novo: ele pode ter mudado em outra tela. Um erro antigo só vale para o mesmo vínculo. */
+        fun recarregar() {
             viewModelScope.launch {
                 val vinculo = sincronizacao.vinculo()
-                _estado.update { it.copy(carregando = false, vinculo = vinculo) }
+                _estado.update {
+                    when {
+                        it.ocupado -> it.copy(carregando = false)
+                        it.vinculo == vinculo -> it.copy(carregando = false)
+                        else -> it.copy(carregando = false, vinculo = vinculo, erro = null)
+                    }
+                }
             }
         }
 

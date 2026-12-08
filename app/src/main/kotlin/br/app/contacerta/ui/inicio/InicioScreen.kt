@@ -70,6 +70,7 @@ import br.app.contacerta.ui.components.BarraProporcao
 import br.app.contacerta.ui.components.Cartao
 import br.app.contacerta.ui.components.EstadoErro
 import br.app.contacerta.ui.components.EstiloValor
+import br.app.contacerta.ui.components.FONTE_AMPLIADA
 import br.app.contacerta.ui.components.LinhaUnica
 import br.app.contacerta.ui.components.ValorMonetario
 import br.app.contacerta.ui.lancamentos.ItemLancamento
@@ -474,7 +475,6 @@ private fun Saudacao.texto(): Int =
         Saudacao.BOA_NOITE -> R.string.inicio_boa_noite
     }
 
-private const val FONTE_AMPLIADA = 1.15f
 private const val SIGLA_TRANSFERENCIA = "TR"
 
 // A logo foi desenhada numa área de 82 unidades, a partir de (9, 9).

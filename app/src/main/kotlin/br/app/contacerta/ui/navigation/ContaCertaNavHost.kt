@@ -36,7 +36,9 @@ import br.app.contacerta.ui.categorias.DetalheCategoriaScreen
 import br.app.contacerta.ui.categorias.DetalheCategoriaViewModel
 import br.app.contacerta.ui.conta.ContaSincronizacaoScreen
 import br.app.contacerta.ui.conta.EntrarScreen
+import br.app.contacerta.ui.contas.AcoesContas
 import br.app.contacerta.ui.contas.ContasScreen
+import br.app.contacerta.ui.contas.MovimentoContasScreen
 import br.app.contacerta.ui.importar.ImportarScreen
 import br.app.contacerta.ui.inicio.AcoesInicio
 import br.app.contacerta.ui.inicio.InicioScreen
@@ -57,6 +59,9 @@ const val ROTA_LANCAMENTOS = "lancamentos"
 
 /** Rota da tela "Mais": cadastros, planilhas, segurança e Sobre. Mantém a barra inferior. */
 const val ROTA_MAIS = "mais"
+
+/** Rota das entradas e saídas por conta, aberta pela aba Contas. Mantém a barra inferior. */
+const val ROTA_MOVIMENTO = "contas/movimento"
 
 /** Rota da importação de planilhas (US4), aberta pela aba Mais. */
 const val ROTA_IMPORTAR = "importar"
@@ -121,7 +126,7 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
     }
     val entrada by navController.currentBackStackEntryAsState()
     val rotaAtual = entrada?.destination?.route
-    val comBarra = rotaAtual == ROTA_LANCAMENTOS || rotaAtual == ROTA_MAIS || Destino.entries.any { it.rota == rotaAtual }
+    val comBarra = rotaAtual in listOf(ROTA_LANCAMENTOS, ROTA_MAIS, ROTA_MOVIMENTO) || Destino.entries.any { it.rota == rotaAtual }
     Scaffold(
         snackbarHost = { SnackbarHost(snackbar) },
         bottomBar = {
@@ -184,9 +189,21 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
                 )
             }
             composable(Destino.CONTAS.rota) {
+                val mais: MaisViewModel = hiltViewModel()
                 ContasScreen(
+                    AcoesContas(
+                        onAbrirLancamentos = { navController.abrir(ROTA_LANCAMENTOS) },
+                        onEditarConta = { navController.abrir(RotaCadastros.conta(it)) },
+                        onMovimento = { navController.abrir(ROTA_MOVIMENTO) },
+                        onTransferir = { navController.abrir(RotaFormulario.novo(TipoLancamento.TRANSFERENCIA)) },
+                        onSincronizacao = { navController.abrir(if (mais.contaSupabase) RotaConta.CONTA else ROTA_SINCRONIZACAO) },
+                    ),
+                )
+            }
+            composable(ROTA_MOVIMENTO) {
+                MovimentoContasScreen(
+                    onVoltar = { navController.popBackStack() },
                     onAbrirLancamentos = { navController.abrir(ROTA_LANCAMENTOS) },
-                    onEditarConta = { navController.navigate(RotaCadastros.conta(it)) },
                 )
             }
             composable(

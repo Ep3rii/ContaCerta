@@ -33,7 +33,7 @@ data class ItemConta(
     val saldo: Money,
 )
 
-/** Estado da aba Contas (US5-5). */
+/** Estado da aba Contas e do movimento por conta (US5-5). */
 data class ContasUiState(
     val carregando: Boolean = true,
     val periodo: Periodo = Periodo.TODOS,
@@ -42,7 +42,10 @@ data class ContasUiState(
     val ativas: List<ItemConta> = emptyList(),
     val arquivadas: List<ItemConta> = emptyList(),
     val erro: Boolean = false,
-)
+) {
+    /** Soma dos saldos das contas ativas, como no Início. */
+    val saldoTotal: Money get() = Money.sum(ativas.map { it.saldo })
+}
 
 @OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel

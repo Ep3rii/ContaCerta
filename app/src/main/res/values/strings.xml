@@ -244,7 +244,11 @@
     <string name="contas_saidas">Saídas</string>
     <string name="contas_recebidas">Transf. recebidas</string>
     <string name="contas_enviadas">Transf. enviadas</string>
-    <string name="contas_saldo_atual">Saldo atual</string>
+    <string name="contas_saldo_total">Saldo total:</string>
+    <string name="contas_transferir">Transferir entre contas</string>
+    <string name="contas_movimento">Entradas e saídas por conta</string>
+    <string name="contas_offline_titulo">Funciona sem internet</string>
+    <string name="contas_offline_texto">Tudo fica salvo no aparelho. Sem conexão, você registra normalmente.</string>
     <plurals name="contas_lancamentos">
         <item quantity="one">%1$d lançamento no período</item>
         <item quantity="other">%1$d lançamentos no período</item>
@@ -377,6 +381,15 @@
 
     <!-- Sincronização por arquivo na nuvem da própria pessoa (spec 002) -->
     <string name="sync_titulo">Sincronização</string>
+    <string name="sync_cartao_titulo">Sincronização na nuvem</string>
+    <string name="sync_cartao_abrir">Ver detalhes da sincronização</string>
+    <string name="sync_cartao_desligada">Desligada · dados só no aparelho</string>
+    <string name="sync_cartao_ligada">Ligada · atualização manual</string>
+    <string name="sync_cartao_ligada_em">%1$s · atualização manual</string>
+    <string name="sync_cartao_ultima">Última: %1$s</string>
+    <string name="sync_cartao_nunca">Ainda não gravado</string>
+    <string name="sync_cartao_atualizar">Atualizar agora</string>
+    <string name="sync_cartao_atualizando">Atualizando…</string>
     <string name="sync_explicacao">Guarde uma cópia dos seus dados na nuvem que você já usa, como Google Drive, OneDrive ou Dropbox. O arquivo é protegido por uma senha sua: sem ela, ninguém consegue ler.</string>
     <string name="sync_etapa">Já usa em outro aparelho? Toque em Já tenho um arquivo: os dados dos dois são juntados.</string>
     <string name="sync_criar">Criar arquivo de sincronização</string>
