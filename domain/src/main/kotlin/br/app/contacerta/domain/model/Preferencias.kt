@@ -8,12 +8,13 @@ enum class Tema { SISTEMA, CLARO, ESCURO }
 /**
  * Preferências deste aparelho, nunca sincronizadas (data-model.md › Preferências).
  * [periodoMes] 0 = todos, 1–12; [periodoAno] 0 = todos. [periodoInicio] só existe quando o período é
- * uma semana (spec 003).
+ * uma semana e, com [periodoFim], quando são datas escolhidas (spec 003).
  */
 data class Preferencias(
     val periodoMes: Int = 0,
     val periodoAno: Int = 0,
     val periodoInicio: LocalDate? = null,
+    val periodoFim: LocalDate? = null,
     val tema: Tema = Tema.SISTEMA,
     val bloqueioAtivo: Boolean = false,
     val tempoBloqueioS: Int = TEMPO_BLOQUEIO_PADRAO_S,

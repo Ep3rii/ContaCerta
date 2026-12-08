@@ -116,7 +116,8 @@ banco, as preferências (exceto `Preferências.device_id`) e a sessão.
 | --- | --- | --- |
 | periodo_mes | Int | 0 = todos, 1–12; combinação válida pela regra P1 |
 | periodo_ano | Int | 0 = todos ou ano com dados; mês ≠ 0 exige ano ≠ 0 (P1) |
-| periodo_inicio | Data ou vazio | Domingo em que começa a semana escolhida (spec 003); vazio nos outros períodos |
+| periodo_inicio | Data ou vazio | Primeiro dia da semana ou das datas escolhidas (spec 003); vazio nos outros períodos |
+| periodo_fim | Data ou vazio | Último dia das datas escolhidas (spec 003); vazio nos outros períodos |
 | tema | enum `SISTEMA, CLARO, ESCURO` | padrão `SISTEMA` |
 | bloqueio_ativo | Boolean | padrão `false` |
 | tempo_bloqueio_s | Int | um de 0, 30, 60, 300, 900; padrão 60 (FR-033) |

@@ -124,4 +124,32 @@ class PeriodoTest {
         assertEquals(Periodo(0, 2026), SeletorPeriodo.escolherMes(atual, 0, emptyList(), 2026))
         assertEquals(Periodo(0, 2025), SeletorPeriodo.escolherAno(atual, 2025))
     }
+
+    @Test
+    fun `datas escolhidas incluem as duas pontas (spec 003)`() {
+        val p = Periodo.entre(LocalDate(2026, 11, 20), LocalDate(2026, 12, 5))
+        assertEquals(ModoPeriodo.PERSONALIZADO, p.modo)
+        assertTrue(p.contem(LocalDate(2026, 11, 20)) && p.contem(LocalDate(2026, 12, 5)))
+        assertFalse(p.contem(LocalDate(2026, 11, 19)) || p.contem(LocalDate(2026, 12, 6)))
+        assertEquals("20/11/2026 a 05/12/2026", p.rotulo())
+        assertEquals("8 de dezembro de 2026", Periodo.entre(LocalDate(2026, 12, 8), LocalDate(2026, 12, 8)).rotulo())
+        assertFailsWith<IllegalArgumentException> { Periodo.entre(LocalDate(2026, 12, 8), LocalDate(2026, 12, 7)) }
+        assertFailsWith<IllegalArgumentException> { Periodo(0, 2026, fim = LocalDate(2026, 12, 7)) }
+    }
+
+    @Test
+    fun `datas escolhidas - mover anda a duracao, trocar de modo e recuperar (spec 003)`() {
+        val hoje = LocalDate(2026, 12, 8)
+        val primeiro = LocalDate(2026, 3, 1)
+        val p = Periodo.entre(primeiro, LocalDate(2026, 3, 10))
+        assertEquals(Periodo.entre(LocalDate(2026, 3, 11), LocalDate(2026, 3, 20)), SeletorPeriodo.mover(p, 1))
+        assertEquals(Periodo.entre(LocalDate(2026, 2, 19), LocalDate(2026, 2, 28)), SeletorPeriodo.mover(p, -1))
+        assertEquals(Periodo(3, 2026), SeletorPeriodo.comModo(p, ModoPeriodo.MES, hoje))
+        assertEquals(Periodo.semana(primeiro), SeletorPeriodo.comModo(p, ModoPeriodo.SEMANA, hoje))
+        val mesAtual = Periodo.entre(LocalDate(2026, 12, 1), LocalDate(2026, 12, 31))
+        assertEquals(mesAtual, SeletorPeriodo.comModo(Periodo.TODOS, ModoPeriodo.PERSONALIZADO, hoje))
+        assertEquals(mesAtual, SeletorPeriodo.comModo(Periodo(12, 2026), ModoPeriodo.PERSONALIZADO, hoje))
+        assertEquals(p, SeletorPeriodo.sanear(0, 2026, emptyList(), 2026, p.inicio, p.fim))
+        assertEquals(Periodo.semana(primeiro), SeletorPeriodo.sanear(0, 2026, emptyList(), 2026, primeiro, LocalDate(2026, 2, 1)))
+    }
 }

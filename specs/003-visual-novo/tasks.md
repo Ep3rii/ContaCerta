@@ -9,5 +9,5 @@ Uma fatia por PR e por versão, aprovada no celular pelo mantenedor antes da pr�
 - [X] V5 Regra 50/30/20 (US3)
 - [X] V6 Contas, com a sincronização (US3)
 - [X] V7 Período Semana
-- [ ] V8 Período Personalizado
+- [X] V8 Período Personalizado
 - [ ] V9 Repetir todo mês
