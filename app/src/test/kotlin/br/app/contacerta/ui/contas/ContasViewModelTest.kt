@@ -93,6 +93,7 @@ class ContasViewModelTest {
             assertEquals(Money(70_00), cart.saldo, "data futura fica fora do saldo atual")
             assertEquals(Money(35_00), cart.resumo.saidas, "mas entra no período")
             assertEquals(Money(35_00), vm.estado.value.consolidado.saidas)
+            assertEquals(Money(70_00), vm.estado.value.saldoTotal)
         }
 
     @Test

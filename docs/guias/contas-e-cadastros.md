@@ -10,33 +10,38 @@ referência, todos editáveis) ou **Começar vazio** (US5-1). Nenhum lançamento
 
 ## Aba Contas
 
-Usa o mesmo período global das outras telas (seletor de mês e ano no topo).
+No topo, o **saldo total** das contas ativas. Abaixo, uma linha por conta, com o tipo e o **saldo atual**: saldo
+inicial + entradas − saídas + transferências recebidas − enviadas de **todo o histórico até hoje** (FR-018).
+Lançamentos com data futura ficam de fora.
 
-- **Todas as contas**: resultado, entradas, saídas e transferências recebidas e enviadas de todas as contas
-  no período (US5-5).
-- **Um card por conta**, com:
+- Tocar numa conta abre a lista de **Lançamentos já filtrada por ela** (US5-6); "Limpar filtros" volta à lista
+  completa. O lápis abre a edição. Contas arquivadas ficam em **Arquivadas (n)**.
+- **Transferir entre contas** abre uma nova transferência.
+- **Entradas e saídas por conta** mostra o período escolhido (US5-5).
+- **Sincronização na nuvem**: o interruptor liga (abre a tela para escolher o arquivo e a senha) ou desliga;
+  **Atualizar agora** junta as novidades do arquivo e grava as deste aparelho. Ainda não é automático.
+
+### Entradas e saídas por conta
+
+Usa o mesmo período global das outras telas. O primeiro cartão soma todas as contas; os outros são de cada uma.
 
 | Valor | Como é calculado (FR-018) |
 | --- | --- |
-| Saldo atual | Saldo inicial + entradas − saídas + transferências recebidas − enviadas de **todo o histórico até hoje**. Lançamentos com data futura ficam de fora. |
 | Entradas e Saídas | Do período, sem transferências. Lançamentos futuros dentro do período entram. |
-| Transf. recebidas e enviadas | Do período. Em categorias de transferência, valores nas colunas Entrada/Saída também contam aqui (regra T2). |
+| Transf. recebidas e enviadas | Do período, quando houver. Em categorias de transferência, valores nas colunas Entrada/Saída também contam aqui (regra T2). |
 | Resultado | Entradas − Saídas do período. |
-| Lançamentos no período | Quantidade de lançamentos da conta no período. |
-
-Tocar no card abre a lista de **Lançamentos já filtrada por aquela conta** (US5-6); "Limpar filtros" volta à lista
-completa. O lápis do card abre a edição. Contas arquivadas ficam no fim, em **Arquivadas (n)**.
+| Lançamentos no período | Quantidade de lançamentos no período. |
 
 ## Contas
 
-Toque em **Nova conta** (ou no lápis de uma conta) para definir:
+Toque no **+** do topo (ou no lápis de uma conta) para definir:
 
 - **Nome** (até 60 caracteres, sem repetir: "Itaú" e "ITAU" são o mesmo nome);
 - **Tipo**: conta corrente, poupança, investimento, carteira ou cartão/outros;
 - **Saldo inicial**, que pode ser negativo (ex.: `-150,00`);
 - **Cor** e **ícone** do card.
 
-**Reordenar**: com duas ou mais contas ativas, toque no ícone de setas ao lado de **Nova conta**. Arraste cada
+**Reordenar**: com duas ou mais contas ativas, toque no ícone de setas ao lado do **+**. Arraste cada
 conta pela alça ou use as setas de subir e descer e toque em **Concluir**; **Cancelar** e o botão voltar
 descartam a mudança. A ordem vale em todo o app (a primeira conta vem escolhida em novos lançamentos) e é
 sincronizada.
@@ -81,7 +86,7 @@ sincronizados como qualquer alteração.
 - SQL: `data/.../db/dao/ContaResumoDao.kt` e `data/.../repo/ResumoContasRepositoryImpl.kt`; o `ResumoDaoTest`
   compara com o domínio. Exclusão com destino e recálculo de transferência:
   `data/.../repo/CadastroRepositoryImpl.kt` com `ManutencaoCadastrosDao`.
-- Telas: `app/.../ui/contas/` (aba Contas, `ReordenarContas`, `NavegacaoLista` leva o filtro de conta para a lista) e
+- Telas: `app/.../ui/contas/` (aba Contas, `MovimentoContasScreen`, `ReordenarContas`, `NavegacaoLista` leva o filtro de conta para a lista) e
   `app/.../ui/cadastros/` (edição de conta, categorias, grupos e o diálogo de exclusão com destino).
 - Testes: `ContasTest`, `CadastroRepositoryTest`, `ResumoDaoTest`, `ContasViewModelTest`, `ReordenarContasTest`,
   `ContasScreenshotTest` e `ContasFluxoTest` (instrumentado).
