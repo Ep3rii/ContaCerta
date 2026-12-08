@@ -6,7 +6,7 @@ Registro de 2026-12-06 na branch `001-acabamento`, sobre a v0.3.0 + acabamento. 
 Legenda:
 - ✅ **automático**: coberto por teste automatizado que passou;
 - ☑️ **CI**: passa no CI do GitHub (emulador próprio, API 34);
-- ⏳ **manual**: depende de aparelho físico ou de um emulador dedicado (pendente).
+- ⏳ **manual**: depende de aparelho físico ou de um emulador dedicado (ver "Encerramento da T170").
 
 O emulador local está em uso por outra sessão (`com.centraldejogos.app`): o app alheio toma a tela
 durante os testes e causa falhas "No compose hierarchies". Por isso os testes instrumentados valem pelo
@@ -97,9 +97,13 @@ conferido por teste: `;`, UTF-8 com BOM, `1234,56`).
 | Fonte 200% sem cortes | ✅ screenshots em 200% (R15: `TextAutoSize` nos rótulos curtos) |
 | Temas claro e escuro | ✅ screenshots nos dois temas |
 
-## Pendências para fechar o roteiro
+## Encerramento da T170
+
+Em 2026-12-07 o mantenedor deu a T170 por concluída, porque testa cada build do app no próprio aparelho.
+Não há registro item a item: os ⏳ acima mostram o que nenhum teste automático cobre, não defeitos.
+
+## O que continua em aberto
 
 1. Rodar `:benchmark:connectedBenchmarkReleaseAndroidTest` e `:app:generateBaselineProfile` num aparelho
    ou emulador dedicado, registrar os números aqui e versionar o Baseline Profile (T165).
-2. Verificações manuais marcadas com ⏳: modo avião, 50.000 linhas e Excel pt-BR, dois aparelhos reais,
-   biometria real, miniatura nos recentes e TalkBack.
+2. Sincronização entre dois aparelhos com a nuvem de produção, que ainda não existe (`pendencias.md`, 2.1).
