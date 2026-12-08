@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import br.app.contacerta.data.log.RegistroDeEventos
 import br.app.contacerta.di.Hoje
+import br.app.contacerta.domain.calc.ModoPeriodo
 import br.app.contacerta.domain.calc.ResumoConta
 import br.app.contacerta.domain.calc.ResumoPorConta
 import br.app.contacerta.domain.model.Id
@@ -21,6 +22,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.datetime.LocalDate
 import javax.inject.Inject
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -75,6 +77,21 @@ class ContasViewModel
 
         fun escolherAno(ano: Int) {
             viewModelScope.launch { controlePeriodo.escolherAno(ano) }
+        }
+
+        fun escolherModo(modo: ModoPeriodo) {
+            viewModelScope.launch { controlePeriodo.escolherModo(modo) }
+        }
+
+        fun escolherDatas(
+            inicio: LocalDate,
+            fim: LocalDate,
+        ) {
+            viewModelScope.launch { controlePeriodo.escolherDatas(inicio, fim) }
+        }
+
+        fun mover(passos: Int) {
+            viewModelScope.launch { controlePeriodo.mover(passos) }
         }
 
         /** Grava a ordem manual das contas ativas; as arquivadas ficam depois, na ordem em que já estavam. */

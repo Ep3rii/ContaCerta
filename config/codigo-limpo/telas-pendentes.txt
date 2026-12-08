@@ -11,7 +11,6 @@ app/src/main/kotlin/br/app/contacerta/ui/categorias/ResumoRegra.kt
 app/src/main/kotlin/br/app/contacerta/ui/conta/ContaSincronizacaoScreen.kt
 app/src/main/kotlin/br/app/contacerta/ui/conta/EntrarScreen.kt
 app/src/main/kotlin/br/app/contacerta/ui/contas/ContasScreen.kt
-app/src/main/kotlin/br/app/contacerta/ui/contas/MovimentoContasScreen.kt
 app/src/main/kotlin/br/app/contacerta/ui/contas/ReordenarContas.kt
 app/src/main/kotlin/br/app/contacerta/ui/importar/ImportacaoEncerrada.kt
 app/src/main/kotlin/br/app/contacerta/ui/importar/ImportarScreen.kt
@@ -29,7 +28,6 @@ app/src/main/kotlin/br/app/contacerta/ui/lancamentos/LancamentosScreen.kt
 app/src/main/kotlin/br/app/contacerta/ui/lancamentos/LinhasLancamento.kt
 app/src/main/kotlin/br/app/contacerta/ui/lancamentos/ListaLancamentos.kt
 app/src/main/kotlin/br/app/contacerta/ui/lancamentos/SeletorTipoLancamento.kt
-app/src/main/kotlin/br/app/contacerta/ui/mais/MaisScreen.kt
 app/src/main/kotlin/br/app/contacerta/ui/mais/MetasScreen.kt
 app/src/main/kotlin/br/app/contacerta/ui/mais/SobreScreen.kt
 app/src/main/kotlin/br/app/contacerta/ui/navigation/BarraNavegacao.kt
