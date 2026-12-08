@@ -18,7 +18,7 @@ PR integrado na main (título em Conventional Commits)
 tag vX.Y.Z + GitHub Release
         │
         ▼
-[Release / publicar] ambiente de deployment "producao"
+[Release / publicar] ambiente "producao" (sem registrar deployment)
         ├── ContaCerta-vX.Y.Z.apk     (instalação direta no aparelho)
         ├── ContaCerta-vX.Y.Z.aab     (envio para a Google Play, quando houver)
         └── ContaCerta-vX.Y.Z.sha256  (conferência de integridade)
@@ -52,14 +52,28 @@ No app:
 Para lançar a 1.0.0 quando a v1 estiver completa, integre um PR com o rodapé
 `Release-As: 1.0.0` na descrição do commit.
 
-## Ambiente de deployment `producao`
+## Ambiente `producao`
 
-O job que gera os arquivos assinados roda no ambiente **producao** do GitHub (aba *Deployments* do
-repositório). Os secrets de assinatura ficam guardados nesse ambiente, não no repositório, e só esse job
-os enxerga. Cada release publicada aparece como um deployment com link para a página da release.
+O job que gera os arquivos assinados roda no ambiente **producao** do GitHub. Os secrets de assinatura ficam guardados nesse ambiente, não no repositório, e só esse job
+os enxerga.
+
+Desde 2026-12-08, com o app em pré-alfa, as versões saem só em *Releases*: `deployment: false` no
+`release.yml` impede que cada publicação apareça também na aba *Deployments*. Para voltar a registrar,
+remova essa linha.
+
+As versões 0.x saem marcadas como *Pre-release* (`prerelease` no `release-please-config.json`). A partir da
+1.0.0 o release-please volta a publicá-las como versões normais.
 
 Opcionalmente, em *Settings → Environments → producao*, você pode exigir aprovação manual
 (*Required reviewers*) antes de cada publicação.
+
+## Atualizar sem desinstalar
+
+Instalar a versão nova por cima mantém os dados, porque toda versão tem:
+- a mesma chave de assinatura: o `release.yml` confere o certificado e não publica o APK se ele mudar;
+- um `versionCode` maior que o anterior, calculado a partir da versão;
+- migração do banco a cada mudança de estrutura, testada em `MigracaoTest`. Apagar e recriar o banco
+  (`fallbackToDestructiveMigration`) é proibido.
 
 ## Configuração única da assinatura
 
