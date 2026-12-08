@@ -120,6 +120,7 @@ class SyncEngine(
     /** Registro pendente com o JSON a enviar e a marcação de "enviado". */
     private class Pendente(
         val json: JsonObject,
+        /** Nome usado na mescla; `null` se o cadastro está excluído (exclusão nunca é mesclada) ou não tem nome único. */
         val nomeNorm: String? = null,
         val categoriaId: String? = null,
         val id: String,
@@ -130,19 +131,47 @@ class SyncEngine(
         when (tabela) {
             TabelaSync.GRUPOS ->
                 local.gruposPendentes(LOTE).map { e ->
-                    Pendente(CodecSync.json(e), e.nomeNorm, null, e.id) { local.grupoEnviado(e.id, e.updatedAt) }
+                    Pendente(
+                        CodecSync.json(e),
+                        e.nomeNorm.takeIf {
+                            e.deletedAt == null
+                        },
+                        null,
+                        e.id,
+                    ) { local.grupoEnviado(e.id, e.updatedAt) }
                 }
             TabelaSync.CONTAS ->
                 local.contasPendentes(LOTE).map { e ->
-                    Pendente(CodecSync.json(e), e.nomeNorm, null, e.id) { local.contaEnviada(e.id, e.updatedAt) }
+                    Pendente(
+                        CodecSync.json(e),
+                        e.nomeNorm.takeIf {
+                            e.deletedAt == null
+                        },
+                        null,
+                        e.id,
+                    ) { local.contaEnviada(e.id, e.updatedAt) }
                 }
             TabelaSync.CATEGORIAS ->
                 local.categoriasPendentes(LOTE).map { e ->
-                    Pendente(CodecSync.json(e), e.nomeNorm, null, e.id) { local.categoriaEnviada(e.id, e.updatedAt) }
+                    Pendente(
+                        CodecSync.json(e),
+                        e.nomeNorm.takeIf {
+                            e.deletedAt == null
+                        },
+                        null,
+                        e.id,
+                    ) { local.categoriaEnviada(e.id, e.updatedAt) }
                 }
             TabelaSync.SUBCATEGORIAS ->
                 local.subcategoriasPendentes(LOTE).map { e ->
-                    Pendente(CodecSync.json(e), e.nomeNorm, e.categoriaId, e.id) { local.subcategoriaEnviada(e.id, e.updatedAt) }
+                    Pendente(
+                        CodecSync.json(e),
+                        e.nomeNorm.takeIf {
+                            e.deletedAt == null
+                        },
+                        e.categoriaId,
+                        e.id,
+                    ) { local.subcategoriaEnviada(e.id, e.updatedAt) }
                 }
             TabelaSync.LANCAMENTOS ->
                 lancamentosComPares().map { e ->

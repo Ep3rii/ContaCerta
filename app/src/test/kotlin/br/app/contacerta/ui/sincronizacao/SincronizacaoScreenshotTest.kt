@@ -53,5 +53,9 @@ class SincronizacaoScreenshotTest {
     fun ligada() = tela("sync_ligada", SincronizacaoUiState(carregando = false, vinculo = vinculo))
 
     @Test
+    fun arquivoEstranho() =
+        tela("sync_arquivo_estranho", SincronizacaoUiState(carregando = false, erro = ErroSincronizacao.NAO_RECONHECIDO))
+
+    @Test
     fun erro() = tela("sync_erro", SincronizacaoUiState(carregando = false, vinculo = vinculo, erro = ErroSincronizacao.GRAVACAO))
 }
