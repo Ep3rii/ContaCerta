@@ -16,14 +16,12 @@ import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
-import androidx.compose.ui.test.printToString
 import br.app.contacerta.MainActivity
 import br.app.contacerta.ui.cadastros.TagsCadastros
 import br.app.contacerta.ui.cadastros.TagsContaEdit
@@ -32,6 +30,7 @@ import br.app.contacerta.ui.fecharTeclado
 import br.app.contacerta.ui.lancamentos.TagsFormulario
 import br.app.contacerta.ui.mais.TagsMais
 import br.app.contacerta.ui.navigation.TAG_NOVO_LANCAMENTO
+import br.app.contacerta.ui.salvarFormulario
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import org.junit.Before
@@ -102,26 +101,7 @@ class ContasFluxoTest {
         compose.onNodeWithTag(TagsFormulario.DESCRICAO).performTextInput("Compra")
         escolher(TagsFormulario.CATEGORIA, categoria)
         compose.onNodeWithTag(TagsFormulario.VALOR).performTextInput(valor)
-        compose.fecharTeclado()
-        salvarFormulario()
-        compose.fecharTeclado()
-    }
-
-    /**
-     * Toca em "Salvar" e espera o formulário fechar. No emulador do CI o toque às vezes chega enquanto o
-     * teclado ainda está fechando e se perde: se o formulário continuar aberto, toca de novo (o primeiro
-     * toque não foi processado, então não há gravação duplicada). Se ainda assim não fechar, a falha mostra
-     * a árvore da tela (ex.: um erro de validação).
-     */
-    private fun salvarFormulario() {
-        fun aberto() = compose.onAllNodesWithTag(TagsFormulario.SALVAR).fetchSemanticsNodes().isNotEmpty()
-        repeat(TENTATIVAS_SALVAR) {
-            if (aberto()) {
-                compose.onNodeWithTag(TagsFormulario.SALVAR).performScrollTo().performClick()
-                runCatching { compose.waitUntil(espera) { !aberto() } }
-            }
-        }
-        check(!aberto()) { "o formulário não fechou ao salvar: " + compose.onRoot().printToString() }
+        compose.salvarFormulario()
     }
 
     private fun novaConta(
@@ -217,9 +197,5 @@ class ContasFluxoTest {
         esperarTag(TagsFormulario.SALVAR)
         escolher(TagsFormulario.CATEGORIA, "Saúde")
         compose.onNodeWithTag(TagsFormulario.GRUPO).performScrollTo().assert(hasText("Desejos"))
-    }
-
-    private companion object {
-        const val TENTATIVAS_SALVAR = 2
     }
 }

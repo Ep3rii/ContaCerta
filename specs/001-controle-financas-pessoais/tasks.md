@@ -359,7 +359,7 @@ antes da implementação.
 - [X] T167 [P] Tela "Sobre" e menu "Mais" completo (Importar/Exportar, Cadastros, Conta e sincronização, Segurança, Sobre — FR-038) em `A/ui/mais/MaisScreen.kt`
 - [X] T168 [P] Revisão final da documentação (a atualização acontece em cada história): conferir `README.md` (status, como rodar), `CHANGELOG.md` gerado pelos commits, índice `docs/guias/README.md` e KDoc completo das APIs públicas de `:domain` e `:data` (Princípio VI)
 - [X] T169 Verificar que nenhum dado financeiro sai do app (revisar logs, dependências e requisições — FR-036) e registrar a verificação em `docs/guias/privacidade.md`
-- [ ] T170 Rodar `koverVerify`, detekt, ktlint e Lint sem erros e executar todo o roteiro de [quickstart.md](quickstart.md), registrando o resultado em `specs/001-controle-financas-pessoais/checklists/validacao.md`
+- [X] T170 Rodar `koverVerify`, detekt, ktlint e Lint sem erros e executar todo o roteiro de [quickstart.md](quickstart.md), registrando o resultado em `specs/001-controle-financas-pessoais/checklists/validacao.md`
 
 ---
 

@@ -15,6 +15,7 @@ import androidx.compose.ui.test.performTextInput
 import br.app.contacerta.MainActivity
 import br.app.contacerta.ui.fecharTeclado
 import br.app.contacerta.ui.navigation.TAG_NOVO_LANCAMENTO
+import br.app.contacerta.ui.salvarFormulario
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import org.junit.Assert.assertTrue
@@ -68,10 +69,7 @@ class FiltrosFluxoTest {
         compose.onNode(hasText(categoria) and hasClickAction()).performScrollTo().performClick()
         compose.waitForIdle()
         compose.onNodeWithTag(TagsFormulario.VALOR).performTextInput(valor)
-        compose.fecharTeclado()
-        compose.onNodeWithTag(TagsFormulario.SALVAR).performScrollTo().performClick()
-        compose.waitUntil(espera) { compose.onAllNodesWithTag(TagsFormulario.SALVAR).fetchSemanticsNodes().isEmpty() }
-        compose.fecharTeclado()
+        compose.salvarFormulario()
         // Espera a transição de volta para a lista terminar antes do próximo passo.
         compose.waitUntil(espera) { compose.onAllNodesWithTag(TagsLista.BUSCA).fetchSemanticsNodes().isNotEmpty() }
         compose.waitForIdle()

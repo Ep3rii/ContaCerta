@@ -5,6 +5,7 @@ import android.app.Instrumentation
 import android.content.Intent
 import android.net.Uri
 import android.util.Log
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
@@ -17,6 +18,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import androidx.lifecycle.Lifecycle
@@ -192,14 +194,17 @@ class SegurancaFluxoTest {
 
             esperarTagComTolerancia(TagsBackup.RESTAURAR_SENHA)
             compose.onNodeWithTag(TagsBackup.RESTAURAR_SENHA).performTextInput("senha-errada")
-            compose.onNodeWithTag(TagsBackup.RESTAURAR_OK).performClick()
-            esperarTexto("Senha incorreta")
+            compose.onNodeWithTag(TagsBackup.RESTAURAR_OK).performSemanticsAction(SemanticsActions.OnClick)
+            // Derivar a chave (600 mil iterações) é lento de propósito, e o emulador do CI varia muito.
+            compose.waitUntil(ESPERA_DECIFRAR_MS) {
+                compose.onAllNodesWithText("Senha incorreta", substring = true).fetchSemanticsNodes().isNotEmpty()
+            }
 
             compose.onNodeWithTag(TagsBackup.RESTAURAR_SENHA).performTextClearance()
             compose.onNodeWithTag(TagsBackup.RESTAURAR_SENHA).performTextInput("senha-forte")
-            compose.onNodeWithTag(TagsBackup.RESTAURAR_OK).performClick()
+            compose.onNodeWithTag(TagsBackup.RESTAURAR_OK).performSemanticsAction(SemanticsActions.OnClick)
             // O aparelho já tem dados: escolher o modo.
-            esperarTag(TagsBackup.MESCLAR)
+            compose.waitUntil(ESPERA_DECIFRAR_MS) { compose.onAllNodesWithTag(TagsBackup.MESCLAR).fetchSemanticsNodes().isNotEmpty() }
             compose.onNodeWithTag(TagsBackup.MESCLAR).performClick()
             esperarTag(TagsBackup.RESULTADO)
             compose.onNodeWithText("Backup restaurado", substring = true).assertExists()
@@ -215,5 +220,6 @@ class SegurancaFluxoTest {
 
     private companion object {
         const val PROCESSO_PARA_MS = 1_500L
+        const val ESPERA_DECIFRAR_MS = 60_000L
     }
 }
