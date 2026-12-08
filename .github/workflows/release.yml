@@ -4,7 +4,7 @@
 #    ("chore: release X.Y.Z") com a nova versão no CHANGELOG.md e em app/build.gradle.kts.
 # 2. Quando esse PR é integrado (merge manual, depois do CI verde), o release-please cria a tag vX.Y.Z
 #    e o GitHub Release.
-# 3. O job "publicar" (ambiente de deployment "producao") gera o APK e o AAB assinados e os anexa
+# 3. O job "publicar" (ambiente "producao", sem registrar deployment) gera o APK e o AAB assinados e os anexa
 #    ao Release, com o SHA-256 de cada arquivo.
 name: Release
 
@@ -58,7 +58,7 @@ jobs:
     timeout-minutes: 45
     environment:
       name: producao
-      url: ${{ github.server_url }}/${{ github.repository }}/releases/tag/${{ needs.release-please.outputs.tag_name }}
+      deployment: false # usa só os secrets do ambiente; o app ainda é pré-alfa e publica apenas Releases
     permissions:
       contents: write
     env:
