@@ -77,26 +77,31 @@ class RestaurarBackup(
             } else {
                 arquivos[FormatoBackup.DADOS_ABERTOS] ?: invalido()
             }
-        val conteudo =
-            try {
-                val dados =
-                    if (manifesto.compressao ==
-                        FormatoBackup.GZIP
-                    ) {
-                        GZIPInputStream(bruto.inputStream()).use { it.readBytes() }
-                    } else {
-                        bruto
-                    }
-                decodificar(FormatoBackup.json.parseToJsonElement(dados.decodeToString()).jsonObject)
-            } catch (e: SerializationException) {
-                invalido(e)
-            } catch (e: IllegalArgumentException) {
-                invalido(e)
-            } catch (e: ZipException) {
-                invalido(e)
-            }
+        val conteudo = interpretar(bruto, manifesto)
         validar(conteudo)
         return BackupLido(manifesto, conteudo)
+    }
+
+    private fun interpretar(
+        bruto: ByteArray,
+        manifesto: Manifesto,
+    ): ConteudoBackup =
+        try {
+            decodificar(FormatoBackup.json.parseToJsonElement(descomprimir(bruto, manifesto).decodeToString()).jsonObject)
+        } catch (e: SerializationException) {
+            invalido(e)
+        } catch (e: IllegalArgumentException) {
+            invalido(e)
+        } catch (e: ZipException) {
+            invalido(e)
+        }
+
+    private fun descomprimir(
+        bruto: ByteArray,
+        manifesto: Manifesto,
+    ): ByteArray {
+        if (manifesto.compressao != FormatoBackup.GZIP) return bruto
+        return GZIPInputStream(bruto.inputStream()).use { it.readBytes() }
     }
 
     /** `true` se o app já tem dados (a tela pergunta substituir ou mesclar). */

@@ -1,5 +1,6 @@
 package br.app.contacerta.data.files
 
+import br.app.contacerta.domain.importacao.AbaPlanilha
 import br.app.contacerta.domain.importacao.LeituraPlanilha
 import br.app.contacerta.domain.importacao.MapeamentoColunas
 import br.app.contacerta.domain.importacao.ParserLinha
@@ -17,24 +18,33 @@ suspend fun lerPlanilha(
 ): LeituraPlanilha {
     val leitura = LeituraPlanilha()
     var lidas = 0
-    for (aba in arquivo.abas) {
-        val linhas = aba.linhas.iterator()
-        val mapeamento = if (linhas.hasNext()) MapeamentoColunas.deCabecalho(linhas.next()) else null
-        if (mapeamento == null) {
-            leitura.ignorarAba(aba.nome)
-            continue
-        }
-        leitura.lerAba(aba.nome)
-        val parser = ParserLinha(mapeamento, aba.nome)
-        while (linhas.hasNext()) {
-            currentCoroutineContext().ensureActive()
-            leitura.registrar(parser.interpretar(linhas.next()))
-            lidas++
-            if (lidas % AVISO_A_CADA == 0) aoProgredir(lidas)
-        }
+    val aoLerLinha: () -> Unit = {
+        lidas++
+        if (lidas % AVISO_A_CADA == 0) aoProgredir(lidas)
     }
+    arquivo.abas.forEach { lerAba(it, leitura, aoLerLinha) }
     aoProgredir(lidas)
     return leitura
+}
+
+private suspend fun lerAba(
+    aba: AbaPlanilha,
+    leitura: LeituraPlanilha,
+    aoLerLinha: () -> Unit,
+) {
+    val linhas = aba.linhas.iterator()
+    val mapeamento = if (linhas.hasNext()) MapeamentoColunas.deCabecalho(linhas.next()) else null
+    if (mapeamento == null) {
+        leitura.ignorarAba(aba.nome)
+        return
+    }
+    leitura.lerAba(aba.nome)
+    val parser = ParserLinha(mapeamento, aba.nome)
+    while (linhas.hasNext()) {
+        currentCoroutineContext().ensureActive()
+        leitura.registrar(parser.interpretar(linhas.next()))
+        aoLerLinha()
+    }
 }
 
 private const val AVISO_A_CADA = 200

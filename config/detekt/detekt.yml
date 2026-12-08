@@ -16,6 +16,8 @@ complexity:
     ignoreAnnotated: ['Composable']
   LongMethod:
     ignoreAnnotated: ['Composable']
+  NestedBlockDepth:
+    threshold: 3 # acusa o terceiro nível
   TooManyFunctions:
     thresholdInClasses: 20
     thresholdInInterfaces: 20
