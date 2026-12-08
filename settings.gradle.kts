@@ -16,4 +16,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "ContaCerta"
 
-include(":domain", ":data", ":app", ":benchmark")
+include(":domain", ":data", ":app", ":benchmark", ":prototipo-nuvem")
