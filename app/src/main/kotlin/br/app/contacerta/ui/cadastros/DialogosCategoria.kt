@@ -3,8 +3,9 @@ package br.app.contacerta.ui.cadastros
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import br.app.contacerta.R
-import br.app.contacerta.domain.model.Id
+import br.app.contacerta.domain.model.FaixaRegra
 import br.app.contacerta.domain.model.TipoCategoria
+import br.app.contacerta.domain.regra.GrupoInterno
 import br.app.contacerta.ui.components.SeletorOpcoes
 
 @Composable
@@ -16,7 +17,7 @@ internal fun CategoriaDialog(
     onExcluir: () -> Unit,
     onCancelar: () -> Unit,
 ) {
-    val nenhum = stringResource(R.string.nenhuma)
+    val escolherSempre = stringResource(R.string.categoria_regra_escolher)
     FormularioDialog(
         titulo = stringResource(if (form.id == null) R.string.categoria_nova_titulo else R.string.categoria_editar_titulo),
         nome = form.nome,
@@ -36,15 +37,19 @@ internal fun CategoriaDialog(
             onSelecionar = { t -> onAlterar { it.copy(tipo = t) } },
             tag = TagsCadastros.TIPO,
         )
-        SeletorOpcoes<Id?>(
-            rotulo = stringResource(R.string.categoria_grupo_padrao),
-            opcoes =
-                listOf<Pair<Id?, String>>(null to nenhum) +
-                    estado.grupos.filter { !it.arquivado || it.id == form.grupoPadraoId }.map { it.id to it.nome },
-            selecionado = form.grupoPadraoId,
-            onSelecionar = { g -> onAlterar { it.copy(grupoPadraoId = g) } },
-            tag = TagsCadastros.GRUPO_PADRAO,
-        )
+        if (form.tipo.temRegra()) {
+            SeletorOpcoes<FaixaRegra?>(
+                rotulo = stringResource(R.string.regra_titulo),
+                opcoes =
+                    listOf<Pair<FaixaRegra?, String>>(null to escolherSempre) +
+                        FaixaRegra.entries.map { it to stringResource(it.rotulo()) },
+                selecionado = estado.faixa(form.grupoPadraoId),
+                onSelecionar = { faixa ->
+                    onAlterar { f -> f.copy(grupoPadraoId = faixa?.let { GrupoInterno.escolher(it, f.grupoPadraoId, estado.grupos) }) }
+                },
+                tag = TagsCadastros.REGRA,
+            )
+        }
     }
 }
 

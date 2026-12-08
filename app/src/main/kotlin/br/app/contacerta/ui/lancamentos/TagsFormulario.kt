@@ -10,7 +10,6 @@ object TagsFormulario {
     const val CATEGORIA = "form_categoria"
     const val SUBCATEGORIA = "form_subcategoria"
     const val VALOR = "form_valor"
-    const val GRUPO = "form_grupo"
     const val SALVAR = "form_salvar"
     const val REPETIR = "form_repetir"
 

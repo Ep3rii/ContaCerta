@@ -19,7 +19,6 @@ import br.app.contacerta.ui.cadastros.CadastrosUiState
 import br.app.contacerta.ui.cadastros.CategoriasConteudo
 import br.app.contacerta.ui.cadastros.ContaEditConteudo
 import br.app.contacerta.ui.cadastros.ContaEditUiState
-import br.app.contacerta.ui.cadastros.GruposConteudo
 import br.app.contacerta.ui.lancamentos.OPCOES
 import br.app.contacerta.ui.sincronizacao.CartaoSincronizacaoConteudo
 import br.app.contacerta.ui.sincronizacao.SincronizacaoUiState
@@ -34,7 +33,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.util.TimeZone
 
-/** T118 — screenshots da aba Contas, da edição de conta e das telas de categorias e grupos. */
+/** T118 — screenshots da aba Contas, da edição de conta e da tela de categorias. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
@@ -143,7 +142,4 @@ class ContasScreenshotTest {
 
     @Test
     fun categorias() = capturar("categorias") { CategoriasConteudo(cadastros, {}, {}, {}) }
-
-    @Test
-    fun grupos() = capturar("grupos") { GruposConteudo(cadastros, {}) }
 }

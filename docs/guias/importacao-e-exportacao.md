@@ -48,7 +48,7 @@ Contas, categorias, subcategorias e grupos que ainda não existem são criados e
 comparação ignora acentos e maiúsculas: "nubank" na planilha usa a conta "Nubank" que você já tem.
 Categorias novas aceitam entrada e saída, exceto "TRANSF ENTRADA" e "TRANSF SAIDA", que são de
 transferência. Grupos com nome da regra 50/30/20 (ex.: "Necessidades", "Dívida") entram na faixa
-correspondente.
+correspondente; os demais ficam fora da regra, e o resumo mostra quais são.
 
 ### Desfazer a última importação
 

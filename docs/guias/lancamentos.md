@@ -7,18 +7,16 @@ sem internet: os dados ficam no banco criptografado do aparelho.
 
 Ao abrir o app pela primeira vez, escolha:
 
-- **Usar lista sugerida**: cria as 10 contas, 22 categorias e 9 grupos do documento de referência
+- **Usar lista sugerida**: cria as 10 contas e 22 categorias do documento de referência
   (FR-017). Tudo pode ser renomeado ou arquivado depois.
 - **Começar vazio**: você cadastra as próprias contas e categorias.
 
 O app **nunca** cria lançamentos de exemplo (FR-026).
 
-Algumas categorias da lista sugerida já vêm com um **grupo padrão**, usado para pré-preencher o grupo do
-lançamento: Receitas → Receita, Reembolsos → Reembolso, TRANSF ENTRADA/SAIDA → Transferência, Poupança e
-Investimentos → Futuro financeiro, Dívidas e Ônus Reais → Dívida, Não Classificado → A classificar,
-Alimentação/Saúde/Transporte/Contas Essenciais/Moradia/Impostos e Taxas/Educação → Necessidades,
-Compras Pessoais/Lazer e Bem-estar → Desejos. As demais (ex.: Cartão de Crédito, Saques, Despesas
-Gerais) ficam sem grupo padrão e o grupo é escolhido no lançamento.
+As categorias de despesa da lista sugerida já vêm ligadas à regra 50/30/20: Alimentação, Saúde, Transporte, Contas
+Essenciais, Moradia, Impostos e Taxas, Educação e Dívidas em **Necessidades**; Compras Pessoais e Lazer em **Desejos**;
+Poupança e Investimentos em **Futuro**; Não Classificado **fora da regra**. Nas demais (ex.: Cartão de Crédito, Saques,
+Despesas Gerais), você escolhe em cada transação.
 
 ## Novo lançamento
 
@@ -31,18 +29,18 @@ Toque no botão **+** da barra inferior, ou numa ação rápida do Início, e es
 | Transferência | Dinheiro entre duas contas suas | Transferência |
 
 Campos: data (`dd/mm/aaaa`), conta, descrição (1–140 caracteres), categoria, subcategoria (opcional),
-valor (aceita vírgula: `487,30`, `1.234,56`), grupo e observação (opcional). Campos com problema
+valor (aceita vírgula: `487,30`, `1.234,56`), regra 50/30/20 (só nas saídas) e observação (opcional). Campos com problema
 mostram a mensagem no próprio campo (FR-002); o valor precisa ser maior que zero e no máximo
 R$ 999.999.999,99.
 
-- **Grupo**: ao escolher a categoria, o grupo padrão dela é pré-selecionado e pode ser trocado. Numa saída, os
-  botões Necessidades, Desejos e Futuro são atalhos: cada um escolhe o primeiro grupo daquela faixa.
+- **Regra 50/30/20**: numa saída, a categoria já marca Necessidades, Desejos, Futuro ou Fora da regra, e você pode
+  trocar só naquela transação. Se a categoria não tiver uma opção definida, o app pede a escolha ao salvar.
 - **Repetir todo mês**: quando a data do mês seguinte chega e você abre o app, ele cria uma cópia do lançamento mais
   recente. Para mudar o valor dali em diante, edite o mais recente; para parar, desligue a opção nele ou exclua-o.
   Com uma data passada (até um ano), os meses até hoje são criados na hora.
 - **Sugestão**: ao digitar a descrição de um lançamento novo, o app procura o lançamento mais recente
-  com a mesma descrição (sem diferenciar maiúsculas e acentos) ou, se não houver, com as mesmas 3
-  primeiras palavras, e sugere a categoria, a subcategoria e o grupo dele (FR-004). Escolher uma
+  do mesmo tipo, com a mesma descrição (sem diferenciar maiúsculas e acentos) ou, se não houver, com as mesmas 3
+  primeiras palavras, e sugere a categoria, a subcategoria e a regra dele (FR-004). Escolher uma
   categoria manualmente desliga a sugestão.
 - **Data futura** é permitida e aparece marcada como "futuro" na lista.
 

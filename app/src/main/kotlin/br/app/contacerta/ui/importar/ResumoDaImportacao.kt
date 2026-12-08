@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import br.app.contacerta.R
 import br.app.contacerta.domain.importacao.ModoImportacao
 import br.app.contacerta.domain.importacao.ResumoImportacao
+import br.app.contacerta.domain.seed.ListaSugerida
 import br.app.contacerta.ui.components.Cartao
 
 @Composable
@@ -106,7 +107,9 @@ private fun ListasDaImportacao(r: ResumoImportacao) {
             r.subcategoriasCriadas.takeIf {
                 it.isNotEmpty()
             }?.let { stringResource(R.string.importar_subcategorias_criadas, it.joinToString(", ")) },
-            r.gruposCriados.takeIf { it.isNotEmpty() }?.let { stringResource(R.string.importar_grupos_criados, it.joinToString(", ")) },
+            r.gruposCriados.filterNot(ListaSugerida::conheceGrupo).takeIf {
+                it.isNotEmpty()
+            }?.let { stringResource(R.string.importar_grupos_fora, it.joinToString(", ")) },
         )
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         itens.forEachIndexed { i, texto ->

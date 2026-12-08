@@ -45,6 +45,7 @@ import br.app.contacerta.ui.cadastros.rotulo
 import br.app.contacerta.ui.components.CampoValorDestaque
 import br.app.contacerta.ui.components.Cartao
 import br.app.contacerta.ui.components.EstadoVazio
+import br.app.contacerta.ui.components.SeletorFaixaRegra
 
 /** Formulário de lançamento (FR-001). [onConcluir] recebe a mensagem de confirmação. */
 @Composable
@@ -72,7 +73,7 @@ fun LancamentoFormScreen(
                 onDescricao = viewModel::onDescricao,
                 onCategoria = viewModel::onCategoria,
                 onSubcategoria = viewModel::onSubcategoria,
-                onGrupo = viewModel::onGrupo,
+                onFaixa = viewModel::onFaixa,
                 onValor = viewModel::onValor,
                 onObservacao = viewModel::onObservacao,
                 onRepetir = viewModel::onRepetir,
@@ -135,7 +136,15 @@ fun LancamentoFormConteudo(
                 modifier = Modifier.testTag(TagsFormulario.VALOR),
             )
             Cartao(Modifier.fillMaxWidth()) { LinhasLancamento(estado, acoes) }
-            if (f.tipo == TipoLancamento.SAIDA) AtalhosRegra(estado.grupos, f.grupoId, acoes.onGrupo)
+            if (f.tipo == TipoLancamento.SAIDA) {
+                SeletorFaixaRegra(
+                    estado.faixa,
+                    estado.erro(CampoLancamento.GRUPO),
+                    mostrar = estado.erros.keys == setOf(CampoLancamento.GRUPO),
+                    onFaixa = acoes.onFaixa,
+                    tag = TagsFormulario::faixa,
+                )
+            }
             Text(
                 stringResource(R.string.form_salvo_no_aparelho),
                 style = MaterialTheme.typography.bodySmall,

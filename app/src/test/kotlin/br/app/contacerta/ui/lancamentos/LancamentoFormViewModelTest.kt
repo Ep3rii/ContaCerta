@@ -7,8 +7,12 @@ import br.app.contacerta.domain.lancamento.CarregarFormulario
 import br.app.contacerta.domain.lancamento.ErroCampo
 import br.app.contacerta.domain.lancamento.GerarRepeticoes
 import br.app.contacerta.domain.lancamento.SalvarLancamento
+import br.app.contacerta.domain.model.Categoria
+import br.app.contacerta.domain.model.FaixaRegra
 import br.app.contacerta.domain.model.Money
+import br.app.contacerta.domain.model.TipoCategoria
 import br.app.contacerta.domain.model.TipoLancamento
+import br.app.contacerta.domain.regra.GarantirGrupos
 import br.app.contacerta.testutil.CadastroRepositoryFake
 import br.app.contacerta.testutil.Dados
 import br.app.contacerta.testutil.LancamentoRepositoryFake
@@ -59,6 +63,7 @@ class LancamentoFormViewModelTest {
             SalvarLancamento(lancamentos),
             CarregarFormulario(lancamentos),
             GerarRepeticoes(lancamentos),
+            GarantirGrupos(cadastros),
             Hoje { hoje },
         )
 
@@ -146,6 +151,24 @@ class LancamentoFormViewModelTest {
             vm.salvar()
             assertEquals(EventoForm.Salvo, vm.eventos.first())
             assertEquals(Money(48_730), lancamentos.ativos.value.values.single().saida)
+        }
+
+    @Test
+    fun `categoria sem regra nao herda a da anterior, e a escolha da pessoa fica (spec 005)`() =
+        runTest {
+            val cartao = Categoria("c-car", "Cartão de Crédito", TipoCategoria.DESPESA)
+            cadastros.categorias.value += cartao
+            val vm = vm()
+            vm.onCategoria(Dados.alimentacao.id)
+            vm.onCategoria(cartao.id)
+            assertNull(vm.estado.value.faixa)
+            vm.salvar()
+            assertEquals(ErroCampo.OBRIGATORIO, vm.estado.value.erros[CampoLancamento.GRUPO])
+            vm.onFaixa(FaixaRegra.NENHUMA)
+            assertNull(vm.estado.value.erros[CampoLancamento.GRUPO])
+            vm.onCategoria(cartao.id)
+            assertEquals(FaixaRegra.NENHUMA, vm.estado.value.faixa)
+            assertEquals("Fora da regra", cadastros.grupos.value.single { it.id == vm.estado.value.form.grupoId }.nome)
         }
 
     @Test

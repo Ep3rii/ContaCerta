@@ -39,14 +39,12 @@ import br.app.contacerta.domain.model.TipoCategoria
 import br.app.contacerta.domain.repo.TipoCadastro
 import br.app.contacerta.ui.components.Cartao
 
-/** Identificadores das telas de categorias e grupos para testes de UI. */
+/** Identificadores da tela de categorias para testes de UI. */
 object TagsCadastros {
     const val NOVA_CATEGORIA = "categorias_nova"
-    const val NOVO_GRUPO = "grupos_novo"
     const val NOME = "cadastro_nome"
     const val TIPO = "cadastro_tipo"
-    const val GRUPO_PADRAO = "cadastro_grupo_padrao"
-    const val FAIXA = "cadastro_faixa"
+    const val REGRA = "cadastro_regra"
     const val ARQUIVADO = "cadastro_arquivado"
     const val SALVAR = "cadastro_salvar"
     const val EXCLUIR = "cadastro_excluir"
@@ -56,8 +54,6 @@ object TagsCadastros {
     fun novaSubcategoria(categoriaId: Id): String = "subcategoria_nova_$categoriaId"
 
     fun subcategoria(id: Id): String = "subcategoria_$id"
-
-    fun grupo(id: Id): String = "grupo_$id"
 }
 
 /** Nome exibido do tipo de categoria. */
@@ -70,6 +66,9 @@ fun TipoCategoria.rotulo(): Int =
         TipoCategoria.AMBOS -> R.string.tipo_categoria_ambos
     }
 
+/** Só despesas entram na regra 50/30/20. */
+internal fun TipoCategoria.temRegra(): Boolean = this == TipoCategoria.DESPESA || this == TipoCategoria.AMBOS
+
 /** Nome exibido da faixa da regra 50/30/20. */
 @StringRes
 fun FaixaRegra.rotulo(): Int =
@@ -80,7 +79,7 @@ fun FaixaRegra.rotulo(): Int =
         FaixaRegra.NENHUMA -> R.string.faixa_nenhuma
     }
 
-/** Categorias e subcategorias (FR-014): tipo, grupo padrão (US5-4), arquivar e excluir com destino (US5-3). */
+/** Categorias e subcategorias (FR-014): tipo, regra 50/30/20 (spec 005), arquivar e excluir com destino (US5-3). */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CategoriasEditScreen(
@@ -152,7 +151,6 @@ fun CategoriasConteudo(
     onEditarSubcategoria: (Subcategoria) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val grupos = estado.grupos.associate { it.id to it.nome }
     val subs = estado.subcategoriasPorCategoria
     LazyColumn(
         modifier.fillMaxSize(),
@@ -167,7 +165,8 @@ fun CategoriasConteudo(
                     val detalhes =
                         listOfNotNull(
                             stringResource(c.tipo.rotulo()),
-                            c.grupoPadraoId?.let { grupos[it] },
+                            stringResource(estado.faixa(c.grupoPadraoId)?.rotulo() ?: R.string.categoria_regra_escolher)
+                                .takeIf { c.tipo.temRegra() },
                             stringResource(R.string.contas_arquivada).takeIf { c.arquivada },
                         )
                     Text(detalhes.joinToString(" • "), style = MaterialTheme.typography.bodySmall)

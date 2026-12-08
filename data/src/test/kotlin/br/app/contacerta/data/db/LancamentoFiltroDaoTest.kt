@@ -9,10 +9,12 @@ import br.app.contacerta.data.repo.LancamentoRepositoryImpl
 import br.app.contacerta.data.testutil.MetadadosFake
 import br.app.contacerta.domain.calc.Periodo
 import br.app.contacerta.domain.filter.CampoOrdenacao
+import br.app.contacerta.domain.filter.FiltroFaixa
 import br.app.contacerta.domain.filter.FiltroLancamentos
 import br.app.contacerta.domain.filter.Ordenacao
 import br.app.contacerta.domain.model.Categoria
 import br.app.contacerta.domain.model.Conta
+import br.app.contacerta.domain.model.FaixaRegra
 import br.app.contacerta.domain.model.Lancamento
 import br.app.contacerta.domain.model.Money
 import br.app.contacerta.domain.model.TipoCategoria
@@ -126,7 +128,9 @@ class LancamentoFiltroDaoTest {
                     FiltroLancamentos(texto = "_"),
                     FiltroLancamentos(contaId = "b"),
                     FiltroLancamentos(contaId = "b", texto = "reserva"),
-                    FiltroLancamentos(categoriaId = "rec", grupoId = "g2"),
+                    FiltroLancamentos(categoriaId = "rec", regra = FiltroFaixa(FaixaRegra.DESEJOS, listOf("g2"))),
+                    FiltroLancamentos(regra = FiltroFaixa(FaixaRegra.NECESSIDADES, listOf("g1", "g2"))),
+                    FiltroLancamentos(regra = FiltroFaixa(FaixaRegra.FUTURO, emptyList())),
                     FiltroLancamentos(mes = 3),
                     FiltroLancamentos(dataInicial = LocalDate(2025, 6, 1), dataFinal = LocalDate(2025, 9, 30)),
                 )

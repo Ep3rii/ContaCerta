@@ -78,15 +78,15 @@ class CategoriasFluxoTest {
         tipo: String?,
         categoria: String,
         valor: String,
-        grupo: String? = null,
+        faixa: FaixaRegra? = null,
     ) {
         compose.onNodeWithTag(TAG_NOVO_LANCAMENTO).performClick()
         esperarTag(TagsFormulario.SALVAR)
         tipo?.let { compose.onNodeWithText(it).performClick() }
         compose.onNodeWithTag(TagsFormulario.DESCRICAO).performTextInput(categoria)
         escolher(TagsFormulario.CATEGORIA, categoria)
-        grupo?.let { escolher(TagsFormulario.GRUPO, it) }
-        compose.onNodeWithTag(TagsFormulario.VALOR).performTextInput(valor)
+        faixa?.let { compose.onNodeWithTag(TagsFormulario.faixa(it)).performScrollTo().performClick() }
+        compose.onNodeWithTag(TagsFormulario.VALOR).performScrollTo().performTextInput(valor)
         compose.salvarFormulario()
     }
 
@@ -113,7 +113,7 @@ class CategoriasFluxoTest {
         lancar("Entrada", "Receitas", "10000")
         lancar(null, "Moradia", "6000")
         lancar(null, "Lazer e Bem-estar", "2000")
-        lancar(null, "Despesas Gerais", "1000", grupo = "Futuro financeiro")
+        lancar(null, "Despesas Gerais", "1000", faixa = FaixaRegra.FUTURO)
         compose.abrirAba(Destino.REGRA)
         // US6-1: percentuais sobre as receitas e sinalização.
         faixa(FaixaRegra.NECESSIDADES, "60%")

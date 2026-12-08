@@ -23,8 +23,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import br.app.contacerta.R
 import br.app.contacerta.domain.calc.Periodo
+import br.app.contacerta.domain.filter.FiltroFaixa
 import br.app.contacerta.domain.filter.FiltroLancamentos
+import br.app.contacerta.domain.model.FaixaRegra
 import br.app.contacerta.domain.model.Id
+import br.app.contacerta.ui.cadastros.rotulo
 import br.app.contacerta.ui.components.CampoData
 import br.app.contacerta.ui.components.SeletorOpcoes
 
@@ -32,7 +35,7 @@ import br.app.contacerta.ui.components.SeletorOpcoes
 object TagsFiltros {
     const val CONTA = "filtro_conta"
     const val CATEGORIA = "filtro_categoria"
-    const val GRUPO = "filtro_grupo"
+    const val REGRA = "filtro_regra"
     const val MES = "filtro_mes"
     const val DATA_INICIAL = "filtro_data_inicial"
     const val DATA_FINAL = "filtro_data_final"
@@ -41,7 +44,7 @@ object TagsFiltros {
 }
 
 /**
- * Painel de filtros combinados (US3-2): conta, categoria, grupo, mês e intervalo de datas. Cada mudança
+ * Painel de filtros combinados (US3-2): conta, categoria, regra, mês e intervalo de datas. Cada mudança
  * é aplicada na hora; "Limpar filtros" volta ao padrão sem mexer no período global (US3-5).
  * Itens arquivados continuam disponíveis, pois lançamentos antigos podem usá-los.
  */
@@ -95,12 +98,12 @@ fun FiltrosConteudo(
             tag = TagsFiltros.CATEGORIA,
             modifier = Modifier.fillMaxWidth(),
         )
-        SeletorOpcoes<Id?>(
-            rotulo = stringResource(R.string.campo_grupo),
-            opcoes = listOf<Pair<Id?, String>>(null to todos) + estado.grupos.sortedBy { it.nome }.map { it.id to it.nome },
-            selecionado = f.grupoId,
-            onSelecionar = { id -> onFiltrar { it.copy(grupoId = id) } },
-            tag = TagsFiltros.GRUPO,
+        SeletorOpcoes<FaixaRegra?>(
+            rotulo = stringResource(R.string.regra_titulo),
+            opcoes = listOf<Pair<FaixaRegra?, String>>(null to todas) + FaixaRegra.entries.map { it to stringResource(it.rotulo()) },
+            selecionado = f.regra?.faixa,
+            onSelecionar = { faixa -> onFiltrar { it.copy(regra = faixa?.let { x -> FiltroFaixa.de(x, estado.grupos) }) } },
+            tag = TagsFiltros.REGRA,
             modifier = Modifier.fillMaxWidth(),
         )
         SeletorOpcoes<Int?>(
