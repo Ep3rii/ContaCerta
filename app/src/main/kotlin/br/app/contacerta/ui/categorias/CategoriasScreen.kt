@@ -108,7 +108,13 @@ fun CategoriasScreen(
             onAjustarMetas,
             onNovaSaida,
             viewModel::tentarNovamente,
-            AcoesPeriodo(viewModel::escolherMes, viewModel::escolherAno, viewModel::escolherModo, viewModel::mover),
+            AcoesPeriodo(
+                viewModel::escolherMes,
+                viewModel::escolherAno,
+                viewModel::escolherModo,
+                viewModel::mover,
+                viewModel::escolherDatas,
+            ),
         ),
     )
 }

@@ -33,6 +33,7 @@ object TagsPeriodo {
     const val ANO = "periodo_ano"
     const val ESCOLHER = "periodo_escolher"
     const val OK = "periodo_ok"
+    const val DATAS_OK = "periodo_datas_ok"
     const val ANTERIOR = "periodo_anterior"
     const val PROXIMO = "periodo_proximo"
 
@@ -42,7 +43,7 @@ object TagsPeriodo {
 /**
  * Seletor do período global (FR-006): mês (Todos, Janeiro…Dezembro) e ano (Todos, anos com dados).
  * Com uma
- * semana escolhida, o mês fica em branco. [empilhado] serve a espaços estreitos.
+ * semana ou datas escolhidas, o mês fica em branco. [empilhado] serve a espaços estreitos.
  */
 @Composable
 fun SeletorPeriodoBar(

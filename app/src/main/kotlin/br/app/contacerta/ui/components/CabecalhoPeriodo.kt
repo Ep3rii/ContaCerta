@@ -1,12 +1,14 @@
 package br.app.contacerta.ui.components
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
@@ -19,6 +21,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -34,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import br.app.contacerta.R
 import br.app.contacerta.domain.calc.ModoPeriodo
 import br.app.contacerta.domain.calc.Periodo
+import kotlinx.datetime.LocalDate
 
 /** Ações sobre o período global. */
 data class AcoesPeriodo(
@@ -41,11 +45,12 @@ data class AcoesPeriodo(
     val onAno: (Int) -> Unit = {},
     val onModo: (ModoPeriodo) -> Unit = {},
     val onMover: (Int) -> Unit = {},
+    val onDatas: (LocalDate, LocalDate) -> Unit = { _, _ -> },
 )
 
 /**
  * Título da tela com o período global (FR-006): setas para o período anterior e o próximo, modos Semana,
- * Mês, Ano e Tudo, e a escolha direta de mês e ano ao tocar no nome do período.
+ * Mês, Ano, Tudo e Personalizado, e a escolha direta de mês e ano ao tocar no nome do período.
  */
 @Composable
 fun CabecalhoPeriodo(
@@ -55,6 +60,7 @@ fun CabecalhoPeriodo(
     acoes: AcoesPeriodo,
 ) {
     var escolhendo by rememberSaveable { mutableStateOf(false) }
+    var escolhendoDatas by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(
@@ -84,12 +90,9 @@ fun CabecalhoPeriodo(
                 Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = stringResource(R.string.periodo_proximo))
             }
         }
-        Row(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            ModoPeriodo.entries.forEach { m ->
-                Pilula(stringResource(m.rotulo()), periodo.modo == m, { acoes.onModo(m) }, Modifier.weight(1f).testTag(TagsPeriodo.modo(m)))
-            }
-        }
+        Modos(periodo.modo) { m -> if (m == ModoPeriodo.PERSONALIZADO) escolhendoDatas = true else acoes.onModo(m) }
     }
+    if (escolhendoDatas) DialogoIntervalo(periodo.intervalo(), acoes.onDatas) { escolhendoDatas = false }
     if (escolhendo) {
         AlertDialog(
             onDismissRequest = { escolhendo = false },
@@ -104,10 +107,28 @@ fun CabecalhoPeriodo(
     }
 }
 
+/** Uma pílula por modo; em telas estreitas ou com a fonte ampliada, a linha rola até a escolhida. */
+@Composable
+private fun Modos(
+    atual: ModoPeriodo,
+    onModo: (ModoPeriodo) -> Unit,
+) {
+    val rolagem = rememberScrollState()
+    LaunchedEffect(atual, rolagem.maxValue) {
+        if (rolagem.maxValue != Int.MAX_VALUE) rolagem.scrollTo(rolagem.maxValue * atual.ordinal / ModoPeriodo.entries.lastIndex)
+    }
+    Row(Modifier.fillMaxWidth().horizontalScroll(rolagem).selectableGroup(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        ModoPeriodo.entries.forEach { m ->
+            Pilula(stringResource(m.rotulo()), atual == m, { onModo(m) }, Modifier.testTag(TagsPeriodo.modo(m)))
+        }
+    }
+}
+
 private fun ModoPeriodo.rotulo(): Int =
     when (this) {
         ModoPeriodo.SEMANA -> R.string.periodo_semana
         ModoPeriodo.MES -> R.string.periodo_mes
         ModoPeriodo.ANO -> R.string.periodo_ano
         ModoPeriodo.TUDO -> R.string.periodo_tudo
+        ModoPeriodo.PERSONALIZADO -> R.string.periodo_personalizado
     }

@@ -58,7 +58,7 @@ fun VisaoGeralScreen(
     val estado by viewModel.estado.collectAsStateWithLifecycle()
     VisaoGeralConteudo(
         estado,
-        AcoesPeriodo(viewModel::escolherMes, viewModel::escolherAno, viewModel::escolherModo, viewModel::mover),
+        AcoesPeriodo(viewModel::escolherMes, viewModel::escolherAno, viewModel::escolherModo, viewModel::mover, viewModel::escolherDatas),
         onAbrirCategoria = onAbrirCategoria,
         onTentarNovamente = viewModel::tentarNovamente,
     )

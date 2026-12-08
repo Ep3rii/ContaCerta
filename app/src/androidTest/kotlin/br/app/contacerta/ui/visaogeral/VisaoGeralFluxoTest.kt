@@ -2,7 +2,9 @@ package br.app.contacerta.ui.visaogeral
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
@@ -85,7 +87,16 @@ class VisaoGeralFluxoTest {
         compose.activityRule.scenario.recreate()
         compose.waitUntil(espera) { compose.onAllNodesWithText("Março de", substring = true).fetchSemanticsNodes().isNotEmpty() }
 
-        compose.onNodeWithTag(TagsPeriodo.modo(ModoPeriodo.TUDO)).performClick()
+        // Semana e datas escolhidas (spec 003): o calendário já abre com o período atual marcado.
+        compose.onNodeWithTag(TagsPeriodo.modo(ModoPeriodo.SEMANA)).performScrollTo().performClick()
+        compose.waitUntil(espera) { compose.onAllNodesWithText("Março de", substring = true).fetchSemanticsNodes().isEmpty() }
+        compose.onNodeWithTag(TagsPeriodo.modo(ModoPeriodo.PERSONALIZADO)).performScrollTo().performClick()
+        compose.onNodeWithTag(TagsPeriodo.DATAS_OK).performClick()
+        compose.waitUntil(espera) {
+            compose.onAllNodes(hasTestTag(TagsPeriodo.modo(ModoPeriodo.PERSONALIZADO)) and isSelected()).fetchSemanticsNodes().isNotEmpty()
+        }
+
+        compose.onNodeWithTag(TagsPeriodo.modo(ModoPeriodo.TUDO)).performScrollTo().performClick()
         compose.waitUntil(espera) { compose.onAllNodesWithText("Todos os meses de todos os anos").fetchSemanticsNodes().isNotEmpty() }
     }
 }
