@@ -59,12 +59,13 @@ fun DuplaConfirmacaoDialog(
 fun ApagarDadosDialog(
     onConfirmar: () -> Unit,
     onCancelar: () -> Unit,
-) = DuplaConfirmacaoDialog(
-    R.string.apagar_titulo,
-    R.string.apagar_texto,
-    R.string.apagar_confirmar_titulo,
-    R.string.apagar_confirmar_texto,
-    R.string.apagar_confirmar,
-    onConfirmar,
-    onCancelar,
-)
+): Unit =
+    DuplaConfirmacaoDialog(
+        R.string.apagar_titulo,
+        R.string.apagar_texto,
+        R.string.apagar_confirmar_titulo,
+        R.string.apagar_confirmar_texto,
+        R.string.apagar_confirmar,
+        onConfirmar,
+        onCancelar,
+    )

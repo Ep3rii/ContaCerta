@@ -14,5 +14,5 @@ object TagsFormulario {
     const val SALVAR = "form_salvar"
     const val REPETIR = "form_repetir"
 
-    fun faixa(f: FaixaRegra) = "form_faixa_${f.name}"
+    fun faixa(f: FaixaRegra): String = "form_faixa_${f.name}"
 }

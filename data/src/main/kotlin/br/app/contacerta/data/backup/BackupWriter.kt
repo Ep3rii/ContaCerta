@@ -42,7 +42,9 @@ class BackupWriter(
         saida: OutputStream,
         senha: CharArray?,
     ): Manifesto {
-        require(senha == null || senha.size >= BackupCripto.SENHA_MINIMA) { "senha curta" }
+        require(senha == null || senha.size >= BackupCripto.SENHA_MINIMA) {
+            "Senha com ${senha?.size} caracteres: esperado no mínimo ${BackupCripto.SENHA_MINIMA}"
+        }
         val conteudo = conteudo()
         val dados = codificar(conteudo)
         val cifrado = senha?.let { BackupCripto.cifrar(dados, it, iteracoes) }

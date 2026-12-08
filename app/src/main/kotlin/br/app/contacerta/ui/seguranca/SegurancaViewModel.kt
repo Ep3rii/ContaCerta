@@ -11,6 +11,7 @@ import br.app.contacerta.data.backup.ModoRestauracao
 import br.app.contacerta.data.backup.RestaurarBackup
 import br.app.contacerta.data.backup.SenhaIncorretaException
 import br.app.contacerta.data.backup.SenhaNecessariaException
+import br.app.contacerta.data.log.RegistroDeEventos
 import br.app.contacerta.data.repo.ApagarDadosLocais
 import br.app.contacerta.di.Agora
 import br.app.contacerta.domain.model.Preferencias
@@ -26,7 +27,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import timber.log.Timber
 import java.io.IOException
 import javax.inject.Inject
 
@@ -60,11 +60,11 @@ class SegurancaViewModel
         private var arquivo: String? = null
         private var lido: BackupLido? = null
 
-        fun alterarBloqueio(ativo: Boolean) = atualizar { it.copy(bloqueioAtivo = ativo) }
+        fun alterarBloqueio(ativo: Boolean): Unit = atualizar { it.copy(bloqueioAtivo = ativo) }
 
-        fun alterarTempo(segundos: Int) = atualizar { it.copy(tempoBloqueioS = segundos) }
+        fun alterarTempo(segundos: Int): Unit = atualizar { it.copy(tempoBloqueioS = segundos) }
 
-        fun alterarOcultar(ocultar: Boolean) = atualizar { it.copy(ocultarValores = ocultar) }
+        fun alterarOcultar(ocultar: Boolean): Unit = atualizar { it.copy(ocultarValores = ocultar) }
 
         private fun atualizar(t: (Preferencias) -> Preferencias) {
             viewModelScope.launch { preferencias.atualizar(t) }
@@ -103,7 +103,7 @@ class SegurancaViewModel
                         arquivos.abrirSaida(uri).use { writer.gerar(it, escolhida.senha?.toCharArray()) }
                         AvisoSeguranca.BACKUP_SALVO
                     } catch (e: IOException) {
-                        Timber.w(e, "Falha ao gravar o backup")
+                        RegistroDeEventos.aviso("falha_gravar_backup", e)
                         AvisoSeguranca.BACKUP_ERRO
                     } finally {
                         _gerando.value = false
@@ -121,7 +121,7 @@ class SegurancaViewModel
             ler(null)
         }
 
-        fun informarSenha(senha: String) = ler(senha)
+        fun informarSenha(senha: String): Unit = ler(senha)
 
         private fun ler(senha: String?) {
             val uri = arquivo ?: return
@@ -143,16 +143,16 @@ class SegurancaViewModel
                             aplicarAgora(ModoRestauracao.SUBSTITUIR)
                         }
                     } catch (e: SenhaNecessariaException) {
-                        Timber.i(e, "Backup protegido")
+                        RegistroDeEventos.informacao("backup_protegido", e)
                         EtapaRestauracao.PedirSenha()
                     } catch (e: SenhaIncorretaException) {
-                        Timber.i(e, "Senha do backup incorreta")
+                        RegistroDeEventos.informacao("senha_backup_incorreta", e)
                         EtapaRestauracao.PedirSenha(senhaIncorreta = true)
                     } catch (e: BackupInvalidoException) {
-                        Timber.w(e, "Backup recusado")
+                        RegistroDeEventos.aviso("backup_recusado", e)
                         EtapaRestauracao.Erro(e.motivo)
                     } catch (e: IOException) {
-                        Timber.w(e, "Falha ao ler o backup")
+                        RegistroDeEventos.aviso("falha_ler_backup", e)
                         EtapaRestauracao.Erro(null)
                     }
             }
@@ -168,7 +168,7 @@ class SegurancaViewModel
         }
 
         /** Segunda confirmação de "Substituir tudo". */
-        fun confirmarSubstituir() = aplicar(ModoRestauracao.SUBSTITUIR)
+        fun confirmarSubstituir(): Unit = aplicar(ModoRestauracao.SUBSTITUIR)
 
         private fun aplicar(modo: ModoRestauracao) {
             viewModelScope.launch {

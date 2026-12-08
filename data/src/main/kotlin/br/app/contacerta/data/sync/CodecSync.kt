@@ -35,14 +35,20 @@ internal object CodecSync {
 
     private fun JsonObject.texto(campo: String): String =
         requireNotNull(this[campo]?.jsonPrimitive?.contentOrNull) {
-            "campo $campo ausente"
+            "Campo $campo ausente ou com tipo inesperado"
         }
 
     private fun JsonObject.textoOuNulo(campo: String): String? = (this[campo] as? JsonPrimitive)?.takeIf { it !is JsonNull }?.contentOrNull
 
-    private fun JsonObject.longo(campo: String): Long = requireNotNull(this[campo]?.jsonPrimitive?.longOrNull) { "campo $campo ausente" }
+    private fun JsonObject.longo(campo: String): Long =
+        requireNotNull(this[campo]?.jsonPrimitive?.longOrNull) {
+            "Campo $campo ausente ou com tipo inesperado"
+        }
 
-    private fun JsonObject.inteiro(campo: String): Int = requireNotNull(this[campo]?.jsonPrimitive?.intOrNull) { "campo $campo ausente" }
+    private fun JsonObject.inteiro(campo: String): Int =
+        requireNotNull(this[campo]?.jsonPrimitive?.intOrNull) {
+            "Campo $campo ausente ou com tipo inesperado"
+        }
 
     private fun JsonObject.logico(campo: String): Boolean = this[campo]?.jsonPrimitive?.booleanOrNull ?: false
 
@@ -78,7 +84,7 @@ internal object CodecSync {
             comum(e.updatedAt, e.createdAt, e.deletedAt, e.deviceId).forEach { (k, v) -> put(k, v) }
         }
 
-    fun grupo(j: JsonObject) =
+    fun grupo(j: JsonObject): GrupoEntity =
         GrupoEntity(
             id = j.texto("id"),
             nome = j.texto("nome"),
@@ -108,7 +114,7 @@ internal object CodecSync {
             comum(e.updatedAt, e.createdAt, e.deletedAt, e.deviceId).forEach { (k, v) -> put(k, v) }
         }
 
-    fun conta(j: JsonObject) =
+    fun conta(j: JsonObject): ContaEntity =
         ContaEntity(
             id = j.texto("id"),
             nome = j.texto("nome"),
@@ -139,7 +145,7 @@ internal object CodecSync {
             comum(e.updatedAt, e.createdAt, e.deletedAt, e.deviceId).forEach { (k, v) -> put(k, v) }
         }
 
-    fun categoria(j: JsonObject) =
+    fun categoria(j: JsonObject): CategoriaEntity =
         CategoriaEntity(
             id = j.texto("id"),
             nome = j.texto("nome"),
@@ -166,7 +172,7 @@ internal object CodecSync {
             comum(e.updatedAt, e.createdAt, e.deletedAt, e.deviceId).forEach { (k, v) -> put(k, v) }
         }
 
-    fun subcategoria(j: JsonObject) =
+    fun subcategoria(j: JsonObject): SubcategoriaEntity =
         SubcategoriaEntity(
             id = j.texto("id"),
             categoriaId = j.texto("categoria_id"),
@@ -208,7 +214,7 @@ internal object CodecSync {
             comum(e.updatedAt, e.createdAt, e.deletedAt, e.deviceId).forEach { (k, v) -> put(k, v) }
         }
 
-    fun lancamento(j: JsonObject) =
+    fun lancamento(j: JsonObject): LancamentoEntity =
         LancamentoEntity(
             id = j.texto("id"),
             data = LocalDate.parse(j.texto("data")).toEpochDays().toInt(),
@@ -247,7 +253,7 @@ internal object CodecSync {
             comum(e.updatedAt, e.createdAt, e.deletedAt, e.deviceId).forEach { (k, v) -> put(k, v) }
         }
 
-    fun config(j: JsonObject) =
+    fun config(j: JsonObject): ConfigUsuarioEntity =
         ConfigUsuarioEntity(
             metaNecessidadesPct = j.inteiro("meta_necessidades_pct"),
             metaDesejosPct = j.inteiro("meta_desejos_pct"),

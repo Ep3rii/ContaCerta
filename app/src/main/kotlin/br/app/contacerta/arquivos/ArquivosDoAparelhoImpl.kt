@@ -29,14 +29,16 @@ class ArquivosDoAparelhoImpl
                 val nome = nomeExibido(u) ?: u.lastPathSegment?.substringAfterLast('/') ?: "planilha"
                 pastaImportacao.listFiles()?.forEach { it.delete() }
                 val destino = File.createTempFile("importacao", ".tmp", pastaImportacao)
-                val entrada = context.contentResolver.openInputStream(u) ?: throw FileNotFoundException(uri)
+                val entrada =
+                    context.contentResolver.openInputStream(u) ?: throw FileNotFoundException("Arquivo escolhido não abriu para leitura")
                 entrada.use { e -> destino.outputStream().use { e.copyTo(it) } }
                 ArquivoEscolhido(destino, nome)
             }
 
         override suspend fun abrirSaida(uri: String): OutputStream =
             withContext(Dispatchers.IO) {
-                context.contentResolver.openOutputStream(Uri.parse(uri), "wt") ?: throw FileNotFoundException(uri)
+                context.contentResolver.openOutputStream(Uri.parse(uri), "wt")
+                    ?: throw FileNotFoundException("Arquivo escolhido não abriu para gravação")
             }
 
         override fun novoArquivoParaCompartilhar(nome: String): File {

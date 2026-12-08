@@ -3,6 +3,7 @@ package br.app.contacerta.ui.lancamentos
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import br.app.contacerta.data.log.RegistroDeEventos
 import br.app.contacerta.di.Hoje
 import br.app.contacerta.domain.lancamento.CampoLancamento
 import br.app.contacerta.domain.lancamento.CarregarFormulario
@@ -39,7 +40,6 @@ import kotlinx.coroutines.launch
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.minus
-import timber.log.Timber
 import javax.inject.Inject
 
 /**
@@ -189,21 +189,21 @@ class LancamentoFormViewModel
             return novo
         }
 
-        fun onData(data: LocalDate) = editar(CampoLancamento.DATA) { it.copy(data = data) }
+        fun onData(data: LocalDate): Unit = editar(CampoLancamento.DATA) { it.copy(data = data) }
 
-        fun onConta(id: Id) = editar(CampoLancamento.CONTA) { it.copy(contaId = id) }
+        fun onConta(id: Id): Unit = editar(CampoLancamento.CONTA) { it.copy(contaId = id) }
 
-        fun onContaDestino(id: Id) = editar(CampoLancamento.CONTA_DESTINO) { it.copy(contaDestinoId = id) }
+        fun onContaDestino(id: Id): Unit = editar(CampoLancamento.CONTA_DESTINO) { it.copy(contaDestinoId = id) }
 
-        fun onValor(texto: String) = editar(CampoLancamento.VALOR) { it.copy(valorTexto = texto) }
+        fun onValor(texto: String): Unit = editar(CampoLancamento.VALOR) { it.copy(valorTexto = texto) }
 
-        fun onObservacao(texto: String) = editar(CampoLancamento.OBSERVACAO) { it.copy(observacao = texto) }
+        fun onObservacao(texto: String): Unit = editar(CampoLancamento.OBSERVACAO) { it.copy(observacao = texto) }
 
-        fun onRepetir(repetir: Boolean) = editar(CampoLancamento.DATA) { it.copy(repetir = repetir) }
+        fun onRepetir(repetir: Boolean): Unit = editar(CampoLancamento.DATA) { it.copy(repetir = repetir) }
 
-        fun onGrupo(id: Id) = editar(CampoLancamento.GRUPO) { it.copy(grupoId = id) }
+        fun onGrupo(id: Id): Unit = editar(CampoLancamento.GRUPO) { it.copy(grupoId = id) }
 
-        fun onSubcategoria(id: Id?) = editar(CampoLancamento.SUBCATEGORIA) { it.copy(subcategoriaId = id) }
+        fun onSubcategoria(id: Id?): Unit = editar(CampoLancamento.SUBCATEGORIA) { it.copy(subcategoriaId = id) }
 
         fun onCategoria(id: Id) {
             categoriaEscolhidaPeloUsuario = true
@@ -262,7 +262,11 @@ class LancamentoFormViewModel
                 when (val r = salvarLancamento(_estado.value.form, contexto, idEditado)) {
                     ResultadoSalvar.Sucesso -> {
                         // Já está salvo: se a cópia dos meses passados falhar, o app tenta de novo na próxima abertura.
-                        if (form.repetir) gerarRepeticoes(hoje.data())?.let { Timber.w(it, "Falha ao criar lançamentos que repetem") }
+                        if (form.repetir) {
+                            gerarRepeticoes(hoje.data())?.let {
+                                RegistroDeEventos.aviso("falha_criar_repeticoes", it)
+                            }
+                        }
                         _estado.update { it.copy(salvando = false) }
                         _eventos.send(EventoForm.Salvo)
                     }

@@ -3,7 +3,7 @@ package br.app.contacerta.data.repo
 import android.database.sqlite.SQLiteException
 import br.app.contacerta.data.db.ContaCertaDatabase
 import br.app.contacerta.data.db.entity.ConfigUsuarioEntity
-import br.app.contacerta.data.util.MetadadosEscrita
+import br.app.contacerta.data.escrita.MetadadosEscrita
 import br.app.contacerta.domain.model.ConfigUsuario
 import br.app.contacerta.domain.repo.ConfigRepository
 import br.app.contacerta.domain.repo.FalhaDeGravacaoException
@@ -25,7 +25,7 @@ class ConfigRepositoryImpl(
 
     /** @throws IllegalArgumentException se as metas não somarem 100% (US6-5). */
     override suspend fun salvar(config: ConfigUsuario) {
-        require(config.valida) { "As metas precisam somar 100%" }
+        require(config.valida) { "Metas inválidas: $config; esperado soma de 100" }
         try {
             val atual = db.configUsuarioDao().obter()
             val agora = meta.agora()

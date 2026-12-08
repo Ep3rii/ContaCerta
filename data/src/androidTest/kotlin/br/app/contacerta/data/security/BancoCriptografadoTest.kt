@@ -28,8 +28,8 @@ class BancoCriptografadoTest {
 
     @Test
     fun chaveEhEstavelEntreInstancias() {
-        val k1 = KeyManager(context, alias = "teste_db", nomeArquivo = "teste.key").chaveDoBanco()
-        val k2 = KeyManager(context, alias = "teste_db", nomeArquivo = "teste.key").chaveDoBanco()
+        val k1 = CofreDaChaveDoBanco(context, alias = "teste_db", nomeArquivo = "teste.key").chaveDoBanco()
+        val k2 = CofreDaChaveDoBanco(context, alias = "teste_db", nomeArquivo = "teste.key").chaveDoBanco()
         assertEquals(32, k1.size)
         assertContentEquals(k1, k2)
     }
@@ -37,7 +37,7 @@ class BancoCriptografadoTest {
     @Test
     fun bancoNaoAbreSemChave() =
         runTest {
-            val chave = KeyManager(context, alias = "teste_db", nomeArquivo = "teste.key").chaveDoBanco()
+            val chave = CofreDaChaveDoBanco(context, alias = "teste_db", nomeArquivo = "teste.key").chaveDoBanco()
             val db = DatabaseFactory.criptografado(context, chave)
             db.grupoDao().upsert(
                 GrupoEntity("g1", "Necessidades", "necessidades", "NECESSIDADES", false, 0, 1, 1, null, "d"),

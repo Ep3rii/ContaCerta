@@ -5,7 +5,7 @@ import br.app.contacerta.data.db.ContaCertaDatabase
 import br.app.contacerta.data.db.dao.ManutencaoCadastrosDao
 import br.app.contacerta.data.db.entity.LancamentoEntity
 import br.app.contacerta.data.db.paraDominio
-import br.app.contacerta.data.util.MetadadosEscrita
+import br.app.contacerta.data.escrita.MetadadosEscrita
 import br.app.contacerta.domain.calc.TransferenciaRule
 import br.app.contacerta.domain.importacao.DedupeKey
 import br.app.contacerta.domain.model.Id
@@ -30,11 +30,11 @@ internal class ExclusaoCadastro(
         id: Id,
         destinoId: Id?,
     ) {
-        require(destinoId != id) { "O destino deve ser outro cadastro" }
+        require(destinoId != id) { "Destino igual ao cadastro excluído ($id): esperado outro cadastro" }
         db.withTransaction {
             val afetados = lancamentosDe(tipo, id)
-            val destinoObrigatorio = tipo != TipoCadastro.SUBCATEGORIA
-            if (afetados.isNotEmpty() && destinoId == null && destinoObrigatorio) throw CadastroEmUsoException(afetados.size)
+            val exigeDestino = tipo != TipoCadastro.SUBCATEGORIA
+            if (afetados.isNotEmpty() && destinoId == null && exigeDestino) throw CadastroEmUsoException(afetados.size)
             val agora = meta.agora()
             val aparelho = meta.deviceId()
             val movidos = mover(tipo, id, destinoId, afetados)
@@ -75,16 +75,16 @@ internal class ExclusaoCadastro(
     ): List<LancamentoEntity> {
         if (afetados.isEmpty()) return afetados
         return when (tipo) {
-            TipoCadastro.CONTA -> moverConta(id, requireNotNull(destinoId), afetados)
-            TipoCadastro.CATEGORIA -> moverCategoria(requireNotNull(destinoId), afetados)
+            TipoCadastro.CONTA -> moverConta(id, destinoObrigatorio(tipo, destinoId), afetados)
+            TipoCadastro.CATEGORIA -> moverCategoria(destinoObrigatorio(tipo, destinoId), afetados)
             TipoCadastro.SUBCATEGORIA -> moverSubcategoria(destinoId, afetados)
             TipoCadastro.GRUPO -> {
                 val destino =
                     requireNotNull(
-                        db.grupoDao().obter(requireNotNull(destinoId))?.takeIf {
+                        db.grupoDao().obter(destinoObrigatorio(tipo, destinoId))?.takeIf {
                             it.deletedAt == null
                         },
-                    ) { "Grupo de destino inexistente" }
+                    ) { "Grupo de destino $destinoId não encontrado entre os ativos" }
                 afetados.map { it.copy(grupoId = destino.id) }
             }
         }
@@ -96,7 +96,12 @@ internal class ExclusaoCadastro(
         destinoId: Id,
         afetados: List<LancamentoEntity>,
     ): List<LancamentoEntity> {
-        val destino = requireNotNull(db.contaDao().obter(destinoId)?.takeIf { it.deletedAt == null }) { "Conta de destino inexistente" }
+        val destino =
+            requireNotNull(
+                db.contaDao().obter(destinoId)?.takeIf {
+                    it.deletedAt == null
+                },
+            ) { "Conta de destino $destinoId não encontrada entre os ativos" }
         return afetados.map { e ->
             val movido =
                 e.copy(
@@ -119,7 +124,7 @@ internal class ExclusaoCadastro(
                 db.categoriaDao().obter(destinoId)?.takeIf {
                     it.deletedAt == null
                 },
-            ) { "Categoria de destino inexistente" }.paraDominio()
+            ) { "Categoria de destino $destinoId não encontrada entre os ativos" }.paraDominio()
         return afetados.map { e ->
             val m = TransferenciaRule.materializar(e.paraDominio().copy(categoriaId = destino.id, subcategoriaId = null), destino)
             e.copy(categoriaId = destino.id, subcategoriaId = null, ehTransferencia = m.ehTransferencia, tipo = m.tipo.name)
@@ -137,10 +142,12 @@ internal class ExclusaoCadastro(
                     db.subcategoriaDao().obter(it)?.takeIf { s ->
                         s.deletedAt == null
                     },
-                ) { "Subcategoria de destino inexistente" }
+                ) { "Subcategoria de destino $it não encontrada entre os ativos" }
             }
         return afetados.map { e ->
-            require(destino == null || destino.categoriaId == e.categoriaId) { "A subcategoria de destino deve ser da mesma categoria" }
+            require(destino == null || destino.categoriaId == e.categoriaId) {
+                "Subcategoria de destino da categoria ${destino?.categoriaId}: esperado ${e.categoriaId}"
+            }
             e.copy(subcategoriaId = destino?.id)
         }
     }
@@ -155,4 +162,9 @@ internal class ExclusaoCadastro(
             TipoCadastro.SUBCATEGORIA -> manutencao.lancamentosDaSubcategoria(id)
             TipoCadastro.GRUPO -> manutencao.lancamentosDoGrupo(id)
         }
+
+    private fun destinoObrigatorio(
+        tipo: TipoCadastro,
+        destinoId: Id?,
+    ): Id = requireNotNull(destinoId) { "Exclusão de $tipo em uso sem destino: esperado o id de outro cadastro" }
 }

@@ -55,7 +55,7 @@ object XlsReader {
                 AbaPlanilha(livro.getSheetName(i), linhas(aba))
             }
 
-        override fun close() = livro.close()
+        override fun close(): Unit = livro.close()
 
         private fun linhas(aba: Sheet): Sequence<List<Celula>> =
             sequence {

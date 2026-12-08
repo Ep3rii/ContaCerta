@@ -10,5 +10,5 @@ object RotaCadastros {
     const val CATEGORIAS = "cadastros/categorias"
     const val GRUPOS = "cadastros/grupos"
 
-    fun conta(id: String?) = if (id == null) "conta" else "conta?${ContaEditViewModel.ARG_ID}=$id"
+    fun conta(id: String?): String = if (id == null) "conta" else "conta?${ContaEditViewModel.ARG_ID}=$id"
 }

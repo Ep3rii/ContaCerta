@@ -1,6 +1,6 @@
 package br.app.contacerta.data.testutil
 
-import br.app.contacerta.data.util.MetadadosEscrita
+import br.app.contacerta.data.escrita.MetadadosEscrita
 
 /** Relógio controlável e aparelho fixo para testes. */
 class MetadadosFake(

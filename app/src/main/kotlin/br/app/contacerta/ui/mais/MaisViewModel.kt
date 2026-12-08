@@ -18,5 +18,5 @@ class MaisViewModel
         val contaSupabase: Boolean = config.ativa
 
         /** "Exportar lançamentos": a aba Lançamentos abre o menu Exportar ao ser exibida. */
-        fun pedirExportacao() = navegacao.pedirExportacao()
+        fun pedirExportacao(): Unit = navegacao.pedirExportacao()
     }

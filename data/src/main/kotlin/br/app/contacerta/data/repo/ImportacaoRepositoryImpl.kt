@@ -10,9 +10,9 @@ import br.app.contacerta.data.db.entity.ImportacaoEntity
 import br.app.contacerta.data.db.entity.LancamentoEntity
 import br.app.contacerta.data.db.entity.SubcategoriaEntity
 import br.app.contacerta.data.db.paraDominio
+import br.app.contacerta.data.escrita.MetadadosEscrita
 import br.app.contacerta.data.files.LeitorPlanilha
 import br.app.contacerta.data.files.lerPlanilha
-import br.app.contacerta.data.util.MetadadosEscrita
 import br.app.contacerta.domain.importacao.DedupeKey
 import br.app.contacerta.domain.importacao.EstadoAtual
 import br.app.contacerta.domain.importacao.ImportacaoRegistrada
@@ -20,19 +20,19 @@ import br.app.contacerta.domain.importacao.ModoImportacao
 import br.app.contacerta.domain.importacao.PlanoImportacao
 import br.app.contacerta.domain.model.Id
 import br.app.contacerta.domain.model.Lancamento
+import br.app.contacerta.domain.model.novoIdAleatorio
 import br.app.contacerta.domain.repo.FalhaDeGravacaoException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import java.io.File
-import java.util.UUID
 
 /** Implementação sobre o Room. Grava em lotes, dentro de uma transação. */
 class ImportacaoRepositoryImpl(
     private val db: ContaCertaDatabase,
     private val meta: MetadadosEscrita,
-    private val novoId: () -> String = { UUID.randomUUID().toString() },
+    private val novoId: () -> String = { novoIdAleatorio() },
 ) : ImportacaoRepository {
     private val dao get() = db.importacaoDao()
     private val gravacao get() = db.gravacaoImportacaoDao()
@@ -58,7 +58,7 @@ class ImportacaoRepositoryImpl(
             leitura.montar(nomeArquivo, modo, atual, novoId(), novoId)
         }
 
-    override suspend fun aplicar(plano: PlanoImportacao) =
+    override suspend fun aplicar(plano: PlanoImportacao): Unit =
         gravar {
             db.withTransaction {
                 val agora = meta.agora()

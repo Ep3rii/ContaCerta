@@ -1,4 +1,4 @@
-package br.app.contacerta.data.util
+package br.app.contacerta.data.escrita
 
 /** Fornece o instante e o aparelho de cada gravação (campos de sincronização — data-model.md › Convenções). */
 interface MetadadosEscrita {

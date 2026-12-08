@@ -2,6 +2,7 @@ package br.app.contacerta.ui.contas
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import br.app.contacerta.data.log.RegistroDeEventos
 import br.app.contacerta.di.Hoje
 import br.app.contacerta.domain.calc.ResumoConta
 import br.app.contacerta.domain.calc.ResumoPorConta
@@ -20,7 +21,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import timber.log.Timber
 import javax.inject.Inject
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -61,7 +61,7 @@ class ContasViewModel
                         )
                     }
                 }.catch { e ->
-                    Timber.w(e, "Falha ao carregar contas")
+                    RegistroDeEventos.aviso("falha_carregar_contas", e)
                     emit(ContasUiState(carregando = false, erro = true))
                 }
 

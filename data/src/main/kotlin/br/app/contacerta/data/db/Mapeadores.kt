@@ -21,22 +21,22 @@ import kotlinx.datetime.LocalDate
 // Conversões entre entidades Room e modelos de domínio.
 
 /** Converte a entidade em [Conta]; `tipo` volta a enum e o saldo inicial (centavos) vira [Money]. */
-fun ContaEntity.paraDominio() = Conta(id, nome, TipoConta.valueOf(tipo), Money(saldoInicial), cor, icone, arquivada, ordem)
+fun ContaEntity.paraDominio(): Conta = Conta(id, nome, TipoConta.valueOf(tipo), Money(saldoInicial), cor, icone, arquivada, ordem)
 
 /** Converte a entidade em [Grupo], com a faixa da regra 50/30/20 como [FaixaRegra]. */
-fun GrupoEntity.paraDominio() = Grupo(id, nome, FaixaRegra.valueOf(faixa), arquivado, ordem)
+fun GrupoEntity.paraDominio(): Grupo = Grupo(id, nome, FaixaRegra.valueOf(faixa), arquivado, ordem)
 
 /** Converte a entidade em [Categoria], com o tipo como [TipoCategoria]. */
-fun CategoriaEntity.paraDominio() = Categoria(id, nome, TipoCategoria.valueOf(tipo), grupoPadraoId, arquivada, ordem)
+fun CategoriaEntity.paraDominio(): Categoria = Categoria(id, nome, TipoCategoria.valueOf(tipo), grupoPadraoId, arquivada, ordem)
 
 /** Converte a entidade em [Subcategoria]. */
-fun SubcategoriaEntity.paraDominio() = Subcategoria(id, categoriaId, nome, arquivada)
+fun SubcategoriaEntity.paraDominio(): Subcategoria = Subcategoria(id, categoriaId, nome, arquivada)
 
 /**
  * Converte a entidade em [Lancamento]: `data` (epochDay) vira [LocalDate] e os valores em centavos viram [Money].
  * Os campos de sincronização e `descricaoNorm`/`dedupeKey` ficam só na camada de dados.
  */
-fun LancamentoEntity.paraDominio() =
+fun LancamentoEntity.paraDominio(): Lancamento =
     Lancamento(
         id = id,
         data = LocalDate.fromEpochDays(data),

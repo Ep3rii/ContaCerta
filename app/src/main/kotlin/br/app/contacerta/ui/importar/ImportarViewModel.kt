@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import br.app.contacerta.arquivos.ArquivoEscolhido
 import br.app.contacerta.arquivos.ArquivosDoAparelho
 import br.app.contacerta.data.files.ArquivoIlegivelException
+import br.app.contacerta.data.log.RegistroDeEventos
 import br.app.contacerta.data.repo.ImportacaoRepository
 import br.app.contacerta.domain.importacao.ModoImportacao
 import br.app.contacerta.domain.importacao.PlanoImportacao
@@ -18,7 +19,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import timber.log.Timber
 import java.io.IOException
 import javax.inject.Inject
 
@@ -49,7 +49,7 @@ class ImportarViewModel
                         try {
                             arquivos.copiarParaCache(uri)
                         } catch (e: IOException) {
-                            Timber.w(e, "Falha ao copiar o arquivo escolhido")
+                            RegistroDeEventos.aviso("falha_copiar_arquivo_escolhido", e)
                             etapa.value = EtapaImportacao.Erro(ErroImportacao.FORMATO)
                             return@launch
                         }
@@ -83,10 +83,10 @@ class ImportarViewModel
                 etapa.value =
                     if (plano.resumo.semAbasValidas) EtapaImportacao.Erro(ErroImportacao.SEM_ABAS) else EtapaImportacao.Resumo(plano)
             } catch (e: ArquivoIlegivelException) {
-                Timber.w(e, "Arquivo ilegível")
+                RegistroDeEventos.aviso("arquivo_ilegivel", e)
                 etapa.value = EtapaImportacao.Erro(ErroImportacao.FORMATO)
             } catch (e: IOException) {
-                Timber.w(e, "Falha ao ler o arquivo")
+                RegistroDeEventos.aviso("falha_ler_arquivo", e)
                 etapa.value = EtapaImportacao.Erro(ErroImportacao.FORMATO)
             }
         }
@@ -122,7 +122,7 @@ class ImportarViewModel
                         descartarArquivo()
                         EtapaImportacao.Concluida(plano.resumo.importados)
                     } catch (e: FalhaDeGravacaoException) {
-                        Timber.w(e, "Falha ao gravar a importação")
+                        RegistroDeEventos.aviso("falha_gravar_importacao", e)
                         EtapaImportacao.Erro(ErroImportacao.GRAVACAO)
                     }
             }
@@ -150,7 +150,7 @@ class ImportarViewModel
                     try {
                         if (repo.desfazer(alvo.id)) AvisoImportacao.DESFEITA else null
                     } catch (e: FalhaDeGravacaoException) {
-                        Timber.w(e, "Falha ao desfazer a importação")
+                        RegistroDeEventos.aviso("falha_desfazer_importacao", e)
                         AvisoImportacao.ERRO_DESFAZER
                     }
             }

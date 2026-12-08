@@ -34,7 +34,7 @@ internal class ArquivoXlsx(
         }
     }
 
-    override fun close() = zip.close()
+    override fun close(): Unit = zip.close()
 
     private fun entrada(caminho: String): InputStream? = zip.getEntry(caminho.removePrefix("/"))?.let { zip.getInputStream(it) }
 

@@ -7,7 +7,7 @@ import br.app.contacerta.data.db.entity.ContaEntity
 import br.app.contacerta.data.db.entity.GrupoEntity
 import br.app.contacerta.data.db.entity.SubcategoriaEntity
 import br.app.contacerta.data.db.paraDominio
-import br.app.contacerta.data.util.MetadadosEscrita
+import br.app.contacerta.data.escrita.MetadadosEscrita
 import br.app.contacerta.domain.calc.TransferenciaRule
 import br.app.contacerta.domain.model.Categoria
 import br.app.contacerta.domain.model.Conta
@@ -168,7 +168,7 @@ class CadastroRepositoryImpl(
         tipo: TipoCadastro,
         id: Id,
         destinoId: Id?,
-    ) = exclusao.excluir(tipo, id, destinoId)
+    ): Unit = exclusao.excluir(tipo, id, destinoId)
 
     override suspend fun reordenarContas(ids: List<Id>) {
         db.withTransaction {
@@ -212,7 +212,7 @@ class CadastroRepositoryImpl(
         max: Int,
     ): String {
         val limpo = nome.trim()
-        require(limpo.isNotEmpty() && limpo.length <= max) { "O nome deve ter de 1 a $max caracteres" }
+        require(limpo.isNotEmpty() && limpo.length <= max) { "Nome com ${limpo.length} caracteres: esperado de 1 a $max" }
         return limpo
     }
 }

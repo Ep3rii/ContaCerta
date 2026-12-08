@@ -7,7 +7,7 @@ import br.app.contacerta.domain.model.FaixaRegra
 import br.app.contacerta.domain.model.Grupo
 import br.app.contacerta.domain.model.TipoCategoria
 import br.app.contacerta.domain.model.TipoConta
-import java.util.UUID
+import br.app.contacerta.domain.model.novoIdAleatorio
 
 /**
  * Lista sugerida do documento de referência (FR-015, FR-017).
@@ -87,7 +87,7 @@ object ListaSugerida {
         ).map { it.toInt() }
 
     /** Gera os cadastros com IDs novos (cada aparelho gera os seus; a mescla por nome unifica — FR-030a). */
-    fun gerar(novoId: () -> String = { UUID.randomUUID().toString() }): CadastrosSugeridos {
+    fun gerar(novoId: () -> String = { novoIdAleatorio() }): CadastrosSugeridos {
         val gruposGerados =
             grupos.mapIndexed { i, (nome, faixa) -> Grupo(id = novoId(), nome = nome, faixa = faixa, ordem = i) }
         val grupoPorNome = gruposGerados.associateBy { it.nome }

@@ -7,11 +7,11 @@ import br.app.contacerta.domain.model.Lancamento
 import br.app.contacerta.domain.model.Money
 import br.app.contacerta.domain.model.OrigemLancamento
 import br.app.contacerta.domain.model.TipoLancamento
+import br.app.contacerta.domain.model.novoIdAleatorio
 import br.app.contacerta.domain.repo.FalhaDeGravacaoException
 import br.app.contacerta.domain.repo.LancamentoRepository
-import java.util.UUID
 
-private val gerarUuid: () -> String = { UUID.randomUUID().toString() }
+private val gerarUuid: () -> String = { novoIdAleatorio() }
 
 /**
  * Salva o formulário (FR-001, FR-001a, FR-002). Transferência vira dois lançamentos ligados pelo mesmo
@@ -30,7 +30,7 @@ class SalvarLancamento(
     ): ResultadoSalvar {
         val erros = ValidacaoLancamento.validar(form, contexto.contas, contexto.categorias, contexto.subcategorias)
         if (erros.isNotEmpty()) return ResultadoSalvar.Invalido(erros)
-        val valor = requireNotNull(ValidacaoLancamento.valor(form.valorTexto))
+        val valor = validado(ValidacaoLancamento.valor(form.valorTexto), CampoLancamento.VALOR)
         val original = idEditado?.let { repo.obter(it) }
         val originais = original?.transferenciaId?.let { repo.obterTransferencia(it) } ?: listOfNotNull(original)
         return try {
@@ -56,13 +56,13 @@ class SalvarLancamento(
         val novo =
             Lancamento(
                 id = base?.id ?: novoId(),
-                data = requireNotNull(form.data),
+                data = validado(form.data, CampoLancamento.DATA),
                 tipo = form.tipo,
-                contaId = requireNotNull(form.contaId),
+                contaId = validado(form.contaId, CampoLancamento.CONTA),
                 descricao = form.descricao.trim(),
-                categoriaId = requireNotNull(form.categoriaId),
+                categoriaId = validado(form.categoriaId, CampoLancamento.CATEGORIA),
                 subcategoriaId = form.subcategoriaId,
-                grupoId = requireNotNull(form.grupoId),
+                grupoId = validado(form.grupoId, CampoLancamento.GRUPO),
                 entrada = if (form.tipo == TipoLancamento.ENTRADA) valor else Money.ZERO,
                 saida = if (form.tipo == TipoLancamento.SAIDA) valor else Money.ZERO,
                 observacao = form.observacao.trim().ifEmpty { null },
@@ -90,18 +90,18 @@ class SalvarLancamento(
         val transferenciaId = ladoSaidaAntigo?.transferenciaId ?: novoId()
         val (categoriaSaida, categoriaEntrada) =
             categoriasDosLados(
-                requireNotNull(form.categoriaId),
+                validado(form.categoriaId, CampoLancamento.CATEGORIA),
                 contexto.categorias,
             )
         val comum =
             Lancamento(
                 id = "",
-                data = requireNotNull(form.data),
+                data = validado(form.data, CampoLancamento.DATA),
                 tipo = TipoLancamento.TRANSFERENCIA,
                 contaId = "",
                 descricao = form.descricao.trim(),
                 categoriaId = "",
-                grupoId = requireNotNull(form.grupoId),
+                grupoId = validado(form.grupoId, CampoLancamento.GRUPO),
                 observacao = form.observacao.trim().ifEmpty { null },
                 transferenciaId = transferenciaId,
                 ehTransferencia = true,
@@ -112,7 +112,7 @@ class SalvarLancamento(
         val saida =
             comum.copy(
                 id = ladoSaidaAntigo?.id ?: novoId(),
-                contaId = requireNotNull(form.contaId),
+                contaId = validado(form.contaId, CampoLancamento.CONTA),
                 contaVinculadaId = form.contaDestinoId,
                 categoriaId = categoriaSaida,
                 transfSaida = valor,
@@ -120,7 +120,7 @@ class SalvarLancamento(
         val entrada =
             comum.copy(
                 id = ladoEntradaAntigo?.id ?: novoId(),
-                contaId = requireNotNull(form.contaDestinoId),
+                contaId = validado(form.contaDestinoId, CampoLancamento.CONTA_DESTINO),
                 contaVinculadaId = form.contaId,
                 categoriaId = categoriaEntrada,
                 transfEntrada = valor,
@@ -143,17 +143,17 @@ class SalvarLancamento(
         o: Lancamento,
     ) {
         val recebe = (o.transfEntrada + o.entrada).isPositive
-        val conta = requireNotNull(if (recebe) form.contaDestinoId else form.contaId)
+        val conta = validado(if (recebe) form.contaDestinoId else form.contaId, CampoLancamento.CONTA)
         val vinculada = if (recebe) form.contaId else form.contaDestinoId
         repo.salvar(
             o.copy(
-                data = requireNotNull(form.data),
+                data = validado(form.data, CampoLancamento.DATA),
                 contaId = conta,
                 contaVinculadaId = vinculada,
                 descricao = form.descricao.trim(),
-                categoriaId = requireNotNull(form.categoriaId),
+                categoriaId = validado(form.categoriaId, CampoLancamento.CATEGORIA),
                 subcategoriaId = null,
-                grupoId = requireNotNull(form.grupoId),
+                grupoId = validado(form.grupoId, CampoLancamento.GRUPO),
                 observacao = form.observacao.trim().ifEmpty { null },
                 repetirDia = repetirDia(form, o),
                 entrada = if (o.entrada.isPositive) valor else Money.ZERO,
@@ -163,6 +163,11 @@ class SalvarLancamento(
             ),
         )
     }
+
+    private fun <T : Any> validado(
+        valor: T?,
+        campo: CampoLancamento,
+    ): T = requireNotNull(valor) { "Campo $campo vazio: esperado preenchido, porque o formulário já passou pela validação" }
 
     /** Sem mudar a data, mantém o dia da repetição: em 28/02, quem repete no dia 31 continua no 31. */
     private fun repetirDia(

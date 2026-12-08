@@ -1,13 +1,13 @@
 package br.app.contacerta.data.sync
 
 import android.content.Context
+import br.app.contacerta.data.log.RegistroDeEventos
 import br.app.contacerta.data.security.CifraKeystore
 import io.github.jan.supabase.auth.SessionManager
 import io.github.jan.supabase.auth.user.UserSession
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
-import timber.log.Timber
 import java.io.File
 import java.io.IOException
 import java.security.GeneralSecurityException
@@ -26,7 +26,7 @@ class SessaoCifrada(
     private val cifra = CifraKeystore(alias)
     private val json = Json { ignoreUnknownKeys = true }
 
-    override suspend fun saveSession(session: UserSession) =
+    override suspend fun saveSession(session: UserSession): Unit =
         withContext(Dispatchers.IO) {
             val bytes = json.encodeToString(UserSession.serializer(), session).encodeToByteArray()
             arquivo.writeBytes(cifra.cifrar(bytes))
@@ -41,14 +41,14 @@ class SessaoCifrada(
             try {
                 json.decodeFromString(UserSession.serializer(), cifra.decifrar(arquivo.readBytes()).decodeToString())
             } catch (e: GeneralSecurityException) {
-                Timber.w(e, "Sessão ilegível; descartada")
+                RegistroDeEventos.aviso("sessao_ilegivel_descartada", e)
                 arquivo.delete()
                 null
             } catch (e: IOException) {
-                Timber.w(e, "Sessão ilegível; descartada")
+                RegistroDeEventos.aviso("sessao_ilegivel_descartada", e)
                 null
             } catch (e: IllegalArgumentException) {
-                Timber.w(e, "Sessão em formato antigo; descartada")
+                RegistroDeEventos.aviso("sessao_formato_antigo_descartada", e)
                 arquivo.delete()
                 null
             }

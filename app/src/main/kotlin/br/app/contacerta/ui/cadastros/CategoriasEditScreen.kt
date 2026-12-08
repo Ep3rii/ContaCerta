@@ -51,13 +51,13 @@ object TagsCadastros {
     const val SALVAR = "cadastro_salvar"
     const val EXCLUIR = "cadastro_excluir"
 
-    fun categoria(id: Id) = "categoria_$id"
+    fun categoria(id: Id): String = "categoria_$id"
 
-    fun novaSubcategoria(categoriaId: Id) = "subcategoria_nova_$categoriaId"
+    fun novaSubcategoria(categoriaId: Id): String = "subcategoria_nova_$categoriaId"
 
-    fun subcategoria(id: Id) = "subcategoria_$id"
+    fun subcategoria(id: Id): String = "subcategoria_$id"
 
-    fun grupo(id: Id) = "grupo_$id"
+    fun grupo(id: Id): String = "grupo_$id"
 }
 
 /** Nome exibido do tipo de categoria. */

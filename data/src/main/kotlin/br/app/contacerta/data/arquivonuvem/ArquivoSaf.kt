@@ -15,7 +15,7 @@ class ArquivoSaf(
 ) : ArquivoRemoto {
     private val resolver get() = context.contentResolver
 
-    override suspend fun manterAcesso(uri: String) =
+    override suspend fun manterAcesso(uri: String): Unit =
         withContext(Dispatchers.IO) {
             val u = Uri.parse(uri)
             try {
@@ -45,15 +45,16 @@ class ArquivoSaf(
     }
 
     override suspend fun ler(uri: String): ByteArray =
-        chamar { (resolver.openInputStream(Uri.parse(uri)) ?: throw FileNotFoundException()).use { it.readBytes() } }
+        chamar { (resolver.openInputStream(Uri.parse(uri)) ?: throw semResposta("leitura")).use { it.readBytes() } }
 
     override suspend fun gravar(
         uri: String,
         dados: ByteArray,
-    ) = chamar {
-        // "wt" apaga o conteúdo anterior: sem isso, um arquivo menor manteria o final do antigo.
-        (resolver.openOutputStream(Uri.parse(uri), "wt") ?: throw FileNotFoundException()).use { it.write(dados) }
-    }
+    ): Unit =
+        chamar {
+            // "wt" apaga o conteúdo anterior: sem isso, um arquivo menor manteria o final do antigo.
+            (resolver.openOutputStream(Uri.parse(uri), "wt") ?: throw semResposta("gravação")).use { it.write(dados) }
+        }
 
     /** Os serviços são apps de terceiros: além de `IOException`, podem responder com erros de permissão ou de estado. */
     private suspend fun <T> chamar(bloco: () -> T): T =
@@ -78,3 +79,7 @@ class ArquivoSaf(
         val SERVICOS = mapOf("google.android.apps.docs" to "Google Drive", "skydrive" to "OneDrive", "dropbox" to "Dropbox")
     }
 }
+
+/** O endereço fica de fora da mensagem: pode conter o e-mail da conta no serviço. */
+private fun semResposta(operacao: String): FileNotFoundException =
+    FileNotFoundException("O serviço não abriu o arquivo para $operacao: esperado um arquivo existente e acessível")
