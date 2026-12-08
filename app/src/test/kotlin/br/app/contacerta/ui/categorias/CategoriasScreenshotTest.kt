@@ -2,8 +2,11 @@ package br.app.contacerta.ui.categorias
 
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.unit.Density
 import br.app.contacerta.domain.calc.Alertas
 import br.app.contacerta.domain.calc.ItemDetalhe
 import br.app.contacerta.domain.calc.Periodo
@@ -69,13 +72,23 @@ class CategoriasScreenshotTest {
     private val quickstart = estado(10_000_00, mapOf("nec" to 6_000_00, "des" to 2_000_00, "fut" to 1_000_00))
 
     @Test
-    fun regraComReceitas() = capturar("regra_503020") { CategoriasConteudo(quickstart, {}, {}) }
+    fun regraComReceitas() = capturar("regra_503020") { CategoriasConteudo(quickstart) }
 
     @Test
-    fun regraEscuro() = capturar("regra_503020_escuro", escuro = true) { CategoriasConteudo(quickstart, {}, {}) }
+    fun regraEscuro() = capturar("regra_503020_escuro", escuro = true) { CategoriasConteudo(quickstart) }
+
+    /** Gastos acima da renda e fonte do sistema em 200%. */
+    @Test
+    @Config(qualifiers = "w360dp-h1600dp-xxhdpi")
+    fun regraFonteAmpliada() =
+        capturar("regra_fonte_200") {
+            CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, 2f)) {
+                CategoriasConteudo(estado(8_000_00, mapOf("nec" to 6_000_00, "des" to 2_000_00)))
+            }
+        }
 
     @Test
-    fun regraSemReceitas() = capturar("regra_sem_receitas") { CategoriasConteudo(estado(0, mapOf("nec" to 9_000_00)), {}, {}) }
+    fun regraSemReceitas() = capturar("regra_sem_receitas") { CategoriasConteudo(estado(0, mapOf("nec" to 9_000_00))) }
 
     @Test
     fun detalhe() =

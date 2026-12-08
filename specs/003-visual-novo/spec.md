@@ -35,6 +35,8 @@ Nova transação, Relatórios, Regra 50/30/20 e Contas seguem a referência, com
   de isso ser verdade.
 - **FR-006**: Em Relatórios, uma lista com barras (7 maiores categorias e "Outras", com percentual e valor)
   substitui a rosca e o ranking do FR-009 da feature 001. O gráfico mensal continua com os 12 meses do ano.
+- **FR-007**: A sugestão da tela 50/30/20 leva a uma nova saída, e não a uma transferência como na referência:
+  transferências entre contas próprias ficam fora da regra (FR-008 da feature 001).
 
 ## Funções novas da referência
 

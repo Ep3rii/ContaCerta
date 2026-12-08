@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import br.app.contacerta.domain.calc.Alerta
 import br.app.contacerta.domain.calc.Alertas
+import br.app.contacerta.domain.calc.ModoPeriodo
 import br.app.contacerta.domain.calc.Periodo
 import br.app.contacerta.domain.calc.Regra503020
 import br.app.contacerta.domain.calc.ResultadoRegra
@@ -27,7 +28,7 @@ import kotlinx.coroutines.launch
 import timber.log.Timber
 import javax.inject.Inject
 
-/** Estado da aba Categorias (US6): regra 50/30/20, alertas e despesas por categoria. */
+/** Estado da aba 50/30/20 (US6): regra 50/30/20, alertas e despesas por categoria. */
 data class CategoriasUiState(
     val carregando: Boolean = true,
     val periodo: Periodo = Periodo.TODOS,
@@ -93,6 +94,14 @@ class CategoriasViewModel
 
         fun escolherAno(ano: Int) {
             viewModelScope.launch { controlePeriodo.escolherAno(ano) }
+        }
+
+        fun escolherModo(modo: ModoPeriodo) {
+            viewModelScope.launch { controlePeriodo.escolherModo(modo) }
+        }
+
+        fun mover(passos: Int) {
+            viewModelScope.launch { controlePeriodo.mover(passos) }
         }
 
         private companion object {
