@@ -75,6 +75,12 @@ object BackupCripto {
         return ChaveBackup(derivar(senha, salt, iteracoes), salt, iteracoes)
     }
 
+    /** Deriva a chave de um arquivo existente, com o salt e as iterações do manifesto dele. */
+    fun chaveDe(
+        senha: CharArray,
+        parametros: ParametrosCifra,
+    ): ChaveBackup = ChaveBackup(derivar(senha, parametros.salt, parametros.iteracoes), parametros.salt, parametros.iteracoes)
+
     /** Cifra [dados] com uma [chave] já derivada e um nonce novo. */
     fun cifrar(
         dados: ByteArray,

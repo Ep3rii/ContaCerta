@@ -199,9 +199,12 @@ class RestaurarBackup(
         }
     }
 
-    private fun parametros(m: Manifesto): ParametrosCifra {
+    /** Parâmetros públicos da cifra de um backup protegido. @throws BackupInvalidoException se faltarem ou forem absurdos. */
+    fun parametros(m: Manifesto): ParametrosCifra {
         val kdf = m.kdf ?: invalido()
         val cifra = m.cifra ?: invalido()
+        // Um arquivo adulterado poderia pedir bilhões de iterações e travar o app.
+        if (kdf.iteracoes !in 1..ITERACOES_MAXIMAS) invalido()
         val b64 = Base64.getDecoder()
         return try {
             ParametrosCifra(b64.decode(kdf.saltB64), b64.decode(cifra.nonceB64), kdf.iteracoes)
@@ -262,6 +265,7 @@ class RestaurarBackup(
     private fun invalido(causa: Throwable? = null): Nothing = throw BackupInvalidoException(MotivoBackupInvalido.CONTEUDO_INVALIDO, causa)
 
     private companion object {
+        const val ITERACOES_MAXIMAS = 10_000_000
         val NOMES = setOf(FormatoBackup.MANIFESTO, FormatoBackup.DADOS_ABERTOS, FormatoBackup.DADOS_CIFRADOS)
     }
 }
