@@ -115,20 +115,21 @@
     <string name="periodo_mes">Mês</string>
     <string name="periodo_ano">Ano</string>
     <string name="periodo_todos">Todos</string>
+    <string name="periodo_tudo">Tudo</string>
+    <string name="periodo_anterior">Período anterior</string>
+    <string name="periodo_proximo">Próximo período</string>
+    <string name="periodo_escolher">Escolher período</string>
 
     <!-- Visão geral (US2) -->
     <string name="vg_receitas">Receitas</string>
     <string name="vg_despesas">Despesas</string>
-    <string name="vg_resultado">Resultado</string>
-    <string name="vg_transferido">Transferido</string>
-    <string name="vg_transferido_desc">Entre contas próprias, fora do resultado</string>
-    <string name="vg_lancamentos">Lançamentos</string>
+    <string name="vg_sobrou">Sobrou</string>
+    <string name="vg_faltou">Faltou</string>
+    <string name="vg_transferido">Transferido entre contas:</string>
+    <string name="vg_categorias">Para onde vai seu dinheiro</string>
     <string name="vg_grafico_mensal">Receitas × despesas por mês</string>
     <string name="vg_grafico_mensal_ano">Meses de %1$d</string>
     <string name="vg_grafico_mensal_desc">Gráfico de barras de receitas e despesas por mês de %1$d.</string>
-    <string name="vg_rosca">Despesas por categoria</string>
-    <string name="vg_rosca_desc">Participação de cada categoria no total gasto.</string>
-    <string name="vg_ranking">Maiores categorias de despesa</string>
     <string name="vg_sem_dados_titulo">Nada para mostrar neste período</string>
     <string name="vg_sem_dados_texto">Registre lançamentos ou escolha outro período.</string>
     <string name="vg_sem_despesas">Nenhuma despesa registrada neste período.</string>

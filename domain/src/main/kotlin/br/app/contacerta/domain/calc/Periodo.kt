@@ -4,6 +4,9 @@ import kotlinx.datetime.LocalDate
 import kotlinx.datetime.YearMonth
 import kotlinx.datetime.number
 
+/** Tamanho do período escolhido nos relatórios (spec 003). */
+enum class ModoPeriodo { MES, ANO, TUDO }
+
 /**
  * Período global (FR-006, regra P1). [mes] 0 = todos os meses, 1–12; [ano] 0 = todos os anos.
  * Combinações válidas: mês + ano, todos os meses + ano, todos + todos. "Mês de todos os anos" não existe
@@ -17,6 +20,15 @@ data class Periodo(
         require(mes in 0..MESES_NO_ANO) { "mês inválido: $mes" }
         require(mes == 0 || ano != 0) { "mês específico exige um ano" }
     }
+
+    /** Tamanho deste período. */
+    val modo: ModoPeriodo
+        get() =
+            when {
+                ano == 0 -> ModoPeriodo.TUDO
+                mes == 0 -> ModoPeriodo.ANO
+                else -> ModoPeriodo.MES
+            }
 
     /** `true` se [data] pertence ao período. */
     fun contem(data: LocalDate): Boolean = (ano == 0 || data.year == ano) && (mes == 0 || data.month.number == mes)
@@ -78,6 +90,40 @@ object SeletorPeriodo {
         atual: Periodo,
         ano: Int,
     ): Periodo = if (ano == 0) Periodo.TODOS else Periodo(atual.mes, ano)
+
+    /** Troca o tamanho do período, mantendo o ano escolhido; o que faltar vem de [hoje]. */
+    fun comModo(
+        atual: Periodo,
+        modo: ModoPeriodo,
+        hoje: LocalDate,
+    ): Periodo {
+        val ano = if (atual.ano == 0) hoje.year else atual.ano
+        return when (modo) {
+            atual.modo -> atual
+            ModoPeriodo.MES -> Periodo(hoje.month.number, ano)
+            ModoPeriodo.ANO -> Periodo(0, ano)
+            ModoPeriodo.TUDO -> Periodo.TODOS
+        }
+    }
+
+    /** Período [passos] meses ou anos depois (ou antes, se negativo). "Tudo" não se move. */
+    fun mover(
+        atual: Periodo,
+        passos: Int,
+    ): Periodo {
+        val novo =
+            when (atual.modo) {
+                ModoPeriodo.TUDO -> return atual
+                ModoPeriodo.ANO -> Periodo(0, (atual.ano + passos).coerceAtLeast(0))
+                ModoPeriodo.MES -> {
+                    val meses = atual.ano * Periodo.MESES.size + atual.mes - 1 + passos
+                    Periodo(Math.floorMod(meses, Periodo.MESES.size) + 1, Math.floorDiv(meses, Periodo.MESES.size).coerceAtLeast(1))
+                }
+            }
+        return if (novo.ano in ANOS) novo else atual
+    }
+
+    private val ANOS = 1900..2200
 
     /** Converte valores salvos (que podem estar inválidos) num período válido. */
     fun sanear(

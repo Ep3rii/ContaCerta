@@ -12,6 +12,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import br.app.contacerta.MainActivity
+import br.app.contacerta.domain.calc.ModoPeriodo
 import br.app.contacerta.ui.abrirAba
 import br.app.contacerta.ui.components.TagsPeriodo
 import br.app.contacerta.ui.esperarInicio
@@ -68,22 +69,23 @@ class VisaoGeralFluxoTest {
         compose.waitUntil(espera) { compose.onAllNodesWithText("Despesas").fetchSemanticsNodes().isNotEmpty() }
         compose.onAllNodesWithText("R$ 100,00")[0].assertIsDisplayed()
         compose.onNodeWithText("-R$ 100,00").assertIsDisplayed()
-        compose.onNodeWithText("Despesas por categoria").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Para onde vai seu dinheiro").performScrollTo().assertIsDisplayed()
     }
 
     @Test
     fun mesComAnoTodosEscolheOAnoMaisRecenteEPeriodoELembrado() {
         lancarSaida("Mercado", "100")
+        compose.onNodeWithTag(TagsPeriodo.ESCOLHER).performClick()
         compose.onNodeWithTag(TagsPeriodo.MES).performClick()
         compose.onNodeWithTag("${TagsPeriodo.MES}:3").performClick()
+        compose.onNodeWithTag(TagsPeriodo.OK).performClick()
         compose.waitUntil(espera) { compose.onAllNodesWithText("Março de", substring = true).fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText("Março de", substring = true).assertIsDisplayed()
 
         compose.activityRule.scenario.recreate()
         compose.waitUntil(espera) { compose.onAllNodesWithText("Março de", substring = true).fetchSemanticsNodes().isNotEmpty() }
 
-        compose.onNodeWithTag(TagsPeriodo.ANO).performClick()
-        compose.onNodeWithTag("${TagsPeriodo.ANO}:0").performClick()
+        compose.onNodeWithTag(TagsPeriodo.modo(ModoPeriodo.TUDO)).performClick()
         compose.waitUntil(espera) { compose.onAllNodesWithText("Todos os meses de todos os anos").fetchSemanticsNodes().isNotEmpty() }
     }
 }

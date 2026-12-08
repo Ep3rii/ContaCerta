@@ -3,6 +3,7 @@ package br.app.contacerta.ui.visaogeral
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import br.app.contacerta.domain.calc.GraficoAno
+import br.app.contacerta.domain.calc.ModoPeriodo
 import br.app.contacerta.domain.calc.Periodo
 import br.app.contacerta.domain.calc.RankingCategorias
 import br.app.contacerta.domain.calc.Resumo
@@ -30,8 +31,8 @@ data class VisaoGeralUiState(
     val anos: List<Int> = emptyList(),
     val resumo: Resumo = Resumo.VAZIO,
     val grafico: GraficoAno? = null,
-    val rosca: List<TotalCategoria> = emptyList(),
-    val ranking: List<TotalCategoria> = emptyList(),
+    /** As 7 maiores categorias de despesa e "Outras" (regra R3). */
+    val categorias: List<TotalCategoria> = emptyList(),
     val erro: Boolean = false,
 ) {
     /**
@@ -40,12 +41,12 @@ data class VisaoGeralUiState(
      */
     val vazio: Boolean get() = !carregando && !erro && anos.isEmpty()
 
-    /** Período sem despesas: os gráficos de categoria mostram o estado vazio (US2-5). */
-    val semDespesas: Boolean get() = rosca.isEmpty()
+    /** Período sem despesas: o cartão de categorias mostra o estado vazio (US2-5). */
+    val semDespesas: Boolean get() = categorias.isEmpty()
 }
 
 /**
- * Indicadores, gráfico mensal, rosca e ranking do período global (FR-006–FR-009), recalculados quando o
+ * Indicadores, gráfico mensal e maiores categorias do período global (FR-006–FR-009), recalculados quando o
  * período ou os lançamentos mudam.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -77,8 +78,7 @@ class VisaoGeralViewModel
                             anos = ep.anos,
                             resumo = resumo,
                             grafico = grafico,
-                            rosca = RankingCategorias.rosca(categorias),
-                            ranking = RankingCategorias.ranking(categorias),
+                            categorias = RankingCategorias.rosca(categorias),
                         )
                     }
                 }.catch { e ->
@@ -97,6 +97,14 @@ class VisaoGeralViewModel
 
         fun escolherAno(ano: Int) {
             viewModelScope.launch { controlePeriodo.escolherAno(ano) }
+        }
+
+        fun escolherModo(modo: ModoPeriodo) {
+            viewModelScope.launch { controlePeriodo.escolherModo(modo) }
+        }
+
+        fun mover(passos: Int) {
+            viewModelScope.launch { controlePeriodo.mover(passos) }
         }
 
         private companion object {

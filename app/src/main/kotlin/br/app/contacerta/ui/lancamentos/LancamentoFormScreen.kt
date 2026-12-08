@@ -1,6 +1,5 @@
 package br.app.contacerta.ui.lancamentos
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -15,7 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -26,7 +24,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -68,6 +65,7 @@ import br.app.contacerta.ui.components.LinhaData
 import br.app.contacerta.ui.components.LinhaSelecao
 import br.app.contacerta.ui.components.LinhaTexto
 import br.app.contacerta.ui.components.LinhaUnica
+import br.app.contacerta.ui.components.Pilula
 import br.app.contacerta.ui.theme.LocalCoresFinanceiras
 
 /** Formulário de lançamento (FR-001). [onConcluir] recebe a mensagem de confirmação. */
@@ -375,26 +373,18 @@ private fun AtalhosRegra(
     val porFaixa = Regra503020.FAIXAS.mapNotNull { faixa -> grupos.firstOrNull { it.faixa == faixa }?.let { faixa to it.id } }
     if (porFaixa.isEmpty()) return
     val atual = grupos.firstOrNull { it.id == grupoId }?.faixa
-    val c = MaterialTheme.colorScheme
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(stringResource(R.string.form_regra), style = MaterialTheme.typography.titleSmall)
         Row(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             porFaixa.forEach { (faixa, id) ->
                 val ativo = faixa == atual
-                Surface(
-                    selected = ativo,
-                    // Tocar na faixa já escolhida mantém o grupo: pode ser outro da mesma faixa.
-                    onClick = { if (!ativo) onGrupo(id) },
-                    shape = CircleShape,
-                    color = if (ativo) c.secondary else c.surfaceContainerLowest,
-                    contentColor = if (ativo) c.onSecondary else c.onSurface,
-                    border = BorderStroke(1.dp, if (ativo) c.secondary else c.outlineVariant),
-                    modifier = Modifier.weight(1f).semantics { role = Role.RadioButton }.testTag(TagsFormulario.faixa(faixa)),
-                ) {
-                    Box(Modifier.heightIn(min = 40.dp).padding(horizontal = 8.dp), contentAlignment = Alignment.Center) {
-                        LinhaUnica(stringResource(faixa.rotulo()), MaterialTheme.typography.labelLarge)
-                    }
-                }
+                // Tocar na faixa já escolhida mantém o grupo: pode ser outro da mesma faixa.
+                Pilula(
+                    stringResource(faixa.rotulo()),
+                    ativo,
+                    { if (!ativo) onGrupo(id) },
+                    Modifier.weight(1f).testTag(TagsFormulario.faixa(faixa)),
+                )
             }
         }
     }
