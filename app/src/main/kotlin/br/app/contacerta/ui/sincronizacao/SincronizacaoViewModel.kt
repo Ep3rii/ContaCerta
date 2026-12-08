@@ -62,10 +62,10 @@ class SincronizacaoViewModel
         }
 
         /** Recebe o arquivo existente escolhido no seletor; a tela passa a pedir a senha dele. */
-        fun escolherArquivo(uri: String) = _estado.update { it.copy(arquivoEscolhido = uri, senhaIncorreta = false, erro = null) }
+        fun escolherArquivo(uri: String): Unit = _estado.update { it.copy(arquivoEscolhido = uri, senhaIncorreta = false, erro = null) }
 
         /** Desiste de ligar ao arquivo escolhido. */
-        fun cancelarArquivo() = _estado.update { if (it.ocupado) it else it.copy(arquivoEscolhido = null, senhaIncorreta = false) }
+        fun cancelarArquivo(): Unit = _estado.update { if (it.ocupado) it else it.copy(arquivoEscolhido = null, senhaIncorreta = false) }
 
         /** Liga este aparelho ao arquivo escolhido. */
         fun ligar(senha: String) {
@@ -74,7 +74,7 @@ class SincronizacaoViewModel
         }
 
         /** Junta as novidades do arquivo e grava os dados atuais nele. */
-        fun atualizar() = executar { sincronizacao.atualizar() }
+        fun atualizar(): Unit = executar { sincronizacao.atualizar() }
 
         /** Desliga neste aparelho, mantendo os dados e o arquivo. */
         fun desligar() {

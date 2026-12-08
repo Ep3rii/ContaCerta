@@ -2,6 +2,7 @@ package br.app.contacerta.ui.categorias
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import br.app.contacerta.data.log.RegistroDeEventos
 import br.app.contacerta.domain.calc.Alertas
 import br.app.contacerta.domain.calc.ModoPeriodo
 import br.app.contacerta.domain.calc.Regra503020
@@ -21,7 +22,6 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
-import timber.log.Timber
 import javax.inject.Inject
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -62,7 +62,7 @@ class CategoriasViewModel
                         )
                     }
                 }.catch { e ->
-                    Timber.w(e, "Falha ao carregar a regra 50/30/20")
+                    RegistroDeEventos.aviso("falha_carregar_regra_503020", e)
                     emit(CategoriasUiState(carregando = false, erro = true))
                 }
 

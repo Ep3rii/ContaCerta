@@ -38,7 +38,7 @@ class ListaBenchmark {
 
     /** Rolagem rápida da lista com 10.000 lançamentos (quadros perdidos e duração dos quadros). */
     @Test
-    fun rolarListaCom10Mil() =
+    fun rolarListaCom10Mil(): Unit =
         medir {
             val lista = device.wait(Until.findObject(By.scrollable(true)), ESPERA_MS)
             repeat(ROLAGENS) {
@@ -49,7 +49,7 @@ class ListaBenchmark {
 
     /** Busca por "mercado" e limpeza da busca com 10.000 lançamentos. */
     @Test
-    fun filtrarPelaBuscaCom10Mil() =
+    fun filtrarPelaBuscaCom10Mil(): Unit =
         medir {
             val busca = device.wait(Until.findObject(By.clazz("android.widget.EditText")), ESPERA_MS)
             busca?.text = "mercado"

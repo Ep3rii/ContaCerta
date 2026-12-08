@@ -2,6 +2,7 @@ package br.app.contacerta.ui.mais
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import br.app.contacerta.data.log.RegistroDeEventos
 import br.app.contacerta.domain.model.ConfigUsuario
 import br.app.contacerta.domain.model.FaixaRegra
 import br.app.contacerta.domain.repo.ConfigRepository
@@ -14,7 +15,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import timber.log.Timber
 import javax.inject.Inject
 
 /** Ajuste das metas da regra 50/30/20 (US6-5, FR-019). */
@@ -53,7 +53,7 @@ class MetasViewModel
         }
 
         /** Volta os campos para 50/30/20 (sem salvar). */
-        fun restaurarPadrao() = preencher(ConfigUsuario())
+        fun restaurarPadrao(): Unit = preencher(ConfigUsuario())
 
         fun salvar() {
             val c = _estado.value.config?.takeIf { it.valida } ?: return
@@ -62,7 +62,7 @@ class MetasViewModel
                     config.salvar(c)
                     _salvo.send(Unit)
                 } catch (e: FalhaDeGravacaoException) {
-                    Timber.w(e, "Falha ao salvar metas")
+                    RegistroDeEventos.aviso("falha_salvar_metas", e)
                     _estado.update { it.copy(erroGravacao = true) }
                 }
             }

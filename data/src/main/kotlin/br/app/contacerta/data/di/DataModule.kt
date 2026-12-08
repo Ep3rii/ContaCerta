@@ -6,14 +6,14 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.preferencesDataStore
 import br.app.contacerta.data.db.ContaCertaDatabase
 import br.app.contacerta.data.db.DatabaseFactory
+import br.app.contacerta.data.escrita.MetadadosEscrita
 import br.app.contacerta.data.prefs.PreferenciasRepositoryImpl
 import br.app.contacerta.data.repo.CadastroRepositoryImpl
 import br.app.contacerta.data.repo.ConsultaLancamentosRepository
 import br.app.contacerta.data.repo.ConsultaLancamentosRepositoryImpl
 import br.app.contacerta.data.repo.LancamentoRepositoryImpl
 import br.app.contacerta.data.repo.ResumoRepositoryImpl
-import br.app.contacerta.data.security.KeyManager
-import br.app.contacerta.data.util.MetadadosEscrita
+import br.app.contacerta.data.security.CofreDaChaveDoBanco
 import br.app.contacerta.domain.repo.CadastroRepository
 import br.app.contacerta.domain.repo.LancamentoRepository
 import br.app.contacerta.domain.repo.PreferenciasRepository
@@ -31,12 +31,12 @@ private val Context.dataStorePreferencias: DataStore<Preferences> by preferences
 @Module
 @InstallIn(SingletonComponent::class)
 object DataModule {
-    /** Banco Room criptografado com a chave guardada pelo [KeyManager] (research R3). */
+    /** Banco Room criptografado com a chave guardada pelo [CofreDaChaveDoBanco] (research R3). */
     @Provides
     @Singleton
     fun database(
         @ApplicationContext context: Context,
-    ): ContaCertaDatabase = DatabaseFactory.criptografado(context, KeyManager(context).chaveDoBanco())
+    ): ContaCertaDatabase = DatabaseFactory.criptografado(context, CofreDaChaveDoBanco(context).chaveDoBanco())
 
     /** Preferências por aparelho (DataStore `preferencias`, data-model.md › Preferências); não sincronizadas. */
     @Provides

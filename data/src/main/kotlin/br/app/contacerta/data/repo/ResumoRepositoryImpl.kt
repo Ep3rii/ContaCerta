@@ -66,7 +66,13 @@ class ResumoRepositoryImpl(
 
     override fun observarDespesasPorGrupo(periodo: Periodo): Flow<Map<Id, Money>> {
         val (ini, fim) = limites(periodo)
-        return dao.observarDespesasPorGrupo(ini, fim).map { l -> l.associate { requireNotNull(it.id) to Money(it.valor) } }
+        return dao.observarDespesasPorGrupo(ini, fim).map { l ->
+            l.associate {
+                requireNotNull(it.id) {
+                    "Total por grupo sem id: esperado grupo_id preenchido"
+                } to Money(it.valor)
+            }
+        }
     }
 
     override fun observarDespesasPorSubcategoria(

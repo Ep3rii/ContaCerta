@@ -43,7 +43,7 @@ class ContaSincronizacaoViewModel
             }
         }
 
-        fun sincronizarAgora() = scheduler.sincronizarAgora()
+        fun sincronizarAgora(): Unit = scheduler.sincronizarAgora()
 
         /** Sai da conta, mantendo ou apagando os dados deste aparelho. */
         fun sair(apagarDados: Boolean) {

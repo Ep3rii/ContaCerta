@@ -1,7 +1,7 @@
 package br.app.contacerta.data.sync
 
+import br.app.contacerta.data.log.RegistroDeEventos
 import br.app.contacerta.data.repo.ApagarDadosLocais
-import timber.log.Timber
 import java.io.IOException
 
 /**
@@ -19,13 +19,13 @@ class ExcluirContaRepository(
             apagarDadosLocais.apagar()
             ResultadoExclusao.EXCLUIDA
         } catch (e: SessaoExpiradaException) {
-            Timber.w(e, "Exclusão de conta: sessão expirada")
+            RegistroDeEventos.aviso("exclusao_conta_sessao_expirada", e)
             ResultadoExclusao.SESSAO_EXPIRADA
         } catch (e: FalhaRemotaException) {
-            Timber.w(e, "Exclusão de conta: falha remota")
+            RegistroDeEventos.aviso("exclusao_conta_falha_remota", e)
             ResultadoExclusao.FALHA
         } catch (e: IOException) {
-            Timber.w(e, "Exclusão de conta: sem rede")
+            RegistroDeEventos.aviso("exclusao_conta_sem_rede", e)
             ResultadoExclusao.SEM_REDE
         }
 }

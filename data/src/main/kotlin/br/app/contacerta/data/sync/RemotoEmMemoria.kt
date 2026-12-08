@@ -44,7 +44,14 @@ class RemotoEmMemoria(
     private fun chave(
         tabela: TabelaSync,
         j: JsonObject,
-    ): String = if (tabela == TabelaSync.CONFIG_USUARIO) "usuario" else requireNotNull(j.txt("id"))
+    ): String =
+        if (tabela ==
+            TabelaSync.CONFIG_USUARIO
+        ) {
+            "usuario"
+        } else {
+            requireNotNull(j.txt("id")) { "Registro sincronizado sem o campo id" }
+        }
 
     /** O registro que fica valendo, ou `null` se [novo] não for mais recente que [antigo]. */
     private fun vencedor(
@@ -52,8 +59,8 @@ class RemotoEmMemoria(
         novo: JsonObject,
     ): JsonObject? {
         if (antigo == null) return novo
-        val tNovo = CodecSync.ms(requireNotNull(novo.txt("updated_at")))
-        val tAntigo = CodecSync.ms(requireNotNull(antigo.txt("updated_at")))
+        val tNovo = CodecSync.ms(requireNotNull(novo.txt("updated_at")) { "Registro sincronizado sem o campo updated_at" })
+        val tAntigo = CodecSync.ms(requireNotNull(antigo.txt("updated_at")) { "Registro sincronizado sem o campo updated_at" })
         val maisRecente = tNovo > tAntigo || (tNovo == tAntigo && novo.txt("device_id").orEmpty() > antigo.txt("device_id").orEmpty())
         return when {
             !maisRecente -> null

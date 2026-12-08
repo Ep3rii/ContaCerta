@@ -19,7 +19,7 @@ data class ResumoConta(
     val resultado: Money get() = entradas - saidas
 
     /** Soma dois resumos (usado no consolidado de todas as contas). */
-    operator fun plus(outro: ResumoConta) =
+    operator fun plus(outro: ResumoConta): ResumoConta =
         copy(
             entradas = entradas + outro.entradas,
             saidas = saidas + outro.saidas,

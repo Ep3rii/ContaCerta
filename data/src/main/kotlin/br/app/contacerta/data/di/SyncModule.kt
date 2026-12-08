@@ -7,6 +7,7 @@ import br.app.contacerta.data.arquivonuvem.VinculoCifrado
 import br.app.contacerta.data.arquivonuvem.VinculoRepository
 import br.app.contacerta.data.backup.RestaurarBackup
 import br.app.contacerta.data.db.ContaCertaDatabase
+import br.app.contacerta.data.escrita.MetadadosEscrita
 import br.app.contacerta.data.repo.ApagarDadosLocais
 import br.app.contacerta.data.sync.AuthRepository
 import br.app.contacerta.data.sync.ConfigNuvem
@@ -16,7 +17,6 @@ import br.app.contacerta.data.sync.RemotoSync
 import br.app.contacerta.data.sync.StatusSyncRepository
 import br.app.contacerta.data.sync.SyncEngine
 import br.app.contacerta.data.sync.SyncScheduler
-import br.app.contacerta.data.util.MetadadosEscrita
 import br.app.contacerta.domain.repo.PreferenciasRepository
 import dagger.Module
 import dagger.Provides

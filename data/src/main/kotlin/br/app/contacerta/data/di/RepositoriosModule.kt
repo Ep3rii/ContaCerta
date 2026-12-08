@@ -1,6 +1,7 @@
 package br.app.contacerta.data.di
 
 import br.app.contacerta.data.db.ContaCertaDatabase
+import br.app.contacerta.data.escrita.MetadadosEscrita
 import br.app.contacerta.data.repo.ConfigRepositoryImpl
 import br.app.contacerta.data.repo.ConsultaLancamentosRepository
 import br.app.contacerta.data.repo.ExportacaoRepository
@@ -8,7 +9,6 @@ import br.app.contacerta.data.repo.ExportacaoRepositoryImpl
 import br.app.contacerta.data.repo.ImportacaoRepository
 import br.app.contacerta.data.repo.ImportacaoRepositoryImpl
 import br.app.contacerta.data.repo.ResumoContasRepositoryImpl
-import br.app.contacerta.data.util.MetadadosEscrita
 import br.app.contacerta.domain.repo.ConfigRepository
 import br.app.contacerta.domain.repo.ResumoContasRepository
 import dagger.Module

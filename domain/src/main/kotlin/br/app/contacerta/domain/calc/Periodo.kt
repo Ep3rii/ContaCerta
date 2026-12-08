@@ -25,10 +25,10 @@ data class Periodo(
 ) {
     init {
         require(if (inicio == null) fim == null else mes == 0 && ano == ultimoDia(inicio, fim).year && (fim == null || fim >= inicio)) {
-            "datas inválidas: $inicio a $fim"
+            "Datas inválidas: mes=$mes ano=$ano inicio=$inicio fim=$fim; use semana() ou entre(inicio, fim)"
         }
-        require(mes in 0..MESES_NO_ANO) { "mês inválido: $mes" }
-        require(mes == 0 || ano != 0) { "mês específico exige um ano" }
+        require(mes in 0..MESES_NO_ANO) { "Mês inválido: $mes; esperado de 0 a $MESES_NO_ANO" }
+        require(mes == 0 || ano != 0) { "Mês $mes sem ano: esperado um ano diferente de 0" }
     }
 
     /** Tamanho deste período. */
@@ -81,7 +81,7 @@ data class Periodo(
         fun entre(
             inicio: LocalDate,
             fim: LocalDate,
-        ) = Periodo(0, fim.year, inicio, fim)
+        ): Periodo = Periodo(0, fim.year, inicio, fim)
 
         private fun ultimoDia(
             inicio: LocalDate,

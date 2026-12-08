@@ -7,5 +7,5 @@ object RotaRegra {
     const val DETALHE = "detalhe-categoria/{${DetalheCategoriaViewModel.ARG_ID}}"
     const val METAS = "metas"
 
-    fun detalhe(categoriaId: String) = "detalhe-categoria/$categoriaId"
+    fun detalhe(categoriaId: String): String = "detalhe-categoria/$categoriaId"
 }

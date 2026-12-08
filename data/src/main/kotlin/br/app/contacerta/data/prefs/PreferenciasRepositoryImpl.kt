@@ -8,12 +8,12 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import br.app.contacerta.domain.model.Preferencias
 import br.app.contacerta.domain.model.Tema
+import br.app.contacerta.domain.model.novoIdAleatorio
 import br.app.contacerta.domain.repo.PreferenciasRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.datetime.LocalDate
-import java.util.UUID
 
 /**
  * Preferências deste aparelho em DataStore, conforme data-model.md `Preferências.periodo_mes`,
@@ -39,7 +39,7 @@ class PreferenciasRepositoryImpl(
             prefs[TEMPO_BLOQUEIO_S] = novo.tempoBloqueioS
             prefs[OCULTAR_VALORES] = novo.ocultarValores
             prefs[PRIMEIRA_ABERTURA] = novo.primeiraAberturaConcluida
-            if (prefs[DEVICE_ID].isNullOrBlank()) prefs[DEVICE_ID] = UUID.randomUUID().toString()
+            if (prefs[DEVICE_ID].isNullOrBlank()) prefs[DEVICE_ID] = novoIdAleatorio()
         }
     }
 
@@ -48,7 +48,7 @@ class PreferenciasRepositoryImpl(
         dataStore.data.first()[DEVICE_ID]?.takeIf { it.isNotBlank() }?.let { return it }
         var id = ""
         dataStore.edit { prefs ->
-            id = prefs[DEVICE_ID]?.takeIf { it.isNotBlank() } ?: UUID.randomUUID().toString()
+            id = prefs[DEVICE_ID]?.takeIf { it.isNotBlank() } ?: novoIdAleatorio()
             prefs[DEVICE_ID] = id
         }
         return id

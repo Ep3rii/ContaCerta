@@ -1,11 +1,11 @@
 package br.app.contacerta.data.arquivonuvem
 
 import android.content.Context
+import br.app.contacerta.data.log.RegistroDeEventos
 import br.app.contacerta.data.security.CifraKeystore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
-import timber.log.Timber
 import java.io.File
 import java.io.IOException
 import java.security.GeneralSecurityException
@@ -33,11 +33,11 @@ class VinculoCifrado(
         }
 
     private fun ilegivel(e: Exception): VinculoNuvem? {
-        Timber.w(e, "Vínculo de sincronização ilegível")
+        RegistroDeEventos.aviso("vinculo_sincronizacao_ilegivel", e)
         return null
     }
 
-    override suspend fun salvar(vinculo: VinculoNuvem) =
+    override suspend fun salvar(vinculo: VinculoNuvem): Unit =
         withContext(Dispatchers.IO) {
             arquivo.writeBytes(cifra.cifrar(json.encodeToString(VinculoNuvem.serializer(), vinculo).encodeToByteArray()))
         }

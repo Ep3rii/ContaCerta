@@ -7,9 +7,9 @@ object TagsReordenar {
     const val CONCLUIR = "reordenar_concluir"
     const val CANCELAR = "reordenar_cancelar"
 
-    fun alca(id: Id) = "reordenar_alca_$id"
+    fun alca(id: Id): String = "reordenar_alca_$id"
 
-    fun subir(id: Id) = "reordenar_subir_$id"
+    fun subir(id: Id): String = "reordenar_subir_$id"
 
-    fun descer(id: Id) = "reordenar_descer_$id"
+    fun descer(id: Id): String = "reordenar_descer_$id"
 }

@@ -2,6 +2,7 @@ package br.app.contacerta.ui.visaogeral
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import br.app.contacerta.data.log.RegistroDeEventos
 import br.app.contacerta.domain.calc.ModoPeriodo
 import br.app.contacerta.domain.calc.RankingCategorias
 import br.app.contacerta.domain.repo.ResumoRepository
@@ -18,7 +19,6 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
-import timber.log.Timber
 import javax.inject.Inject
 
 /**
@@ -59,7 +59,7 @@ class VisaoGeralViewModel
                     }
                 }.catch { e ->
                     // Falha ao ler o banco: estado de erro com "Tentar novamente", em vez de derrubar o app.
-                    Timber.w(e, "Falha ao carregar a visão geral")
+                    RegistroDeEventos.aviso("falha_carregar_visao_geral", e)
                     emit(VisaoGeralUiState(carregando = false, erro = true))
                 }
 

@@ -6,10 +6,10 @@ import androidx.credentials.CustomCredential
 import androidx.credentials.GetCredentialRequest
 import androidx.credentials.exceptions.GetCredentialException
 import androidx.credentials.exceptions.NoCredentialException
+import br.app.contacerta.data.log.RegistroDeEventos
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.android.libraries.identity.googleid.GoogleIdTokenParsingException
-import timber.log.Timber
 
 /**
  * Pede ao Credential Manager um ID token do Google para o [clientId] "Web" com o [nonceHash] (SHA-256).
@@ -36,13 +36,13 @@ suspend fun pedirIdTokenGoogle(
             null
         }
     } catch (e: NoCredentialException) {
-        Timber.i(e, "Nenhuma conta Google no aparelho")
+        RegistroDeEventos.informacao("nenhuma_conta_google_aparelho", e)
         null
     } catch (e: GetCredentialException) {
-        Timber.i(e, "Login com Google cancelado ou indisponível")
+        RegistroDeEventos.informacao("login_google_cancelado_ou_indisponivel", e)
         null
     } catch (e: GoogleIdTokenParsingException) {
-        Timber.w(e, "Credencial do Google inválida")
+        RegistroDeEventos.aviso("credencial_google_invalida", e)
         null
     }
 }

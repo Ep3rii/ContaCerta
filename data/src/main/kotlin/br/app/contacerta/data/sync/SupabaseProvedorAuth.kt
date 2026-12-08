@@ -1,5 +1,6 @@
 package br.app.contacerta.data.sync
 
+import br.app.contacerta.data.log.RegistroDeEventos
 import io.github.jan.supabase.auth.OtpType
 import io.github.jan.supabase.auth.OtpVerifyResult
 import io.github.jan.supabase.auth.auth
@@ -15,7 +16,6 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
-import timber.log.Timber
 import java.io.IOException
 
 /** [ProvedorAuth] sobre o Supabase Auth: OTP por e-mail (6 dígitos, sem link) e ID token do Google. */
@@ -38,7 +38,7 @@ class SupabaseProvedorAuth(
                 }
             } ?: flowOf(SessaoNuvem.Desconectado)
 
-    override suspend fun enviarCodigo(email: String) =
+    override suspend fun enviarCodigo(email: String): Unit =
         comAuth { auth ->
             auth.signInWith(OTP) {
                 this.email = email
@@ -49,31 +49,33 @@ class SupabaseProvedorAuth(
     override suspend fun verificarCodigo(
         email: String,
         codigo: String,
-    ) = comAuth { auth ->
-        val resultado = auth.verifyEmailOtp(OtpType.Email.EMAIL, email, codigo)
-        if (resultado !is OtpVerifyResult.Authenticated) throw CodigoInvalidoException()
-    }
+    ): Unit =
+        comAuth { auth ->
+            val resultado = auth.verifyEmailOtp(OtpType.Email.EMAIL, email, codigo)
+            if (resultado !is OtpVerifyResult.Authenticated) throw CodigoInvalidoException()
+        }
 
     override suspend fun entrarComGoogle(
         idToken: String,
         nonceBruto: String,
-    ) = comAuth { auth ->
-        auth.signInWith(IDToken) {
-            this.idToken = idToken
-            provider = Google
-            nonce = nonceBruto
+    ): Unit =
+        comAuth { auth ->
+            auth.signInWith(IDToken) {
+                this.idToken = idToken
+                provider = Google
+                nonce = nonceBruto
+            }
         }
-    }
 
     override suspend fun sair() {
         val auth = nuvem.cliente?.auth ?: return
         try {
             auth.signOut()
         } catch (e: IOException) {
-            Timber.w(e, "Saída sem rede: só a sessão local é apagada")
+            RegistroDeEventos.aviso("saida_sem_rede_sessao_local_apagada", e)
             auth.clearSession()
         } catch (e: RestException) {
-            Timber.w(e, "Saída recusada pelo servidor: só a sessão local é apagada")
+            RegistroDeEventos.aviso("saida_recusada_pelo_servidor_sessao_local_apagada", e)
             auth.clearSession()
         }
     }

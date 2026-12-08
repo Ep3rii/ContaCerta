@@ -7,7 +7,7 @@ import br.app.contacerta.data.arquivonuvem.VinculoRepository
 import br.app.contacerta.data.backup.BackupWriter
 import br.app.contacerta.data.backup.RestaurarBackup
 import br.app.contacerta.data.db.ContaCertaDatabase
-import br.app.contacerta.data.util.MetadadosEscrita
+import br.app.contacerta.data.escrita.MetadadosEscrita
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn

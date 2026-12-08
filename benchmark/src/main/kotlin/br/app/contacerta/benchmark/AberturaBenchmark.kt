@@ -30,11 +30,11 @@ class AberturaBenchmark {
 
     /** Abertura a frio sem compilação prévia (pior caso, primeira execução após instalar). */
     @Test
-    fun aberturaAFrioSemProfile() = medir(CompilationMode.None())
+    fun aberturaAFrioSemProfile(): Unit = medir(CompilationMode.None())
 
     /** Abertura a frio com o Baseline Profile aplicado (como depois da instalação pela loja). */
     @Test
-    fun aberturaAFrioComBaselineProfile() = medir(CompilationMode.Partial(BaselineProfileMode.Require))
+    fun aberturaAFrioComBaselineProfile(): Unit = medir(CompilationMode.Partial(BaselineProfileMode.Require))
 
     private companion object {
         const val ITERACOES = 10

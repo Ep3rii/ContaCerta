@@ -8,5 +8,5 @@ class DesfazerExclusao(
     private val repo: LancamentoRepository,
 ) {
     /** Restaura [excluidos], devolvidos por [ExcluirLancamento]. */
-    suspend operator fun invoke(excluidos: List<Lancamento>) = repo.desfazerExclusao(excluidos)
+    suspend operator fun invoke(excluidos: List<Lancamento>): Unit = repo.desfazerExclusao(excluidos)
 }
