@@ -5,14 +5,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -24,7 +21,10 @@ import br.app.contacerta.R
 import br.app.contacerta.domain.importacao.ModoImportacao
 import br.app.contacerta.domain.importacao.ResumoImportacao
 import br.app.contacerta.domain.seed.ListaSugerida
+import br.app.contacerta.ui.components.AcaoJanela
 import br.app.contacerta.ui.components.Cartao
+import br.app.contacerta.ui.components.Janela
+import br.app.contacerta.ui.components.TextoCorpo
 
 @Composable
 internal fun ResumoDaImportacao(
@@ -66,18 +66,11 @@ internal fun ResumoDaImportacao(
         }
     }
     if (etapa.confirmandoSubstituir) {
-        AlertDialog(
-            onDismissRequest = acoes.voltarDaConfirmacao,
-            title = { Text(stringResource(R.string.importar_substituir_confirmacao_titulo)) },
-            text = { Text(pluralStringResource(R.plurals.importar_substituir_confirmacao_texto, r.importados, r.importados)) },
-            confirmButton = {
-                TextButton(
-                    onClick = acoes.importar,
-                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
-                ) { Text(stringResource(R.string.importar_substituir)) }
-            },
-            dismissButton = { TextButton(onClick = acoes.voltarDaConfirmacao) { Text(stringResource(R.string.cancelar)) } },
-        )
+        Janela(
+            stringResource(R.string.importar_substituir_confirmacao_titulo),
+            acoes.voltarDaConfirmacao,
+            AcaoJanela(stringResource(R.string.importar_substituir), acoes.importar, perigo = true),
+        ) { TextoCorpo(pluralStringResource(R.plurals.importar_substituir_confirmacao_texto, r.importados, r.importados)) }
     }
 }
 

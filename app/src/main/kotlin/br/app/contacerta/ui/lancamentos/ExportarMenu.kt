@@ -3,13 +3,11 @@ package br.app.contacerta.ui.lancamentos
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Download
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -21,6 +19,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import br.app.contacerta.R
 import br.app.contacerta.data.repo.FormatoExportacao
+import br.app.contacerta.ui.components.AcaoJanela
+import br.app.contacerta.ui.components.Janela
+import br.app.contacerta.ui.components.TextoCorpo
 
 /** Identificadores da exportação para testes de UI. */
 object TagsExportar {
@@ -74,28 +75,18 @@ fun ExportarMenu(
         }
     }
     formato?.let { f ->
-        AlertDialog(
-            onDismissRequest = { formato = null },
-            title = { Text(stringResource(R.string.exportar_como_titulo, f.extensao.uppercase())) },
-            text = { Text(stringResource(R.string.exportar_como_texto)) },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        formato = null
-                        onSalvar(f)
-                    },
-                    modifier = Modifier.testTag(TagsExportar.SALVAR),
-                ) { Text(stringResource(R.string.exportar_salvar)) }
-            },
-            dismissButton = {
-                TextButton(
-                    onClick = {
-                        formato = null
-                        onCompartilhar(f)
-                    },
-                    modifier = Modifier.testTag(TagsExportar.COMPARTILHAR),
-                ) { Text(stringResource(R.string.exportar_compartilhar)) }
-            },
-        )
+        Janela(
+            stringResource(R.string.exportar_como_titulo, f.extensao.uppercase()),
+            { formato = null },
+            AcaoJanela(stringResource(R.string.exportar_compartilhar), {
+                formato = null
+                onCompartilhar(f)
+            }, TagsExportar.COMPARTILHAR),
+            AcaoJanela(stringResource(R.string.exportar_salvar), {
+                formato = null
+                onSalvar(f)
+            }, TagsExportar.SALVAR),
+            cancelar = false,
+        ) { TextoCorpo(stringResource(R.string.exportar_como_texto)) }
     }
 }

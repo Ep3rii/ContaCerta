@@ -11,23 +11,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -50,7 +41,11 @@ import br.app.contacerta.R
 import br.app.contacerta.domain.format.DataBr
 import br.app.contacerta.domain.importacao.ImportacaoRegistrada
 import br.app.contacerta.domain.importacao.ModoImportacao
+import br.app.contacerta.ui.components.AcaoJanela
 import br.app.contacerta.ui.components.Cartao
+import br.app.contacerta.ui.components.Janela
+import br.app.contacerta.ui.components.TelaComTitulo
+import br.app.contacerta.ui.components.TextoCorpo
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Instant
@@ -67,7 +62,6 @@ private val TIPOS_ACEITOS =
     )
 
 /** Importação de planilhas (US4): escolher arquivo, resumo, confirmar e desfazer a última importação. */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ImportarScreen(
     onVoltar: () -> Unit,
@@ -84,19 +78,7 @@ fun ImportarScreen(
         snackbar.showSnackbar(recursos.getString(texto))
         viewModel.avisoMostrado()
     }
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text(stringResource(R.string.importar_titulo)) },
-                navigationIcon = {
-                    IconButton(onClick = onVoltar) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.voltar))
-                    }
-                },
-            )
-        },
-        snackbarHost = { SnackbarHost(snackbar) },
-    ) { padding ->
+    TelaComTitulo(stringResource(R.string.importar_titulo), onVoltar, avisos = snackbar) {
         ImportarConteudo(
             estado = estado,
             acoes =
@@ -111,7 +93,7 @@ fun ImportarScreen(
                     confirmarDesfazer = viewModel::confirmarDesfazer,
                     cancelarDesfazer = viewModel::cancelarDesfazer,
                 ),
-            modifier = Modifier.padding(padding),
+            modifier = Modifier,
         )
     }
 }
@@ -143,15 +125,13 @@ fun ImportarConteudo(
         }
     }
     if (estado.confirmandoDesfazer && estado.desfazivel != null) {
-        AlertDialog(
-            onDismissRequest = acoes.cancelarDesfazer,
-            title = { Text(stringResource(R.string.importar_desfazer_titulo)) },
-            text = {
-                Text(pluralStringResource(R.plurals.importar_desfazer_texto, estado.desfazivel.importados, estado.desfazivel.importados))
-            },
-            confirmButton = { TextButton(onClick = acoes.confirmarDesfazer) { Text(stringResource(R.string.importar_desfazer)) } },
-            dismissButton = { TextButton(onClick = acoes.cancelarDesfazer) { Text(stringResource(R.string.cancelar)) } },
-        )
+        Janela(
+            stringResource(R.string.importar_desfazer_titulo),
+            acoes.cancelarDesfazer,
+            AcaoJanela(stringResource(R.string.importar_desfazer), acoes.confirmarDesfazer),
+        ) {
+            TextoCorpo(pluralStringResource(R.plurals.importar_desfazer_texto, estado.desfazivel.importados, estado.desfazivel.importados))
+        }
     }
 }
 

@@ -10,22 +10,16 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.DeleteForever
 import androidx.compose.material.icons.filled.Restore
 import androidx.compose.material.icons.filled.SaveAlt
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -42,6 +36,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import br.app.contacerta.R
 import br.app.contacerta.domain.model.Preferencias
 import br.app.contacerta.ui.components.SeletorOpcoes
+import br.app.contacerta.ui.components.TelaComTitulo
 
 /** Tela "Segurança e backup" (T162). */
 @Composable
@@ -125,27 +120,14 @@ fun SegurancaScreen(
 }
 
 /** Conteúdo sem ViewModel. */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SegurancaConteudo(
     estado: SegurancaUiState,
     acoes: AcoesSeguranca,
     snackbar: SnackbarHostState = remember { SnackbarHostState() },
 ) {
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text(stringResource(R.string.seg_titulo)) },
-                navigationIcon = {
-                    IconButton(onClick = acoes.onVoltar) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.voltar))
-                    }
-                },
-            )
-        },
-        snackbarHost = { SnackbarHost(snackbar) },
-    ) { padding ->
-        Column(Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState())) {
+    TelaComTitulo(stringResource(R.string.seg_titulo), acoes.onVoltar, avisos = snackbar) {
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
             Secao(R.string.seg_secao_protecao)
             val p = estado.prefs
             ListItem(

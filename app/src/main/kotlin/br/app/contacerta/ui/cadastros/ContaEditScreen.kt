@@ -17,20 +17,15 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.Button
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -49,15 +44,16 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import br.app.contacerta.R
 import br.app.contacerta.domain.model.Conta
 import br.app.contacerta.domain.model.TipoConta
+import br.app.contacerta.ui.components.BotaoIcone
 import br.app.contacerta.ui.components.CampoMoeda
 import br.app.contacerta.ui.components.SeletorOpcoes
+import br.app.contacerta.ui.components.TelaComTitulo
 import br.app.contacerta.ui.contas.ICONES_CONTA
 import br.app.contacerta.ui.contas.PALETA_CONTAS
 import br.app.contacerta.ui.contas.ROTULOS_ICONE
 import br.app.contacerta.ui.contas.rotulo
 
 /** Criar ou editar uma conta (FR-013): nome, tipo, saldo inicial, cor, ícone, arquivar e excluir com destino. */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ContaEditScreen(
     onConcluir: () -> Unit,
@@ -65,30 +61,21 @@ fun ContaEditScreen(
 ) {
     val estado by viewModel.estado.collectAsStateWithLifecycle()
     LaunchedEffect(viewModel) { viewModel.concluido.collect { onConcluir() } }
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text(stringResource(if (estado.novo) R.string.conta_nova_titulo else R.string.conta_editar_titulo)) },
-                navigationIcon = {
-                    IconButton(onClick = onConcluir) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.voltar))
-                    }
-                },
-                actions = {
-                    if (!estado.novo) {
-                        IconButton(onClick = viewModel::pedirExclusao, modifier = Modifier.testTag(TagsContaEdit.EXCLUIR)) {
-                            Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.excluir))
-                        }
-                    }
-                },
+    TelaComTitulo(stringResource(if (estado.novo) R.string.conta_nova_titulo else R.string.conta_editar_titulo), onConcluir, acao = {
+        if (!estado.novo) {
+            BotaoIcone(
+                Icons.Filled.Delete,
+                stringResource(R.string.excluir),
+                viewModel::pedirExclusao,
+                Modifier.testTag(TagsContaEdit.EXCLUIR),
             )
-        },
-    ) { padding ->
+        }
+    }) {
         if (!estado.carregando) {
             ContaEditConteudo(
                 estado,
                 AcoesContaEdit(viewModel::alterar, viewModel::escolherTipo, viewModel::salvar, viewModel::pedirExclusao),
-                Modifier.padding(padding),
+                Modifier,
             )
         }
     }

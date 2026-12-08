@@ -8,18 +8,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -36,9 +29,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import br.app.contacerta.R
 import br.app.contacerta.domain.model.FaixaRegra
 import br.app.contacerta.ui.cadastros.rotulo
+import br.app.contacerta.ui.components.TelaComTitulo
 
 /** Tela de metas: três percentuais que precisam somar 100%. */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MetasScreen(
     onConcluir: () -> Unit,
@@ -46,25 +39,14 @@ fun MetasScreen(
 ) {
     val estado by viewModel.estado.collectAsStateWithLifecycle()
     LaunchedEffect(viewModel) { viewModel.salvo.collect { onConcluir() } }
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text(stringResource(R.string.metas_titulo)) },
-                navigationIcon = {
-                    IconButton(onClick = onConcluir) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.voltar))
-                    }
-                },
-            )
-        },
-    ) { padding ->
+    TelaComTitulo(stringResource(R.string.metas_titulo), onConcluir) {
         if (!estado.carregando) {
             MetasConteudo(
                 estado,
                 viewModel::alterar,
                 viewModel::salvar,
                 viewModel::restaurarPadrao,
-                Modifier.padding(padding),
+                Modifier,
             )
         }
     }
