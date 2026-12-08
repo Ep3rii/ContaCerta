@@ -124,7 +124,7 @@ fun ContasConteudo(
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
                 // Espaço para o botão "Novo lançamento", que flutua no canto inferior.
-                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 96.dp),
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 item { Consolidado(estado.consolidado) }

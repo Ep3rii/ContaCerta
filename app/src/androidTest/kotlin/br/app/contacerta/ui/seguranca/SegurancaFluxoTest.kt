@@ -8,8 +8,6 @@ import android.util.Log
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
-import androidx.compose.ui.test.hasClickAction
-import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
@@ -34,10 +32,14 @@ import br.app.contacerta.data.backup.BackupWriter
 import br.app.contacerta.di.AutenticadorFalso
 import br.app.contacerta.di.TesteNuvemModule
 import br.app.contacerta.seguranca.TAG_DESBLOQUEAR
+import br.app.contacerta.ui.abrirAba
+import br.app.contacerta.ui.abrirMais
 import br.app.contacerta.ui.conta.TagsConta
 import br.app.contacerta.ui.conta.TagsEntrar
+import br.app.contacerta.ui.esperarInicio
 import br.app.contacerta.ui.fecharTeclado
 import br.app.contacerta.ui.mais.TagsMais
+import br.app.contacerta.ui.navigation.Destino
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import kotlinx.coroutines.runBlocking
@@ -74,7 +76,7 @@ class SegurancaFluxoTest {
         hilt.inject()
         esperarTexto("Usar lista sugerida")
         compose.onNodeWithText("Usar lista sugerida").performClick()
-        esperarTexto("Mais")
+        compose.esperarInicio()
     }
 
     private fun esperarTexto(texto: String) {
@@ -86,7 +88,7 @@ class SegurancaFluxoTest {
     }
 
     private fun abrirMais(tag: String) {
-        compose.onNode(hasText("Mais") and hasClickAction()).performClick()
+        compose.abrirMais()
         esperarTag(tag)
         compose.onNodeWithTag(tag).performScrollTo().performClick()
     }
@@ -121,7 +123,7 @@ class SegurancaFluxoTest {
         compose.onNodeWithTag(TagsSeguranca.OCULTAR).performClick()
         compose.onNodeWithContentDescription("Voltar").performClick()
         esperarTag(TagsMais.SEGURANCA)
-        compose.onNode(hasText("Contas") and hasClickAction()).performClick()
+        compose.abrirAba(Destino.CONTAS)
         esperarTexto("R$ ••••")
     }
 

@@ -65,7 +65,7 @@ esperado e **nada é alterado**.
 
 ## Exportar
 
-Na aba **Lançamentos**, toque no ícone de download e escolha **Exportar CSV** ou **Exportar XLSX**. Depois,
+Em **Início → Ver todas**, toque no ícone de download e escolha **Exportar CSV** ou **Exportar XLSX**. Depois,
 **Salvar em arquivo** (você escolhe a pasta) ou **Compartilhar** (e-mail, Drive, WhatsApp etc.).
 
 - O arquivo contém **a lista que está na tela**: período global, busca, filtros e ordenação.

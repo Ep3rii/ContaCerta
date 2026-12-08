@@ -1,7 +1,5 @@
 package br.app.contacerta.ui.acessibilidade
 
-import androidx.compose.ui.test.hasClickAction
-import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -14,7 +12,12 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.tryPerformAccessibilityChecks
 import br.app.contacerta.MainActivity
+import br.app.contacerta.ui.abrirAba
+import br.app.contacerta.ui.abrirLancamentos
+import br.app.contacerta.ui.abrirMais
+import br.app.contacerta.ui.esperarInicio
 import br.app.contacerta.ui.mais.TagsMais
+import br.app.contacerta.ui.navigation.Destino
 import br.app.contacerta.ui.navigation.TAG_NOVO_LANCAMENTO
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
@@ -51,13 +54,9 @@ class AcessibilidadeTest {
         compose.onRoot().tryPerformAccessibilityChecks()
     }
 
-    private fun aba(nome: String) {
-        compose.onNode(hasText(nome) and hasClickAction()).performClick()
-        conferir()
-    }
-
     private fun mais(tag: String) {
-        aba("Mais")
+        compose.abrirMais()
+        conferir()
         compose.waitUntil(espera) { compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag(tag).performScrollTo().performClick()
         conferir()
@@ -69,11 +68,14 @@ class AcessibilidadeTest {
         esperarTexto("Usar lista sugerida")
         conferir()
         compose.onNodeWithText("Usar lista sugerida").performClick()
-        esperarTexto("Mais")
+        compose.esperarInicio()
         conferir()
-        aba("Lançamentos")
-        aba("Contas")
-        aba("Categorias")
+        compose.abrirLancamentos()
+        conferir()
+        compose.abrirAba(Destino.CONTAS)
+        conferir()
+        compose.abrirAba(Destino.REGRA)
+        conferir()
         mais(TagsMais.CONTA)
         mais(TagsMais.SEGURANCA)
         mais(TagsMais.CATEGORIAS)
@@ -81,7 +83,8 @@ class AcessibilidadeTest {
         mais(TagsMais.METAS)
         mais(TagsMais.IMPORTAR)
         mais(TagsMais.SOBRE)
-        aba("Visão geral")
+        compose.abrirAba(Destino.INICIO)
+        conferir()
         compose.onNodeWithTag(TAG_NOVO_LANCAMENTO).performClick()
         conferir()
     }

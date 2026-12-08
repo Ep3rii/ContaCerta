@@ -1,5 +1,6 @@
 package br.app.contacerta.ui.categorias
 
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
@@ -17,13 +18,17 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import br.app.contacerta.MainActivity
 import br.app.contacerta.domain.model.FaixaRegra
+import br.app.contacerta.ui.abrirAba
+import br.app.contacerta.ui.esperarInicio
 import br.app.contacerta.ui.fecharTeclado
 import br.app.contacerta.ui.lancamentos.TagsFormulario
 import br.app.contacerta.ui.mais.TagsMetas
+import br.app.contacerta.ui.navigation.Destino
 import br.app.contacerta.ui.navigation.TAG_NOVO_LANCAMENTO
 import br.app.contacerta.ui.salvarFormulario
 import dagger.hilt.android.testing.HiltAndroidRule
@@ -48,7 +53,7 @@ class CategoriasFluxoTest {
         hilt.inject()
         compose.waitUntil(espera) { compose.onAllNodesWithText("Usar lista sugerida").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText("Usar lista sugerida").performClick()
-        compose.waitUntil(espera) { compose.onAllNodesWithText("Categorias").fetchSemanticsNodes().isNotEmpty() }
+        compose.esperarInicio()
     }
 
     private fun esperarTexto(texto: String) {
@@ -57,10 +62,6 @@ class CategoriasFluxoTest {
 
     private fun esperarTag(tag: String) {
         compose.waitUntil(espera) { compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty() }
-    }
-
-    private fun aba(nome: String) {
-        compose.onNode(hasText(nome) and hasClickAction()).performClick()
     }
 
     private fun escolher(
@@ -102,7 +103,7 @@ class CategoriasFluxoTest {
 
     @Test
     fun semReceitasMostraAvisoEAlertaNeutro() {
-        aba("Categorias")
+        compose.abrirAba(Destino.REGRA)
         esperarTag(TagsCategorias.SEM_RECEITAS)
         esperarTexto("Nenhum alerta para este período")
     }
@@ -113,7 +114,7 @@ class CategoriasFluxoTest {
         lancar(null, "Moradia", "6000")
         lancar(null, "Lazer e Bem-estar", "2000")
         lancar(null, "Despesas Gerais", "1000", grupo = "Futuro financeiro")
-        aba("Categorias")
+        compose.abrirAba(Destino.REGRA)
         // US6-1: percentuais sobre as receitas e sinalização.
         faixa(FaixaRegra.NECESSIDADES, "60%")
         faixa(FaixaRegra.NECESSIDADES, "Fora da meta")
@@ -126,7 +127,8 @@ class CategoriasFluxoTest {
         esperarTexto("Necessidades consomem 60% da renda")
         // US6-4: detalhe por subcategoria.
         compose.onAllNodes(hasScrollToNodeAction()).onFirst().performScrollToNode(hasText("Moradia"))
-        compose.onNode(hasText("Moradia", substring = true) and hasClickAction()).performClick()
+        // Ação semântica de clique: o item fica no rodapé, onde a snackbar "Lançamento salvo" ainda pode estar.
+        compose.onNode(hasText("Moradia", substring = true) and hasClickAction()).performSemanticsAction(SemanticsActions.OnClick)
         esperarTexto("Sem subcategoria")
         compose.onNodeWithContentDescription("Voltar").performClick()
         // US6-5: metas 60/20/20.

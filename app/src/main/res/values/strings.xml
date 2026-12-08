@@ -3,11 +3,37 @@
     <string name="app_name">ContaCerta</string>
 
     <!-- Navegação (FR-038) -->
-    <string name="nav_visao_geral">Visão geral</string>
+    <string name="nav_inicio">Início</string>
+    <string name="nav_relatorios">Relatórios</string>
+    <string name="nav_regra">50/30/20</string>
     <string name="nav_lancamentos">Lançamentos</string>
     <string name="nav_contas">Contas</string>
-    <string name="nav_categorias">Categorias</string>
     <string name="nav_mais">Mais</string>
+
+    <!-- Início (spec 003) -->
+    <string name="inicio_bom_dia">Bom dia</string>
+    <string name="inicio_boa_tarde">Boa tarde</string>
+    <string name="inicio_boa_noite">Boa noite</string>
+    <string name="inicio_menu">Mais opções</string>
+    <string name="inicio_nuvem_ligada">Nuvem ligada</string>
+    <string name="inicio_so_aparelho">Só no aparelho</string>
+    <string name="inicio_saldo_total">Saldo total</string>
+    <plurals name="inicio_contas">
+        <item quantity="one">em %1$d conta</item>
+        <item quantity="many">em %1$d de contas</item>
+        <item quantity="other">em %1$d contas</item>
+    </plurals>
+    <string name="inicio_no_mes">%1$s do mês</string>
+    <string name="inicio_entrada">Entrada</string>
+    <string name="inicio_saida">Saída</string>
+    <string name="inicio_transferir">Transferir</string>
+    <string name="inicio_regra">Regra 50/30/20</string>
+    <string name="inicio_ver_detalhes">Ver detalhes</string>
+    <string name="inicio_regra_sem_receitas">Registre uma entrada neste mês para acompanhar a regra.</string>
+    <string name="inicio_faixa">%1$s · meta %2$d%%</string>
+    <string name="inicio_ultimas">Últimas transações</string>
+    <string name="inicio_ver_todas">Ver todas</string>
+    <string name="inicio_sem_transacoes">Nenhuma transação ainda. Toque em + para registrar a primeira.</string>
     <string name="novo_lancamento">Novo lançamento</string>
     <string name="voltar">Voltar</string>
 

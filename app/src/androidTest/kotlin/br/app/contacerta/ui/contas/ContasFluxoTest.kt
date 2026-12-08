@@ -23,12 +23,17 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import br.app.contacerta.MainActivity
+import br.app.contacerta.ui.abrirAba
+import br.app.contacerta.ui.abrirLancamentos
+import br.app.contacerta.ui.abrirMais
 import br.app.contacerta.ui.cadastros.TagsCadastros
 import br.app.contacerta.ui.cadastros.TagsContaEdit
 import br.app.contacerta.ui.cadastros.TagsExcluirCadastro
+import br.app.contacerta.ui.esperarInicio
 import br.app.contacerta.ui.fecharTeclado
 import br.app.contacerta.ui.lancamentos.TagsFormulario
 import br.app.contacerta.ui.mais.TagsMais
+import br.app.contacerta.ui.navigation.Destino
 import br.app.contacerta.ui.navigation.TAG_NOVO_LANCAMENTO
 import br.app.contacerta.ui.salvarFormulario
 import dagger.hilt.android.testing.HiltAndroidRule
@@ -54,7 +59,7 @@ class ContasFluxoTest {
         compose.waitUntil(espera) { compose.onAllNodesWithText("Usar lista sugerida").fetchSemanticsNodes().isNotEmpty() }
         // US5-1: começa com a lista sugerida.
         compose.onNodeWithText("Usar lista sugerida").performClick()
-        compose.waitUntil(espera) { compose.onAllNodesWithText("Contas").fetchSemanticsNodes().isNotEmpty() }
+        compose.esperarInicio()
     }
 
     private fun esperarTexto(texto: String) {
@@ -69,10 +74,6 @@ class ContasFluxoTest {
 
     private fun esperarTag(tag: String) {
         compose.waitUntil(espera) { compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty() }
-    }
-
-    private fun aba(nome: String) {
-        compose.onNode(hasText(nome) and hasClickAction()).performClick()
     }
 
     private fun escolher(
@@ -108,7 +109,7 @@ class ContasFluxoTest {
         nome: String,
         saldo: String,
     ) {
-        aba("Contas")
+        compose.abrirAba(Destino.CONTAS)
         esperarTag(TagsContas.NOVA)
         compose.onNodeWithTag(TagsContas.NOVA).performClick()
         esperarTag(TagsContaEdit.SALVAR)
@@ -123,7 +124,7 @@ class ContasFluxoTest {
     fun carteiraComSaldoInicialECardAbreAListaFiltrada() {
         novaConta("Carteira", "100")
         lancarSaida("Carteira", "Alimentação", "30")
-        aba("Contas")
+        compose.abrirAba(Destino.CONTAS)
         rolarAte("Carteira")
         // US5-5: saldo atual = 100 − 30.
         rolarAte("R$ 70,00")
@@ -161,7 +162,7 @@ class ContasFluxoTest {
     @Test
     fun excluirCategoriaEmUsoComDestino() {
         lancarSaida(null, "Saúde", "45")
-        aba("Mais")
+        compose.abrirMais()
         compose.onNodeWithTag(TagsMais.CATEGORIAS).performScrollTo().performClick()
         rolarAte("Saúde")
         compose.onNode(hasText("Saúde", substring = true) and hasClickAction()).performClick()
@@ -174,13 +175,13 @@ class ContasFluxoTest {
         compose.onNodeWithTag(TagsExcluirCadastro.CONFIRMAR).performClick()
         compose.waitUntil(espera) { compose.onAllNodesWithText("Saúde").fetchSemanticsNodes().isEmpty() }
         compose.onNodeWithContentDescription("Voltar").performClick()
-        aba("Lançamentos")
+        compose.abrirLancamentos()
         esperarTexto("Despesas Gerais")
     }
 
     @Test
     fun grupoPadraoPreSelecionaNoFormulario() {
-        aba("Mais")
+        compose.abrirMais()
         compose.onNodeWithTag(TagsMais.CATEGORIAS).performScrollTo().performClick()
         rolarAte("Saúde")
         compose.onNode(hasText("Saúde", substring = true) and hasClickAction()).performClick()
@@ -191,7 +192,7 @@ class ContasFluxoTest {
         compose.waitUntil(espera) { compose.onAllNodesWithTag(TagsCadastros.SALVAR).fetchSemanticsNodes().isEmpty() }
         compose.onNodeWithContentDescription("Voltar").performClick()
         // US5-4: nova saída em "Saúde" já vem com o grupo "Desejos".
-        aba("Lançamentos")
+        compose.abrirLancamentos()
         esperarTag(TAG_NOVO_LANCAMENTO)
         compose.onNodeWithTag(TAG_NOVO_LANCAMENTO).performClick()
         esperarTag(TagsFormulario.SALVAR)

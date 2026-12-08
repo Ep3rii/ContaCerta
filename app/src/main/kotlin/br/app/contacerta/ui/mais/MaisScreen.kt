@@ -29,6 +29,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import br.app.contacerta.R
+import br.app.contacerta.ui.components.BarraTitulo
 
 /** Identificadores da aba Mais para testes de UI. */
 object TagsMais {
@@ -54,10 +55,14 @@ data class AcoesMais(
     val onSobre: () -> Unit = {},
 )
 
-/** Aba "Mais" (FR-038): conta e proteção, cadastros e metas, planilhas e Sobre. */
+/** Tela "Mais", aberta pelo menu do Início: conta e proteção, cadastros e metas, planilhas e Sobre. */
 @Composable
-fun MaisScreen(acoes: AcoesMais) {
+fun MaisScreen(
+    acoes: AcoesMais,
+    onVoltar: () -> Unit,
+) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+        BarraTitulo(stringResource(R.string.nav_mais), onVoltar)
         Secao(R.string.mais_secao_conta)
         Item(R.string.mais_conta, R.string.mais_conta_desc, Icons.Filled.Cloud, TagsMais.CONTA, acoes.onConta)
         Item(R.string.mais_seguranca, R.string.mais_seguranca_desc, Icons.Filled.Security, TagsMais.SEGURANCA, acoes.onSeguranca)

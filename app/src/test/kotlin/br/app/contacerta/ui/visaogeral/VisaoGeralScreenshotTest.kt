@@ -125,7 +125,7 @@ class VisaoGeralScreenshotTest {
             val d = LocalDensity.current
             CompositionLocalProvider(LocalDensity provides Density(d.density, fontScale = 2f)) {
                 Column {
-                    BarraNavegacao(rotaAtual = "visao_geral") {}
+                    BarraNavegacao(rotaAtual = "visao_geral", onNovo = {}) {}
                     VisaoGeralConteudo(carregado, {}, {})
                 }
             }
