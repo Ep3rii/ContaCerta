@@ -67,6 +67,14 @@ As versões 0.x saem marcadas como *Pre-release* (`prerelease` no `release-pleas
 Opcionalmente, em *Settings → Environments → producao*, você pode exigir aprovação manual
 (*Required reviewers*) antes de cada publicação.
 
+## Atualizar sem desinstalar
+
+Instalar a versão nova por cima mantém os dados, porque toda versão tem:
+- a mesma chave de assinatura: o `release.yml` confere o certificado e não publica o APK se ele mudar;
+- um `versionCode` maior que o anterior, calculado a partir da versão;
+- migração do banco a cada mudança de estrutura, testada em `MigracaoTest`. Apagar e recriar o banco
+  (`fallbackToDestructiveMigration`) é proibido.
+
 ## Configuração única da assinatura
 
 O Android só instala atualizações assinadas com a **mesma chave**. Gere a chave uma vez e guarde uma
