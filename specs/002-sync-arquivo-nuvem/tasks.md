@@ -1,6 +1,6 @@
 # Tasks: sincronização por arquivo na nuvem da própria pessoa
 
-Organizadas em fatias: um PR e uma versão por fatia, testada no celular pelo mantenedor antes da próxima.
+Ordem e entregas das próximas: [roadmap](../../docs/roadmap.md).
 
 - [X] F2 Protótipo para avaliar os serviços (branch `prototipo/nuvem`). Google Drive aprovado em 2026-12-08;
       falta confirmar a gravação com o aparelho parado por 20 minutos (retomar na F6)
