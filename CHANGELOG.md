@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.0](https://github.com/Ep3rii/ContaCerta/compare/v0.9.0...v0.10.0) (2026-12-08)
+
+
+### Novidades
+
+* tela nova transação redesenhada ([#35](https://github.com/Ep3rii/ContaCerta/issues/35)) ([b13f7da](https://github.com/Ep3rii/ContaCerta/commit/b13f7da10d1c9dd6900a23aa8bcc410a3f3b4911))
+
 ## [0.9.0](https://github.com/Ep3rii/ContaCerta/compare/v0.8.0...v0.9.0) (2026-12-08)
 
 
