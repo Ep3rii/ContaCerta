@@ -86,7 +86,10 @@ class LancamentoFluxoTest {
         escolher(TagsFormulario.CATEGORIA, "Alimentação")
         compose.onNodeWithTag(TagsFormulario.VALOR).performTextInput("487,30")
         salvarEVoltarParaLista()
-        compose.onNodeWithText("−R$ 487,30").assertIsDisplayed()
+        // A lista pode ainda estar entrando na tela depois de salvar.
+        compose.waitUntil(espera) {
+            runCatching { compose.onNodeWithText("−R$ 487,30").assertIsDisplayed() }.isSuccess
+        }
 
         compose.onNodeWithContentDescription("Editar, Duplicar, Excluir").performClick()
         compose.onNode(hasText("Excluir") and hasClickAction()).performClick()
