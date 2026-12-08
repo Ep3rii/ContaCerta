@@ -212,8 +212,9 @@ private fun Opcao(
     }
 }
 
+/** Campo de senha com o texto oculto. */
 @Composable
-private fun CampoSenha(
+internal fun CampoSenha(
     valor: String,
     onValor: (String) -> Unit,
     rotulo: Int,

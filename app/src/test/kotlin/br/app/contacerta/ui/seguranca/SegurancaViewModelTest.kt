@@ -5,6 +5,8 @@ import androidx.fragment.app.FragmentActivity
 import androidx.test.core.app.ApplicationProvider
 import br.app.contacerta.arquivos.ArquivoEscolhido
 import br.app.contacerta.arquivos.ArquivosDoAparelho
+import br.app.contacerta.data.arquivonuvem.VinculoNuvem
+import br.app.contacerta.data.arquivonuvem.VinculoRepository
 import br.app.contacerta.data.backup.BackupWriter
 import br.app.contacerta.data.backup.RestaurarBackup
 import br.app.contacerta.data.db.DatabaseFactory
@@ -81,6 +83,14 @@ class SegurancaViewModelTest {
 
             override suspend fun excluirConta() = Unit
         }
+    private val vinculos =
+        object : VinculoRepository {
+            override suspend fun obter(): VinculoNuvem? = null
+
+            override suspend fun salvar(vinculo: VinculoNuvem) = Unit
+
+            override suspend fun apagar() = Unit
+        }
     private val autenticador =
         object : Autenticador {
             override fun disponivel(contexto: Context) = true
@@ -103,7 +113,7 @@ class SegurancaViewModelTest {
             prefs,
             BackupWriter(db, "teste", iteracoes = 1_000),
             RestaurarBackup(db, meta),
-            ApagarDadosLocais(db, prefs, provedor),
+            ApagarDadosLocais(db, prefs, provedor, vinculos),
             arquivos,
             Agora { LocalDateTime(2026, 12, 8, 1, 0) },
             autenticador,

@@ -1,5 +1,6 @@
 package br.app.contacerta.data.repo
 
+import br.app.contacerta.data.arquivonuvem.VinculoRepository
 import br.app.contacerta.data.db.ContaCertaDatabase
 import br.app.contacerta.data.sync.ProvedorAuth
 import br.app.contacerta.domain.model.Preferencias
@@ -16,10 +17,12 @@ class ApagarDadosLocais(
     private val db: ContaCertaDatabase,
     private val preferencias: PreferenciasRepository,
     private val provedor: ProvedorAuth,
+    private val vinculos: VinculoRepository,
 ) {
     /** Executa a limpeza; o app volta à primeira abertura. */
     suspend fun apagar() {
         provedor.encerrarSessaoLocal()
+        vinculos.apagar() // desliga a sincronização por arquivo; o arquivo na nuvem é mantido (spec 002)
         withContext(Dispatchers.IO) { db.clearAllTables() }
         // `device_id` é preservado pelo repositório de preferências.
         preferencias.atualizar { Preferencias() }
