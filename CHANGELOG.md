@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.18.0](https://github.com/Ep3rii/ContaCerta/compare/v0.17.0...v0.18.0) (2026-12-08)
+
+
+### Novidades
+
+* categorias por faixa, dinheiro guardado como futuro e telas em cartões ([#57](https://github.com/Ep3rii/ContaCerta/issues/57)) ([3d9b210](https://github.com/Ep3rii/ContaCerta/commit/3d9b21057064486e357b5490d9d44fab130f3aa7))
+
 ## [0.17.0](https://github.com/Ep3rii/ContaCerta/compare/v0.16.1...v0.17.0) (2026-12-08)
 
 
