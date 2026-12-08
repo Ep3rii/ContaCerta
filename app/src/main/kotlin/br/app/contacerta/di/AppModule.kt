@@ -9,6 +9,7 @@ import br.app.contacerta.data.arquivonuvem.VinculoRepository
 import br.app.contacerta.data.backup.BackupWriter
 import br.app.contacerta.data.backup.RestaurarBackup
 import br.app.contacerta.data.db.ContaCertaDatabase
+import br.app.contacerta.data.util.MetadadosEscrita
 import br.app.contacerta.domain.lancamento.CarregarFormulario
 import br.app.contacerta.domain.lancamento.DesfazerExclusao
 import br.app.contacerta.domain.lancamento.ExcluirLancamento
@@ -88,9 +89,11 @@ object BackupModule {
     @Provides
     @Singleton
     fun sincronizacaoArquivo(
+        db: ContaCertaDatabase,
+        meta: MetadadosEscrita,
         writer: BackupWriter,
         restaurar: RestaurarBackup,
         remoto: ArquivoRemoto,
         vinculos: VinculoRepository,
-    ): SincronizacaoArquivo = SincronizacaoArquivo(writer, restaurar, remoto, vinculos)
+    ): SincronizacaoArquivo = SincronizacaoArquivo(db, meta, writer, restaurar, remoto, vinculos)
 }

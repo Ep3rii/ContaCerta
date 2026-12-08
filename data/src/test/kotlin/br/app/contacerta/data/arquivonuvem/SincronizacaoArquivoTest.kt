@@ -31,7 +31,7 @@ class SincronizacaoArquivoTest {
     private val arquivo = ArquivoFalso()
     private val vinculos = VinculoEmMemoria()
     private var agora = 1_000L
-    private val sync = SincronizacaoArquivo(BackupWriter(db, "teste"), restaurar, arquivo, vinculos, { agora }, iteracoes = 1_000)
+    private val sync = SincronizacaoArquivo(db, meta, BackupWriter(db, "teste"), restaurar, arquivo, vinculos, { agora }, 1_000)
 
     @After
     fun tearDown() = db.close()
@@ -99,7 +99,7 @@ class SincronizacaoArquivoTest {
             criar()
             agora = 2_000
             arquivo.falhaAoGravar = true
-            assertEquals(ResultadoArquivo.Falha, sync.atualizar())
+            assertIs<ResultadoArquivo.GravacaoPendente>(sync.atualizar())
             assertEquals(1_000, vinculos.obter()?.ultimaGravacao)
         }
 

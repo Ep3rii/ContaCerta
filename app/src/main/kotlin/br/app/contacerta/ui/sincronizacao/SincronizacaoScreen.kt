@@ -49,6 +49,8 @@ import br.app.contacerta.ui.seguranca.CampoSenha
 /** Identificadores da tela de sincronização para testes de UI. */
 object TagsSincronizacao {
     const val CRIAR = "sync_criar"
+    const val JA_TENHO = "sync_ja_tenho"
+    const val LIGAR = "sync_ligar"
     const val SENHA = "sync_senha"
     const val SENHA_CONFIRMAR = "sync_senha_confirmar"
     const val ESCOLHER_LOCAL = "sync_escolher_local"
@@ -59,6 +61,7 @@ object TagsSincronizacao {
 /** Ações da tela. */
 data class AcoesSincronizacao(
     val onCriar: () -> Unit = {},
+    val onJaTenho: () -> Unit = {},
     val onAtualizar: () -> Unit = {},
     val onDesligar: () -> Unit = {},
     val onVoltar: () -> Unit = {},
@@ -78,10 +81,15 @@ fun SincronizacaoScreen(
         rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
             uri?.let { viewModel.criar(it.toString()) }
         }
+    val abrir =
+        rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            uri?.let { viewModel.escolherArquivo(it.toString()) }
+        }
     SincronizacaoConteudo(
         estado,
         AcoesSincronizacao(
             onCriar = { pedirSenha = true },
+            onJaTenho = { abrir.launch(arrayOf("*/*")) },
             onAtualizar = viewModel::atualizar,
             onDesligar = { confirmarDesligar = true },
             onVoltar = onVoltar,
@@ -96,6 +104,9 @@ fun SincronizacaoScreen(
             },
             onCancelar = { pedirSenha = false },
         )
+    }
+    if (estado.arquivoEscolhido != null) {
+        LigarDialog(estado.ocupado, estado.senhaIncorreta, viewModel::ligar, viewModel::cancelarArquivo)
     }
     if (confirmarDesligar) {
         AlertDialog(
@@ -138,7 +149,7 @@ fun SincronizacaoConteudo(
         ) {
             if (estado.carregando) return@Column
             val vinculo = estado.vinculo
-            if (vinculo == null) Desligada(estado.ocupado, acoes.onCriar) else Ligada(vinculo, estado.ocupado, acoes)
+            if (vinculo == null) Desligada(estado.ocupado, acoes) else Ligada(vinculo, estado.ocupado, acoes)
             if (estado.ocupado) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     CircularProgressIndicator()
@@ -147,7 +158,7 @@ fun SincronizacaoConteudo(
             }
             estado.erro?.let {
                 Text(
-                    stringResource(it.mensagem()),
+                    stringResource(it.mensagem(ligada = vinculo != null)),
                     color = MaterialTheme.colorScheme.error,
                     modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                 )
@@ -159,12 +170,15 @@ fun SincronizacaoConteudo(
 @Composable
 private fun Desligada(
     ocupado: Boolean,
-    onCriar: () -> Unit,
+    acoes: AcoesSincronizacao,
 ) {
     Text(stringResource(R.string.sync_explicacao))
     Text(stringResource(R.string.sync_etapa), style = MaterialTheme.typography.bodySmall)
-    Button(onClick = onCriar, enabled = !ocupado, modifier = Modifier.fillMaxWidth().testTag(TagsSincronizacao.CRIAR)) {
+    Button(onClick = acoes.onCriar, enabled = !ocupado, modifier = Modifier.fillMaxWidth().testTag(TagsSincronizacao.CRIAR)) {
         Text(stringResource(R.string.sync_criar))
+    }
+    OutlinedButton(onClick = acoes.onJaTenho, enabled = !ocupado, modifier = Modifier.fillMaxWidth().testTag(TagsSincronizacao.JA_TENHO)) {
+        Text(stringResource(R.string.sync_ja_tenho))
     }
 }
 
@@ -179,7 +193,11 @@ private fun Ligada(
             Text(vinculo.servico.ifEmpty { stringResource(R.string.sync_servico_outro) }, style = MaterialTheme.typography.titleMedium)
             Text(vinculo.nomeArquivo)
             Text(
-                stringResource(R.string.sync_ultima, formatarInstante(vinculo.ultimaGravacao)),
+                if (vinculo.ultimaGravacao == 0L) {
+                    stringResource(R.string.sync_ultima_nunca)
+                } else {
+                    stringResource(R.string.sync_ultima, formatarInstante(vinculo.ultimaGravacao))
+                },
                 style = MaterialTheme.typography.bodySmall,
             )
         }
@@ -230,11 +248,50 @@ private fun SenhaDialog(
     )
 }
 
+/** Pede a senha do arquivo existente; continua aberto se ela estiver errada. */
+@Composable
+fun LigarDialog(
+    ocupado: Boolean,
+    incorreta: Boolean,
+    onConfirmar: (String) -> Unit,
+    onCancelar: () -> Unit,
+) {
+    var senha by remember { mutableStateOf("") }
+    AlertDialog(
+        onDismissRequest = onCancelar,
+        title = { Text(stringResource(R.string.sync_ligar_titulo)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(stringResource(R.string.sync_ligar_texto))
+                CampoSenha(senha, { senha = it }, R.string.sync_ligar_senha, TagsSincronizacao.SENHA)
+                if (ocupado) Text(stringResource(R.string.sync_gravando))
+                if (incorreta) {
+                    Text(
+                        stringResource(R.string.restaurar_senha_incorreta),
+                        color = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                    )
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(
+                onClick = { onConfirmar(senha) },
+                enabled = senha.isNotEmpty() && !ocupado,
+                modifier = Modifier.testTag(TagsSincronizacao.LIGAR),
+            ) { Text(stringResource(R.string.sync_ligar)) }
+        },
+        dismissButton = { TextButton(onClick = onCancelar, enabled = !ocupado) { Text(stringResource(R.string.cancelar)) } },
+    )
+}
+
 private const val NOME_ARQUIVO = "contacerta-sincronizacao.contacerta"
 
-private fun ErroSincronizacao.mensagem(): Int =
+private fun ErroSincronizacao.mensagem(ligada: Boolean): Int =
     when (this) {
         ErroSincronizacao.ACESSO_NAO_MANTIDO -> R.string.sync_erro_acesso
         ErroSincronizacao.GRAVACAO -> R.string.sync_erro_gravacao
         ErroSincronizacao.SENHA_PERDIDA -> R.string.sync_erro_senha_perdida
+        ErroSincronizacao.NAO_RECONHECIDO -> if (ligada) R.string.sync_erro_arquivo_ligado else R.string.sync_erro_arquivo
+        ErroSincronizacao.GRAVACAO_PENDENTE -> R.string.sync_erro_pendente
     }
