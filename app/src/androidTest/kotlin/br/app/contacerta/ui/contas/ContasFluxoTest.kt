@@ -36,6 +36,7 @@ import br.app.contacerta.ui.mais.TagsMais
 import br.app.contacerta.ui.navigation.Destino
 import br.app.contacerta.ui.navigation.TAG_NOVO_LANCAMENTO
 import br.app.contacerta.ui.salvarFormulario
+import br.app.contacerta.ui.sincronizacao.TagsSincronizacao
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import org.junit.Before
@@ -127,13 +128,41 @@ class ContasFluxoTest {
         compose.abrirAba(Destino.CONTAS)
         rolarAte("Carteira")
         // US5-5: saldo atual = 100 − 30.
-        rolarAte("R$ 70,00")
-        compose.onNodeWithText("R$ 70,00").assertIsDisplayed()
-        // Ação semântica de clique: o card fica no rodapé, sob a snackbar e o botão flutuante.
-        compose.onNode(hasText("R$ 70,00", substring = true) and hasClickAction()).performSemanticsAction(SemanticsActions.OnClick)
+        val linha = hasText("Carteira") and hasText("R$ 70,00") and hasClickAction()
+        // Ação semântica de clique: a linha pode ficar no rodapé, sob a snackbar.
+        compose.onNode(linha).performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
         // US5-6: a lista abre filtrada pela conta.
         esperarTexto("1 encontrado")
         compose.onNodeWithText("Filtros (1)").assertIsDisplayed()
+    }
+
+    @Test
+    fun movimentoTransferenciaESincronizacaoPelaAbaContas() {
+        compose.abrirAba(Destino.CONTAS)
+        tocarEmContas(TagsContas.MOVIMENTO)
+        // US5-5: entradas e saídas do período, com o consolidado no topo.
+        esperarTexto("Todas as contas")
+        compose.onNodeWithContentDescription("Voltar").performClick()
+        tocarEmContas(TagsContas.TRANSFERIR)
+        esperarTag(TagsFormulario.CONTA_DESTINO)
+        compose.fecharTeclado()
+        compose.onNodeWithContentDescription("Voltar").performClick()
+        // Ligar exige escolher o arquivo e a senha: o interruptor abre a tela da sincronização.
+        tocarEmContas(TagsSincronizacao.INTERRUPTOR)
+        esperarTexto("Conta e sincronização")
+        compose.onNodeWithContentDescription("Voltar").performClick()
+        esperarTag(TagsSincronizacao.INTERRUPTOR)
+    }
+
+    private fun tocarEmContas(tag: String) {
+        // A lista mantém a rolagem ao voltar: o topo pode não estar composto. Espera a tela anterior sair.
+        compose.waitUntil(espera) {
+            compose.onAllNodes(hasContentDescription("Voltar")).fetchSemanticsNodes().isEmpty() &&
+                compose.onAllNodes(hasScrollToNodeAction()).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onAllNodes(hasScrollToNodeAction()).onFirst().performScrollToNode(hasTestTag(tag))
+        compose.onNodeWithTag(tag).performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitForIdle()
     }
 
     @Test

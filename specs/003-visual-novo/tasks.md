@@ -7,7 +7,7 @@ Uma fatia por PR e por versão, aprovada no celular pelo mantenedor antes da pr�
 - [X] V3 Nova transação (US3)
 - [X] V4 Relatórios (US3)
 - [X] V5 Regra 50/30/20 (US3)
-- [ ] V6 Contas, com a sincronização (US3)
+- [X] V6 Contas, com a sincronização (US3)
 - [ ] V7 Período Semana
 - [ ] V8 Período Personalizado
 - [ ] V9 Repetir todo mês

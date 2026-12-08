@@ -56,6 +56,8 @@ object TagsSincronizacao {
     const val ESCOLHER_LOCAL = "sync_escolher_local"
     const val ATUALIZAR = "sync_atualizar"
     const val DESLIGAR = "sync_desligar"
+    const val CARTAO = "sync_cartao"
+    const val INTERRUPTOR = "sync_interruptor"
 }
 
 /** Ações da tela. */
@@ -108,20 +110,27 @@ fun SincronizacaoScreen(
     if (estado.arquivoEscolhido != null) {
         LigarDialog(estado.ocupado, estado.senhaIncorreta, viewModel::ligar, viewModel::cancelarArquivo)
     }
-    if (confirmarDesligar) {
-        AlertDialog(
-            onDismissRequest = { confirmarDesligar = false },
-            title = { Text(stringResource(R.string.sync_desligar_titulo)) },
-            text = { Text(stringResource(R.string.sync_desligar_texto)) },
-            confirmButton = {
-                TextButton(onClick = {
-                    confirmarDesligar = false
-                    viewModel.desligar()
-                }) { Text(stringResource(R.string.sync_desligar)) }
-            },
-            dismissButton = { TextButton(onClick = { confirmarDesligar = false }) { Text(stringResource(R.string.cancelar)) } },
-        )
-    }
+    if (confirmarDesligar) DesligarDialog(viewModel::desligar) { confirmarDesligar = false }
+}
+
+/** Confirma antes de desligar a sincronização neste aparelho. */
+@Composable
+internal fun DesligarDialog(
+    onDesligar: () -> Unit,
+    onFechar: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onFechar,
+        title = { Text(stringResource(R.string.sync_desligar_titulo)) },
+        text = { Text(stringResource(R.string.sync_desligar_texto)) },
+        confirmButton = {
+            TextButton(onClick = {
+                onFechar()
+                onDesligar()
+            }) { Text(stringResource(R.string.sync_desligar)) }
+        },
+        dismissButton = { TextButton(onClick = onFechar) { Text(stringResource(R.string.cancelar)) } },
+    )
 }
 
 /** Conteúdo sem ViewModel (usado nos screenshots). */
@@ -287,7 +296,7 @@ fun LigarDialog(
 
 private const val NOME_ARQUIVO = "contacerta-sincronizacao.contacerta"
 
-private fun ErroSincronizacao.mensagem(ligada: Boolean): Int =
+internal fun ErroSincronizacao.mensagem(ligada: Boolean): Int =
     when (this) {
         ErroSincronizacao.ACESSO_NAO_MANTIDO -> R.string.sync_erro_acesso
         ErroSincronizacao.GRAVACAO -> R.string.sync_erro_gravacao
