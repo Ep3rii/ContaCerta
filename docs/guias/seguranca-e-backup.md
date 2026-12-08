@@ -36,7 +36,8 @@ histórico de importações não entram no arquivo.
 | **Proteger com senha** (recomendado) | Senha de pelo menos 8 caracteres, digitada duas vezes. Os dados são cifrados com AES-256-GCM e a chave vem da senha (PBKDF2, 600.000 iterações). **A senha não pode ser recuperada.** |
 | **Sem senha** | O app avisa que o arquivo terá todos os dados financeiros sem proteção. |
 
-Depois, escolha onde salvar: aparelho, Google Drive ou outro app de arquivos.
+Depois, escolha onde salvar: aparelho, Google Drive ou outro app de arquivos. Se o sistema
+encerrar o app nesse meio tempo, o backup falha com um aviso; ele nunca é gravado sem a senha escolhida.
 
 ## Restaurar
 
