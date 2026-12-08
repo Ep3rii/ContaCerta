@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.16.1](https://github.com/Ep3rii/ContaCerta/compare/v0.16.0...v0.16.1) (2026-12-08)
+
+
+### Documentação
+
+* amend constitution com o princípio de código limpo ([#49](https://github.com/Ep3rii/ContaCerta/issues/49)) ([192bdbc](https://github.com/Ep3rii/ContaCerta/commit/192bdbc2d45fc7a3efa633b957831aaaaf9f237b))
+
 ## [0.16.0](https://github.com/Ep3rii/ContaCerta/compare/v0.15.0...v0.16.0) (2026-12-08)
 
 
