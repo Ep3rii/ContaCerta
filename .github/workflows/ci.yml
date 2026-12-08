@@ -194,6 +194,8 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
+      - uses: gradle/actions/setup-gradle@v6
+        if: hashFiles('data/src/syncIntegrationTest/**') != ''
       - name: Testes de integração da sincronização
         if: hashFiles('data/src/syncIntegrationTest/**') != ''
         run: ./gradlew :data:syncIntegrationTest --stacktrace
