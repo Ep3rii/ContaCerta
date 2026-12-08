@@ -17,7 +17,7 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 | [002 Sincronização por arquivo](../specs/002-sync-arquivo-nuvem/tasks.md) | F2 a F4 e F9 prontas; faltam F5 a F8 |
 | [003 Visual novo](../specs/003-visual-novo/tasks.md) | Concluída |
 | [004 Código limpo](../specs/004-codigo-limpo/tasks.md) | Concluída |
-| [005 Categorias e regra 50/30/20](../specs/005-categorias-e-regra/tasks.md) | C1 a C8 prontas; faltam C9 e C10 |
+| [005 Categorias e regra 50/30/20](../specs/005-categorias-e-regra/tasks.md) | C1 a C9 prontas; falta C10 |
 
 ## Entrega 1: categorias e telas
 
@@ -31,7 +31,7 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 
 - [X] C7 Rosca e textos da tela 50/30/20
 - [X] C8 Peças: barras de título e janelas
-- [ ] C9 Peças: botões, campos, interruptores e linhas
+- [X] C9 Peças: botões, campos, interruptores e linhas
 - [ ] C10 Peças: cartões, gráficos, textos e avisos; nenhuma tela pendente
 - [X] F9 Remover o Supabase (antecipada: suas telas não precisam virar peças)
 

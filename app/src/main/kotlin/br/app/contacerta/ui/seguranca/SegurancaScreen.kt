@@ -2,7 +2,7 @@ package br.app.contacerta.ui.seguranca
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -13,13 +13,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DeleteForever
 import androidx.compose.material.icons.filled.Restore
 import androidx.compose.material.icons.filled.SaveAlt
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.ListItem
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Switch
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -35,8 +29,14 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import br.app.contacerta.R
 import br.app.contacerta.domain.model.Preferencias
+import br.app.contacerta.ui.components.Cartao
+import br.app.contacerta.ui.components.DivisorCartao
+import br.app.contacerta.ui.components.LinhaInterruptor
+import br.app.contacerta.ui.components.LinhaNavegacao
 import br.app.contacerta.ui.components.SeletorOpcoes
 import br.app.contacerta.ui.components.TelaComTitulo
+import br.app.contacerta.ui.components.TextoApoio
+import br.app.contacerta.ui.components.TituloSecao
 
 /** Tela "Segurança e backup" (T162). */
 @Composable
@@ -127,103 +127,86 @@ fun SegurancaConteudo(
     snackbar: SnackbarHostState = remember { SnackbarHostState() },
 ) {
     TelaComTitulo(stringResource(R.string.seg_titulo), acoes.onVoltar, avisos = snackbar) {
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-            Secao(R.string.seg_secao_protecao)
-            val p = estado.prefs
-            ListItem(
-                headlineContent = { Text(stringResource(R.string.seg_bloqueio)) },
-                supportingContent = {
-                    Text(
-                        stringResource(
-                            if (estado.autenticacaoDisponivel) R.string.seg_bloqueio_desc else R.string.seg_bloqueio_indisponivel,
-                        ),
-                    )
-                },
-                trailingContent = {
-                    Switch(
-                        checked = p.bloqueioAtivo,
-                        onCheckedChange = acoes.onBloqueio,
-                        enabled = estado.autenticacaoDisponivel || p.bloqueioAtivo,
-                        modifier = Modifier.testTag(TagsSeguranca.BLOQUEIO),
-                    )
-                },
-            )
-            if (p.bloqueioAtivo) {
-                SeletorOpcoes(
-                    rotulo = stringResource(R.string.seg_tempo),
-                    opcoes = Preferencias.TEMPOS_BLOQUEIO_S.map { it to stringResource(rotuloTempo(it)) },
-                    selecionado = p.tempoBloqueioS,
-                    onSelecionar = acoes.onTempo,
-                    tag = TagsSeguranca.TEMPO,
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+        Column(
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            Secao(R.string.seg_secao_protecao) { Protecao(estado, acoes) }
+            Secao(R.string.seg_secao_backup) {
+                LinhaNavegacao(
+                    stringResource(R.string.seg_gerar_backup),
+                    acoes.onGerarBackup,
+                    Modifier.testTag(TagsSeguranca.GERAR),
+                    stringResource(R.string.seg_gerar_backup_desc),
+                    Icons.Filled.SaveAlt,
+                )
+                DivisorCartao()
+                LinhaNavegacao(
+                    stringResource(R.string.seg_restaurar_backup),
+                    acoes.onRestaurar,
+                    Modifier.testTag(TagsSeguranca.RESTAURAR),
+                    stringResource(R.string.seg_restaurar_backup_desc),
+                    Icons.Filled.Restore,
                 )
             }
-            ListItem(
-                headlineContent = { Text(stringResource(R.string.seg_ocultar)) },
-                supportingContent = { Text(stringResource(R.string.seg_ocultar_desc)) },
-                trailingContent = {
-                    Switch(
-                        checked = p.ocultarValores,
-                        onCheckedChange = acoes.onOcultar,
-                        modifier = Modifier.testTag(TagsSeguranca.OCULTAR),
-                    )
-                },
-            )
-            HorizontalDivider()
-            Secao(R.string.seg_secao_backup)
-            Acao(R.string.seg_gerar_backup, R.string.seg_gerar_backup_desc, Icons.Filled.SaveAlt, TagsSeguranca.GERAR, acoes.onGerarBackup)
-            Acao(
-                R.string.seg_restaurar_backup,
-                R.string.seg_restaurar_backup_desc,
-                Icons.Filled.Restore,
-                TagsSeguranca.RESTAURAR,
-                acoes.onRestaurar,
-            )
-            Text(
-                stringResource(R.string.seg_aviso_chave),
-                style = MaterialTheme.typography.bodySmall,
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-            )
-            HorizontalDivider()
-            Secao(R.string.seg_secao_dados)
-            Acao(
-                R.string.seg_apagar_dados,
-                R.string.seg_apagar_dados_desc,
-                Icons.Filled.DeleteForever,
-                TagsSeguranca.APAGAR,
-                acoes.onApagar,
-                perigo = true,
-            )
+            TextoApoio(stringResource(R.string.seg_aviso_chave))
+            Secao(R.string.seg_secao_dados) {
+                LinhaNavegacao(
+                    stringResource(R.string.seg_apagar_dados),
+                    acoes.onApagar,
+                    Modifier.testTag(TagsSeguranca.APAGAR),
+                    stringResource(R.string.seg_apagar_dados_desc),
+                    Icons.Filled.DeleteForever,
+                    perigo = true,
+                )
+            }
         }
     }
 }
 
 @Composable
-private fun Secao(titulo: Int) {
-    Text(
-        stringResource(titulo),
-        style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.padding(start = 16.dp, top = 16.dp, bottom = 4.dp),
+private fun Protecao(
+    estado: SegurancaUiState,
+    acoes: AcoesSeguranca,
+) {
+    val p = estado.prefs
+    LinhaInterruptor(
+        stringResource(R.string.seg_bloqueio),
+        stringResource(if (estado.autenticacaoDisponivel) R.string.seg_bloqueio_desc else R.string.seg_bloqueio_indisponivel),
+        p.bloqueioAtivo,
+        acoes.onBloqueio,
+        Modifier.testTag(TagsSeguranca.BLOQUEIO),
+        ativo = estado.autenticacaoDisponivel || p.bloqueioAtivo,
+    )
+    if (p.bloqueioAtivo) {
+        SeletorOpcoes(
+            rotulo = stringResource(R.string.seg_tempo),
+            opcoes = Preferencias.TEMPOS_BLOQUEIO_S.map { it to stringResource(rotuloTempo(it)) },
+            selecionado = p.tempoBloqueioS,
+            onSelecionar = acoes.onTempo,
+            tag = TagsSeguranca.TEMPO,
+            modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
+        )
+    }
+    DivisorCartao()
+    LinhaInterruptor(
+        stringResource(R.string.seg_ocultar),
+        stringResource(R.string.seg_ocultar_desc),
+        p.ocultarValores,
+        acoes.onOcultar,
+        Modifier.testTag(TagsSeguranca.OCULTAR),
     )
 }
 
 @Composable
-private fun Acao(
+private fun Secao(
     titulo: Int,
-    descricao: Int,
-    icone: androidx.compose.ui.graphics.vector.ImageVector,
-    tag: String,
-    onClick: () -> Unit,
-    perigo: Boolean = false,
+    itens: @Composable () -> Unit,
 ) {
-    val cor = if (perigo) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
-    ListItem(
-        headlineContent = { Text(stringResource(titulo), color = cor) },
-        supportingContent = { Text(stringResource(descricao)) },
-        leadingContent = { Icon(icone, contentDescription = null, tint = cor) },
-        modifier = Modifier.clickable(onClick = onClick).testTag(tag),
-    )
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        TituloSecao(stringResource(titulo))
+        Cartao(Modifier.fillMaxWidth()) { itens() }
+    }
 }
 
 private fun rotuloTempo(segundos: Int): Int =

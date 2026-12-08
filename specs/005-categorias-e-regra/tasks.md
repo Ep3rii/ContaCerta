@@ -10,5 +10,5 @@ Ordem e entregas: [roadmap](../../docs/roadmap.md).
 - [X] C6 Entradas e saídas por conta (US3)
 - [X] C7 Rosca e textos da tela 50/30/20 (US3)
 - [X] C8 Peças: barras de título e janelas de todas as telas (FR-005)
-- [ ] C9 Peças: botões, campos, interruptores e linhas de todas as telas (FR-005)
+- [X] C9 Peças: botões, campos, interruptores e linhas de todas as telas (FR-005)
 - [ ] C10 Peças: cartões, gráficos, textos e avisos restantes; lista de pendentes vazia (FR-005, SC-003)

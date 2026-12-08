@@ -24,11 +24,12 @@ fun LinhaInterruptor(
     ligado: Boolean,
     onAlternar: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
+    ativo: Boolean = true,
 ) {
     val cor = MaterialTheme.colorScheme.onSurfaceVariant
     Row(
         modifier
-            .toggleable(ligado, role = Role.Switch, onValueChange = onAlternar)
+            .toggleable(ligado, enabled = ativo, role = Role.Switch, onValueChange = onAlternar)
             .fillMaxWidth()
             .heightIn(min = 56.dp)
             .padding(horizontal = 16.dp, vertical = 8.dp),
@@ -39,6 +40,6 @@ fun LinhaInterruptor(
             Text(rotulo, style = MaterialTheme.typography.bodyMedium, color = cor)
             ajuda?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = cor) }
         }
-        Switch(checked = ligado, onCheckedChange = null)
+        Switch(checked = ligado, onCheckedChange = null, enabled = ativo)
     }
 }

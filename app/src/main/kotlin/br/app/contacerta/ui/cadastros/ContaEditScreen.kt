@@ -1,53 +1,41 @@
 package br.app.contacerta.ui.cadastros
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material3.Button
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Switch
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import br.app.contacerta.R
 import br.app.contacerta.domain.model.Conta
 import br.app.contacerta.domain.model.TipoConta
+import br.app.contacerta.ui.components.AmostraDeCor
 import br.app.contacerta.ui.components.BotaoIcone
+import br.app.contacerta.ui.components.BotaoPrincipal
 import br.app.contacerta.ui.components.CampoMoeda
+import br.app.contacerta.ui.components.CampoTexto
+import br.app.contacerta.ui.components.Cartao
+import br.app.contacerta.ui.components.LinhaInterruptor
+import br.app.contacerta.ui.components.OpcaoDeIcone
 import br.app.contacerta.ui.components.SeletorOpcoes
 import br.app.contacerta.ui.components.TelaComTitulo
+import br.app.contacerta.ui.components.TextoErro
+import br.app.contacerta.ui.components.TituloSecao
 import br.app.contacerta.ui.contas.ICONES_CONTA
 import br.app.contacerta.ui.contas.PALETA_CONTAS
 import br.app.contacerta.ui.contas.ROTULOS_ICONE
@@ -108,14 +96,12 @@ fun ContaEditConteudo(
                 ErroConta.NOME_DUPLICADO in estado.erros -> stringResource(R.string.erro_nome_duplicado)
                 else -> null
             }
-        OutlinedTextField(
-            value = estado.nome,
-            onValueChange = { t -> acoes.alterar { it.copy(nome = t.take(Conta.NOME_MAX + 1)) } },
-            label = { Text(stringResource(R.string.conta_nome)) },
-            isError = erroNome != null,
-            supportingText = erroNome?.let { { Text(it) } },
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth().testTag(TagsContaEdit.NOME),
+        CampoTexto(
+            estado.nome,
+            { t -> acoes.alterar { it.copy(nome = t.take(Conta.NOME_MAX + 1)) } },
+            stringResource(R.string.conta_nome),
+            Modifier.testTag(TagsContaEdit.NOME),
+            erroNome,
         )
         SeletorOpcoes(
             rotulo = stringResource(R.string.conta_tipo),
@@ -133,48 +119,33 @@ fun ContaEditConteudo(
             modifier = Modifier.testTag(TagsContaEdit.SALDO),
             permiteNegativo = true,
         )
-        Text(stringResource(R.string.conta_cor), style = MaterialTheme.typography.titleSmall)
+        TituloSecao(stringResource(R.string.conta_cor))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             PALETA_CONTAS.forEachIndexed { i, cor ->
-                val escolhida = cor == estado.cor
-                val descricao = stringResource(R.string.cor_numero, i + 1)
-                Box(
-                    Modifier
-                        .size(48.dp)
-                        .clip(CircleShape)
-                        .background(Color(cor))
-                        .border(if (escolhida) 3.dp else 0.dp, MaterialTheme.colorScheme.onSurface, CircleShape)
-                        .selectable(selected = escolhida, role = Role.RadioButton) { acoes.alterar { it.copy(cor = cor) } }
-                        .semantics { contentDescription = descricao },
-                    contentAlignment = Alignment.Center,
-                ) { if (escolhida) Icon(Icons.Filled.Check, contentDescription = null, tint = Color.White) }
+                AmostraDeCor(Color(cor), stringResource(R.string.cor_numero, i + 1), cor == estado.cor, {
+                    acoes.alterar { it.copy(cor = cor) }
+                })
             }
         }
-        Text(stringResource(R.string.conta_icone), style = MaterialTheme.typography.titleSmall)
+        TituloSecao(stringResource(R.string.conta_icone))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             ICONES_CONTA.forEach { (chave, icone) ->
-                FilterChip(
-                    selected = chave == estado.icone,
-                    onClick = { acoes.alterar { it.copy(icone = chave) } },
-                    label = { Icon(icone, contentDescription = ROTULOS_ICONE[chave]?.let { stringResource(it) }) },
-                )
+                val descricao = ROTULOS_ICONE[chave]?.let { stringResource(it) }
+                OpcaoDeIcone(icone, descricao, chave == estado.icone, { acoes.alterar { it.copy(icone = chave) } })
             }
         }
         if (!estado.novo) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(R.string.conta_arquivada), modifier = Modifier.weight(1f))
-                Switch(
-                    checked = estado.arquivada,
-                    onCheckedChange = { v -> acoes.alterar { it.copy(arquivada = v) } },
-                    modifier = Modifier.testTag(TagsContaEdit.ARQUIVADA),
+            Cartao(Modifier.fillMaxWidth()) {
+                LinhaInterruptor(
+                    stringResource(R.string.conta_arquivada),
+                    null,
+                    estado.arquivada,
+                    { v -> acoes.alterar { it.copy(arquivada = v) } },
+                    Modifier.testTag(TagsContaEdit.ARQUIVADA),
                 )
             }
         }
-        if (ErroConta.GRAVACAO in estado.erros) {
-            Text(stringResource(R.string.cadastro_erro_gravacao), color = MaterialTheme.colorScheme.error)
-        }
-        Button(onClick = acoes.salvar, modifier = Modifier.fillMaxWidth().testTag(TagsContaEdit.SALVAR)) {
-            Text(stringResource(R.string.salvar))
-        }
+        if (ErroConta.GRAVACAO in estado.erros) TextoErro(stringResource(R.string.cadastro_erro_gravacao))
+        BotaoPrincipal(stringResource(R.string.salvar), acoes.salvar, Modifier.testTag(TagsContaEdit.SALVAR))
     }
 }
