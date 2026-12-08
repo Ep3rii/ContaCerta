@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.15.0](https://github.com/Ep3rii/ContaCerta/compare/v0.14.0...v0.15.0) (2026-12-08)
+
+
+### Novidades
+
+* período personalizado ([#45](https://github.com/Ep3rii/ContaCerta/issues/45)) ([03907c2](https://github.com/Ep3rii/ContaCerta/commit/03907c24dfb98b915ce318cd3aca0c6c98f35999))
+
 ## [0.14.0](https://github.com/Ep3rii/ContaCerta/compare/v0.13.0...v0.14.0) (2026-12-08)
 
 
