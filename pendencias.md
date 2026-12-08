@@ -8,13 +8,12 @@ Atualizado em 2026-12-07. Quem resolve: 🤖 o agente · 👤 o usuário · 🤝
 
 ## 1. Ação imediata
 
-### 1.1 GitHub Actions bloqueado por cobrança 👤 · alta
-- **Problema:** desde 2026-12-08 01:20 UTC nenhum job inicia: "recent account payments have failed or your
-  spending limit needs to be increased". Sem o Actions não há CI, e sem o `ci-ok` nenhum PR entra na `main`.
-- **Próximo passo:** resolver em GitHub → Settings → Billing & plans.
+### 1.1 GitHub Actions: resolvido
+O bloqueio por cobrança deixou de valer para este repositório quando ele voltou a ser público, em 2026-12-07:
+repositórios públicos não consomem minutos do plano.
 
 ### 1.2 Publicar a v0.4.0 🤖 · alta
-- **Próximo passo:** com o Actions de volta, rodar de novo o workflow Release e conferir se a release
+- **Próximo passo:** rodar de novo o workflow Release e conferir se a release
   `v0.4.0` tem o `.apk`, o `.aab` e o `.sha256`.
 
 ### 1.3 PRs do Dependabot 🤖 · média
@@ -171,7 +170,7 @@ Encerrada pelo mantenedor em 2026-12-07, com base nos testes de cada build no pr
 
 ## Ordem sugerida
 
-1. Liberar o GitHub Actions (1.1), publicar a v0.4.0 (1.2) e integrar a branch `ci/espaco-emulador` (1.3).
+1. Publicar a v0.4.0 (1.2) e integrar a branch `ci/espaco-emulador` (1.3).
 2. Nuvem de produção: 2.1 → 2.2, com uma nova release em seguida.
 3. T165 (benchmark), assim que houver um aparelho livre.
 4. Tela de reordenar contas (4.1).

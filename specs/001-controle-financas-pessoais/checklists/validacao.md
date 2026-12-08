@@ -8,7 +8,7 @@ Legenda:
 - ☑️ **CI**: passa no CI do GitHub (emulador próprio, API 34);
 - ⏳ **manual**: depende de aparelho físico ou de um emulador dedicado (ver "Encerramento da T170").
 
-O emulador local está em uso por outra sessão (`com.centraldejogos.app`): o app alheio toma a tela
+O emulador local está em uso por outro projeto: o app alheio toma a tela
 durante os testes e causa falhas "No compose hierarchies". Por isso os testes instrumentados valem pelo
 CI, onde a suíte completa passa.
 
