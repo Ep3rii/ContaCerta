@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/Ep3rii/ContaCerta/compare/v0.3.0...v0.4.0) (2026-12-06)
+
+
+### Novidades
+
+* acabamento ([#10](https://github.com/Ep3rii/ContaCerta/issues/10)) ([efb57eb](https://github.com/Ep3rii/ContaCerta/commit/efb57eb0106f65c74fc804391d1eae663868caf7))
+
 ## [0.3.0](https://github.com/Ep3rii/ContaCerta/compare/v0.2.0...v0.3.0) (2026-12-06)
 
 
