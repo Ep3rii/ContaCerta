@@ -7,7 +7,8 @@ Guia da User Story 2 da [spec 001](../../specs/001-controle-financas-pessoais/sp
 
 ## Período global
 
-Em **Relatórios**, escolha **Mês**, **Ano** ou **Tudo** e use as setas para avançar ou voltar. Tocar no nome do
+Em **Relatórios**, escolha **Semana** (domingo a sábado), **Mês**, **Ano** ou **Tudo** e use as setas para avançar ou
+voltar. Tocar no nome do
 período abre os dois seletores que também aparecem em outras telas: **Mês** (Todos, Janeiro…Dezembro) e
 **Ano** (Todos e os anos que têm lançamentos). O período escolhido vale para todas as telas e é lembrado
 na próxima abertura do app (FR-006).

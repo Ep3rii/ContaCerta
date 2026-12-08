@@ -40,6 +40,9 @@ Nova transação, Relatórios, Regra 50/30/20 e Contas seguem a referência, com
 - **FR-008**: A aba Contas mostra o saldo atual de cada conta. As entradas, saídas e transferências do período
   (US5-5 da feature 001) ficam em "Entradas e saídas por conta", aberta por ela. Enquanto a sincronização for manual,
   o cartão diz "atualização manual" e o botão, "Atualizar agora".
+- **FR-009**: O período Semana vai de domingo a sábado, vale para todas as telas como os outros e é lembrado. Começa
+  na semana atual ou, se o período anterior não inclui hoje, na primeira semana dele. O gráfico mensal mostra o ano do
+  último dia da semana.
 
 ## Funções novas da referência
 
