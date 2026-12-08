@@ -183,7 +183,7 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
                 CategoriasScreen(
                     onAbrirCategoria = { navController.navigate(RotaRegra.detalhe(it)) },
                     onAjustarMetas = { navController.navigate(RotaRegra.METAS) },
-                    onNovaSaida = { navController.abrir(RotaFormulario.novo(TipoLancamento.SAIDA)) },
+                    onGuardar = { navController.abrir(RotaFormulario.novo(TipoLancamento.TRANSFERENCIA)) },
                 )
             }
             composable(

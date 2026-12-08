@@ -341,7 +341,7 @@
     <string name="regra_acima">%1$s acima</string>
     <string name="regra_faltam">faltam %1$s</string>
     <string name="regra_guardar">Guarde %1$s para o futuro e feche o período dentro da regra.</string>
-    <string name="regra_guardar_como">Registre como saída e escolha Futuro. Transferências entre contas não contam.</string>
+    <string name="regra_guardar_como">Transfira para uma conta Poupança ou Investimento, ou registre uma saída em Futuro.</string>
     <string name="regra_meta_max">meta até %1$d%%</string>
     <string name="regra_meta_min">meta de pelo menos %1$d%%</string>
     <string name="regra_dentro">Dentro da meta</string>

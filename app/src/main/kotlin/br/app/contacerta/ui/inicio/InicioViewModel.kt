@@ -56,10 +56,13 @@ class InicioViewModel
             val regra =
                 combine(
                     resumos.observarResumo(mes),
-                    resumos.observarDespesasPorGrupo(mes),
+                    combine(resumos.observarDespesasPorGrupo(mes), resumos.observarGuardado(mes), ::Pair),
                     cadastros.observarGrupos(),
                     config.observar(),
-                ) { resumo, porGrupo, grupos, metas -> resumo to Regra503020.calcular(resumo.receitas, porGrupo, grupos, metas) }
+                ) { resumo, (porGrupo, guardado), grupos, metas ->
+                    resumo to
+                        Regra503020.calcular(resumo.receitas, porGrupo, grupos, metas, guardado)
+                }
             return combine(
                 regra,
                 cadastros.observarContas(),

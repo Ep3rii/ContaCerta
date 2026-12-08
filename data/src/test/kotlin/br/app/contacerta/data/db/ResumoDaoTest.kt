@@ -7,6 +7,7 @@ import br.app.contacerta.data.repo.ResumoContasRepositoryImpl
 import br.app.contacerta.data.repo.ResumoRepositoryImpl
 import br.app.contacerta.data.testutil.MetadadosFake
 import br.app.contacerta.domain.calc.DetalheCategoria
+import br.app.contacerta.domain.calc.DinheiroGuardado
 import br.app.contacerta.domain.calc.GraficoMensal
 import br.app.contacerta.domain.calc.Periodo
 import br.app.contacerta.domain.calc.RankingCategorias
@@ -39,6 +40,11 @@ class ResumoDaoTest {
     private lateinit var db: ContaCertaDatabase
     private lateinit var lancamentos: LancamentoRepositoryImpl
     private lateinit var resumos: ResumoRepositoryImpl
+    private val contas =
+        listOf(
+            Conta("a", "Conta a", TipoConta.CORRENTE, cor = 0, icone = "banco"),
+            Conta("b", "Conta b", TipoConta.POUPANCA, cor = 0, icone = "banco"),
+        )
     private val categorias =
         listOf(
             Categoria("ali", "Alimentação", TipoCategoria.DESPESA),
@@ -58,7 +64,7 @@ class ResumoDaoTest {
             lancamentos = LancamentoRepositoryImpl(db, meta)
             resumos = ResumoRepositoryImpl(db)
             val cadastros = CadastroRepositoryImpl(db, meta)
-            listOf("a", "b").forEach { cadastros.salvarConta(Conta(it, "Conta $it", TipoConta.CORRENTE, cor = 0, icone = "banco")) }
+            contas.forEach { cadastros.salvarConta(it) }
             categorias.forEach { cadastros.salvarCategoria(it) }
         }
 
@@ -156,6 +162,7 @@ class ResumoDaoTest {
             }
             val ativos = lancamentos.observarTodos().first()
             listOf(Periodo.TODOS, Periodo(0, 2026), Periodo(3, 2026)).forEach { p ->
+                assertEquals(DinheiroGuardado.calcular(ativos, p, contas), resumos.observarGuardado(p).first(), "guardado ${p.rotulo()}")
                 assertEquals(Regra503020.despesasPorGrupo(ativos, p), resumos.observarDespesasPorGrupo(p).first(), "grupos ${p.rotulo()}")
                 categorias.forEach { c ->
                     assertEquals(

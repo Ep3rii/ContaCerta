@@ -90,6 +90,20 @@ interface ResumoDao {
         fim: Int,
     ): Flow<List<TotalPorIdLinha>>
 
+    /** Entradas menos saídas por transferência nas contas de Poupança e Investimento, entre [inicio] e [fim] (epochDay). */
+    @Query(
+        """
+        SELECT COALESCE(SUM(l.transf_entrada + l.entrada - l.transf_saida - l.saida), 0)
+        FROM lancamentos l JOIN contas c ON c.id = l.conta_id
+        WHERE l.deleted_at IS NULL AND l.eh_transferencia = 1 AND c.tipo IN ('POUPANCA', 'INVESTIMENTO')
+            AND l.data BETWEEN :inicio AND :fim
+        """,
+    )
+    fun observarGuardado(
+        inicio: Int,
+        fim: Int,
+    ): Flow<Long>
+
     /** Despesas da [categoriaId] por subcategoria (id nulo = sem subcategoria) — FR-021. */
     @Query(
         """

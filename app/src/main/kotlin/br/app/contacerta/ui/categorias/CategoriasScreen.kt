@@ -48,7 +48,7 @@ import br.app.contacerta.ui.theme.LocalCoresMarca
 fun CategoriasScreen(
     onAbrirCategoria: (Id) -> Unit,
     onAjustarMetas: () -> Unit,
-    onNovaSaida: () -> Unit,
+    onGuardar: () -> Unit,
     viewModel: CategoriasViewModel = hiltViewModel(),
 ) {
     val estado by viewModel.estado.collectAsStateWithLifecycle()
@@ -57,7 +57,7 @@ fun CategoriasScreen(
         AcoesRegra(
             onAbrirCategoria,
             onAjustarMetas,
-            onNovaSaida,
+            onGuardar,
             viewModel::tentarNovamente,
             AcoesPeriodo(
                 viewModel::escolherMes,
@@ -105,17 +105,17 @@ internal fun FaixaRegra.cor(): Color =
     }
 
 /**
- * Quanto falta para a meta do Futuro. Leva a uma nova saída, e não a uma transferência: transferências entre
- * contas próprias ficam fora da regra (FR-008).
+ * Quanto falta para a meta do Futuro. Leva a uma transferência: guardar em Poupança ou Investimento conta como Futuro
+ * (spec 005, US2).
  */
 @Composable
 internal fun CartaoFuturo(
     falta: Money,
-    onNovaSaida: () -> Unit,
+    onGuardar: () -> Unit,
 ) {
     val marca = LocalCoresMarca.current
     Surface(
-        onClick = onNovaSaida,
+        onClick = onGuardar,
         shape = MaterialTheme.shapes.large,
         color = marca.destaque,
         contentColor = marca.sobreDestaque,

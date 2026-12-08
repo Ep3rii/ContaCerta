@@ -22,7 +22,7 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 ## Entrega 1: categorias e telas
 
 - [X] C2 Verificação automática das peças visuais
-- [ ] C3 Transferir para Poupança ou Investimento conta como Futuro
+- [X] C3 Transferir para Poupança ou Investimento conta como Futuro
 - [ ] C4 Nova tela de Categorias
 - [ ] C5 Tela Mais em cartões
 - [ ] C6 Entradas e saídas por conta

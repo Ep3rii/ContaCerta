@@ -7,7 +7,7 @@ import br.app.contacerta.ui.components.AcoesPeriodo
 data class AcoesRegra(
     val onAbrirCategoria: (Id) -> Unit = {},
     val onAjustarMetas: () -> Unit = {},
-    val onNovaSaida: () -> Unit = {},
+    val onGuardar: () -> Unit = {},
     val onTentarNovamente: () -> Unit = {},
     val periodo: AcoesPeriodo = AcoesPeriodo(),
 )

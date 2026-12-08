@@ -75,6 +75,11 @@ class ResumoRepositoryImpl(
         }
     }
 
+    override fun observarGuardado(periodo: Periodo): Flow<Money> {
+        val (ini, fim) = limites(periodo)
+        return dao.observarGuardado(ini, fim).map(::Money)
+    }
+
     override fun observarDespesasPorSubcategoria(
         periodo: Periodo,
         categoriaId: Id,
