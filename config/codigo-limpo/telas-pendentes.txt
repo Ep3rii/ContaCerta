@@ -3,11 +3,6 @@ app/src/main/kotlin/br/app/contacerta/seguranca/TelaBloqueio.kt
 app/src/main/kotlin/br/app/contacerta/ui/cadastros/ContaEditScreen.kt
 app/src/main/kotlin/br/app/contacerta/ui/cadastros/ExcluirCadastroDialog.kt
 app/src/main/kotlin/br/app/contacerta/ui/cadastros/FormularioDialog.kt
-app/src/main/kotlin/br/app/contacerta/ui/categorias/AlertasRegra.kt
-app/src/main/kotlin/br/app/contacerta/ui/categorias/CartaoFaixa.kt
-app/src/main/kotlin/br/app/contacerta/ui/categorias/CategoriasScreen.kt
-app/src/main/kotlin/br/app/contacerta/ui/categorias/DetalheCategoriaScreen.kt
-app/src/main/kotlin/br/app/contacerta/ui/categorias/ResumoRegra.kt
 app/src/main/kotlin/br/app/contacerta/ui/conta/ContaSincronizacaoScreen.kt
 app/src/main/kotlin/br/app/contacerta/ui/conta/EntrarScreen.kt
 app/src/main/kotlin/br/app/contacerta/ui/contas/ContasScreen.kt

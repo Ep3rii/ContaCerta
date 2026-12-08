@@ -17,7 +17,7 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 | [002 Sincronização por arquivo](../specs/002-sync-arquivo-nuvem/tasks.md) | F2 a F4 prontas; faltam F5 a F9 |
 | [003 Visual novo](../specs/003-visual-novo/tasks.md) | Concluída |
 | [004 Código limpo](../specs/004-codigo-limpo/tasks.md) | Concluída |
-| [005 Categorias e regra 50/30/20](../specs/005-categorias-e-regra/tasks.md) | C1 a C6 prontas; faltam C7 a C10 |
+| [005 Categorias e regra 50/30/20](../specs/005-categorias-e-regra/tasks.md) | C1 a C7 prontas; faltam C8 a C10 |
 
 ## Entrega 1: categorias e telas
 
@@ -29,7 +29,7 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 
 ## Entrega 2: todos os elementos visuais modularizados
 
-- [ ] C7 Rosca e textos da tela 50/30/20
+- [X] C7 Rosca e textos da tela 50/30/20
 - [ ] C8 Peças: barras de título e janelas
 - [ ] C9 Peças: botões, campos, interruptores e linhas
 - [ ] C10 Peças: cartões, gráficos, textos e avisos; nenhuma tela pendente

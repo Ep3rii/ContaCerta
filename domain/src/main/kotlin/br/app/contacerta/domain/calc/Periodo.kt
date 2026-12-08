@@ -55,11 +55,12 @@ data class Periodo(
         }
 
     /**
-     * Rótulo igual ao do protótipo: "Março de 2026", "Todos os meses de 2026", "Todos os meses de todos os anos".
+     * Rótulo do período: "Março de 2026", "Todos os meses de 2026" ou "Todo o período".
      * Semanas e datas escolhidas: "6 a 12 de dezembro de 2026" ou, entre dois meses, "27/12/2026 a 02/01/2027".
      */
     fun rotulo(): String {
         if (inicio != null) return rotuloDatas(inicio, ultimoDia(inicio, fim))
+        if (mes == 0 && ano == 0) return "Todo o período"
         val m = if (mes == 0) "Todos os meses" else MESES[mes - 1]
         val a = if (ano == 0) "todos os anos" else ano.toString()
         return "$m de $a"

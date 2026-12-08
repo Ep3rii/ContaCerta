@@ -1,4 +1,4 @@
-package br.app.contacerta.ui.categorias
+package br.app.contacerta.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -14,7 +14,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -22,15 +21,15 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import br.app.contacerta.R
 import br.app.contacerta.domain.calc.Alerta
-import br.app.contacerta.domain.format.MoedaBr
 import br.app.contacerta.domain.format.PercentualBr
-import br.app.contacerta.domain.model.Money
-import br.app.contacerta.ui.components.Cartao
-import br.app.contacerta.ui.components.LocalOcultarValores
 
+/** Alertas da regra 50/30/20 no período (regra A1). */
 @Composable
-internal fun AlertasRegra(alertas: List<Alerta>) {
-    Cartao(Modifier.fillMaxWidth().testTag(TagsCategorias.ALERTAS)) {
+fun CartaoAlertas(
+    alertas: List<Alerta>,
+    modifier: Modifier = Modifier,
+) {
+    Cartao(modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(
                 stringResource(R.string.alertas_titulo),
@@ -57,7 +56,7 @@ internal fun AlertasRegra(alertas: List<Alerta>) {
 
 /** Texto de um alerta (regra A1), com os valores ocultos quando "Ocultar valores" estiver ligado. */
 @Composable
-fun textoAlerta(a: Alerta): String =
+private fun textoAlerta(a: Alerta): String =
     when (a) {
         is Alerta.GastouAMais -> stringResource(R.string.alerta_gastou_a_mais, valorTexto(a.diferenca))
         is Alerta.Sobrou -> stringResource(R.string.alerta_sobrou, valorTexto(a.valor))
@@ -71,8 +70,3 @@ fun textoAlerta(a: Alerta): String =
             )
         Alerta.Neutro -> stringResource(R.string.alerta_neutro)
     }
-
-@Composable
-internal fun valorTexto(valor: Money): String = if (LocalOcultarValores.current) OCULTO else MoedaBr.formatar(valor)
-
-private const val OCULTO = "R$ ••••"

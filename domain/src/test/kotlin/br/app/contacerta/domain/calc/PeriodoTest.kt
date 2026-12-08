@@ -68,7 +68,7 @@ class PeriodoTest {
     fun `rotulos iguais aos do prototipo`() {
         assertEquals("Março de 2026", Periodo(3, 2026).rotulo())
         assertEquals("Todos os meses de 2026", Periodo(0, 2026).rotulo())
-        assertEquals("Todos os meses de todos os anos", Periodo.TODOS.rotulo())
+        assertEquals("Todo o período", Periodo.TODOS.rotulo())
         assertEquals(12, Periodo.MESES.size)
     }
 
