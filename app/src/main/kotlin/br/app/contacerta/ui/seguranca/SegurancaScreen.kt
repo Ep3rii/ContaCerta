@@ -81,13 +81,11 @@ fun SegurancaScreen(
     val aviso by viewModel.aviso.collectAsStateWithLifecycle()
     val contexto = LocalContext.current
     var gerarAberto by remember { mutableStateOf(false) }
-    var senhaBackup by remember { mutableStateOf<String?>(null) }
     var apagarAberto by remember { mutableStateOf(false) }
     val snackbar = remember { SnackbarHostState() }
     val salvar =
         rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { uri ->
-            uri?.let { viewModel.gerarBackup(it.toString(), senhaBackup) }
-            senhaBackup = null
+            uri?.let { viewModel.gerarBackup(it.toString()) }
         }
     val abrir =
         rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -129,7 +127,7 @@ fun SegurancaScreen(
         GerarBackupDialog(
             onConfirmar = { senha ->
                 gerarAberto = false
-                senhaBackup = senha
+                viewModel.prepararBackup(senha)
                 salvar.launch(viewModel.nomeSugerido())
             },
             onCancelar = { gerarAberto = false },
