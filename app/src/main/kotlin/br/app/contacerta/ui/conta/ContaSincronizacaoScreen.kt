@@ -11,7 +11,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -41,6 +40,7 @@ import br.app.contacerta.data.sync.IndicadorSync
 import br.app.contacerta.data.sync.ResultadoExclusao
 import br.app.contacerta.data.sync.SessaoNuvem
 import br.app.contacerta.data.sync.SyncEngine
+import br.app.contacerta.ui.components.Cartao
 import br.app.contacerta.ui.seguranca.DuplaConfirmacaoDialog
 import java.time.Instant
 import java.time.ZoneId
@@ -126,7 +126,7 @@ private fun Conectado(
 ) {
     var dialogo by remember { mutableStateOf(DialogoSair.NENHUM) }
     Text(sessao.email?.let { stringResource(R.string.conta_conectado_como, it) } ?: stringResource(R.string.conta_conectado))
-    Card(Modifier.fillMaxWidth()) {
+    Cartao(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             val indicador = estado.status.indicador
             Text(

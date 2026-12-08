@@ -1,14 +1,17 @@
 package br.app.contacerta.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
 
 /** Cores semânticas de valores (verde = entrada/positivo, vermelho = saída/negativo), com contraste AA. */
 @Immutable
@@ -18,32 +21,91 @@ data class CoresFinanceiras(
     val transferencia: Color,
 )
 
-private val CoresClaras = CoresFinanceiras(Color(0xFF1B6B3A), Color(0xFFB3261E), Color(0xFF1F5FA8))
-private val CoresEscuras = CoresFinanceiras(Color(0xFF7DDBA0), Color(0xFFFFB4AB), Color(0xFFA8C8FF))
+internal val CoresClaras = CoresFinanceiras(Color(0xFF0B7D3E), Color(0xFFC62F35), Color(0xFF2459C9))
+internal val CoresEscuras = CoresFinanceiras(Color(0xFF2BD47A), Color(0xFFFF9EA1), Color(0xFF8DB4FF))
 
 val LocalCoresFinanceiras = staticCompositionLocalOf { CoresClaras }
 
-private val Claro: ColorScheme =
+// Cores da spec 003. Os contrastes (WCAG AA) são conferidos em ContrasteTest.
+internal val Claro: ColorScheme =
     lightColorScheme(
-        primary = Color(0xFF14675B),
-        onPrimary = Color.White,
-        primaryContainer = Color(0xFFA1F2DF),
-        onPrimaryContainer = Color(0xFF00201B),
-        secondary = Color(0xFF4A635E),
-        tertiary = Color(0xFF446179),
-        error = Color(0xFFB3261E),
+        primary = Color(0xFF0B7D3E),
+        onPrimary = Color(0xFFFFFFFF),
+        primaryContainer = Color(0xFFE7F7EE),
+        onPrimaryContainer = Color(0xFF0B5E30),
+        inversePrimary = Color(0xFF2BD47A),
+        secondary = Color(0xFF0B2545),
+        onSecondary = Color(0xFFFFFFFF),
+        secondaryContainer = Color(0xFFE7F7EE),
+        onSecondaryContainer = Color(0xFF0B5E30),
+        tertiary = Color(0xFF2459C9),
+        onTertiary = Color(0xFFFFFFFF),
+        tertiaryContainer = Color(0xFFEAF1FE),
+        onTertiaryContainer = Color(0xFF173E91),
+        error = Color(0xFFC62F35),
+        onError = Color(0xFFFFFFFF),
+        errorContainer = Color(0xFFFDECEC),
+        onErrorContainer = Color(0xFF8C1D22),
+        background = Color(0xFFF4F7FB),
+        onBackground = Color(0xFF1F2A37),
+        surface = Color(0xFFF4F7FB),
+        onSurface = Color(0xFF1F2A37),
+        surfaceVariant = Color(0xFFE8EDF4),
+        onSurfaceVariant = Color(0xFF536178),
+        surfaceTint = Color(0xFF0B7D3E),
+        inverseSurface = Color(0xFF0B2545),
+        inverseOnSurface = Color(0xFFFFFFFF),
+        outline = Color(0xFF738197),
+        outlineVariant = Color(0xFFE2E8F0),
+        surfaceBright = Color(0xFFFFFFFF),
+        surfaceDim = Color(0xFFE2E8F0),
+        surfaceContainerLowest = Color(0xFFFFFFFF),
+        surfaceContainerLow = Color(0xFFFFFFFF),
+        surfaceContainer = Color(0xFFFFFFFF),
+        surfaceContainerHigh = Color(0xFFFFFFFF),
+        surfaceContainerHighest = Color(0xFFE8EDF4),
     )
 
-private val Escuro: ColorScheme =
+internal val Escuro: ColorScheme =
     darkColorScheme(
-        primary = Color(0xFF85D6C3),
-        onPrimary = Color(0xFF00382F),
-        primaryContainer = Color(0xFF005045),
-        onPrimaryContainer = Color(0xFFA1F2DF),
-        secondary = Color(0xFFB1CCC5),
-        tertiary = Color(0xFFACCAE5),
-        error = Color(0xFFFFB4AB),
+        primary = Color(0xFF2BD47A),
+        onPrimary = Color(0xFF0B2545),
+        primaryContainer = Color(0xFF174B61),
+        onPrimaryContainer = Color(0xFFBFF3D6),
+        inversePrimary = Color(0xFF0B7537),
+        secondary = Color(0xFF8DB4FF),
+        onSecondary = Color(0xFF0B2545),
+        secondaryContainer = Color(0xFF174B61),
+        onSecondaryContainer = Color(0xFFBFF3D6),
+        tertiary = Color(0xFF8DB4FF),
+        onTertiary = Color(0xFF0B2545),
+        tertiaryContainer = Color(0xFF264676),
+        onTertiaryContainer = Color(0xFFDCE7FF),
+        error = Color(0xFFFF9EA1),
+        onError = Color(0xFF4A0E12),
+        errorContainer = Color(0xFF393C61),
+        onErrorContainer = Color(0xFFFFD5D6),
+        background = Color(0xFF0B2545),
+        onBackground = Color(0xFFE8EEF7),
+        surface = Color(0xFF0B2545),
+        onSurface = Color(0xFFE8EEF7),
+        surfaceVariant = Color(0xFF21416E),
+        onSurfaceVariant = Color(0xFFA9B8CE),
+        surfaceTint = Color(0xFF2BD47A),
+        inverseSurface = Color(0xFFE8EEF7),
+        inverseOnSurface = Color(0xFF0B2545),
+        outline = Color(0xFF8498B7),
+        outlineVariant = Color(0xFF21416E),
+        surfaceBright = Color(0xFF21416E),
+        surfaceDim = Color(0xFF081C36),
+        surfaceContainerLowest = Color(0xFF13315C),
+        surfaceContainerLow = Color(0xFF13315C),
+        surfaceContainer = Color(0xFF0D2A4F),
+        surfaceContainerHigh = Color(0xFF13315C),
+        surfaceContainerHighest = Color(0xFF21416E),
     )
+
+private val Formas = Shapes(small = RoundedCornerShape(12.dp), medium = RoundedCornerShape(16.dp), large = RoundedCornerShape(20.dp))
 
 /** Tema do app com suporte a claro/escuro (FR-037). */
 @Composable
@@ -54,6 +116,6 @@ fun ContaCertaTheme(
     androidx.compose.runtime.CompositionLocalProvider(
         LocalCoresFinanceiras provides if (escuro) CoresEscuras else CoresClaras,
     ) {
-        MaterialTheme(colorScheme = if (escuro) Escuro else Claro, content = content)
+        MaterialTheme(colorScheme = if (escuro) Escuro else Claro, shapes = Formas, typography = Tipografia, content = content)
     }
 }

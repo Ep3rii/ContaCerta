@@ -20,8 +20,6 @@ import androidx.compose.material.icons.filled.DragHandle
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -49,6 +47,7 @@ import androidx.compose.ui.zIndex
 import br.app.contacerta.R
 import br.app.contacerta.domain.model.Conta
 import br.app.contacerta.domain.model.Id
+import br.app.contacerta.ui.components.Cartao
 
 /** Identificadores do modo "Reordenar contas" para testes de UI. */
 object TagsReordenar {
@@ -201,7 +200,7 @@ private fun LinhaReordenar(
 ) {
     val lugar = stringResource(R.string.reordenar_posicao, posicao + 1, total)
     val elevacao = if (arraste.arrastando == id) 8.dp else 0.dp
-    Card(modifier.fillMaxWidth().padding(vertical = 4.dp), elevation = CardDefaults.cardElevation(defaultElevation = elevacao)) {
+    Cartao(modifier.fillMaxWidth().padding(vertical = 4.dp), elevacao = elevacao) {
         Row(Modifier.padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(
                 Modifier
