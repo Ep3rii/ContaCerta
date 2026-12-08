@@ -26,76 +26,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.lifecycle.SavedStateHandle
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewModelScope
 import br.app.contacerta.R
-import br.app.contacerta.domain.calc.DetalheCategoria
-import br.app.contacerta.domain.calc.ItemDetalhe
-import br.app.contacerta.domain.calc.Periodo
 import br.app.contacerta.domain.format.PercentualBr
-import br.app.contacerta.domain.model.Money
-import br.app.contacerta.domain.repo.CadastroRepository
-import br.app.contacerta.domain.repo.ResumoRepository
 import br.app.contacerta.ui.components.EstiloValor
 import br.app.contacerta.ui.components.ValorMonetario
-import br.app.contacerta.ui.periodo.ControlePeriodo
-import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.stateIn
-import javax.inject.Inject
-
-/** Estado do detalhe de uma categoria (FR-021). */
-data class DetalheUiState(
-    val carregando: Boolean = true,
-    val nome: String = "",
-    val periodo: Periodo = Periodo.TODOS,
-    val itens: List<ItemDetalhe> = emptyList(),
-) {
-    val total: Money get() = DetalheCategoria.total(itens)
-}
-
-/** Despesas de uma categoria por subcategoria, no período global. */
-@OptIn(ExperimentalCoroutinesApi::class)
-@HiltViewModel
-class DetalheCategoriaViewModel
-    @Inject
-    constructor(
-        resumos: ResumoRepository,
-        cadastros: CadastroRepository,
-        controlePeriodo: ControlePeriodo,
-        estadoSalvo: SavedStateHandle,
-    ) : ViewModel() {
-        private val categoriaId: String = requireNotNull(estadoSalvo.get<String>(ARG_ID))
-
-        val estado: StateFlow<DetalheUiState> =
-            controlePeriodo.estado
-                .flatMapLatest { ep ->
-                    combine(
-                        resumos.observarDespesasPorSubcategoria(ep.periodo, categoriaId),
-                        cadastros.observarSubcategorias(),
-                        cadastros.observarCategorias(),
-                    ) { porSub, subs, cats ->
-                        DetalheUiState(
-                            carregando = false,
-                            nome = cats.firstOrNull { it.id == categoriaId }?.nome.orEmpty(),
-                            periodo = ep.periodo,
-                            itens = DetalheCategoria.calcular(porSub, subs),
-                        )
-                    }
-                }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), DetalheUiState())
-
-        companion object {
-            /** Argumento de navegação com o id da categoria. */
-            const val ARG_ID = "categoriaId"
-            private const val STOP_TIMEOUT_MS = 5_000L
-        }
-    }
 
 /** Detalhamento de uma categoria por subcategoria, com valor e percentual (US6-4). */
 @OptIn(ExperimentalMaterial3Api::class)

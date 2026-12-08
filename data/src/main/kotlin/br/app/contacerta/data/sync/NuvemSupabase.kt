@@ -12,20 +12,6 @@ import io.github.jan.supabase.postgrest.Postgrest
 import io.ktor.client.engine.okhttp.OkHttp
 
 /**
- * Endereço e chave pública (anon) do projeto Supabase, lidos de `local.properties` ou de variáveis de
- * ambiente no build. Vazios = build sem nuvem: o app funciona só no aparelho e a tela de conta explica isso.
- */
-data class ConfigNuvem(
-    val url: String,
-    val chaveAnon: String,
-    /** Client ID "Web" do Google Cloud; vazio = botão Google desativado. */
-    val googleWebClientId: String,
-) {
-    /** `true` se este build tem um projeto Supabase configurado. */
-    val ativa: Boolean get() = url.isNotBlank() && chaveAnon.isNotBlank()
-}
-
-/**
  * Cliente Supabase (Auth + Postgrest + Functions sobre Ktor OkHttp) criado só no primeiro uso e só se
  * [ConfigNuvem.ativa]. A sessão é persistida por [sessao] (`SessaoCifrada`) e renovada automaticamente.
  */

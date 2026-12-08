@@ -12,18 +12,12 @@ import br.app.contacerta.data.repo.ExportacaoRepository
 import br.app.contacerta.data.repo.FormatoExportacao
 import br.app.contacerta.di.Agora
 import br.app.contacerta.di.Hoje
-import br.app.contacerta.domain.calc.Periodo
 import br.app.contacerta.domain.filter.CampoOrdenacao
 import br.app.contacerta.domain.filter.FiltroLancamentos
 import br.app.contacerta.domain.filter.Ordenacao
-import br.app.contacerta.domain.filter.TotaisFiltro
 import br.app.contacerta.domain.lancamento.ExcluirLancamento
-import br.app.contacerta.domain.model.Categoria
-import br.app.contacerta.domain.model.Conta
-import br.app.contacerta.domain.model.Grupo
 import br.app.contacerta.domain.model.Id
 import br.app.contacerta.domain.model.Lancamento
-import br.app.contacerta.domain.model.Money
 import br.app.contacerta.domain.model.TipoLancamento
 import br.app.contacerta.domain.repo.CadastroRepository
 import br.app.contacerta.domain.repo.FalhaDeGravacaoException
@@ -54,82 +48,6 @@ import timber.log.Timber
 import java.io.IOException
 import java.io.OutputStream
 import javax.inject.Inject
-
-/** Como o valor de um item é exibido. */
-enum class TipoItem { ENTRADA, SAIDA, TRANSFERENCIA, MISTO }
-
-/** Linha da lista. Uma transferência criada no app aparece como um único item (FR-001a). */
-data class ItemLancamento(
-    val id: Id,
-    val data: LocalDate,
-    val descricao: String,
-    val detalhe: String,
-    val valor: Money,
-    val tipo: TipoItem,
-    val futuro: Boolean,
-    val transferenciaDePara: Pair<String, String>? = null,
-)
-
-/** Elemento da lista paginada: cabeçalho de dia (US3-6) ou lançamento. */
-sealed interface LinhaLista {
-    data class Cabecalho(
-        val data: LocalDate,
-    ) : LinhaLista
-
-    data class Item(
-        val item: ItemLancamento,
-    ) : LinhaLista
-}
-
-/** Estado da tela de lançamentos (US1 + US3). Os itens chegam paginados em [LancamentosViewModel.linhas]. */
-data class ListaUiState(
-    val carregando: Boolean = true,
-    val semContas: Boolean = false,
-    val confirmandoExclusao: ItemLancamento? = null,
-    val periodo: Periodo = Periodo.TODOS,
-    val anos: List<Int> = emptyList(),
-    val filtro: FiltroLancamentos = FiltroLancamentos.VAZIO,
-    val ordenacao: Ordenacao = Ordenacao.PADRAO,
-    val totais: TotaisFiltro = TotaisFiltro(0, Money.ZERO, Money.ZERO),
-    val contas: List<Conta> = emptyList(),
-    val categorias: List<Categoria> = emptyList(),
-    val grupos: List<Grupo> = emptyList(),
-    /** Falha ao ler o banco; a tela oferece "Tentar novamente". */
-    val erro: Boolean = false,
-) {
-    /** Existe algum lançamento em algum período (para escolher a mensagem de lista vazia). */
-    val temLancamentos: Boolean get() = anos.isNotEmpty()
-}
-
-sealed interface EventoLista {
-    data class Excluido(
-        val excluidos: List<Lancamento>,
-    ) : EventoLista
-
-    /** Não foi possível excluir (ex.: armazenamento cheio). */
-    data object FalhaExclusao : EventoLista
-
-    /** Arquivo exportado e salvo onde o usuário escolheu (FR-024). */
-    data class Exportado(
-        val linhas: Int,
-    ) : EventoLista
-
-    /** Arquivo pronto para o compartilhamento do Android. */
-    data class Compartilhar(
-        val uri: String,
-        val tipoMime: String,
-    ) : EventoLista
-
-    /** Não foi possível exportar. */
-    data object FalhaExportacao : EventoLista
-}
-
-/** Critérios da consulta que, ao mudar, recarregam a lista paginada. */
-private data class Consulta(
-    val filtro: FiltroLancamentos,
-    val ordenacao: Ordenacao,
-    val periodo: Periodo,
-)
 
 /**
  * Lista de lançamentos (US1, US3): período global, busca, filtros combinados, ordenação, totais do rodapé

@@ -24,17 +24,6 @@ import kotlinx.serialization.json.jsonPrimitive
 import timber.log.Timber
 import java.io.IOException
 
-/** Resultado de um ciclo de sincronização. */
-sealed interface ResultadoSync {
-    /** Ciclo completo: tudo enviado e recebido. */
-    data object Sucesso : ResultadoSync
-
-    /** Falhou; [codigo] é técnico (sem conteúdo do usuário) e vai para o `SyncLog`. */
-    data class Falha(
-        val codigo: String,
-    ) : ResultadoSync
-}
-
 /**
  * Motor de sincronização (contracts/sync-protocol.md, research R7). Um ciclo por vez ([Mutex]):
  * 1. **Push** por tabela, na ordem de [TabelaSync], em lotes de até [LOTE]; os dois lados de uma transferência

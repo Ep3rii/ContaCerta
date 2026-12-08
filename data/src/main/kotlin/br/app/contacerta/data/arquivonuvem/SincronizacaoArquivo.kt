@@ -25,31 +25,6 @@ import java.security.GeneralSecurityException
 import java.util.Base64
 import javax.crypto.spec.SecretKeySpec
 
-/** Resultado de criar ou atualizar o arquivo de sincronização. */
-sealed interface ResultadoArquivo {
-    /** Gravado e conferido. */
-    data class Ok(
-        val vinculo: VinculoNuvem,
-    ) : ResultadoArquivo
-
-    /** O serviço não mantém o acesso ao arquivo: escolher outro. */
-    data object AcessoNaoMantido : ResultadoArquivo
-
-    /** A senha não abre o arquivo; nada mudou. */
-    data object SenhaIncorreta : ResultadoArquivo
-
-    /** O arquivo não é de sincronização do ContaCerta, está danificado ou é de uma versão mais nova; nada mudou. */
-    data object NaoReconhecido : ResultadoArquivo
-
-    /** Os dados do arquivo já estão no aparelho, mas não foi possível gravar o resultado de volta. */
-    data class GravacaoPendente(
-        val vinculo: VinculoNuvem,
-    ) : ResultadoArquivo
-
-    /** Não foi possível ler, gravar ou conferir o arquivo. */
-    data object Falha : ResultadoArquivo
-}
-
 /**
  * Arquivo de sincronização na nuvem da própria pessoa (spec 002): criar, ligar a um existente e atualizar a
  * pedido. O formato é o do backup `.contacerta` com senha, então ele também abre em "Restaurar backup".

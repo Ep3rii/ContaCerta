@@ -6,7 +6,6 @@ import br.app.contacerta.arquivos.ArquivoEscolhido
 import br.app.contacerta.arquivos.ArquivosDoAparelho
 import br.app.contacerta.data.files.ArquivoIlegivelException
 import br.app.contacerta.data.repo.ImportacaoRepository
-import br.app.contacerta.domain.importacao.ImportacaoRegistrada
 import br.app.contacerta.domain.importacao.ModoImportacao
 import br.app.contacerta.domain.importacao.PlanoImportacao
 import br.app.contacerta.domain.repo.FalhaDeGravacaoException
@@ -22,63 +21,6 @@ import kotlinx.coroutines.launch
 import timber.log.Timber
 import java.io.IOException
 import javax.inject.Inject
-
-/** Motivos de erro mostrados na tela de importação. */
-enum class ErroImportacao {
-    /** Arquivo ilegível ou de formato desconhecido (US4-8). */
-    FORMATO,
-
-    /** Nenhuma aba com as colunas Data e Descrição (US4-8). */
-    SEM_ABAS,
-
-    /** Falha ao gravar (ex.: armazenamento cheio); nada mudou. */
-    GRAVACAO,
-}
-
-/** Etapas da importação (US4). */
-sealed interface EtapaImportacao {
-    data object Inicio : EtapaImportacao
-
-    /** Já existem lançamentos: o usuário escolhe acrescentar ou substituir (US4-5). */
-    data class EscolhendoModo(
-        val nomeArquivo: String,
-    ) : EtapaImportacao
-
-    /** Lendo o arquivo; pode ser cancelado. */
-    data class Lendo(
-        val nomeArquivo: String,
-        val linhasLidas: Int,
-    ) : EtapaImportacao
-
-    /** Resumo antes de confirmar (FR-023). Em "substituir", pede confirmação explícita. */
-    data class Resumo(
-        val plano: PlanoImportacao,
-        val confirmandoSubstituir: Boolean = false,
-    ) : EtapaImportacao
-
-    data object Gravando : EtapaImportacao
-
-    data class Concluida(
-        val importados: Int,
-    ) : EtapaImportacao
-
-    data class Erro(
-        val tipo: ErroImportacao,
-    ) : EtapaImportacao
-}
-
-/** Estado da tela de importação. */
-data class ImportarUiState(
-    val etapa: EtapaImportacao = EtapaImportacao.Inicio,
-    /** Última importação, se puder ser desfeita (FR-023a). */
-    val desfazivel: ImportacaoRegistrada? = null,
-    val confirmandoDesfazer: Boolean = false,
-    /** Mensagem rápida (importação desfeita ou falha ao desfazer). */
-    val aviso: AvisoImportacao? = null,
-)
-
-/** Avisos de uma linha mostrados depois de desfazer. */
-enum class AvisoImportacao { DESFEITA, ERRO_DESFAZER }
 
 @HiltViewModel
 class ImportarViewModel

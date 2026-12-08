@@ -19,27 +19,6 @@ import java.util.zip.ZipException
 import java.util.zip.ZipInputStream
 import javax.crypto.SecretKey
 
-/** Como aplicar um backup quando o app já tem dados (FR-025a). */
-enum class ModoRestauracao {
-    /** O banco passa a ser igual ao backup; o que não está nele vira exclusão sincronizável. */
-    SUBSTITUIR,
-
-    /** Acrescenta lançamentos ausentes (sem duplicados) e mescla cadastros pelo nome (U1). */
-    MESCLAR,
-}
-
-/** Backup lido e validado, pronto para aplicar. */
-data class BackupLido(
-    val manifesto: Manifesto,
-    val conteudo: ConteudoBackup,
-)
-
-/** Resultado da restauração. */
-data class ResultadoRestauracao(
-    val lancamentosGravados: Int,
-    val lancamentosIgnorados: Int,
-)
-
 /**
  * Restauração do backup `.contacerta` (contracts/backup-format.md):
  * 1. [lerManifesto] e [ler] validam formato, versão, senha e todo o conteúdo antes de gravar qualquer coisa;

@@ -2,21 +2,6 @@ package br.app.contacerta.domain.importacao
 
 import br.app.contacerta.domain.filter.TextoNormalizado
 
-/** Campos de um lançamento reconhecidos nas colunas da planilha (contracts/file-formats.md). */
-enum class CampoPlanilha {
-    DATA,
-    DESCRICAO,
-    CONTA,
-    CATEGORIA,
-    SUBCATEGORIA,
-    ENTRADA,
-    SAIDA,
-    TRANSF_ENTRADA,
-    TRANSF_SAIDA,
-    CONTA_VINCULADA,
-    GRUPO,
-}
-
 /**
  * Regra I1 (FR-022): uma aba é válida se a **primeira linha** tem colunas chamadas "Data" e "Descrição";
  * as demais colunas são reconhecidas pelo nome normalizado (minúsculas, sem acentos, sem pontuação,

@@ -79,27 +79,6 @@ import br.app.contacerta.ui.theme.CoresEscuras
 import br.app.contacerta.ui.theme.LocalCoresFinanceiras
 import br.app.contacerta.ui.theme.LocalCoresMarca
 
-/** Identificadores do Início para testes de UI. */
-object TagsInicio {
-    const val MENU = "inicio_menu"
-    const val NUVEM = "inicio_nuvem"
-    const val VER_TODAS = "inicio_ver_todas"
-
-    fun acao(tipo: TipoLancamento) = "inicio_acao_${tipo.name}"
-}
-
-/** Destinos alcançados a partir do Início. */
-data class AcoesInicio(
-    val onNovo: (TipoLancamento) -> Unit = {},
-    val onEditar: (String) -> Unit = {},
-    val onRelatorios: () -> Unit = {},
-    val onRegra: () -> Unit = {},
-    val onContas: () -> Unit = {},
-    val onVerTodas: () -> Unit = {},
-    val onNuvem: () -> Unit = {},
-    val onMenu: () -> Unit = {},
-)
-
 /** Início (spec 003, US2): saldo, mês atual, ações rápidas, regra 50/30/20 e últimas transações. */
 @Composable
 fun InicioScreen(
@@ -479,4 +458,5 @@ private const val SIGLA_TRANSFERENCIA = "TR"
 
 // A logo foi desenhada numa área de 82 unidades, a partir de (9, 9).
 private const val LADO_LOGO = 82f
+
 private const val MARGEM_LOGO = 9f

@@ -46,20 +46,6 @@ import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
-/** Identificadores da tela de conta para testes de UI. */
-object TagsConta {
-    const val ENTRAR = "conta_entrar"
-    const val INDICADOR = "conta_indicador"
-    const val SINCRONIZAR = "conta_sincronizar"
-    const val SAIR = "conta_sair"
-    const val SAIR_MANTER = "conta_sair_manter"
-    const val SAIR_APAGAR = "conta_sair_apagar"
-    const val APAGAR_CONFIRMAR = "conta_apagar_confirmar"
-    const val ERROS = "conta_erros"
-    const val EXCLUIR = "conta_excluir"
-    const val FALHA_EXCLUSAO = "conta_falha_exclusao"
-}
-
 /** Tela "Conta e sincronização" (T145). */
 @Composable
 fun ContaSincronizacaoScreen(
@@ -162,8 +148,6 @@ private fun Conectado(
     }
     DialogosSair(dialogo, estado.status.pendentes, { dialogo = it }, onSair)
 }
-
-private enum class DialogoSair { NENHUM, ESCOLHER, CONFIRMAR_APAGAR }
 
 @Composable
 private fun ExcluirConta(
@@ -288,6 +272,7 @@ private fun mensagemErro(codigo: String?): String =
     }
 
 private val FORMATO = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")
+
 private const val MAX_ERROS = 5
 
 /** Instante (epoch ms) no fuso do aparelho, como `dd/MM/aaaa HH:mm`. */

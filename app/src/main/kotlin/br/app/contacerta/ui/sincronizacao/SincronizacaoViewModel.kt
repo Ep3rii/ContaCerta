@@ -4,7 +4,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import br.app.contacerta.data.arquivonuvem.ResultadoArquivo
 import br.app.contacerta.data.arquivonuvem.SincronizacaoArquivo
-import br.app.contacerta.data.arquivonuvem.VinculoNuvem
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -12,20 +11,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-
-/** Falhas mostradas na tela de sincronização. */
-enum class ErroSincronizacao { ACESSO_NAO_MANTIDO, GRAVACAO, SENHA_PERDIDA, NAO_RECONHECIDO, GRAVACAO_PENDENTE }
-
-/** Estado da tela de sincronização por arquivo (spec 002). */
-data class SincronizacaoUiState(
-    val carregando: Boolean = true,
-    val ocupado: Boolean = false,
-    val vinculo: VinculoNuvem? = null,
-    val erro: ErroSincronizacao? = null,
-    /** Arquivo existente já escolhido, à espera da senha. */
-    val arquivoEscolhido: String? = null,
-    val senhaIncorreta: Boolean = false,
-)
 
 /** Cria, liga, atualiza e desliga o arquivo de sincronização na nuvem da própria pessoa. */
 @HiltViewModel

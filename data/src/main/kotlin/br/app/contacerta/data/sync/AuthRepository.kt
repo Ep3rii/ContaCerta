@@ -10,34 +10,6 @@ import java.io.IOException
 import java.security.MessageDigest
 import java.security.SecureRandom
 
-/** Motivo de uma falha de login, para a mensagem da tela (nunca bloqueia o uso local — FR-028). */
-enum class ErroAuth {
-    EMAIL_INVALIDO,
-    CODIGO_FORMATO,
-    CODIGO_INVALIDO,
-    AGUARDE_REENVIO,
-    LIMITE_ENVIOS,
-    SEM_REDE,
-    INDISPONIVEL,
-}
-
-/** Resultado de uma operação de login. */
-sealed interface ResultadoAuth {
-    /** Deu certo. */
-    data object Ok : ResultadoAuth
-
-    /** Falhou por [erro]. */
-    data class Erro(
-        val erro: ErroAuth,
-    ) : ResultadoAuth
-}
-
-/** Par de nonce do login com Google: o [hash] (SHA-256 hex) vai ao Google; o [bruto], ao Supabase. */
-data class NonceGoogle(
-    val bruto: String,
-    val hash: String,
-)
-
 /**
  * Login na nuvem e saída (US7, FR-028, contracts/sync-protocol.md):
  * - e-mail → código de 6 dígitos, que pode ser reenviado depois de [ESPERA_REENVIO_MS];

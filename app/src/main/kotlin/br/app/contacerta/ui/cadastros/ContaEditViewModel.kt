@@ -14,7 +14,6 @@ import br.app.contacerta.domain.repo.FalhaDeGravacaoException
 import br.app.contacerta.domain.repo.NomeDuplicadoException
 import br.app.contacerta.domain.repo.TipoCadastro
 import br.app.contacerta.domain.seed.ListaSugerida
-import br.app.contacerta.ui.contas.PALETA_CONTAS
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,26 +25,6 @@ import kotlinx.coroutines.launch
 import timber.log.Timber
 import java.util.UUID
 import javax.inject.Inject
-
-/** Erros do formulário de conta. */
-enum class ErroConta { NOME_OBRIGATORIO, NOME_LONGO, NOME_DUPLICADO, SALDO_INVALIDO, GRAVACAO }
-
-/** Estado do formulário de conta (FR-013). */
-data class ContaEditUiState(
-    val carregando: Boolean = true,
-    val novo: Boolean = true,
-    val nome: String = "",
-    val tipo: TipoConta = TipoConta.CORRENTE,
-    val saldoTexto: String = "",
-    val cor: Int = PALETA_CONTAS.first(),
-    val icone: String = ListaSugerida.iconePara(TipoConta.CORRENTE),
-    val arquivada: Boolean = false,
-    val erros: Set<ErroConta> = emptySet(),
-    val excluindo: PedidoExclusao? = null,
-)
-
-/** Fim da edição: volta para a tela anterior. */
-data object ContaConcluida
 
 /** Criação, edição, arquivamento e exclusão com destino de uma conta (US5-2, FR-013, FR-016). */
 @HiltViewModel

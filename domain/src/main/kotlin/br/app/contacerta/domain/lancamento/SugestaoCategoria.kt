@@ -5,13 +5,6 @@ import br.app.contacerta.domain.model.Categoria
 import br.app.contacerta.domain.model.Id
 import br.app.contacerta.domain.model.Lancamento
 
-/** Classificação sugerida para um novo lançamento. */
-data class Sugestao(
-    val categoriaId: Id,
-    val subcategoriaId: Id?,
-    val grupoId: Id,
-)
-
 /**
  * Sugestão de categoria e grupo (FR-004): usa o lançamento mais recente cuja descrição normalizada seja
  * igual à digitada ou, se não houver, que comece com as mesmas 3 primeiras palavras. Transferências não

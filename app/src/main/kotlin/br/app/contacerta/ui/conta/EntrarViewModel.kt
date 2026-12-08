@@ -4,7 +4,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import br.app.contacerta.data.sync.AuthRepository
 import br.app.contacerta.data.sync.ConfigNuvem
-import br.app.contacerta.data.sync.ErroAuth
 import br.app.contacerta.data.sync.NonceGoogle
 import br.app.contacerta.data.sync.ResultadoAuth
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -16,21 +15,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-
-/** Etapas do login por e-mail. */
-enum class EtapaEntrar { EMAIL, CODIGO }
-
-/** Estado da tela de login. */
-data class EntrarUiState(
-    val etapa: EtapaEntrar = EtapaEntrar.EMAIL,
-    val email: String = "",
-    val codigo: String = "",
-    val ocupado: Boolean = false,
-    val erro: ErroAuth? = null,
-    val segundosReenvio: Int = 0,
-    val concluido: Boolean = false,
-    val googleDisponivel: Boolean = false,
-)
 
 /** Login: e-mail → código de 6 dígitos (com reenvio após 60 s) ou Google (US7, FR-028). */
 @HiltViewModel

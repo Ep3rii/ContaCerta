@@ -66,31 +66,6 @@ const val ROTA_MOVIMENTO = "contas/movimento"
 /** Rota da importação de planilhas (US4), aberta pela aba Mais. */
 const val ROTA_IMPORTAR = "importar"
 
-/** Rotas da gestão de cadastros (US5). */
-object RotaCadastros {
-    const val CONTA = "conta?${ContaEditViewModel.ARG_ID}={${ContaEditViewModel.ARG_ID}}"
-
-    // Prefixo próprio: "categorias" já é a rota da aba 50/30/20 da barra inferior.
-    const val CATEGORIAS = "cadastros/categorias"
-    const val GRUPOS = "cadastros/grupos"
-
-    fun conta(id: String?) = if (id == null) "conta" else "conta?${ContaEditViewModel.ARG_ID}=$id"
-}
-
-/** Rotas da regra 50/30/20 (US6). */
-object RotaRegra {
-    const val DETALHE = "detalhe-categoria/{${DetalheCategoriaViewModel.ARG_ID}}"
-    const val METAS = "metas"
-
-    fun detalhe(categoriaId: String) = "detalhe-categoria/$categoriaId"
-}
-
-/** Rotas da conta na nuvem (US7). */
-object RotaConta {
-    const val CONTA = "nuvem/conta"
-    const val ENTRAR = "nuvem/entrar"
-}
-
 /** Rota da tela de Segurança e backup (US8). */
 const val ROTA_SEGURANCA = "seguranca"
 
@@ -99,21 +74,6 @@ const val ROTA_SINCRONIZACAO = "sincronizacao"
 
 /** Rota da tela Sobre. */
 const val ROTA_SOBRE = "sobre"
-
-/** Rota do formulário de lançamento: novo (com `tipo` opcional), edição (`id`) ou duplicação (`duplicarDe`). */
-object RotaFormulario {
-    const val BASE = "lancamento"
-    const val ARG_ID = "id"
-    const val ARG_DUPLICAR = "duplicarDe"
-    const val ARG_TIPO = "tipo"
-    const val PADRAO = "$BASE?$ARG_ID={$ARG_ID}&$ARG_DUPLICAR={$ARG_DUPLICAR}&$ARG_TIPO={$ARG_TIPO}"
-
-    fun novo(tipo: TipoLancamento? = null) = if (tipo == null) BASE else "$BASE?$ARG_TIPO=${tipo.name}"
-
-    fun editar(id: String) = "$BASE?$ARG_ID=$id"
-
-    fun duplicar(id: String) = "$BASE?$ARG_DUPLICAR=$id"
-}
 
 @Composable
 fun ContaCertaNavHost(navController: NavHostController = rememberNavController()) {
