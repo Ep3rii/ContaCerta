@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Menu
@@ -55,7 +54,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -73,6 +71,7 @@ import br.app.contacerta.ui.cadastros.rotulo
 import br.app.contacerta.ui.components.Cartao
 import br.app.contacerta.ui.components.EstadoErro
 import br.app.contacerta.ui.components.EstiloValor
+import br.app.contacerta.ui.components.LinhaUnica
 import br.app.contacerta.ui.components.ValorMonetario
 import br.app.contacerta.ui.lancamentos.ItemLancamento
 import br.app.contacerta.ui.lancamentos.TipoItem
@@ -474,23 +473,6 @@ private fun TituloComAcao(
         Text(stringResource(titulo), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
         TextButton(onClick = onAcao, modifier = modifier) { Text(stringResource(acao)) }
     }
-}
-
-/** Texto curto que encolhe até caber numa linha (fonte ampliada — FR-037). */
-@Composable
-private fun LinhaUnica(
-    texto: String,
-    estilo: TextStyle,
-    modifier: Modifier = Modifier,
-) {
-    Text(
-        texto,
-        style = estilo,
-        maxLines = 1,
-        softWrap = false,
-        autoSize = TextAutoSize.StepBased(minFontSize = 6.sp, maxFontSize = estilo.fontSize),
-        modifier = modifier,
-    )
 }
 
 private fun Saudacao.texto(): Int =
