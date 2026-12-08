@@ -24,7 +24,7 @@ Usa o mesmo período global das outras telas (seletor de mês e ano no topo).
 | Resultado | Entradas − Saídas do período. |
 | Lançamentos no período | Quantidade de lançamentos da conta no período. |
 
-Tocar no card abre a aba **Lançamentos já filtrada por aquela conta** (US5-6); "Limpar filtros" volta à lista
+Tocar no card abre a lista de **Lançamentos já filtrada por aquela conta** (US5-6); "Limpar filtros" volta à lista
 completa. O lápis do card abre a edição. Contas arquivadas ficam no fim, em **Arquivadas (n)**.
 
 ## Contas

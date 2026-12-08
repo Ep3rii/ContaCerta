@@ -12,9 +12,12 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import br.app.contacerta.MainActivity
+import br.app.contacerta.ui.abrirAba
 import br.app.contacerta.ui.components.TagsPeriodo
+import br.app.contacerta.ui.esperarInicio
 import br.app.contacerta.ui.fecharTeclado
 import br.app.contacerta.ui.lancamentos.TagsFormulario
+import br.app.contacerta.ui.navigation.Destino
 import br.app.contacerta.ui.navigation.TAG_NOVO_LANCAMENTO
 import br.app.contacerta.ui.salvarFormulario
 import dagger.hilt.android.testing.HiltAndroidRule
@@ -39,6 +42,8 @@ class VisaoGeralFluxoTest {
         hilt.inject()
         compose.waitUntil(espera) { compose.onAllNodesWithText("Usar lista sugerida").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText("Usar lista sugerida").performClick()
+        compose.esperarInicio()
+        compose.abrirAba(Destino.RELATORIOS)
         compose.waitUntil(espera) { compose.onAllNodesWithText("Nada para mostrar neste período").fetchSemanticsNodes().isNotEmpty() }
     }
 

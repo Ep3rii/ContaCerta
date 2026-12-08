@@ -19,6 +19,6 @@ class BaselineProfileGenerator {
             pressHome()
             startActivityAndWait()
             passarPelaPrimeiraAbertura()
-            listOf("Lançamentos", "Contas", "Categorias", "Mais", "Visão geral").forEach { abrirAba(it) }
+            listOf("Relatórios", "50/30/20", "Contas", "Início", "Ver todas").forEach { abrirAba(it) }
         }
 }

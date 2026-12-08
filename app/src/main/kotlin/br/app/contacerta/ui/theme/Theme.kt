@@ -26,6 +26,25 @@ internal val CoresEscuras = CoresFinanceiras(Color(0xFF2BD47A), Color(0xFFFF9EA1
 
 val LocalCoresFinanceiras = staticCompositionLocalOf { CoresClaras }
 
+/** Cores da marca que o Material não cobre: cartão de saldo, logo e faixas da regra 50/30/20. */
+@Immutable
+data class CoresMarca(
+    val destaque: Color,
+    val bordaDestaque: Color,
+    val logoLetra: Color,
+    val logoSinal: Color,
+) {
+    val sobreDestaque = Color.White
+    val sobreDestaqueSuave = Color(0xFFB8C7DC)
+    val desejos = Color(0xFFF5A524)
+    val futuro = Color(0xFF12A150)
+}
+
+internal val MarcaClara = CoresMarca(Color(0xFF0B2545), Color(0xFF0B2545), Color(0xFF0B2545), Color(0xFF12A150))
+internal val MarcaEscura = CoresMarca(Color(0xFF0E3A6B), Color(0xFF2A5590), Color.White, Color(0xFF2BD47A))
+
+val LocalCoresMarca = staticCompositionLocalOf { MarcaClara }
+
 // Cores da spec 003. Os contrastes (WCAG AA) são conferidos em ContrasteTest.
 internal val Claro: ColorScheme =
     lightColorScheme(
@@ -115,6 +134,7 @@ fun ContaCertaTheme(
 ) {
     androidx.compose.runtime.CompositionLocalProvider(
         LocalCoresFinanceiras provides if (escuro) CoresEscuras else CoresClaras,
+        LocalCoresMarca provides if (escuro) MarcaEscura else MarcaClara,
     ) {
         MaterialTheme(colorScheme = if (escuro) Escuro else Claro, shapes = Formas, typography = Tipografia, content = content)
     }

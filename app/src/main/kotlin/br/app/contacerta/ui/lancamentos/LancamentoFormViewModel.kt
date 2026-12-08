@@ -81,6 +81,10 @@ class LancamentoFormViewModel
         private val idEditado: Id? = savedStateHandle[RotaFormulario.ARG_ID]
         private val duplicarDe: Id? = savedStateHandle[RotaFormulario.ARG_DUPLICAR]
 
+        /** Tipo escolhido nas ações rápidas do Início. */
+        private val tipoInicial: TipoLancamento? =
+            savedStateHandle.get<String>(RotaFormulario.ARG_TIPO)?.let { nome -> TipoLancamento.entries.firstOrNull { it.name == nome } }
+
         private val _estado = MutableStateFlow(FormUiState(editando = idEditado != null))
         val estado: StateFlow<FormUiState> = _estado.asStateFlow()
 
@@ -117,8 +121,11 @@ class LancamentoFormViewModel
             val origem = idEditado ?: duplicarDe
             val form = if (origem != null) carregarExistente(origem) else novoFormulario()
             if (form == null) return
+            val tipo = tipoInicial.takeIf { origem == null }
+            // As categorias vêm antes do tipo: uma transferência já abre com a categoria padrão dela.
+            if (tipo != null) todasCategorias = cadastros.observarCategorias().first()
             _estado.update { it.copy(carregando = false, form = form) }
-            recalcularListas()
+            if (tipo != null) onTipo(tipo) else recalcularListas()
         }
 
         private suspend fun novoFormulario(): FormularioLancamento {

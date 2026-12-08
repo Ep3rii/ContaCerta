@@ -7,7 +7,6 @@ import android.net.Uri
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasAnyAncestor
-import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -23,6 +22,9 @@ import androidx.test.espresso.intent.Intents.intending
 import androidx.test.espresso.intent.matcher.IntentMatchers.hasAction
 import androidx.test.platform.app.InstrumentationRegistry
 import br.app.contacerta.MainActivity
+import br.app.contacerta.ui.abrirLancamentos
+import br.app.contacerta.ui.abrirMais
+import br.app.contacerta.ui.esperarInicio
 import br.app.contacerta.ui.lancamentos.TagsExportar
 import br.app.contacerta.ui.mais.TagsMais
 import dagger.hilt.android.testing.HiltAndroidRule
@@ -53,7 +55,7 @@ class ImportarFluxoTest {
         Intents.init()
         compose.waitUntil(espera) { compose.onAllNodesWithText("Usar lista sugerida").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText("Usar lista sugerida").performClick()
-        compose.waitUntil(espera) { compose.onAllNodesWithText("Mais").fetchSemanticsNodes().isNotEmpty() }
+        compose.esperarInicio()
     }
 
     @After
@@ -68,7 +70,7 @@ class ImportarFluxoTest {
     }
 
     private fun abrirImportacao() {
-        compose.onNode(hasText("Mais") and hasClickAction()).performClick()
+        compose.abrirMais()
         compose.onNodeWithTag(TagsMais.IMPORTAR).performScrollTo().performClick()
         compose.waitUntil(espera) { compose.onAllNodesWithTag(TagsImportar.ESCOLHER).fetchSemanticsNodes().isNotEmpty() }
     }
@@ -103,7 +105,7 @@ class ImportarFluxoTest {
 
         // A lista mostra o que foi importado.
         voltar()
-        compose.onNode(hasText("Lançamentos") and hasClickAction()).performClick()
+        compose.abrirLancamentos()
         esperarTexto("9 encontrados")
 
         // Reimportar com lançamentos existentes: pergunta o modo; acrescentar não duplica (US4-5).
@@ -122,7 +124,7 @@ class ImportarFluxoTest {
         esperarTexto("Importação desfeita")
         compose.waitUntil(espera) { compose.onAllNodesWithTag(TagsImportar.DESFAZER).fetchSemanticsNodes().isEmpty() }
         voltar()
-        compose.onNode(hasText("Lançamentos") and hasClickAction()).performClick()
+        compose.abrirLancamentos()
         esperarTexto("Nenhum lançamento ainda")
     }
 
@@ -165,7 +167,7 @@ class ImportarFluxoTest {
         compose.onNodeWithTag(TagsImportar.CONFIRMAR).performScrollTo().performClick()
         esperarTexto("9 lançamentos importados")
         voltar()
-        compose.onNode(hasText("Lançamentos") and hasClickAction()).performClick()
+        compose.abrirLancamentos()
         esperarTexto("9 encontrados")
 
         val destino = File(contexto.cacheDir, "exportado.csv").apply { delete() }
@@ -186,7 +188,7 @@ class ImportarFluxoTest {
 
     @Test
     fun exportarPeloMaisAbreOMenuDaLista() {
-        compose.onNode(hasText("Mais") and hasClickAction()).performClick()
+        compose.abrirMais()
         compose.onNodeWithTag(TagsMais.EXPORTAR).performScrollTo().performClick()
         compose.waitUntil(espera) { compose.onAllNodesWithTag(TagsExportar.CSV).fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag(TagsExportar.XLSX).assertExists()

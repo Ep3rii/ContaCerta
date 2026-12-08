@@ -69,6 +69,16 @@ class LancamentoFormViewModelTest {
     }
 
     @Test
+    fun `acao rapida do Inicio abre no tipo escolhido, e a transferencia ja tem categoria`() {
+        val entrada = vm(mapOf(RotaFormulario.ARG_TIPO to "ENTRADA")).estado.value
+        assertEquals(TipoLancamento.ENTRADA, entrada.form.tipo)
+        assertEquals(listOf("Receitas"), entrada.categorias.map { it.nome })
+        val transferencia = vm(mapOf(RotaFormulario.ARG_TIPO to "TRANSFERENCIA")).estado.value
+        assertEquals(TipoLancamento.TRANSFERENCIA, transferencia.form.tipo)
+        assertEquals(Dados.transfSaida.id, transferencia.form.categoriaId)
+    }
+
+    @Test
     fun `salvar vazio mostra erros no proprio campo (FR-002)`() {
         val vm = vm()
         vm.salvar()

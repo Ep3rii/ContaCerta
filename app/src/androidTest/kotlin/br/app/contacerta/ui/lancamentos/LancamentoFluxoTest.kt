@@ -17,6 +17,8 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import br.app.contacerta.MainActivity
+import br.app.contacerta.ui.abrirLancamentos
+import br.app.contacerta.ui.esperarInicio
 import br.app.contacerta.ui.fecharTeclado
 import br.app.contacerta.ui.navigation.TAG_NOVO_LANCAMENTO
 import br.app.contacerta.ui.salvarFormulario
@@ -43,8 +45,8 @@ class LancamentoFluxoTest {
         compose.waitUntil(espera) { compose.onAllNodesWithText("Usar lista sugerida").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText("Usar lista sugerida").performClick()
         // A tela inicial é a Visão geral (US2); os fluxos da US1 começam na aba Lançamentos.
-        compose.waitUntil(espera) { compose.onAllNodesWithText("Lançamentos").fetchSemanticsNodes().isNotEmpty() }
-        compose.onNode(hasText("Lançamentos") and hasClickAction()).performClick()
+        compose.esperarInicio()
+        compose.abrirLancamentos()
         compose.waitUntil(espera) { compose.onAllNodesWithText("Nenhum lançamento ainda").fetchSemanticsNodes().isNotEmpty() }
     }
 
