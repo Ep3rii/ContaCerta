@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Card
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -28,6 +27,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import br.app.contacerta.R
 import br.app.contacerta.domain.calc.TotalCategoria
 import br.app.contacerta.domain.model.Money
+import br.app.contacerta.ui.components.Cartao
 import br.app.contacerta.ui.components.EstadoErro
 import br.app.contacerta.ui.components.EstadoVazio
 import br.app.contacerta.ui.components.EstiloValor
@@ -92,7 +92,7 @@ private fun Indicadores(estado: VisaoGeralUiState) {
                 legenda = stringResource(R.string.vg_transferido_desc),
             )
         }
-        Card(Modifier.fillMaxWidth()) {
+        Cartao(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp)) {
                 Text(stringResource(R.string.vg_lancamentos), style = MaterialTheme.typography.labelLarge)
                 Text(r.quantidade.toString(), style = MaterialTheme.typography.headlineSmall)
@@ -120,7 +120,7 @@ private fun Kpi(
     modifier: Modifier = Modifier,
     legenda: String? = null,
 ) {
-    Card(modifier) {
+    Cartao(modifier) {
         Column(Modifier.padding(16.dp)) {
             Text(
                 titulo,
@@ -141,7 +141,7 @@ private fun Secao(
     subtitulo: String? = null,
     conteudo: @Composable () -> Unit,
 ) {
-    Card(Modifier.fillMaxWidth()) {
+    Cartao(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(titulo, style = MaterialTheme.typography.titleSmall, modifier = Modifier.semantics { heading() })
             subtitulo?.let { Text(it, style = MaterialTheme.typography.bodySmall) }

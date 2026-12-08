@@ -20,8 +20,6 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.SwapVert
-import androidx.compose.material3.Card
-import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -50,6 +48,7 @@ import br.app.contacerta.R
 import br.app.contacerta.domain.calc.ResumoConta
 import br.app.contacerta.domain.model.Id
 import br.app.contacerta.domain.model.Money
+import br.app.contacerta.ui.components.Cartao
 import br.app.contacerta.ui.components.EstadoErro
 import br.app.contacerta.ui.components.EstadoVazio
 import br.app.contacerta.ui.components.EstiloValor
@@ -168,7 +167,7 @@ fun ContasConteudo(
 
 @Composable
 private fun Consolidado(r: ResumoConta) {
-    ElevatedCard(Modifier.fillMaxWidth().testTag(TagsContas.CONSOLIDADO)) {
+    Cartao(Modifier.fillMaxWidth().testTag(TagsContas.CONSOLIDADO)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
                 stringResource(R.string.contas_consolidado),
@@ -195,7 +194,7 @@ private fun CardConta(
 ) {
     val conta = item.conta
     val descricaoAbrir = stringResource(R.string.contas_abrir, conta.nome)
-    Card(
+    Cartao(
         Modifier
             .fillMaxWidth()
             .clickable(onClickLabel = descricaoAbrir) { onAbrir(conta.id) }

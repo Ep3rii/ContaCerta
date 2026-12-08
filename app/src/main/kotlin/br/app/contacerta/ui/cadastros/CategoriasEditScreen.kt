@@ -15,7 +15,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -43,6 +42,7 @@ import br.app.contacerta.domain.model.Id
 import br.app.contacerta.domain.model.Subcategoria
 import br.app.contacerta.domain.model.TipoCategoria
 import br.app.contacerta.domain.repo.TipoCadastro
+import br.app.contacerta.ui.components.Cartao
 import br.app.contacerta.ui.components.SeletorOpcoes
 
 /** Identificadores das telas de categorias e grupos para testes de UI. */
@@ -167,7 +167,7 @@ fun CategoriasConteudo(
     ) {
         if (estado.erroGravacao) item { Text(stringResource(R.string.cadastro_erro_gravacao), color = MaterialTheme.colorScheme.error) }
         items(estado.categorias, key = { it.id }) { c ->
-            Card(Modifier.fillMaxWidth()) {
+            Cartao(Modifier.fillMaxWidth()) {
                 Column(Modifier.clickable { onEditar(c) }.padding(16.dp).testTag(TagsCadastros.categoria(c.id))) {
                     Text(c.nome, style = MaterialTheme.typography.titleMedium)
                     val detalhes =

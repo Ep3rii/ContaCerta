@@ -11,3 +11,4 @@
 
 # CSVs de teste: os bytes exatos (CRLF, BOM, Windows-1252) fazem parte do que é testado.
 *.csv binary
+*.ttf binary

@@ -14,7 +14,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -43,6 +42,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import br.app.contacerta.R
 import br.app.contacerta.data.arquivonuvem.VinculoNuvem
 import br.app.contacerta.data.backup.BackupCripto
+import br.app.contacerta.ui.components.Cartao
 import br.app.contacerta.ui.conta.formatarInstante
 import br.app.contacerta.ui.seguranca.CampoSenha
 
@@ -188,7 +188,7 @@ private fun Ligada(
     ocupado: Boolean,
     acoes: AcoesSincronizacao,
 ) {
-    Card(Modifier.fillMaxWidth()) {
+    Cartao(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(vinculo.servico.ifEmpty { stringResource(R.string.sync_servico_outro) }, style = MaterialTheme.typography.titleMedium)
             Text(vinculo.nomeArquivo)
