@@ -6,7 +6,7 @@ import br.app.contacerta.data.db.entity.ContaEntity
 import br.app.contacerta.data.db.entity.GrupoEntity
 import br.app.contacerta.data.db.entity.LancamentoEntity
 import br.app.contacerta.data.db.entity.SubcategoriaEntity
-import br.app.contacerta.data.util.MetadadosEscrita
+import br.app.contacerta.data.escrita.MetadadosEscrita
 import br.app.contacerta.domain.sync.DecisaoPull
 import br.app.contacerta.domain.sync.RegrasSync
 import br.app.contacerta.domain.sync.Versao

@@ -3,6 +3,7 @@ package br.app.contacerta.ui.inicio
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import br.app.contacerta.data.arquivonuvem.VinculoRepository
+import br.app.contacerta.data.log.RegistroDeEventos
 import br.app.contacerta.data.repo.ConsultaLancamentosRepository
 import br.app.contacerta.di.Agora
 import br.app.contacerta.domain.calc.Periodo
@@ -26,7 +27,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.number
-import timber.log.Timber
 import javax.inject.Inject
 
 /** Reúne saldo, mês atual, regra 50/30/20 e últimas transações para o Início. */
@@ -82,7 +82,7 @@ class InicioViewModel
                     ultimas = recentes.map { LancamentosViewModel.paraItem(it, nomesContas, nomesCategorias, hoje) },
                 )
             }.catch { e ->
-                Timber.w(e, "Falha ao carregar o Início")
+                RegistroDeEventos.aviso("falha_carregar_inicio", e)
                 emit(InicioUiState(carregando = false, saudacao = Saudacao.da(momento.hour), mes = mes, erro = true))
             }
         }

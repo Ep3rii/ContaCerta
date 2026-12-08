@@ -7,6 +7,7 @@ import androidx.paging.cachedIn
 import androidx.paging.insertSeparators
 import androidx.paging.map
 import br.app.contacerta.arquivos.ArquivosDoAparelho
+import br.app.contacerta.data.log.RegistroDeEventos
 import br.app.contacerta.data.repo.ConsultaLancamentosRepository
 import br.app.contacerta.data.repo.ExportacaoRepository
 import br.app.contacerta.data.repo.FormatoExportacao
@@ -44,7 +45,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.LocalDate
-import timber.log.Timber
 import java.io.IOException
 import java.io.OutputStream
 import javax.inject.Inject
@@ -107,7 +107,7 @@ class LancamentosViewModel
         val exportacaoPendente: StateFlow<Boolean> = navegacao.exportacaoPendente
 
         /** O menu "Exportar" foi aberto pelo pedido da aba Mais. */
-        fun exportacaoAtendida() = navegacao.exportacaoAtendida()
+        fun exportacaoAtendida(): Unit = navegacao.exportacaoAtendida()
 
         val estado: StateFlow<ListaUiState> =
             tentativa
@@ -135,7 +135,7 @@ class LancamentosViewModel
                     grupos = grupos,
                 )
             }.catch { e ->
-                Timber.w(e, "Falha ao carregar lançamentos")
+                RegistroDeEventos.aviso("falha_carregar_lancamentos", e)
                 emit(ListaUiState(carregando = false, erro = true))
             }
 
@@ -182,7 +182,7 @@ class LancamentosViewModel
                     val excluidos = excluirLancamento(item.id)
                     if (excluidos.isNotEmpty()) _eventos.send(EventoLista.Excluido(excluidos))
                 } catch (e: FalhaDeGravacaoException) {
-                    Timber.w(e, "Falha ao excluir lançamento")
+                    RegistroDeEventos.aviso("falha_excluir_lancamento", e)
                     _eventos.send(EventoLista.FalhaExclusao)
                 }
             }
@@ -228,7 +228,7 @@ class LancamentosViewModel
             try {
                 bloco()
             } catch (e: IOException) {
-                Timber.w(e, "Falha ao exportar")
+                RegistroDeEventos.aviso("falha_exportar", e)
                 _eventos.send(EventoLista.FalhaExportacao)
             }
         }

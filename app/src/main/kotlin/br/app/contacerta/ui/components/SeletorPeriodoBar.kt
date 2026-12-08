@@ -37,7 +37,7 @@ object TagsPeriodo {
     const val ANTERIOR = "periodo_anterior"
     const val PROXIMO = "periodo_proximo"
 
-    fun modo(m: ModoPeriodo) = "periodo_modo_${m.name}"
+    fun modo(m: ModoPeriodo): String = "periodo_modo_${m.name}"
 }
 
 /**

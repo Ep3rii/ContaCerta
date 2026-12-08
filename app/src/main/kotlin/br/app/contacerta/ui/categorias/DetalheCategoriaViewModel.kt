@@ -27,7 +27,7 @@ class DetalheCategoriaViewModel
         controlePeriodo: ControlePeriodo,
         estadoSalvo: SavedStateHandle,
     ) : ViewModel() {
-        private val categoriaId: String = requireNotNull(estadoSalvo.get<String>(ARG_ID))
+        private val categoriaId: String = requireNotNull(estadoSalvo.get<String>(ARG_ID)) { "Rota sem o argumento $ARG_ID" }
 
         val estado: StateFlow<DetalheUiState> =
             controlePeriodo.estado

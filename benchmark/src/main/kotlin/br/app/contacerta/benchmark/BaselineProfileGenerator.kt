@@ -14,7 +14,7 @@ class BaselineProfileGenerator {
 
     /** Percorre abertura e abas para registrar as classes e métodos mais usados. */
     @Test
-    fun gerar() =
+    fun gerar(): Unit =
         regra.collect(packageName = PACOTE, includeInStartupProfile = true) {
             pressHome()
             startActivityAndWait()

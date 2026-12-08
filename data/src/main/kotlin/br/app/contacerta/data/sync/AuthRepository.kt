@@ -1,11 +1,11 @@
 package br.app.contacerta.data.sync
 
 import br.app.contacerta.data.db.ContaCertaDatabase
+import br.app.contacerta.data.log.RegistroDeEventos
 import br.app.contacerta.domain.repo.PreferenciasRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
-import timber.log.Timber
 import java.io.IOException
 import java.security.MessageDigest
 import java.security.SecureRandom
@@ -112,16 +112,16 @@ class AuthRepository(
                 ResultadoAuth.Ok
             }
         } catch (e: CodigoInvalidoException) {
-            Timber.i(e, "Login: código recusado")
+            RegistroDeEventos.informacao("login_codigo_recusado", e)
             ResultadoAuth.Erro(ErroAuth.CODIGO_INVALIDO)
         } catch (e: LimiteDeEnvioException) {
-            Timber.i(e, "Login: limite de envios")
+            RegistroDeEventos.informacao("login_limite_envios", e)
             ResultadoAuth.Erro(ErroAuth.LIMITE_ENVIOS)
         } catch (e: FalhaRemotaException) {
-            Timber.w(e, "Login: falha remota")
+            RegistroDeEventos.aviso("login_falha_remota", e)
             ResultadoAuth.Erro(ErroAuth.INDISPONIVEL)
         } catch (e: IOException) {
-            Timber.w(e, "Login: sem rede")
+            RegistroDeEventos.aviso("login_sem_rede", e)
             ResultadoAuth.Erro(ErroAuth.SEM_REDE)
         }
 

@@ -5,16 +5,16 @@ import androidx.room.withTransaction
 import br.app.contacerta.data.db.ContaCertaDatabase
 import br.app.contacerta.data.db.entity.LancamentoEntity
 import br.app.contacerta.data.db.paraDominio
-import br.app.contacerta.data.util.MetadadosEscrita
+import br.app.contacerta.data.escrita.MetadadosEscrita
 import br.app.contacerta.domain.calc.TransferenciaRule
 import br.app.contacerta.domain.importacao.DedupeKey
 import br.app.contacerta.domain.model.Id
 import br.app.contacerta.domain.model.Lancamento
+import br.app.contacerta.domain.model.novoIdAleatorio
 import br.app.contacerta.domain.repo.FalhaDeGravacaoException
 import br.app.contacerta.domain.repo.LancamentoRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-import java.util.UUID
 
 /**
  * Lançamentos no banco local. Em toda gravação materializa `tipo` e `eh_transferencia` (regras L1/T1),
@@ -24,7 +24,7 @@ import java.util.UUID
 class LancamentoRepositoryImpl(
     private val db: ContaCertaDatabase,
     private val meta: MetadadosEscrita,
-    private val novoId: () -> String = { UUID.randomUUID().toString() },
+    private val novoId: () -> String = { novoIdAleatorio() },
 ) : LancamentoRepository {
     private val dao get() = db.lancamentoDao()
 
@@ -32,7 +32,7 @@ class LancamentoRepositoryImpl(
 
     override suspend fun obter(id: Id): Lancamento? = dao.obter(id)?.takeIf { it.deletedAt == null }?.paraDominio()
 
-    override suspend fun salvar(lancamento: Lancamento) =
+    override suspend fun salvar(lancamento: Lancamento): Unit =
         gravar {
             db.withTransaction { dao.upsert(paraEntidade(lancamento)) }
         }
@@ -52,15 +52,16 @@ class LancamentoRepositoryImpl(
     override suspend fun substituir(
         excluirIds: List<Id>,
         novos: List<Lancamento>,
-    ) = gravar {
-        db.withTransaction {
-            val agora = meta.agora()
-            val aparelho = meta.deviceId()
-            val alvos = excluirIds.mapNotNull { dao.obter(it) }.filter { it.deletedAt == null }
-            dao.upsertTodos(alvos.map { it.copy(deletedAt = agora, updatedAt = agora, deviceId = aparelho, dirty = true) })
-            dao.upsertTodos(novos.map { paraEntidade(it) })
+    ): Unit =
+        gravar {
+            db.withTransaction {
+                val agora = meta.agora()
+                val aparelho = meta.deviceId()
+                val alvos = excluirIds.mapNotNull { dao.obter(it) }.filter { it.deletedAt == null }
+                dao.upsertTodos(alvos.map { it.copy(deletedAt = agora, updatedAt = agora, deviceId = aparelho, dirty = true) })
+                dao.upsertTodos(novos.map { paraEntidade(it) })
+            }
         }
-    }
 
     override suspend fun obterTransferencia(transferenciaId: Id): List<Lancamento> =
         dao.obterPorTransferencia(transferenciaId).filter { it.deletedAt == null }.map { it.paraDominio() }
@@ -101,7 +102,7 @@ class LancamentoRepositoryImpl(
             }
         }
 
-    override suspend fun desfazerExclusao(excluidos: List<Lancamento>) =
+    override suspend fun desfazerExclusao(excluidos: List<Lancamento>): Unit =
         gravar {
             db.withTransaction {
                 val entidades = excluidos.mapNotNull { dao.obter(it.id) }

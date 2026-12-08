@@ -11,7 +11,7 @@ object TagsCategorias {
     const val AJUSTAR_METAS = "regra_ajustar_metas"
     const val GUARDAR = "regra_guardar"
 
-    fun faixa(f: FaixaRegra) = "regra_faixa_${f.name}"
+    fun faixa(f: FaixaRegra): String = "regra_faixa_${f.name}"
 
-    fun categoria(id: Id?) = "despesa_categoria_$id"
+    fun categoria(id: Id?): String = "despesa_categoria_$id"
 }

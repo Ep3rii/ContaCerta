@@ -11,15 +11,15 @@ import br.app.contacerta.data.backup.MotivoBackupInvalido
 import br.app.contacerta.data.backup.RestaurarBackup
 import br.app.contacerta.data.backup.SenhaIncorretaException
 import br.app.contacerta.data.db.ContaCertaDatabase
+import br.app.contacerta.data.escrita.MetadadosEscrita
+import br.app.contacerta.data.log.RegistroDeEventos
 import br.app.contacerta.data.sync.RemotoEmMemoria
 import br.app.contacerta.data.sync.ResultadoSync
 import br.app.contacerta.data.sync.SyncEngine
-import br.app.contacerta.data.util.MetadadosEscrita
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import timber.log.Timber
 import java.io.IOException
 import java.security.GeneralSecurityException
 import java.util.Base64
@@ -121,7 +121,10 @@ class SincronizacaoArquivo(
         if (!manifesto.cifrado ||
             manifesto.compressao != FormatoBackup.GZIP
         ) {
-            throw BackupInvalidoException(MotivoBackupInvalido.NAO_E_BACKUP)
+            throw BackupInvalidoException(
+                MotivoBackupInvalido.NAO_E_BACKUP,
+                detalhe = "cifrado=${manifesto.cifrado} compressao=${manifesto.compressao}; esperado cifrado=true compressao=gzip",
+            )
         }
         val chave = BackupCripto.chaveDe(senha.toCharArray(), restaurar.parametros(manifesto))
         return restaurar.lerComChave(bytes.inputStream(), chave.chave).conteudo to chave
@@ -138,7 +141,7 @@ class SincronizacaoArquivo(
             db.syncDao().limparCursores()
             val motor = SyncEngine(db, RemotoEmMemoria(conteudo), meta)
             listOf(motor.sincronizar(apenasPull = true), motor.sincronizar()).forEach {
-                if (it is ResultadoSync.Falha) throw IOException("Não foi possível juntar os dados: ${it.codigo}")
+                if (it is ResultadoSync.Falha) throw IOException("Dados do arquivo não foram juntados ao aparelho: codigo=${it.codigo}")
             }
         }
     }
@@ -162,7 +165,7 @@ class SincronizacaoArquivo(
     }
 
     /** Desliga a sincronização neste aparelho; os dados e o arquivo na nuvem são mantidos. */
-    suspend fun desligar() =
+    suspend fun desligar(): Unit =
         mutex.withLock {
             vinculos.obter()?.let { remoto.soltarAcesso(it.uri) }
             vinculos.apagar()
@@ -187,9 +190,9 @@ class SincronizacaoArquivo(
         try {
             restaurar.lerComChave(dados.inputStream(), chave.chave)
         } catch (e: BackupInvalidoException) {
-            throw IOException("O arquivo gravado não confere", e)
+            throw IOException("O arquivo lido depois da gravação não abre: esperado o mesmo conteúdo gravado", e)
         } catch (e: SenhaIncorretaException) {
-            throw IOException("O arquivo gravado não confere", e)
+            throw IOException("O arquivo lido depois da gravação não abre: esperado o mesmo conteúdo gravado", e)
         }
     }
 
@@ -201,19 +204,19 @@ class SincronizacaoArquivo(
         try {
             ResultadoArquivo.Ok(bloco())
         } catch (e: AcessoNaoMantidoException) {
-            Timber.w(e, "Arquivo de sincronização: acesso não mantido")
+            RegistroDeEventos.aviso("arquivo_sincronizacao_acesso_nao_mantido", e)
             ResultadoArquivo.AcessoNaoMantido
         } catch (e: SenhaIncorretaException) {
-            Timber.w(e, "Arquivo de sincronização: senha não abre")
+            RegistroDeEventos.aviso("arquivo_sincronizacao_senha_nao_abre", e)
             ResultadoArquivo.SenhaIncorreta
         } catch (e: BackupInvalidoException) {
-            Timber.w(e, "Arquivo de sincronização: não reconhecido")
+            RegistroDeEventos.aviso("arquivo_sincronizacao_nao_reconhecido", e)
             ResultadoArquivo.NaoReconhecido
         } catch (e: IOException) {
-            Timber.w(e, "Arquivo de sincronização: falha")
+            RegistroDeEventos.aviso("arquivo_sincronizacao_falha", e)
             aposJuntar()?.let { ResultadoArquivo.GravacaoPendente(it) } ?: ResultadoArquivo.Falha
         } catch (e: GeneralSecurityException) {
-            Timber.w(e, "Arquivo de sincronização: falha na cifra")
+            RegistroDeEventos.aviso("arquivo_sincronizacao_falha_cifra", e)
             ResultadoArquivo.Falha
         }
 }

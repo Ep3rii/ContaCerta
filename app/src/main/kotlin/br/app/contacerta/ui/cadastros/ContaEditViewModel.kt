@@ -3,11 +3,13 @@ package br.app.contacerta.ui.cadastros
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import br.app.contacerta.data.log.RegistroDeEventos
 import br.app.contacerta.domain.format.MoedaBr
 import br.app.contacerta.domain.model.Conta
 import br.app.contacerta.domain.model.Id
 import br.app.contacerta.domain.model.Money
 import br.app.contacerta.domain.model.TipoConta
+import br.app.contacerta.domain.model.novoIdAleatorio
 import br.app.contacerta.domain.repo.CadastroEmUsoException
 import br.app.contacerta.domain.repo.CadastroRepository
 import br.app.contacerta.domain.repo.FalhaDeGravacaoException
@@ -22,8 +24,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import timber.log.Timber
-import java.util.UUID
 import javax.inject.Inject
 
 /** Criação, edição, arquivamento e exclusão com destino de uma conta (US5-2, FR-013, FR-016). */
@@ -96,10 +96,10 @@ class ContaEditViewModel
                 val ordem = original?.ordem ?: cadastros.observarContas().first().size
                 val conta =
                     Conta(
-                        id = id ?: UUID.randomUUID().toString(),
+                        id = id ?: novoIdAleatorio(),
                         nome = nome,
                         tipo = e.tipo,
-                        saldoInicial = requireNotNull(saldo),
+                        saldoInicial = requireNotNull(saldo) { "Saldo inicial vazio: esperado um valor já validado" },
                         cor = e.cor,
                         icone = e.icone,
                         arquivada = e.arquivada,
@@ -141,13 +141,13 @@ class ContaEditViewModel
                 bloco()
                 _concluido.send(ContaConcluida)
             } catch (e: NomeDuplicadoException) {
-                Timber.i(e, "Nome de conta duplicado")
+                RegistroDeEventos.informacao("nome_conta_duplicado", e)
                 _estado.update { it.copy(erros = setOf(ErroConta.NOME_DUPLICADO)) }
             } catch (e: CadastroEmUsoException) {
-                Timber.w(e, "Conta em uso sem destino")
+                RegistroDeEventos.aviso("conta_uso_sem_destino", e)
                 pedirExclusao()
             } catch (e: FalhaDeGravacaoException) {
-                Timber.w(e, "Falha ao gravar conta")
+                RegistroDeEventos.aviso("falha_gravar_conta", e)
                 _estado.update { it.copy(erros = setOf(ErroConta.GRAVACAO)) }
             }
         }

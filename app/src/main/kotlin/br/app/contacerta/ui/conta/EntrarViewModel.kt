@@ -31,22 +31,22 @@ class EntrarViewModel
         val estado: StateFlow<EntrarUiState> = _estado.asStateFlow()
         private var contagem: Job? = null
 
-        fun alterarEmail(email: String) = _estado.update { it.copy(email = email, erro = null) }
+        fun alterarEmail(email: String): Unit = _estado.update { it.copy(email = email, erro = null) }
 
-        fun alterarCodigo(codigo: String) =
+        fun alterarCodigo(codigo: String): Unit =
             _estado.update { it.copy(codigo = codigo.filter(Char::isDigit).take(TAMANHO_CODIGO), erro = null) }
 
         /** Envia o código (ou reenvia, na etapa do código). */
-        fun enviarCodigo() =
+        fun enviarCodigo(): Unit =
             executar({ auth.enviarCodigo(_estado.value.email) }) {
                 _estado.update { it.copy(etapa = EtapaEntrar.CODIGO, codigo = "") }
                 iniciarContagem()
             }
 
-        fun verificar() = executar({ auth.verificarCodigo(_estado.value.email, _estado.value.codigo) }) { concluir() }
+        fun verificar(): Unit = executar({ auth.verificarCodigo(_estado.value.email, _estado.value.codigo) }) { concluir() }
 
         /** Volta para digitar outro e-mail. */
-        fun trocarEmail() = _estado.update { it.copy(etapa = EtapaEntrar.EMAIL, codigo = "", erro = null) }
+        fun trocarEmail(): Unit = _estado.update { it.copy(etapa = EtapaEntrar.EMAIL, codigo = "", erro = null) }
 
         /** Nonce do próximo pedido ao Google. */
         fun novoNonce(): NonceGoogle = auth.novoNonce()
@@ -55,7 +55,7 @@ class EntrarViewModel
         fun entrarComGoogle(
             idToken: String,
             nonce: NonceGoogle,
-        ) = executar({ auth.entrarComGoogle(idToken, nonce) }) { concluir() }
+        ): Unit = executar({ auth.entrarComGoogle(idToken, nonce) }) { concluir() }
 
         private fun concluir() = _estado.update { it.copy(concluido = true) }
 

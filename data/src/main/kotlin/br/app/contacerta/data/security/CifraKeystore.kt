@@ -10,7 +10,7 @@ import javax.crypto.spec.GCMParameterSpec
 
 /**
  * Cifra AES-256-GCM com uma chave não exportável do Android Keystore ([alias]). O resultado é
- * `iv (12 bytes) + texto cifrado + tag`. Usada para a chave do banco ([KeyManager]) e para a sessão
+ * `iv (12 bytes) + texto cifrado + tag`. Usada para a chave do banco ([CofreDaChaveDoBanco]) e para a sessão
  * da nuvem (`SessaoCifrada`).
  */
 class CifraKeystore(

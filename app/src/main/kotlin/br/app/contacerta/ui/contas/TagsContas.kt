@@ -10,7 +10,7 @@ object TagsContas {
     const val ARQUIVADAS = "contas_arquivadas"
     const val REORDENAR = "contas_reordenar"
 
-    fun card(id: Id) = "conta_card_$id"
+    fun card(id: Id): String = "conta_card_$id"
 
-    fun editar(id: Id) = "conta_editar_$id"
+    fun editar(id: Id): String = "conta_editar_$id"
 }

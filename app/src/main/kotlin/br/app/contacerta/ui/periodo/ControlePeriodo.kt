@@ -44,16 +44,16 @@ class ControlePeriodo
         }
 
         /** Muda entre semana, mês, ano e tudo (spec 003). */
-        suspend fun escolherModo(modo: ModoPeriodo) = salvar(SeletorPeriodo.comModo(estado.first().periodo, modo, hoje.data()))
+        suspend fun escolherModo(modo: ModoPeriodo): Unit = salvar(SeletorPeriodo.comModo(estado.first().periodo, modo, hoje.data()))
 
         /** Passa a usar as datas escolhidas (spec 003). */
         suspend fun escolherDatas(
             inicio: LocalDate,
             fim: LocalDate,
-        ) = salvar(Periodo.entre(inicio, fim))
+        ): Unit = salvar(Periodo.entre(inicio, fim))
 
         /** Avança ou volta [passos] períodos (spec 003). */
-        suspend fun mover(passos: Int) = salvar(SeletorPeriodo.mover(estado.first().periodo, passos))
+        suspend fun mover(passos: Int): Unit = salvar(SeletorPeriodo.mover(estado.first().periodo, passos))
 
         private suspend fun salvar(p: Periodo) {
             preferencias.atualizar { it.copy(periodoMes = p.mes, periodoAno = p.ano, periodoInicio = p.inicio, periodoFim = p.fim) }

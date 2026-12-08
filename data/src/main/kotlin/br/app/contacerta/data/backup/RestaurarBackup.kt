@@ -3,8 +3,8 @@ package br.app.contacerta.data.backup
 import androidx.room.withTransaction
 import br.app.contacerta.data.db.ContaCertaDatabase
 import br.app.contacerta.data.db.entity.LancamentoEntity
+import br.app.contacerta.data.escrita.MetadadosEscrita
 import br.app.contacerta.data.sync.CodecSync
-import br.app.contacerta.data.util.MetadadosEscrita
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
@@ -112,7 +112,7 @@ class RestaurarBackup(
             id: String,
             ids: Set<String>,
             excluido: Long?,
-        ) = excluido == null && id !in ids
+        ): Boolean = excluido == null && id !in ids
         val idsG = b.grupos.map { it.id }.toSet()
         val idsC = b.contas.map { it.id }.toSet()
         val idsCat = b.categorias.map { it.id }.toSet()
@@ -166,7 +166,12 @@ class RestaurarBackup(
 
     private fun decodificarManifesto(bytes: ByteArray?): Manifesto =
         try {
-            FormatoBackup.json.decodeFromString(Manifesto.serializer(), requireNotNull(bytes) { "sem manifesto" }.decodeToString())
+            FormatoBackup.json.decodeFromString(
+                Manifesto.serializer(),
+                requireNotNull(bytes) {
+                    "Arquivo sem ${FormatoBackup.MANIFESTO}"
+                }.decodeToString(),
+            )
         } catch (e: SerializationException) {
             throw BackupInvalidoException(MotivoBackupInvalido.NAO_E_BACKUP, e)
         } catch (e: IllegalArgumentException) {
@@ -176,9 +181,17 @@ class RestaurarBackup(
     private fun manifesto(arquivos: Map<String, ByteArray>): Manifesto {
         val m = decodificarManifesto(arquivos[FormatoBackup.MANIFESTO])
         return when {
-            m.formato != FormatoBackup.FORMATO -> throw BackupInvalidoException(MotivoBackupInvalido.NAO_E_BACKUP)
+            m.formato != FormatoBackup.FORMATO -> throw BackupInvalidoException(
+                MotivoBackupInvalido.NAO_E_BACKUP,
+                detalhe = "esperado formato=${FormatoBackup.FORMATO}",
+            )
             m.versaoFormato > FormatoBackup.VERSAO_FORMATO_MAXIMA || m.versaoEsquema > FormatoBackup.VERSAO_ESQUEMA ->
-                throw BackupInvalidoException(MotivoBackupInvalido.VERSAO_NOVA)
+                throw BackupInvalidoException(
+                    MotivoBackupInvalido.VERSAO_NOVA,
+                    detalhe =
+                        "formato=${m.versaoFormato} esquema=${m.versaoEsquema}; esperado até " +
+                            "${FormatoBackup.VERSAO_FORMATO_MAXIMA} e ${FormatoBackup.VERSAO_ESQUEMA}",
+                )
             else -> m
         }
     }

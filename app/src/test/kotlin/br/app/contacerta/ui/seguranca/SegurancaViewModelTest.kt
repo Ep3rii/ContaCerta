@@ -10,10 +10,10 @@ import br.app.contacerta.data.arquivonuvem.VinculoRepository
 import br.app.contacerta.data.backup.BackupWriter
 import br.app.contacerta.data.backup.RestaurarBackup
 import br.app.contacerta.data.db.DatabaseFactory
+import br.app.contacerta.data.escrita.MetadadosEscrita
 import br.app.contacerta.data.repo.ApagarDadosLocais
 import br.app.contacerta.data.sync.ProvedorAuth
 import br.app.contacerta.data.sync.SessaoNuvem
-import br.app.contacerta.data.util.MetadadosEscrita
 import br.app.contacerta.di.Agora
 import br.app.contacerta.seguranca.Autenticador
 import br.app.contacerta.testutil.PreferenciasRepositoryFake

@@ -2,10 +2,12 @@ package br.app.contacerta.ui.cadastros
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import br.app.contacerta.data.log.RegistroDeEventos
 import br.app.contacerta.domain.model.Categoria
 import br.app.contacerta.domain.model.Grupo
 import br.app.contacerta.domain.model.Id
 import br.app.contacerta.domain.model.Subcategoria
+import br.app.contacerta.domain.model.novoIdAleatorio
 import br.app.contacerta.domain.repo.CadastroEmUsoException
 import br.app.contacerta.domain.repo.CadastroRepository
 import br.app.contacerta.domain.repo.FalhaDeGravacaoException
@@ -19,8 +21,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import timber.log.Timber
-import java.util.UUID
 import javax.inject.Inject
 
 /** Gestão de categorias, subcategorias e grupos (US5-3, US5-4, FR-014 a FR-016). */
@@ -60,7 +60,7 @@ class CadastrosViewModel
             val f = edicao.value.categoria ?: return
             val erro = validar(f.nome, Categoria.NOME_MAX)
             if (erro != null) return edicao.update { it.copy(categoria = f.copy(erro = erro)) }
-            val c = Categoria(f.id ?: novoId(), f.nome.trim(), f.tipo, f.grupoPadraoId, f.arquivada, f.ordem)
+            val c = Categoria(f.id ?: novoIdAleatorio(), f.nome.trim(), f.tipo, f.grupoPadraoId, f.arquivada, f.ordem)
             gravar({ cadastros.salvarCategoria(c) }, aoDuplicar = { e -> e.copy(categoria = f.copy(erro = ErroCadastro.NOME_DUPLICADO)) }) {
                 it.copy(categoria = null)
             }
@@ -84,7 +84,7 @@ class CadastrosViewModel
             val f = edicao.value.subcategoria ?: return
             val erro = validar(f.nome, Subcategoria.NOME_MAX)
             if (erro != null) return edicao.update { it.copy(subcategoria = f.copy(erro = erro)) }
-            val s = Subcategoria(f.id ?: novoId(), f.categoriaId, f.nome.trim(), f.arquivada)
+            val s = Subcategoria(f.id ?: novoIdAleatorio(), f.categoriaId, f.nome.trim(), f.arquivada)
             gravar({ cadastros.salvarSubcategoria(s) }, aoDuplicar = { e ->
                 e.copy(subcategoria = f.copy(erro = ErroCadastro.NOME_DUPLICADO))
             }) {
@@ -110,7 +110,7 @@ class CadastrosViewModel
             val f = edicao.value.grupo ?: return
             val erro = validar(f.nome, Grupo.NOME_MAX)
             if (erro != null) return edicao.update { it.copy(grupo = f.copy(erro = erro)) }
-            val g = Grupo(f.id ?: novoId(), f.nome.trim(), f.faixa, f.arquivado, f.ordem)
+            val g = Grupo(f.id ?: novoIdAleatorio(), f.nome.trim(), f.faixa, f.arquivado, f.ordem)
             gravar({ cadastros.salvarGrupo(g) }, aoDuplicar = { e -> e.copy(grupo = f.copy(erro = ErroCadastro.NOME_DUPLICADO)) }) {
                 it.copy(grupo = null)
             }
@@ -173,13 +173,13 @@ class CadastrosViewModel
                     bloco()
                     edicao.update { depois(it).copy(erroGravacao = false) }
                 } catch (e: NomeDuplicadoException) {
-                    Timber.i(e, "Nome de cadastro duplicado")
+                    RegistroDeEventos.informacao("nome_cadastro_duplicado", e)
                     edicao.update(aoDuplicar)
                 } catch (e: CadastroEmUsoException) {
-                    Timber.w(e, "Cadastro em uso sem destino")
+                    RegistroDeEventos.aviso("cadastro_uso_sem_destino", e)
                     edicao.update { it.copy(erroGravacao = true) }
                 } catch (e: FalhaDeGravacaoException) {
-                    Timber.w(e, "Falha ao gravar cadastro")
+                    RegistroDeEventos.aviso("falha_gravar_cadastro", e)
                     edicao.update { it.copy(erroGravacao = true) }
                 }
             }
@@ -211,7 +211,7 @@ private fun pedidoDeExclusao(
             val g = e.grupos.first { it.id == id }
             PedidoExclusao(id, g.nome, usos, e.grupos.filter { it.id != id && !it.arquivado }.map { it.id to it.nome })
         }
-        TipoCadastro.CONTA -> error("Contas são excluídas na edição de conta")
+        TipoCadastro.CONTA -> error("Tipo CONTA não é tratado aqui: contas são excluídas em ContaEditViewModel")
     }
 
 private fun validar(
@@ -223,5 +223,3 @@ private fun validar(
         nome.trim().length > max -> ErroCadastro.NOME_LONGO
         else -> null
     }
-
-private fun novoId() = UUID.randomUUID().toString()

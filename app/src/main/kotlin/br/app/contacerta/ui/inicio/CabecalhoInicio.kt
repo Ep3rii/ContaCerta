@@ -111,7 +111,7 @@ private fun LogoContaCerta(modifier: Modifier) {
         fun ponto(
             x: Float,
             y: Float,
-        ) = Offset((x - MARGEM_LOGO) * u, (y - MARGEM_LOGO) * u)
+        ): Offset = Offset((x - MARGEM_LOGO) * u, (y - MARGEM_LOGO) * u)
         val traco = Stroke(13 * u, cap = StrokeCap.Round, join = StrokeJoin.Round)
         drawArc(cores.logoLetra, -58f, -244f, useCenter = false, topLeft = ponto(18f, 19f), size = Size(62 * u, 62 * u), style = traco)
         val sinal =

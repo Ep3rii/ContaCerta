@@ -6,4 +6,5 @@ import java.io.IOException
 class BackupInvalidoException(
     val motivo: MotivoBackupInvalido,
     causa: Throwable? = null,
-) : IOException("Backup inválido: $motivo", causa)
+    detalhe: String = "esperado um arquivo .contacerta íntegro",
+) : IOException("Backup inválido: motivo=$motivo; $detalhe", causa)

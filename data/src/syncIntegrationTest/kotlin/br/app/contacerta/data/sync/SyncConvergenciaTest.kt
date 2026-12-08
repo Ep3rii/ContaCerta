@@ -5,7 +5,7 @@ import br.app.contacerta.data.db.ContaCertaDatabase
 import br.app.contacerta.data.db.DatabaseFactory
 import br.app.contacerta.data.repo.CadastroRepositoryImpl
 import br.app.contacerta.data.repo.LancamentoRepositoryImpl
-import br.app.contacerta.data.util.MetadadosEscrita
+import br.app.contacerta.data.escrita.MetadadosEscrita
 import br.app.contacerta.domain.model.Conta
 import br.app.contacerta.domain.model.Lancamento
 import br.app.contacerta.domain.model.Money

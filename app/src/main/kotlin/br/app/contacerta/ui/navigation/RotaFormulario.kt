@@ -10,9 +10,9 @@ object RotaFormulario {
     const val ARG_TIPO = "tipo"
     const val PADRAO = "$BASE?$ARG_ID={$ARG_ID}&$ARG_DUPLICAR={$ARG_DUPLICAR}&$ARG_TIPO={$ARG_TIPO}"
 
-    fun novo(tipo: TipoLancamento? = null) = if (tipo == null) BASE else "$BASE?$ARG_TIPO=${tipo.name}"
+    fun novo(tipo: TipoLancamento? = null): String = if (tipo == null) BASE else "$BASE?$ARG_TIPO=${tipo.name}"
 
-    fun editar(id: String) = "$BASE?$ARG_ID=$id"
+    fun editar(id: String): String = "$BASE?$ARG_ID=$id"
 
-    fun duplicar(id: String) = "$BASE?$ARG_DUPLICAR=$id"
+    fun duplicar(id: String): String = "$BASE?$ARG_DUPLICAR=$id"
 }

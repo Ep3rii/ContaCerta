@@ -8,5 +8,5 @@ object TagsInicio {
     const val NUVEM = "inicio_nuvem"
     const val VER_TODAS = "inicio_ver_todas"
 
-    fun acao(tipo: TipoLancamento) = "inicio_acao_${tipo.name}"
+    fun acao(tipo: TipoLancamento): String = "inicio_acao_${tipo.name}"
 }

@@ -26,17 +26,17 @@ object AppModule {
     fun agora(): Agora = Agora { Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()) }
 
     @Provides
-    fun salvarLancamento(repo: LancamentoRepository) = SalvarLancamento(repo)
+    fun salvarLancamento(repo: LancamentoRepository): SalvarLancamento = SalvarLancamento(repo)
 
     @Provides
-    fun gerarRepeticoes(repo: LancamentoRepository) = GerarRepeticoes(repo)
+    fun gerarRepeticoes(repo: LancamentoRepository): GerarRepeticoes = GerarRepeticoes(repo)
 
     @Provides
-    fun excluirLancamento(repo: LancamentoRepository) = ExcluirLancamento(repo)
+    fun excluirLancamento(repo: LancamentoRepository): ExcluirLancamento = ExcluirLancamento(repo)
 
     @Provides
-    fun desfazerExclusao(repo: LancamentoRepository) = DesfazerExclusao(repo)
+    fun desfazerExclusao(repo: LancamentoRepository): DesfazerExclusao = DesfazerExclusao(repo)
 
     @Provides
-    fun carregarFormulario(repo: LancamentoRepository) = CarregarFormulario(repo)
+    fun carregarFormulario(repo: LancamentoRepository): CarregarFormulario = CarregarFormulario(repo)
 }

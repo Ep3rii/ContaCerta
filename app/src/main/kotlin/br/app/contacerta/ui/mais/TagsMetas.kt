@@ -8,5 +8,5 @@ object TagsMetas {
     const val SOMA = "metas_soma"
     const val PADRAO = "metas_padrao"
 
-    fun campo(f: FaixaRegra) = "metas_${f.name}"
+    fun campo(f: FaixaRegra): String = "metas_${f.name}"
 }

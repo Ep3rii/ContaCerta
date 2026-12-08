@@ -4,13 +4,13 @@ import androidx.room.withTransaction
 import br.app.contacerta.data.db.ContaCertaDatabase
 import br.app.contacerta.data.db.entity.SyncCursorEntity
 import br.app.contacerta.data.db.entity.SyncLogEntity
-import br.app.contacerta.data.util.MetadadosEscrita
+import br.app.contacerta.data.escrita.MetadadosEscrita
+import br.app.contacerta.data.log.RegistroDeEventos
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import timber.log.Timber
 import java.io.IOException
 
 /**
@@ -50,20 +50,20 @@ class SyncEngine(
                     if (reenviar) TabelaSync.entries.forEach { push(it) }
                     ResultadoSync.Sucesso
                 } catch (e: SessaoExpiradaException) {
-                    Timber.w(e, "Sincronização: sessão expirada")
+                    RegistroDeEventos.aviso("sincronizacao_sessao_expirada", e)
                     ResultadoSync.Falha(CODIGO_SESSAO)
                 } catch (e: FalhaRemotaException) {
-                    Timber.w(e, "Sincronização: falha remota")
+                    RegistroDeEventos.aviso("sincronizacao_falha_remota", e, "codigo" to e.codigo)
                     ResultadoSync.Falha(e.codigo)
                 } catch (e: ConflitoUnicidadeException) {
-                    Timber.w(e, "Sincronização: conflito não resolvido")
+                    RegistroDeEventos.aviso("sincronizacao_conflito_nao_resolvido", e)
                     ResultadoSync.Falha(CODIGO_CONFLITO)
                 } catch (e: IOException) {
-                    Timber.w(e, "Sincronização: sem rede")
+                    RegistroDeEventos.aviso("sincronizacao_sem_rede", e)
                     ResultadoSync.Falha(CODIGO_SEM_REDE)
                 } catch (e: IllegalArgumentException) {
                     // Resposta em formato inesperado (ex.: SerializationException): nunca derruba o app.
-                    Timber.e(e, "Sincronização: resposta inválida")
+                    RegistroDeEventos.falha("sincronizacao_resposta_invalida", e)
                     ResultadoSync.Falha(CODIGO_RESPOSTA_INVALIDA)
                 } finally {
                     _emAndamento.value = false

@@ -8,7 +8,7 @@ import java.security.SecureRandom
  * Chave do banco SQLCipher (research R3, ADR 0004): 256 bits aleatórios gerados na primeira abertura,
  * guardados cifrados (AES-GCM, [CifraKeystore]) com uma chave do Android Keystore em um arquivo privado do app.
  */
-class KeyManager(
+class CofreDaChaveDoBanco(
     private val context: Context,
     alias: String = ALIAS,
     private val nomeArquivo: String = ARQUIVO,

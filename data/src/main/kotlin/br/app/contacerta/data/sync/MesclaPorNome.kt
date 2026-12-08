@@ -3,9 +3,9 @@ package br.app.contacerta.data.sync
 import androidx.room.withTransaction
 import br.app.contacerta.data.db.ContaCertaDatabase
 import br.app.contacerta.data.db.dao.SyncLocalDao
-import br.app.contacerta.data.util.MetadadosEscrita
+import br.app.contacerta.data.escrita.MetadadosEscrita
+import br.app.contacerta.data.log.RegistroDeEventos
 import kotlinx.serialization.json.JsonObject
-import timber.log.Timber
 
 /** Mescla por nome (FR-030a): o cadastro da nuvem vence, e as referências locais passam a apontar para ele. */
 internal class MesclaPorNome(
@@ -67,6 +67,6 @@ internal class MesclaPorNome(
                 TabelaSync.LANCAMENTOS, TabelaSync.CONFIG_USUARIO -> Unit
             }
         }
-        Timber.i("Cadastro mesclado por nome em %s", tabela.nome)
+        RegistroDeEventos.informacao("cadastro_mesclado_por_nome", null, "tabela" to tabela.nome)
     }
 }

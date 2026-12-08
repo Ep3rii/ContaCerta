@@ -2,6 +2,7 @@ package br.app.contacerta.ui.onboarding
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import br.app.contacerta.data.log.RegistroDeEventos
 import br.app.contacerta.domain.repo.CadastroRepository
 import br.app.contacerta.domain.repo.PreferenciasRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -10,7 +11,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import timber.log.Timber
 import javax.inject.Inject
 
 /** Primeira abertura: lista sugerida (FR-017) ou listas vazias. Nunca cria dados de exemplo (FR-026). */
@@ -29,9 +29,9 @@ class OnboardingViewModel
         /** `true` se a última tentativa falhou (ex.: armazenamento cheio); a tela mostra o aviso. */
         val falha: StateFlow<Boolean> = _falha.asStateFlow()
 
-        fun usarListaSugerida() = concluir(carregarLista = true)
+        fun usarListaSugerida(): Unit = concluir(carregarLista = true)
 
-        fun comecarVazio() = concluir(carregarLista = false)
+        fun comecarVazio(): Unit = concluir(carregarLista = false)
 
         private fun concluir(carregarLista: Boolean) {
             if (_processando.value) return
@@ -46,7 +46,7 @@ class OnboardingViewModel
                 } catch (
                     @Suppress("TooGenericExceptionCaught") e: Exception,
                 ) {
-                    Timber.w(e, "Falha na primeira abertura")
+                    RegistroDeEventos.aviso("falha_primeira_abertura", e)
                     _falha.value = true
                 } finally {
                     _processando.value = false
