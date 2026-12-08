@@ -25,6 +25,7 @@ import br.app.contacerta.ui.fecharTeclado
 import br.app.contacerta.ui.lancamentos.TagsFormulario
 import br.app.contacerta.ui.mais.TagsMetas
 import br.app.contacerta.ui.navigation.TAG_NOVO_LANCAMENTO
+import br.app.contacerta.ui.salvarFormulario
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import org.junit.Before
@@ -85,10 +86,7 @@ class CategoriasFluxoTest {
         escolher(TagsFormulario.CATEGORIA, categoria)
         grupo?.let { escolher(TagsFormulario.GRUPO, it) }
         compose.onNodeWithTag(TagsFormulario.VALOR).performTextInput(valor)
-        compose.fecharTeclado()
-        compose.onNodeWithTag(TagsFormulario.SALVAR).performScrollTo().performClick()
-        compose.waitUntil(espera) { compose.onAllNodesWithTag(TagsFormulario.SALVAR).fetchSemanticsNodes().isEmpty() }
-        compose.fecharTeclado()
+        compose.salvarFormulario()
     }
 
     private fun faixa(
