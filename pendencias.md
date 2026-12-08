@@ -3,68 +3,21 @@
 Atualizado em 2026-12-07. Quem resolve: 🤖 o agente · 👤 o usuário · 🤝 os dois.
 
 **Situação:**
-- As oito histórias da feature 001 estão na `main`. Tarefas: 169 de 170 concluídas; falta a **T165**.
-- O PR da release 0.4.0 foi integrado, mas a **v0.4.0 não foi publicada**. A última release é a v0.3.0.
+- Última release: **v0.4.0**. Feature 001: 169 de 170 tarefas concluídas; falta a **T165**.
+- As entregas agora saem em fatias pequenas: uma mudança visível por PR, testada no celular antes da próxima.
 
-## 1. Ação imediata
+## 1. Dependabot
 
-### 1.1 GitHub Actions: resolvido
-O bloqueio por cobrança deixou de valer para este repositório quando ele voltou a ser público, em 2026-12-07:
-repositórios públicos não consomem minutos do plano.
-
-### 1.2 Publicar a v0.4.0 🤖 · alta
-- **Próximo passo:** rodar de novo o workflow Release e conferir se a release
-  `v0.4.0` tem o `.apk`, o `.aab` e o `.sha256`.
-
-### 1.3 PRs do Dependabot 🤖 · média
-- **#13, #14, #15 e #17 (actions):** reunidos na branch `ci/espaco-emulador`, com a correção da falta de
-  disco que impedia o emulador do CI de iniciar.
 - **#18 (Kotlin 2.5):** não compila com o Hilt 2.61, o mais novo. Esperar o Hilt.
 - **#19 (POI 6.0):** não integrar sem testar a importação de .xls no Android 8 (ver ADR 0003).
 
----
+## 2. Sincronização por arquivo na nuvem da pessoa (spec 002) 🤝 · alta
 
-## 2. Nuvem de produção (o APK publicado não tem conta nem sincronização)
+Decisão de 2026-12-07: não haverá Supabase de produção. Cada pessoa guarda um arquivo cifrado no serviço que
+já usa (Drive, OneDrive, Dropbox ou outro). Até lá, o app publicado funciona só no aparelho.
 
-### 2.1 Projeto Supabase de produção 🤝 · alta
-- **Problema:** o repositório só tem o Supabase **local** (`supabase/config.toml`, usado pelo
-  `supabase start` no CI e pelo guia de desenvolvimento). Não há projeto remoto nem procedimento para
-  `supabase link`, `db push` ou `functions deploy`.
-  - A migração `supabase/migrations/20261205000001_esquema_inicial.sql` e a Edge Function
-    `supabase/functions/delete-account/` nunca foram publicadas fora do ambiente local.
-  - A função lê `SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY` do ambiente
-    (`supabase/functions/delete-account/index.ts:9-10`). Sem a função implantada, "Excluir minha conta"
-    não funciona em produção.
-- **Próximo passo:**
-  - 👤 Criar o projeto em supabase.com.
-  - 🤝 Rodar `supabase link --project-ref <ref>`, `supabase db push` e
-    `supabase functions deploy delete-account`.
-  - 🤖 Documentar o procedimento em `docs/processo/releases-e-deploy.md`, que hoje nem cita o Supabase.
-
-### 2.2 Chaves da nuvem no build de release 🤝 · alta
-- **Problema:** `data/build.gradle.kts:18` e `:33-35` leem `SUPABASE_URL`, `SUPABASE_ANON_KEY` e
-  `GOOGLE_WEB_CLIENT_ID` do `local.properties` ou do ambiente e usam `""` quando não acham.
-  - O passo "Gerar APK e AAB de release" (`.github/workflows/release.yml:85-90`) passa só as variáveis
-    de assinatura, e o ambiente `producao` tem só os 4 secrets de assinatura.
-  - Resultado: `ConfigNuvem.ativa = false` (`NuvemSupabase.kt:25`) e o app publicado mostra "Esta versão
-    do app não tem a sincronização na nuvem configurada".
-  - Na prática, FR-028 a FR-031 e FR-035 ficam fora do alcance de quem instala pela release.
-- **Próximo passo:**
-  - 👤 Cadastrar `SUPABASE_URL`, `SUPABASE_ANON_KEY` (e, quando existir, `GOOGLE_WEB_CLIENT_ID`) como
-    secrets do ambiente `producao`.
-  - 🤖 Acrescentar essas variáveis ao `env` do passo de build no `release.yml` e documentar.
-
-### 2.3 Login com Google (FR-028 parcial) 👤🤝 · média
-- **Problema:** o código do Credential Manager está pronto, mas o botão "Entrar com Google" aparece
-  desativado:
-  - `GOOGLE_WEB_CLIENT_ID` está vazio (`SyncModule.kt:92`, `EntrarScreen.kt:129-133`);
-  - o provedor está desligado (`supabase/config.toml:44-48`, `[auth.external.google] enabled = false`);
-  - o login nunca foi testado de ponta a ponta, e o `validacao.md` não tem linha para ele.
-- **Próximo passo:**
-  - 👤 No Google Cloud, criar os clients OAuth **Web** e **Android** (pacote `br.app.contacerta` + SHA-1
-    da chave de produção) e ativar o provedor Google no Supabase remoto com client ID e secret.
-  - 🤖 Passar `GOOGLE_WEB_CLIENT_ID` ao build de release.
-  - 🤝 Testar o login num aparelho real.
+Fatias: teste dos serviços → criar o arquivo → ligar outro aparelho → juntar alterações → automático → avisos de
+problema → trocar ou desligar → remover o Supabase.
 
 ---
 
@@ -101,16 +54,6 @@ Encerrada pelo mantenedor em 2026-12-07, com base nos testes de cada build no pr
 ---
 
 ## 4. Funcionalidades incompletas
-
-### 4.1 Tela para reordenar as contas 🤖 · média
-- **Situação:** o data-model prevê ordenação manual (`data-model.md:33`, `Conta.ordem`) e
-  `CadastroRepository.reordenarContas` existe e tem teste (`CadastroRepositoryImpl.kt:299`). Mas
-  **nenhuma tela chama esse método**.
-- **Histórico:** o R15 (`research.md:243`) deixou a tela "para o acabamento", e o acabamento foi
-  integrado sem ela. A pendência não está em `tasks.md`.
-- **Próximo passo:** na aba Contas, criar um modo "Reordenar" com arrastar e uma alternativa acessível
-  (botões subir/descer para o TalkBack), ligado a `reordenarContas`, com teste de UI e screenshot.
-  Atualizar o R15.
 
 ### 4.2 Lançamento MISTO não abre no formulário (FR-003 parcial) 🤝 · baixa
 - **Situação:** lançamentos importados com entrada **e** saída no mesmo registro não podem ser editados
@@ -170,9 +113,6 @@ Encerrada pelo mantenedor em 2026-12-07, com base nos testes de cada build no pr
 
 ## Ordem sugerida
 
-1. Publicar a v0.4.0 (1.2) e integrar a branch `ci/espaco-emulador` (1.3).
-2. Nuvem de produção: 2.1 → 2.2, com uma nova release em seguida.
-3. T165 (benchmark), assim que houver um aparelho livre.
-4. Tela de reordenar contas (4.1).
-5. Login com Google (2.3), quando as credenciais OAuth existirem.
-6. Dívida técnica e itens de baixa prioridade.
+1. Spec 002, em fatias (2).
+2. T165 (benchmark), assim que houver um aparelho livre.
+3. Dívida técnica e itens de baixa prioridade.

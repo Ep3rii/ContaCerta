@@ -98,6 +98,12 @@ class ContasViewModel
             viewModelScope.launch { controlePeriodo.escolherAno(ano) }
         }
 
+        /** Grava a ordem manual das contas ativas; as arquivadas ficam depois, na ordem em que já estavam. */
+        fun reordenar(ativas: List<Id>) {
+            val arquivadas = estado.value.arquivadas.map { it.conta.id }
+            viewModelScope.launch { cadastros.reordenarContas(ativas + arquivadas) }
+        }
+
         /** Card tocado: pede à lista de lançamentos para abrir filtrada pela conta (US5-6). */
         fun abrirLancamentosDa(id: Id) {
             navegacao.filtrarPorConta(id)

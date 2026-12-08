@@ -19,6 +19,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material3.Card
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.Icon
@@ -60,6 +61,7 @@ object TagsContas {
     const val NOVA = "contas_nova"
     const val CONSOLIDADO = "contas_consolidado"
     const val ARQUIVADAS = "contas_arquivadas"
+    const val REORDENAR = "contas_reordenar"
 
     fun card(id: Id) = "conta_card_$id"
 
@@ -84,6 +86,7 @@ fun ContasScreen(
             },
             onEditarConta = onEditarConta,
             onTentarNovamente = viewModel::tentarNovamente,
+            onReordenar = viewModel::reordenar,
         )
     }
 }
@@ -95,8 +98,10 @@ fun ContasConteudo(
     onAbrirConta: (Id) -> Unit,
     onEditarConta: (Id?) -> Unit,
     onTentarNovamente: () -> Unit = {},
+    onReordenar: (List<Id>) -> Unit = {},
 ) {
     var mostrarArquivadas by rememberSaveable { mutableStateOf(false) }
+    var reordenando by rememberSaveable { mutableStateOf(false) }
     when {
         estado.erro -> EstadoErro(stringResource(R.string.erro_carregar), onTentarNovamente = onTentarNovamente)
         estado.carregando -> Box(Modifier.fillMaxSize())
@@ -106,6 +111,15 @@ fun ContasConteudo(
                 texto = stringResource(R.string.contas_vazio_texto),
                 acao = stringResource(R.string.contas_nova),
                 onAcao = { onEditarConta(null) },
+            )
+        reordenando ->
+            ReordenarContas(
+                contas = estado.ativas.map { it.conta },
+                onConcluir = {
+                    reordenando = false
+                    onReordenar(it)
+                },
+                onCancelar = { reordenando = false },
             )
         else ->
             LazyColumn(
@@ -122,6 +136,11 @@ fun ContasConteudo(
                             style = MaterialTheme.typography.titleMedium,
                             modifier = Modifier.weight(1f).semantics { heading() },
                         )
+                        if (estado.ativas.size > 1) {
+                            IconButton(onClick = { reordenando = true }, modifier = Modifier.testTag(TagsContas.REORDENAR)) {
+                                Icon(Icons.Filled.SwapVert, contentDescription = stringResource(R.string.contas_reordenar))
+                            }
+                        }
                         TextButton(onClick = { onEditarConta(null) }, modifier = Modifier.testTag(TagsContas.NOVA)) {
                             Icon(Icons.Filled.Add, contentDescription = null)
                             Text(stringResource(R.string.contas_nova), modifier = Modifier.padding(start = 4.dp))

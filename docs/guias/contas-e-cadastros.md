@@ -36,6 +36,11 @@ Toque em **Nova conta** (ou no lápis de uma conta) para definir:
 - **Saldo inicial**, que pode ser negativo (ex.: `-150,00`);
 - **Cor** e **ícone** do card.
 
+**Reordenar**: com duas ou mais contas ativas, toque no ícone de setas ao lado de **Nova conta**. Arraste cada
+conta pela alça ou use as setas de subir e descer e toque em **Concluir**; **Cancelar** e o botão voltar
+descartam a mudança. A ordem vale em todo o app (a primeira conta vem escolhida em novos lançamentos) e é
+sincronizada.
+
 **Arquivar** tira a conta dos formulários de lançamento, mas mantém o histórico e os totais (US5-2). Renomear
 vale em todas as telas imediatamente, inclusive nos lançamentos antigos.
 
@@ -76,7 +81,7 @@ sincronizados como qualquer alteração.
 - SQL: `data/.../db/dao/ContaResumoDao.kt` e `data/.../repo/ResumoContasRepositoryImpl.kt`; o `ResumoDaoTest`
   compara com o domínio. Exclusão com destino e recálculo de transferência:
   `data/.../repo/CadastroRepositoryImpl.kt` com `ManutencaoCadastrosDao`.
-- Telas: `app/.../ui/contas/` (aba Contas, `NavegacaoLista` leva o filtro de conta para a lista) e
+- Telas: `app/.../ui/contas/` (aba Contas, `ReordenarContas`, `NavegacaoLista` leva o filtro de conta para a lista) e
   `app/.../ui/cadastros/` (edição de conta, categorias, grupos e o diálogo de exclusão com destino).
-- Testes: `ContasTest`, `CadastroRepositoryTest`, `ResumoDaoTest`, `ContasViewModelTest`,
+- Testes: `ContasTest`, `CadastroRepositoryTest`, `ResumoDaoTest`, `ContasViewModelTest`, `ReordenarContasTest`,
   `ContasScreenshotTest` e `ContasFluxoTest` (instrumentado).
