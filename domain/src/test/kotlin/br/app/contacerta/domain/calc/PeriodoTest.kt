@@ -91,4 +91,37 @@ class PeriodoTest {
         assertEquals(Periodo(1, 1900), SeletorPeriodo.mover(Periodo(1, 1900), -1))
         assertEquals(Periodo(0, 2200), SeletorPeriodo.mover(Periodo(0, 2200), 1))
     }
+
+    @Test
+    fun `semana vai de domingo a sabado (spec 003)`() {
+        val domingo = LocalDate(2026, 12, 6)
+        val semana = Periodo.semana(LocalDate(2026, 12, 8))
+        assertEquals(domingo, semana.inicio)
+        assertEquals(semana, Periodo.semana(domingo))
+        assertEquals(semana, Periodo.semana(LocalDate(2026, 12, 12)))
+        assertEquals(ModoPeriodo.SEMANA, semana.modo)
+        assertTrue(semana.contem(domingo) && semana.contem(LocalDate(2026, 12, 12)))
+        assertFalse(semana.contem(LocalDate(2026, 12, 5)) || semana.contem(LocalDate(2026, 12, 13)))
+        assertEquals("6 a 12 de dezembro de 2026", semana.rotulo())
+        assertEquals("27/12/2026 a 02/01/2027", Periodo.semana(LocalDate(2026, 12, 31)).rotulo())
+        assertFailsWith<IllegalArgumentException> { Periodo(3, 2026, domingo) }
+    }
+
+    @Test
+    fun `semana - trocar de modo, mover e recuperar das preferencias (spec 003)`() {
+        val hoje = LocalDate(2026, 12, 8)
+        val atual = Periodo.semana(hoje)
+        val virada = Periodo.semana(LocalDate(2027, 1, 1))
+        assertEquals(atual, SeletorPeriodo.comModo(Periodo.TODOS, ModoPeriodo.SEMANA, hoje))
+        assertEquals(atual, SeletorPeriodo.comModo(Periodo(12, 2026), ModoPeriodo.SEMANA, hoje))
+        assertEquals(Periodo.semana(LocalDate(2026, 3, 1)), SeletorPeriodo.comModo(Periodo(3, 2026), ModoPeriodo.SEMANA, hoje))
+        assertEquals(Periodo(12, 2026), SeletorPeriodo.comModo(virada, ModoPeriodo.MES, hoje))
+        assertEquals(Periodo(3, 2026), SeletorPeriodo.comModo(Periodo.semana(LocalDate(2026, 3, 10)), ModoPeriodo.MES, hoje))
+        assertEquals(Periodo(0, 2026), SeletorPeriodo.comModo(atual, ModoPeriodo.ANO, hoje))
+        assertEquals(Periodo.semana(LocalDate(2026, 12, 15)), SeletorPeriodo.mover(atual, 1))
+        assertEquals(atual, SeletorPeriodo.mover(virada, -3).let { SeletorPeriodo.comModo(it, ModoPeriodo.SEMANA, hoje) })
+        assertEquals(atual, SeletorPeriodo.sanear(0, 2026, emptyList(), 2026, LocalDate(2026, 12, 6)))
+        assertEquals(Periodo(0, 2026), SeletorPeriodo.escolherMes(atual, 0, emptyList(), 2026))
+        assertEquals(Periodo(0, 2025), SeletorPeriodo.escolherAno(atual, 2025))
+    }
 }
