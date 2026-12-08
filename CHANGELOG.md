@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.0](https://github.com/Ep3rii/ContaCerta/compare/v0.7.0...v0.8.0) (2026-12-08)
+
+
+### Novidades
+
+* identidade visual nova ([#31](https://github.com/Ep3rii/ContaCerta/issues/31)) ([18ce67c](https://github.com/Ep3rii/ContaCerta/commit/18ce67cf378fd66bd213b234e2fd25db19c5253c))
+
 ## [0.7.0](https://github.com/Ep3rii/ContaCerta/compare/v0.6.0...v0.7.0) (2026-12-08)
 
 
