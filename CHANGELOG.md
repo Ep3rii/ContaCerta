@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.13.0](https://github.com/Ep3rii/ContaCerta/compare/v0.12.0...v0.13.0) (2026-12-08)
+
+
+### Novidades
+
+* tela contas redesenhada, com a sincronização ([#41](https://github.com/Ep3rii/ContaCerta/issues/41)) ([98cdbf9](https://github.com/Ep3rii/ContaCerta/commit/98cdbf97bcb69161830c5945ba70edff696d1bce))
+
 ## [0.12.0](https://github.com/Ep3rii/ContaCerta/compare/v0.11.0...v0.12.0) (2026-12-08)
 
 
