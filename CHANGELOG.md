@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.0](https://github.com/Ep3rii/ContaCerta/compare/v0.11.0...v0.12.0) (2026-12-08)
+
+
+### Novidades
+
+* tela 50/30/20 redesenhada ([#39](https://github.com/Ep3rii/ContaCerta/issues/39)) ([59d951f](https://github.com/Ep3rii/ContaCerta/commit/59d951f368f5a4e5c38824a51e9817502d4d5d6b))
+
 ## [0.11.0](https://github.com/Ep3rii/ContaCerta/compare/v0.10.0...v0.11.0) (2026-12-08)
 
 
