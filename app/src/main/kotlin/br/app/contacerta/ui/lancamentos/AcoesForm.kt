@@ -1,5 +1,6 @@
 package br.app.contacerta.ui.lancamentos
 
+import br.app.contacerta.domain.model.FaixaRegra
 import br.app.contacerta.domain.model.TipoLancamento
 
 /** Callbacks do formulário agrupados. */
@@ -11,7 +12,7 @@ data class AcoesForm(
     val onDescricao: (String) -> Unit = {},
     val onCategoria: (String) -> Unit = {},
     val onSubcategoria: (String?) -> Unit = {},
-    val onGrupo: (String) -> Unit = {},
+    val onFaixa: (FaixaRegra) -> Unit = {},
     val onValor: (String) -> Unit = {},
     val onObservacao: (String) -> Unit = {},
     val onRepetir: (Boolean) -> Unit = {},

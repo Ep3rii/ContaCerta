@@ -41,7 +41,7 @@
     <string name="onboarding_titulo">Bem-vindo ao ContaCerta</string>
     <string name="onboarding_texto">Seus dados ficam neste aparelho e funcionam sem internet. Como você quer começar?</string>
     <string name="onboarding_lista_sugerida">Usar lista sugerida</string>
-    <string name="onboarding_lista_sugerida_desc">10 contas, 22 categorias e 9 grupos prontos para editar</string>
+    <string name="onboarding_lista_sugerida_desc">10 contas e 22 categorias prontas para editar</string>
     <string name="onboarding_vazio">Começar vazio</string>
     <string name="onboarding_vazio_desc">Você cria suas contas e categorias</string>
     <string name="onboarding_erro">Não foi possível preparar o app neste aparelho. Libere espaço e tente de novo.</string>
@@ -76,7 +76,6 @@
     <string name="campo_descricao">Descrição</string>
     <string name="campo_categoria">Categoria</string>
     <string name="campo_valor">Valor</string>
-    <string name="campo_grupo">Grupo</string>
     <string name="campo_observacao">Observação (opcional)</string>
     <string name="salvar">Salvar</string>
     <string name="salvo">Lançamento salvo</string>
@@ -199,7 +198,7 @@
     <string name="importar_contas_criadas">Contas que serão criadas: %1$s</string>
     <string name="importar_categorias_criadas">Categorias que serão criadas: %1$s</string>
     <string name="importar_subcategorias_criadas">Subcategorias que serão criadas: %1$s</string>
-    <string name="importar_grupos_criados">Grupos que serão criados: %1$s</string>
+    <string name="importar_grupos_fora">Grupos da planilha que ficam fora da regra 50/30/20: %1$s</string>
     <string name="importar_modo_acrescentar_info">Modo: acrescentar, sem duplicados</string>
     <string name="importar_modo_substituir_info">Modo: substituir tudo</string>
     <string name="importar_confirmar">Importar</string>
@@ -309,17 +308,15 @@
     <string name="cadastro_desarquivar">Desarquivar</string>
     <string name="cadastro_erro_gravacao">Não foi possível gravar no aparelho. Libere espaço e tente de novo.</string>
 
-    <!-- Categorias e grupos (US5) -->
+    <!-- Categorias (US5) -->
     <string name="mais_categorias">Categorias e subcategorias</string>
-    <string name="mais_categorias_desc">Tipo, grupo padrão, arquivar e excluir</string>
-    <string name="mais_grupos">Grupos e regra 50/30/20</string>
-    <string name="mais_grupos_desc">Defina a faixa de cada grupo</string>
+    <string name="mais_categorias_desc">Tipo, regra 50/30/20, arquivar e excluir</string>
     <string name="categorias_titulo">Categorias</string>
     <string name="categorias_nova">Nova categoria</string>
     <string name="categoria_nova_titulo">Nova categoria</string>
     <string name="categoria_editar_titulo">Editar categoria</string>
     <string name="categoria_tipo">Tipo</string>
-    <string name="categoria_grupo_padrao">Grupo padrão</string>
+    <string name="categoria_regra_escolher">Escolher em cada transação</string>
     <string name="categoria_arquivada">Arquivada</string>
     <string name="tipo_categoria_receita">Receita</string>
     <string name="tipo_categoria_despesa">Despesa</string>
@@ -328,12 +325,6 @@
     <string name="subcategorias">Subcategorias</string>
     <string name="subcategoria_nova">Nova subcategoria</string>
     <string name="subcategoria_editar_titulo">Subcategoria</string>
-    <string name="grupos_titulo">Grupos</string>
-    <string name="grupos_novo">Novo grupo</string>
-    <string name="grupo_novo_titulo">Novo grupo</string>
-    <string name="grupo_editar_titulo">Editar grupo</string>
-    <string name="grupo_faixa">Faixa da regra 50/30/20</string>
-    <string name="grupo_arquivado">Arquivado</string>
     <string name="faixa_necessidades">Necessidades</string>
     <string name="faixa_desejos">Desejos</string>
     <string name="faixa_futuro">Futuro</string>
@@ -423,7 +414,7 @@
     <string name="sync_erro_senha_perdida">O app foi reiniciado pelo sistema. Crie o arquivo de novo e apague o que ficou vazio.</string>
     <string name="conta_titulo">Conta e sincronização</string>
     <string name="conta_indisponivel">Esta versão do app não tem a sincronização na nuvem configurada. Seus dados ficam só neste aparelho.</string>
-    <string name="conta_desconectado">Sem conta, tudo funciona normalmente e fica guardado só neste aparelho. Entrando, seus lançamentos, contas, categorias, grupos e metas são copiados para a nuvem e sincronizados entre seus aparelhos Android.</string>
+    <string name="conta_desconectado">Sem conta, tudo funciona normalmente e fica guardado só neste aparelho. Entrando, seus lançamentos, contas, categorias e metas são copiados para a nuvem e sincronizados entre seus aparelhos Android.</string>
     <string name="conta_entrar">Entrar</string>
     <string name="conta_conectado_como">Conectado como %1$s</string>
     <string name="conta_conectado">Conectado</string>
@@ -446,7 +437,7 @@
     <string name="conta_sair_manter">Sair e manter os dados</string>
     <string name="conta_sair_apagar">Sair e apagar os dados deste aparelho</string>
     <string name="conta_apagar_confirmar_titulo">Apagar os dados deste aparelho?</string>
-    <string name="conta_apagar_confirmar_texto">Lançamentos, contas, categorias e grupos deste aparelho serão apagados. Alterações que ainda não foram enviadas (%1$d) serão perdidas.</string>
+    <string name="conta_apagar_confirmar_texto">Lançamentos, contas e categorias deste aparelho serão apagados. Alterações que ainda não foram enviadas (%1$d) serão perdidas.</string>
     <string name="conta_apagar_confirmar">Apagar e sair</string>
     <string name="conta_ultimos_erros">Últimos erros</string>
     <string name="conta_erro_sessao">Sessão expirada: entre novamente</string>
@@ -492,7 +483,7 @@
     <string name="seg_ocultar_desc">Mostra R$ •••• até você tocar no valor</string>
     <string name="seg_secao_backup">Backup</string>
     <string name="seg_gerar_backup">Gerar backup completo</string>
-    <string name="seg_gerar_backup_desc">Todos os lançamentos, contas, categorias, grupos e metas em um arquivo .contacerta</string>
+    <string name="seg_gerar_backup_desc">Todos os lançamentos, contas, categorias e metas em um arquivo .contacerta</string>
     <string name="seg_restaurar_backup">Restaurar backup</string>
     <string name="seg_restaurar_backup_desc">Abre um arquivo .contacerta gerado pelo app</string>
     <string name="seg_aviso_chave">Os dados deste aparelho são criptografados com uma chave guardada no próprio aparelho. Se ele for restaurado de fábrica, os dados só voltam pela conta na nuvem ou por um backup.</string>
@@ -536,7 +527,7 @@
     <string name="restaurar_erro_leitura">Não foi possível ler o arquivo. Nada foi alterado.</string>
 
     <string name="apagar_titulo">Apagar todos os dados deste aparelho?</string>
-    <string name="apagar_texto">Lançamentos, contas, categorias, grupos, metas, configurações e histórico de importações serão apagados deste aparelho e a sessão da conta será encerrada. Os dados na nuvem continuam lá.</string>
+    <string name="apagar_texto">Lançamentos, contas, categorias, metas, configurações e histórico de importações serão apagados deste aparelho e a sessão da conta será encerrada. Os dados na nuvem continuam lá.</string>
     <string name="apagar_continuar">Continuar</string>
     <string name="apagar_confirmar_titulo">Tem certeza?</string>
     <string name="apagar_confirmar_texto">Isso não pode ser desfeito. Faça um backup antes, se quiser guardar os dados.</string>

@@ -130,6 +130,12 @@ object ListaSugerida {
         return grupos.firstOrNull { (n, _) -> TextoNormalizado.normalizar(n) == chave }?.second ?: FaixaRegra.NENHUMA
     }
 
+    /** `true` se [nome] é um dos grupos sugeridos, cuja faixa na regra já é conhecida. */
+    fun conheceGrupo(nome: String): Boolean {
+        val chave = TextoNormalizado.normalizar(nome)
+        return grupos.any { (n, _) -> TextoNormalizado.normalizar(n) == chave }
+    }
+
     /** Cor da paleta das contas sugeridas para a conta de posição [indice] (repete após o fim da paleta). */
     fun cor(indice: Int): Int = cores[Math.floorMod(indice, cores.size)]
 

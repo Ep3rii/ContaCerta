@@ -5,6 +5,7 @@ import br.app.contacerta.domain.lancamento.ErroCampo
 import br.app.contacerta.domain.lancamento.FormularioLancamento
 import br.app.contacerta.domain.model.Categoria
 import br.app.contacerta.domain.model.Conta
+import br.app.contacerta.domain.model.FaixaRegra
 import br.app.contacerta.domain.model.Grupo
 import br.app.contacerta.domain.model.Subcategoria
 import kotlinx.datetime.minus
@@ -23,4 +24,7 @@ data class FormUiState(
     val salvando: Boolean = false,
     val falhaGravacao: Boolean = false,
     val indisponivel: Indisponivel? = null,
-)
+) {
+    /** Faixa da regra escolhida, ou `null` se ainda falta escolher. */
+    val faixa: FaixaRegra? get() = grupos.firstOrNull { it.id == form.grupoId }?.faixa
+}

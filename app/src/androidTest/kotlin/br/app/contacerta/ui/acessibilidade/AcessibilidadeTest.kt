@@ -92,7 +92,6 @@ class AcessibilidadeTest {
         mais(TagsMais.CONTA)
         mais(TagsMais.SEGURANCA)
         mais(TagsMais.CATEGORIAS)
-        mais(TagsMais.GRUPOS)
         mais(TagsMais.METAS)
         mais(TagsMais.IMPORTAR)
         mais(TagsMais.SOBRE)

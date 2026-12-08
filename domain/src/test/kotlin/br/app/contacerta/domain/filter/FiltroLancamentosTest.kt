@@ -1,6 +1,7 @@
 package br.app.contacerta.domain.filter
 
 import br.app.contacerta.domain.calc.Periodo
+import br.app.contacerta.domain.model.FaixaRegra
 import br.app.contacerta.domain.model.Lancamento
 import br.app.contacerta.domain.model.Money
 import br.app.contacerta.domain.model.TipoLancamento
@@ -64,7 +65,14 @@ class FiltroLancamentosTest {
         assertEquals(listOf("abr"), ids(FiltroLancamentos(mes = 4)))
         val intervalo = FiltroLancamentos(dataInicial = LocalDate(2026, 3, 10), dataFinal = LocalDate(2026, 3, 11))
         assertEquals(listOf("ts", "pix"), ids(intervalo))
-        assertEquals(emptyList(), ids(FiltroLancamentos(grupoId = "outro")))
+    }
+
+    @Test
+    fun `regra mostra so as despesas da faixa, sem receitas nem transferencias (spec 005)`() {
+        val necessidades = FiltroFaixa.de(FaixaRegra.NECESSIDADES, listOf(Fabrica.necessidades, Fabrica.receita))
+        val despesas = base.filter { !it.ehTransferencia && it.saida.isPositive }.map { it.id }
+        assertEquals(despesas.toSet(), ids(FiltroLancamentos(regra = necessidades)).toSet())
+        assertEquals(emptyList(), ids(FiltroLancamentos(regra = FiltroFaixa(FaixaRegra.DESEJOS, emptyList()))))
     }
 
     @Test

@@ -15,13 +15,16 @@ import br.app.contacerta.domain.lancamento.GerarRepeticoes
 import br.app.contacerta.domain.lancamento.ResultadoSalvar
 import br.app.contacerta.domain.lancamento.SalvarLancamento
 import br.app.contacerta.domain.lancamento.SugestaoCategoria
+import br.app.contacerta.domain.lancamento.TrocaDeTipo
 import br.app.contacerta.domain.model.Categoria
 import br.app.contacerta.domain.model.Conta
+import br.app.contacerta.domain.model.FaixaRegra
 import br.app.contacerta.domain.model.Grupo
 import br.app.contacerta.domain.model.Id
 import br.app.contacerta.domain.model.Subcategoria
-import br.app.contacerta.domain.model.TipoCategoria
 import br.app.contacerta.domain.model.TipoLancamento
+import br.app.contacerta.domain.regra.GarantirGrupos
+import br.app.contacerta.domain.regra.GrupoInterno
 import br.app.contacerta.domain.repo.CadastroRepository
 import br.app.contacerta.domain.repo.LancamentoRepository
 import br.app.contacerta.ui.navigation.RotaFormulario
@@ -44,7 +47,7 @@ import javax.inject.Inject
 
 /**
  * Formulário de novo lançamento, edição e duplicação (US1). Filtra categorias pelo tipo (FR-014a),
- * pré-seleciona o grupo padrão (US5-4), sugere categoria pelo histórico (FR-004) e mantém o que foi
+ * marca a regra da categoria (spec 005), sugere categoria pelo histórico (FR-004) e mantém o que foi
  * digitado se a gravação falhar (edge case "armazenamento cheio").
  */
 @Suppress("TooManyFunctions") // Uma função por campo do formulário.
@@ -58,6 +61,7 @@ class LancamentoFormViewModel
         private val salvarLancamento: SalvarLancamento,
         private val carregarFormulario: CarregarFormulario,
         private val gerarRepeticoes: GerarRepeticoes,
+        private val garantirGrupos: GarantirGrupos,
         private val hoje: Hoje,
     ) : ViewModel() {
         private val idEditado: Id? = savedStateHandle[RotaFormulario.ARG_ID]
@@ -77,6 +81,7 @@ class LancamentoFormViewModel
         private var todasCategorias: List<Categoria> = emptyList()
         private var todasSubcategorias: List<Subcategoria> = emptyList()
         private var categoriaEscolhidaPeloUsuario = false
+        private var regraEscolhidaPeloUsuario = false
         private var sugestaoJob: Job? = null
 
         init {
@@ -101,12 +106,13 @@ class LancamentoFormViewModel
 
         private suspend fun iniciar() {
             val origem = idEditado ?: duplicarDe
+            val grupos = garantirGrupos()
             val form = if (origem != null) carregarExistente(origem) else novoFormulario()
             if (form == null) return
             val tipo = tipoInicial.takeIf { origem == null }
             // As categorias vêm antes do tipo: uma transferência já abre com a categoria padrão dela.
             if (tipo != null) todasCategorias = cadastros.observarCategorias().first()
-            _estado.update { it.copy(carregando = false, form = form) }
+            _estado.update { it.copy(carregando = false, form = form, grupos = grupos) }
             if (tipo != null) onTipo(tipo) else recalcularListas()
         }
 
@@ -136,7 +142,7 @@ class LancamentoFormViewModel
             todasContas = c.contas
             todasCategorias = c.categorias
             todasSubcategorias = c.subcategorias
-            _estado.update { it.copy(grupos = c.grupos.filter { g -> !g.arquivado }) }
+            _estado.update { it.copy(grupos = c.grupos) }
             recalcularListas()
         }
 
@@ -162,31 +168,10 @@ class LancamentoFormViewModel
         }
 
         fun onTipo(tipo: TipoLancamento) {
-            editar(null) { f -> trocarTipo(f, tipo) }
+            if (tipo != _estado.value.form.tipo) regraEscolhidaPeloUsuario = false
+            editar(CampoLancamento.GRUPO) { f -> TrocaDeTipo.aplicar(f, tipo, todasCategorias, _estado.value.grupos) }
             _estado.update { it.copy(erros = it.erros - CampoLancamento.CATEGORIA - CampoLancamento.CONTA_DESTINO) }
             recalcularListas()
-        }
-
-        private fun trocarTipo(
-            f: FormularioLancamento,
-            tipo: TipoLancamento,
-        ): FormularioLancamento {
-            val categoriaAtual = todasCategorias.firstOrNull { it.id == f.categoriaId }
-            val manter = categoriaAtual != null && CategoriasCompativeis.compativel(tipo, categoriaAtual.tipo)
-            val ehTransferencia = tipo == TipoLancamento.TRANSFERENCIA
-            var novo = f.copy(tipo = tipo, contaDestinoId = f.contaDestinoId.takeIf { ehTransferencia })
-            if (!manter) novo = novo.copy(categoriaId = null, subcategoriaId = null)
-            if (ehTransferencia && novo.categoriaId == null) {
-                val ativas = todasCategorias.filter { !it.arquivada }
-                val padrao =
-                    ativas.firstOrNull { it.nome.equals(CATEGORIA_TRANSF_SAIDA, ignoreCase = true) }
-                        ?: ativas.firstOrNull { it.tipo == TipoCategoria.TRANSFERENCIA }
-                if (padrao != null) {
-                    val grupo = padrao.grupoPadraoId ?: novo.grupoId
-                    novo = novo.copy(categoriaId = padrao.id, grupoId = grupo)
-                }
-            }
-            return novo
         }
 
         fun onData(data: LocalDate): Unit = editar(CampoLancamento.DATA) { it.copy(data = data) }
@@ -201,7 +186,11 @@ class LancamentoFormViewModel
 
         fun onRepetir(repetir: Boolean): Unit = editar(CampoLancamento.DATA) { it.copy(repetir = repetir) }
 
-        fun onGrupo(id: Id): Unit = editar(CampoLancamento.GRUPO) { it.copy(grupoId = id) }
+        /** Faixa da regra 50/30/20 desta saída, que pode ser diferente da faixa da categoria. */
+        fun onFaixa(faixa: FaixaRegra) {
+            regraEscolhidaPeloUsuario = true
+            editar(CampoLancamento.GRUPO) { it.copy(grupoId = GrupoInterno.escolher(faixa, it.grupoId, _estado.value.grupos)) }
+        }
 
         fun onSubcategoria(id: Id?): Unit = editar(CampoLancamento.SUBCATEGORIA) { it.copy(subcategoriaId = id) }
 
@@ -219,9 +208,12 @@ class LancamentoFormViewModel
         ) {
             val categoria = todasCategorias.firstOrNull { it.id == id }
             editar(CampoLancamento.CATEGORIA) { f ->
-                val grupo = grupoId ?: categoria?.grupoPadraoId ?: f.grupoId
+                // Sem regra na categoria, só vale a que a pessoa marcou: a da categoria anterior não serve.
+                val marcado = f.grupoId.takeIf { regraEscolhidaPeloUsuario }
+                val grupo = grupoId ?: TrocaDeTipo.grupo(f.tipo, categoria, _estado.value.grupos) ?: marcado
                 f.copy(categoriaId = id, subcategoriaId = subcategoriaId, grupoId = grupo)
             }
+            if (grupoId != null || categoria?.grupoPadraoId != null) regraEscolhidaPeloUsuario = false
             _estado.update { it.copy(erros = it.erros - CampoLancamento.GRUPO - CampoLancamento.SUBCATEGORIA) }
             recalcularListas()
         }
@@ -237,11 +229,13 @@ class LancamentoFormViewModel
             sugestaoJob =
                 viewModelScope.launch {
                     delay(ATRASO_SUGESTAO_MS)
-                    val sugestao = SugestaoCategoria.sugerir(texto, lancamentos.observarTodos().first())
-                    if (sugestao == null || categoriaEscolhidaPeloUsuario) return@launch
-                    if (_estado.value.form.descricao != texto) return@launch
-                    val categoria = todasCategorias.firstOrNull { it.id == sugestao.categoriaId && !it.arquivada }
                     val tipoAtual = _estado.value.form.tipo
+                    // Só do mesmo tipo: o grupo de uma entrada não serve para uma saída.
+                    val historico = lancamentos.observarTodos().first().filter { it.tipo == tipoAtual }
+                    val sugestao = SugestaoCategoria.sugerir(texto, historico)
+                    if (sugestao == null || categoriaEscolhidaPeloUsuario) return@launch
+                    if (_estado.value.form.let { it.descricao != texto || it.tipo != tipoAtual }) return@launch
+                    val categoria = todasCategorias.firstOrNull { it.id == sugestao.categoriaId && !it.arquivada }
                     if (categoria == null || !CategoriasCompativeis.compativel(tipoAtual, categoria.tipo)) return@launch
                     aplicarCategoria(sugestao.categoriaId, sugestao.subcategoriaId, sugestao.grupoId)
                     _estado.update { it.copy(sugestaoAplicada = true) }
@@ -281,6 +275,5 @@ class LancamentoFormViewModel
 
         private companion object {
             const val ATRASO_SUGESTAO_MS = 300L
-            const val CATEGORIA_TRANSF_SAIDA = "TRANSF SAIDA"
         }
     }

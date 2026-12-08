@@ -8,7 +8,7 @@ import br.app.contacerta.domain.filter.Ordenacao
 
 /**
  * Monta o SQL da regra F1 com os mesmos critérios de `FiltroLancamentos.aplicar`: período global, texto em
- * `descricao_norm` (LIKE com escape), conta, categoria, grupo, mês, intervalo de datas e a regra de mostrar
+ * `descricao_norm` (LIKE com escape), conta, categoria, faixa da regra, mês, intervalo de datas e a regra de mostrar
  * cada transferência em par uma única vez (o lado de saída ou, com filtro de conta, o lado daquela conta).
  */
 object ConsultaSql {
@@ -71,9 +71,9 @@ object ConsultaSql {
             c += "categoria_id = ?"
             a += it
         }
-        filtro.grupoId?.let {
-            c += "grupo_id = ?"
-            a += it
+        filtro.regra?.let {
+            c += "eh_transferencia = 0 AND saida > 0 AND grupo_id IN (${it.grupoIds.joinToString { "?" }})"
+            a.addAll(it.grupoIds)
         }
         filtro.mes?.let {
             c += "CAST(strftime('%m', data * 86400, 'unixepoch') AS INTEGER) = ?"

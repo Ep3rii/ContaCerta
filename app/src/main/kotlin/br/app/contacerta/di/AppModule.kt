@@ -5,6 +5,8 @@ import br.app.contacerta.domain.lancamento.DesfazerExclusao
 import br.app.contacerta.domain.lancamento.ExcluirLancamento
 import br.app.contacerta.domain.lancamento.GerarRepeticoes
 import br.app.contacerta.domain.lancamento.SalvarLancamento
+import br.app.contacerta.domain.regra.GarantirGrupos
+import br.app.contacerta.domain.repo.CadastroRepository
 import br.app.contacerta.domain.repo.LancamentoRepository
 import dagger.Module
 import dagger.Provides
@@ -27,6 +29,9 @@ object AppModule {
 
     @Provides
     fun salvarLancamento(repo: LancamentoRepository): SalvarLancamento = SalvarLancamento(repo)
+
+    @Provides
+    fun garantirGrupos(cadastros: CadastroRepository): GarantirGrupos = GarantirGrupos(cadastros)
 
     @Provides
     fun gerarRepeticoes(repo: LancamentoRepository): GerarRepeticoes = GerarRepeticoes(repo)

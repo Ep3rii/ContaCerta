@@ -30,7 +30,7 @@ lançamento só aparece se atender a todos eles (US3-2).
 | --- | --- |
 | Conta | Todas ou uma conta |
 | Categoria | Todas ou uma categoria |
-| Grupo | Todos ou um grupo (Necessidades, Desejos…) |
+| Regra 50/30/20 | Todas, Necessidades, Desejos, Futuro ou Fora da regra; mostra só despesas |
 | Mês | Todos ou um mês, de qualquer ano dentro do período global |
 | Data inicial / Data final | Intervalo de datas, inclusive; cada uma pode ser apagada com ✕ |
 
