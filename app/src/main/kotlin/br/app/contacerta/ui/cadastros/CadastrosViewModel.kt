@@ -4,10 +4,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import br.app.contacerta.data.log.RegistroDeEventos
 import br.app.contacerta.domain.model.Categoria
-import br.app.contacerta.domain.model.Grupo
 import br.app.contacerta.domain.model.Id
 import br.app.contacerta.domain.model.Subcategoria
 import br.app.contacerta.domain.model.novoIdAleatorio
+import br.app.contacerta.domain.regra.GarantirGrupos
 import br.app.contacerta.domain.repo.CadastroEmUsoException
 import br.app.contacerta.domain.repo.CadastroRepository
 import br.app.contacerta.domain.repo.FalhaDeGravacaoException
@@ -23,12 +23,13 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-/** Gestão de categorias, subcategorias e grupos (US5-3, US5-4, FR-014 a FR-016). */
+/** Gestão de categorias e subcategorias (US5-3, FR-014, FR-016; regra 50/30/20 da spec 005). */
 @HiltViewModel
 class CadastrosViewModel
     @Inject
     constructor(
         private val cadastros: CadastroRepository,
+        private val garantirGrupos: GarantirGrupos,
     ) : ViewModel() {
         private val edicao = MutableStateFlow(CadastrosUiState())
 
@@ -41,6 +42,10 @@ class CadastrosViewModel
                 ->
                 e.copy(categorias = cs, subcategorias = ss, grupos = gs)
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), CadastrosUiState())
+
+        init {
+            viewModelScope.launch { garantirGrupos() }
+        }
 
         // Categorias
 
@@ -92,33 +97,9 @@ class CadastrosViewModel
             }
         }
 
-        // Grupos
-
-        fun novoGrupo() {
-            edicao.update { it.copy(grupo = FormGrupo(ordem = estado.value.grupos.size)) }
-        }
-
-        fun editarGrupo(g: Grupo) {
-            edicao.update { it.copy(grupo = FormGrupo(g.id, g.nome, g.faixa, g.arquivado, g.ordem)) }
-        }
-
-        fun alterarGrupo(t: (FormGrupo) -> FormGrupo) {
-            edicao.update { e -> e.copy(grupo = e.grupo?.let { t(it).copy(erro = null) }) }
-        }
-
-        fun salvarGrupo() {
-            val f = edicao.value.grupo ?: return
-            val erro = validar(f.nome, Grupo.NOME_MAX)
-            if (erro != null) return edicao.update { it.copy(grupo = f.copy(erro = erro)) }
-            val g = Grupo(f.id ?: novoIdAleatorio(), f.nome.trim(), f.faixa, f.arquivado, f.ordem)
-            gravar({ cadastros.salvarGrupo(g) }, aoDuplicar = { e -> e.copy(grupo = f.copy(erro = ErroCadastro.NOME_DUPLICADO)) }) {
-                it.copy(grupo = null)
-            }
-        }
-
         /** Fecha qualquer formulário aberto. */
         fun fecharFormularios() {
-            edicao.update { it.copy(categoria = null, subcategoria = null, grupo = null, erroGravacao = false) }
+            edicao.update { it.copy(categoria = null, subcategoria = null, erroGravacao = false) }
         }
 
         // Exclusão com destino (FR-016)
@@ -131,7 +112,7 @@ class CadastrosViewModel
             viewModelScope.launch {
                 val usos = cadastros.contarUsos(tipo, id)
                 val pedido = pedidoDeExclusao(estado.value, tipo, id, usos)
-                edicao.update { it.copy(excluindo = ExclusaoCadastro(tipo, pedido), categoria = null, subcategoria = null, grupo = null) }
+                edicao.update { it.copy(excluindo = ExclusaoCadastro(tipo, pedido), categoria = null, subcategoria = null) }
             }
         }
 
@@ -157,8 +138,7 @@ class CadastrosViewModel
                                 it.id == ex.pedido.id
                             }.copy(arquivada = true),
                         )
-                    TipoCadastro.GRUPO -> cadastros.salvarGrupo(e.grupos.first { it.id == ex.pedido.id }.copy(arquivado = true))
-                    TipoCadastro.CONTA -> Unit
+                    TipoCadastro.CONTA, TipoCadastro.GRUPO -> Unit
                 }
             }) { it.copy(excluindo = null) }
         }
@@ -207,11 +187,7 @@ private fun pedidoDeExclusao(
             val irmas = e.subcategorias.filter { it.categoriaId == s.categoriaId && it.id != id && !it.arquivada }
             PedidoExclusao(id, s.nome, usos, irmas.map { it.id to it.nome }, destinoOpcional = true)
         }
-        TipoCadastro.GRUPO -> {
-            val g = e.grupos.first { it.id == id }
-            PedidoExclusao(id, g.nome, usos, e.grupos.filter { it.id != id && !it.arquivado }.map { it.id to it.nome })
-        }
-        TipoCadastro.CONTA -> error("Tipo CONTA não é tratado aqui: contas são excluídas em ContaEditViewModel")
+        TipoCadastro.CONTA, TipoCadastro.GRUPO -> error("Tipo $tipo não é tratado aqui: esperado CATEGORIA ou SUBCATEGORIA")
     }
 
 private fun validar(

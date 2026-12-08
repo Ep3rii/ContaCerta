@@ -8,7 +8,6 @@ object RotaCadastros {
 
     // Prefixo próprio: "categorias" já é a rota da aba 50/30/20 da barra inferior.
     const val CATEGORIAS = "cadastros/categorias"
-    const val GRUPOS = "cadastros/grupos"
 
     fun conta(id: String?): String = if (id == null) "conta" else "conta?${ContaEditViewModel.ARG_ID}=$id"
 }

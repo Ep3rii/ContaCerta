@@ -9,14 +9,14 @@ import kotlinx.datetime.number
 
 /**
  * Filtros da lista de lançamentos (regra F1, FR-010): texto da descrição (sem diferenciar maiúsculas e
- * acentos), conta, categoria, grupo, mês (1–12, de qualquer ano) e intervalo de datas, combinados com AND
+ * acentos), conta, categoria, faixa da regra, mês (1–12, de qualquer ano) e intervalo de datas, combinados com AND
  * entre si e com o período global. Campos nulos/vazios não filtram.
  */
 data class FiltroLancamentos(
     val texto: String = "",
     val contaId: Id? = null,
     val categoriaId: Id? = null,
-    val grupoId: Id? = null,
+    val regra: FiltroFaixa? = null,
     val mes: Int? = null,
     val dataInicial: LocalDate? = null,
     val dataFinal: LocalDate? = null,
@@ -31,7 +31,7 @@ data class FiltroLancamentos(
                 termo.isNotEmpty(),
                 contaId != null,
                 categoriaId != null,
-                grupoId != null,
+                regra != null,
                 mes != null,
                 dataInicial != null,
                 dataFinal != null,
@@ -51,7 +51,12 @@ data class FiltroLancamentos(
         (termo.isEmpty() || l.descricaoNorm.contains(termo)) &&
             (contaId == null || l.contaId == contaId) &&
             (categoriaId == null || l.categoriaId == categoriaId) &&
-            (grupoId == null || l.grupoId == grupoId)
+            (regra == null || aceitaRegra(l, regra))
+
+    private fun aceitaRegra(
+        l: Lancamento,
+        regra: FiltroFaixa,
+    ): Boolean = !l.ehTransferencia && l.saida.isPositive && l.grupoId in regra.grupoIds
 
     private fun aceitaDatas(data: LocalDate): Boolean =
         (mes == null || data.month.number == mes) &&

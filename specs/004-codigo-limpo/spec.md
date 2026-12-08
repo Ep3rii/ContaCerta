@@ -1,6 +1,6 @@
 # Feature Specification: código limpo
 
-**Created**: 2026-12-08 · **Status**: em andamento
+**Created**: 2026-12-08 · **Status**: concluída (v0.16.1)
 
 **Input**: "Aplique rigorosamente uma política de Clean Code neste projeto", com 13 regras, hoje no Princípio VIII da
 [constituição](../../.specify/memory/constitution.md).

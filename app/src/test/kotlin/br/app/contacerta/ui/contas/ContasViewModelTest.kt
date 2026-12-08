@@ -10,6 +10,7 @@ import br.app.contacerta.domain.model.Money
 import br.app.contacerta.domain.model.TipoCategoria
 import br.app.contacerta.domain.model.TipoConta
 import br.app.contacerta.domain.model.TipoLancamento
+import br.app.contacerta.domain.regra.GarantirGrupos
 import br.app.contacerta.domain.repo.TipoCadastro
 import br.app.contacerta.testutil.CadastroRepositoryFake
 import br.app.contacerta.testutil.Dados
@@ -163,7 +164,7 @@ class ContasViewModelTest {
     @Test
     fun `categorias - criar com grupo padrao, duplicado, subcategoria e excluir com destino`() =
         runTest {
-            val vm = CadastrosViewModel(cadastros)
+            val vm = CadastrosViewModel(cadastros, GarantirGrupos(cadastros))
             backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.estado.collect {} }
             vm.novaCategoria()
             vm.alterarCategoria { it.copy(nome = "Pets", tipo = TipoCategoria.DESPESA, grupoPadraoId = Dados.desejos.id) }
@@ -194,19 +195,16 @@ class ContasViewModelTest {
         }
 
     @Test
-    fun `grupos - faixa da regra e arquivar no lugar de excluir`() =
+    fun `categorias - as quatro faixas da regra existem, e arquivar no lugar de excluir`() =
         runTest {
-            val vm = CadastrosViewModel(cadastros)
+            val vm = CadastrosViewModel(cadastros, GarantirGrupos(cadastros))
             backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.estado.collect {} }
-            vm.novoGrupo()
-            vm.alterarGrupo { it.copy(nome = "Investimentos", faixa = FaixaRegra.FUTURO) }
-            vm.salvarGrupo()
-            val g = vm.estado.value.grupos.single { it.nome == "Investimentos" }
-            assertEquals(FaixaRegra.FUTURO, g.faixa)
-            cadastros.usos[TipoCadastro.GRUPO to g.id] = 1
-            vm.pedirExclusao(TipoCadastro.GRUPO, g.id)
+            assertEquals(FaixaRegra.entries.toSet(), vm.estado.value.grupos.map { it.faixa }.toSet())
+            assertEquals(FaixaRegra.DESEJOS, vm.estado.value.faixa(Dados.lazer.grupoPadraoId))
+            cadastros.usos[TipoCadastro.CATEGORIA to Dados.lazer.id] = 1
+            vm.pedirExclusao(TipoCadastro.CATEGORIA, Dados.lazer.id)
             vm.arquivar()
-            assertTrue(vm.estado.value.grupos.single { it.id == g.id }.arquivado)
+            assertTrue(vm.estado.value.categorias.single { it.id == Dados.lazer.id }.arquivada)
             vm.editarCategoria(Categoria("x", "", TipoCategoria.AMBOS))
             vm.salvarCategoria()
             assertEquals(ErroCadastro.NOME_OBRIGATORIO, vm.estado.value.categoria?.erro)

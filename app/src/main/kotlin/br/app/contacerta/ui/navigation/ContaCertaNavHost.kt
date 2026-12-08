@@ -30,7 +30,6 @@ import br.app.contacerta.domain.model.TipoLancamento
 import br.app.contacerta.ui.cadastros.CategoriasEditScreen
 import br.app.contacerta.ui.cadastros.ContaEditScreen
 import br.app.contacerta.ui.cadastros.ContaEditViewModel
-import br.app.contacerta.ui.cadastros.GruposEditScreen
 import br.app.contacerta.ui.categorias.CategoriasScreen
 import br.app.contacerta.ui.categorias.DetalheCategoriaScreen
 import br.app.contacerta.ui.categorias.DetalheCategoriaViewModel
@@ -180,7 +179,6 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
                     ),
             ) { ContaEditScreen(onConcluir = { navController.popBackStack() }) }
             composable(RotaCadastros.CATEGORIAS) { CategoriasEditScreen(onVoltar = { navController.popBackStack() }) }
-            composable(RotaCadastros.GRUPOS) { GruposEditScreen(onVoltar = { navController.popBackStack() }) }
             composable(Destino.REGRA.rota) {
                 CategoriasScreen(
                     onAbrirCategoria = { navController.navigate(RotaRegra.detalhe(it)) },
@@ -203,7 +201,6 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
                             navController.abrir(ROTA_LANCAMENTOS)
                         },
                         onCategorias = { navController.navigate(RotaCadastros.CATEGORIAS) },
-                        onGrupos = { navController.navigate(RotaCadastros.GRUPOS) },
                         onMetas = { navController.navigate(RotaRegra.METAS) },
                         onConta = { navController.navigate(if (mais.contaSupabase) RotaConta.CONTA else ROTA_SINCRONIZACAO) },
                         onSeguranca = { navController.navigate(ROTA_SEGURANCA) },

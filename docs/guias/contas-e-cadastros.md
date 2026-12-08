@@ -1,11 +1,11 @@
-# Contas, categorias e grupos
+# Contas e categorias
 
 Guia da User Story 5 da [spec 001](../../specs/001-controle-financas-pessoais/spec.md): cadastrar suas
-próprias contas, categorias, subcategorias e grupos e acompanhar cada conta no período.
+próprias contas, categorias e subcategorias e acompanhar cada conta no período.
 
 ## Começo
 
-Na primeira abertura, escolha **Usar lista sugerida** (10 contas, 22 categorias e 9 grupos do documento de
+Na primeira abertura, escolha **Usar lista sugerida** (10 contas e 22 categorias do documento de
 referência, todos editáveis) ou **Começar vazio** (US5-1). Nenhum lançamento de exemplo é criado.
 
 ## Aba Contas
@@ -56,17 +56,13 @@ Em **Mais → Categorias e subcategorias**:
 - **Tipo** da categoria: Receita, Despesa, Transferência ou "Receita e despesa". O formulário de lançamento
   mostra só as compatíveis com o tipo escolhido (FR-014a). Mudar uma categoria para "Transferência" (ou
   deixar de ser) recalcula na hora quais lançamentos dela contam como transferência.
-- **Grupo padrão**: novos lançamentos nessa categoria já vêm com esse grupo, que pode ser trocado (US5-4).
+- **Regra 50/30/20** (categorias de despesa): Necessidades, Desejos, Futuro, Fora da regra ou **Escolher em cada
+  transação**. Novas saídas já vêm com essa opção, que pode ser trocada. Mudar a categoria não altera o que já foi lançado.
 - **Subcategorias**: dentro de cada categoria; o nome não se repete dentro da mesma categoria.
-
-## Grupos
-
-Em **Mais → Grupos e regra 50/30/20**, cada grupo tem uma **faixa**: Necessidades, Desejos, Futuro ou Fora da
-regra (FR-015). É a faixa que decide em qual parte da regra 50/30/20 os gastos entram.
 
 ## Excluir com destino
 
-Excluir uma conta, categoria, subcategoria ou grupo **sem lançamentos** só pede confirmação. Se houver
+Excluir uma conta, categoria ou subcategoria **sem lançamentos** só pede confirmação. Se houver
 lançamentos, o app mostra quantos são e pede um **destino** para eles (FR-016, US5-3):
 
 | Cadastro | O que acontece |
@@ -74,7 +70,6 @@ lançamentos, o app mostra quantos são e pede um **destino** para eles (FR-016,
 | Conta | Os lançamentos (inclusive como conta vinculada de transferências) passam para a conta escolhida. |
 | Categoria | Os lançamentos passam para a categoria escolhida, sem subcategoria; as subcategorias da categoria excluída também são excluídas. |
 | Subcategoria | Os lançamentos passam para outra subcategoria da mesma categoria ou ficam sem subcategoria. |
-| Grupo | Os lançamentos passam para o grupo escolhido; categorias que tinham o grupo excluído como padrão passam a usar o destino. |
 
 No mesmo diálogo há **Arquivar**, que preserva tudo como está. Exclusões e lançamentos movidos são
 sincronizados como qualquer alteração.
@@ -87,6 +82,7 @@ sincronizados como qualquer alteração.
   compara com o domínio. Exclusão com destino e recálculo de transferência:
   `data/.../repo/CadastroRepositoryImpl.kt` com `ManutencaoCadastrosDao`.
 - Telas: `app/.../ui/contas/` (aba Contas, `MovimentoContasScreen`, `ReordenarContas`, `NavegacaoLista` leva o filtro de conta para a lista) e
-  `app/.../ui/cadastros/` (edição de conta, categorias, grupos e o diálogo de exclusão com destino).
+  `app/.../ui/cadastros/` (edição de conta, categorias e o diálogo de exclusão com destino).
+- Grupo: continua gravado em cada lançamento, sem aparecer nas telas (spec 005); veja `domain/.../regra/GrupoInterno.kt`.
 - Testes: `ContasTest`, `CadastroRepositoryTest`, `ResumoDaoTest`, `ContasViewModelTest`, `ReordenarContasTest`,
   `ContasScreenshotTest` e `ContasFluxoTest` (instrumentado).

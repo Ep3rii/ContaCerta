@@ -1,8 +1,8 @@
 package br.app.contacerta.ui.contas
 
 import androidx.compose.ui.semantics.SemanticsActions
-import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToNodeAction
@@ -23,6 +23,7 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import br.app.contacerta.MainActivity
+import br.app.contacerta.domain.model.FaixaRegra
 import br.app.contacerta.ui.abrirAba
 import br.app.contacerta.ui.abrirLancamentos
 import br.app.contacerta.ui.abrirMais
@@ -209,23 +210,23 @@ class ContasFluxoTest {
     }
 
     @Test
-    fun grupoPadraoPreSelecionaNoFormulario() {
+    fun regraDaCategoriaJaVemMarcadaNoFormulario() {
         compose.abrirMais()
         compose.onNodeWithTag(TagsMais.CATEGORIAS).performScrollTo().performClick()
         rolarAte("Saúde")
         compose.onNode(hasText("Saúde", substring = true) and hasClickAction()).performClick()
-        esperarTag(TagsCadastros.GRUPO_PADRAO)
-        compose.onNodeWithTag(TagsCadastros.GRUPO_PADRAO).performClick()
+        esperarTag(TagsCadastros.REGRA)
+        compose.onNodeWithTag(TagsCadastros.REGRA).performClick()
         compose.onNode(hasText("Desejos") and hasClickAction()).performClick()
         compose.onNodeWithTag(TagsCadastros.SALVAR).performClick()
         compose.waitUntil(espera) { compose.onAllNodesWithTag(TagsCadastros.SALVAR).fetchSemanticsNodes().isEmpty() }
         compose.onNodeWithContentDescription("Voltar").performClick()
-        // US5-4: nova saída em "Saúde" já vem com o grupo "Desejos".
+        // US5-4: nova saída em "Saúde" já vem em Desejos.
         compose.abrirLancamentos()
         esperarTag(TAG_NOVO_LANCAMENTO)
         compose.onNodeWithTag(TAG_NOVO_LANCAMENTO).performClick()
         esperarTag(TagsFormulario.SALVAR)
         escolher(TagsFormulario.CATEGORIA, "Saúde")
-        compose.onNodeWithTag(TagsFormulario.GRUPO).performScrollTo().assert(hasText("Desejos"))
+        compose.onNodeWithTag(TagsFormulario.faixa(FaixaRegra.DESEJOS)).performScrollTo().assertIsSelected()
     }
 }
