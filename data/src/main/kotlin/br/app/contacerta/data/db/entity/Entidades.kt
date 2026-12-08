@@ -132,6 +132,7 @@ data class LancamentoEntity(
     @ColumnInfo(name = "device_id") val deviceId: String,
     val dirty: Boolean = true,
     @ColumnInfo(name = "server_revision") val serverRevision: Long? = null,
+    @ColumnInfo(name = "repetir_dia") val repetirDia: Int? = null,
 )
 
 /** Linha única (id = 1) com as metas 50/30/20 (data-model.md › Configurações sincronizadas). */

@@ -13,6 +13,7 @@ import br.app.contacerta.data.util.MetadadosEscrita
 import br.app.contacerta.domain.lancamento.CarregarFormulario
 import br.app.contacerta.domain.lancamento.DesfazerExclusao
 import br.app.contacerta.domain.lancamento.ExcluirLancamento
+import br.app.contacerta.domain.lancamento.GerarRepeticoes
 import br.app.contacerta.domain.lancamento.SalvarLancamento
 import br.app.contacerta.domain.repo.LancamentoRepository
 import br.app.contacerta.seguranca.Autenticador
@@ -52,6 +53,9 @@ object AppModule {
 
     @Provides
     fun salvarLancamento(repo: LancamentoRepository) = SalvarLancamento(repo)
+
+    @Provides
+    fun gerarRepeticoes(repo: LancamentoRepository) = GerarRepeticoes(repo)
 
     @Provides
     fun excluirLancamento(repo: LancamentoRepository) = ExcluirLancamento(repo)

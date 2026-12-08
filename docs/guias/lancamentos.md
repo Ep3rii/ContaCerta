@@ -37,6 +37,9 @@ R$ 999.999.999,99.
 
 - **Grupo**: ao escolher a categoria, o grupo padrão dela é pré-selecionado e pode ser trocado. Numa saída, os
   botões Necessidades, Desejos e Futuro são atalhos: cada um escolhe o primeiro grupo daquela faixa.
+- **Repetir todo mês**: quando a data do mês seguinte chega e você abre o app, ele cria uma cópia do lançamento mais
+  recente. Para mudar o valor dali em diante, edite o mais recente; para parar, desligue a opção nele ou exclua-o.
+  Com uma data passada (até um ano), os meses até hoje são criados na hora.
 - **Sugestão**: ao digitar a descrição de um lançamento novo, o app procura o lançamento mais recente
   com a mesma descrição (sem diferenciar maiúsculas e acentos) ou, se não houver, com as mesmas 3
   primeiras palavras, e sugere a categoria, a subcategoria e o grupo dele (FR-004). Escolher uma

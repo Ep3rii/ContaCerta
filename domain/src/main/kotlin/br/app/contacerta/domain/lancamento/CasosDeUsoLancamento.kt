@@ -91,6 +91,7 @@ class SalvarLancamento(
                 entrada = if (form.tipo == TipoLancamento.ENTRADA) valor else Money.ZERO,
                 saida = if (form.tipo == TipoLancamento.SAIDA) valor else Money.ZERO,
                 observacao = form.observacao.trim().ifEmpty { null },
+                repetirDia = repetirDia(form, originais.firstOrNull()),
                 origem = originais.firstOrNull()?.origem ?: OrigemLancamento.MANUAL,
                 importacaoId = originais.firstOrNull()?.importacaoId,
             )
@@ -129,6 +130,7 @@ class SalvarLancamento(
                 observacao = form.observacao.trim().ifEmpty { null },
                 transferenciaId = transferenciaId,
                 ehTransferencia = true,
+                repetirDia = repetirDia(form, originais.firstOrNull()),
                 origem = originais.firstOrNull()?.origem ?: OrigemLancamento.MANUAL,
                 importacaoId = originais.firstOrNull()?.importacaoId,
             )
@@ -178,6 +180,7 @@ class SalvarLancamento(
                 subcategoriaId = null,
                 grupoId = requireNotNull(form.grupoId),
                 observacao = form.observacao.trim().ifEmpty { null },
+                repetirDia = repetirDia(form, o),
                 entrada = if (o.entrada.isPositive) valor else Money.ZERO,
                 saida = if (o.saida.isPositive) valor else Money.ZERO,
                 transfEntrada = if (o.transfEntrada.isPositive) valor else Money.ZERO,
@@ -185,6 +188,12 @@ class SalvarLancamento(
             ),
         )
     }
+
+    /** Sem mudar a data, mantém o dia da repetição: em 28/02, quem repete no dia 31 continua no 31. */
+    private fun repetirDia(
+        form: FormularioLancamento,
+        original: Lancamento?,
+    ): Int? = if (form.repetir) original?.repetirDia?.takeIf { original.data == form.data } ?: form.data?.day else null
 
     /**
      * Se a categoria escolhida for "TRANSF ENTRADA" ou "TRANSF SAIDA", cada lado recebe a sua (padrão da
@@ -241,7 +250,9 @@ class CarregarFormulario(
     ): FormularioLancamento? {
         val l = repo.obter(id)?.takeIf { it.tipo != TipoLancamento.MISTO } ?: return null
         val data = duplicarCom ?: l.data
-        return if (l.transferenciaId != null) deTransferenciaEmPar(l, l.transferenciaId, data) else deLinhaUnica(l, data)
+        val form = if (l.transferenciaId != null) deTransferenciaEmPar(l, l.transferenciaId, data) else deLinhaUnica(l, data)
+        // A cópia de um lançamento que repete não começa outra repetição.
+        return form?.copy(repetir = duplicarCom == null && l.repetirDia != null)
     }
 
     private suspend fun deTransferenciaEmPar(

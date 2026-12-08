@@ -5,6 +5,7 @@ import br.app.contacerta.di.Hoje
 import br.app.contacerta.domain.lancamento.CampoLancamento
 import br.app.contacerta.domain.lancamento.CarregarFormulario
 import br.app.contacerta.domain.lancamento.ErroCampo
+import br.app.contacerta.domain.lancamento.GerarRepeticoes
 import br.app.contacerta.domain.lancamento.SalvarLancamento
 import br.app.contacerta.domain.model.Money
 import br.app.contacerta.domain.model.TipoLancamento
@@ -20,7 +21,9 @@ import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
+import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.minus
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
@@ -55,6 +58,7 @@ class LancamentoFormViewModelTest {
             lancamentos,
             SalvarLancamento(lancamentos),
             CarregarFormulario(lancamentos),
+            GerarRepeticoes(lancamentos),
             Hoje { hoje },
         )
 
@@ -90,6 +94,44 @@ class LancamentoFormViewModelTest {
         vm.onDescricao("Mercado")
         assertNull(vm.estado.value.erros[CampoLancamento.DESCRICAO])
     }
+
+    @Test
+    fun `repetir cria os meses passados, e recusa data com mais de um ano (spec 003)`() =
+        runTest {
+            val vm = vm()
+            vm.onDescricao("Aluguel")
+            vm.onCategoria(Dados.alimentacao.id)
+            vm.onValor("10")
+            vm.onRepetir(true)
+            vm.onData(hoje.minus(13, DateTimeUnit.MONTH))
+            vm.salvar()
+            assertEquals(ErroCampo.REPETICAO_ANTIGA, vm.estado.value.erros[CampoLancamento.DATA])
+            assertTrue(lancamentos.ativos.value.isEmpty())
+            vm.onData(hoje.minus(2, DateTimeUnit.MONTH))
+            vm.salvar()
+            assertEquals(3, lancamentos.ativos.value.size)
+            assertEquals(hoje, lancamentos.obterRepetindo().single().data)
+        }
+
+    @Test
+    fun `editar sem mudar a data mantem o dia da repeticao, e desligar encerra (spec 003)`() =
+        runTest {
+            val vm = vm()
+            vm.onDescricao("Aluguel")
+            vm.onCategoria(Dados.alimentacao.id)
+            vm.onValor("10")
+            vm.onRepetir(true)
+            vm.salvar()
+            val salvo = lancamentos.obterRepetindo().single()
+            lancamentos.salvar(salvo.copy(repetirDia = 31))
+            val edicao = vm(mapOf(RotaFormulario.ARG_ID to salvo.id))
+            edicao.onValor("20")
+            edicao.salvar()
+            assertEquals(31, lancamentos.obterRepetindo().single().repetirDia)
+            edicao.onRepetir(false)
+            edicao.salvar()
+            assertTrue(lancamentos.obterRepetindo().isEmpty())
+        }
 
     @Test
     fun `escolher categoria pre-seleciona o grupo padrao e salvar emite evento`() =

@@ -36,7 +36,8 @@ import net.zetetic.database.sqlcipher.SupportOpenHelperFactory
 
 /**
  * Banco local, fonte de verdade do aparelho (Princípio I).
- * Versões: 1 = fundação; 2 = tabela `importacoes` (US4); 3 = `sync_cursor` e `sync_log` (US7). Migrações automáticas.
+ * Versões: 1 = fundação; 2 = tabela `importacoes` (US4); 3 = `sync_cursor` e `sync_log` (US7);
+ * 4 = `lancamentos.repetir_dia` (spec 003). Migrações automáticas.
  */
 @Database(
     entities = [
@@ -50,9 +51,9 @@ import net.zetetic.database.sqlcipher.SupportOpenHelperFactory
         SyncCursorEntity::class,
         SyncLogEntity::class,
     ],
-    version = 3,
+    version = 4,
     exportSchema = true,
-    autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3)],
+    autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3), AutoMigration(from = 3, to = 4)],
 )
 @TypeConverters(ConversoresListas::class)
 abstract class ContaCertaDatabase : RoomDatabase() {

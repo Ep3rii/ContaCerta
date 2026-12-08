@@ -112,6 +112,10 @@ interface LancamentoDao {
     @Query("SELECT * FROM lancamentos WHERE id = :id")
     suspend fun obter(id: String): LancamentoEntity?
 
+    /** Lista os lançamentos não excluídos que repetem todo mês. */
+    @Query("SELECT * FROM lancamentos WHERE repetir_dia IS NOT NULL AND deleted_at IS NULL")
+    suspend fun obterRepetindo(): List<LancamentoEntity>
+
     /** Lista as pernas (saída e entrada) da transferência [transferenciaId], inclusive as excluídas. */
     @Query("SELECT * FROM lancamentos WHERE transferencia_id = :transferenciaId")
     suspend fun obterPorTransferencia(transferenciaId: String): List<LancamentoEntity>

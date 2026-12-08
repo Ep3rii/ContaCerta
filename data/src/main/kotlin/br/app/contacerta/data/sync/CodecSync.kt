@@ -203,6 +203,8 @@ internal object CodecSync {
             put("transferencia_id", e.transferenciaId)
             put("eh_transferencia", e.ehTransferencia)
             put("dedupe_key", e.dedupeKey)
+            // Só quando existe: versões antigas e a tabela do Supabase não têm este campo.
+            e.repetirDia?.let { put("repetir_dia", it) }
             comum(e.updatedAt, e.createdAt, e.deletedAt, e.deviceId).forEach { (k, v) -> put(k, v) }
         }
 
@@ -234,6 +236,7 @@ internal object CodecSync {
             deviceId = j.texto("device_id"),
             dirty = false,
             serverRevision = revision(j),
+            repetirDia = (j["repetir_dia"] as? JsonPrimitive)?.intOrNull,
         )
 
     fun json(e: ConfigUsuarioEntity): JsonObject =

@@ -45,11 +45,18 @@ Nova transação, Relatórios, Regra 50/30/20 e Contas seguem a referência, com
   último dia da semana.
 - **FR-010**: O período Personalizado usa as datas escolhidas num calendário, incluindo a primeira e a última. As setas
   andam a mesma quantidade de dias. Vale para todas as telas e é lembrado.
+- **FR-011**: "Repetir todo mês" vale para entrada, saída e transferência. Regras:
+  - o próximo lançamento é criado quando a data dele chega e o app é aberto; meses perdidos são completados;
+  - ele copia o mais recente da série, então mudar o valor vale dali em diante;
+  - o dia é mantido; num mês mais curto, vale o último dia (31/01, 28/02, 31/03);
+  - só o mais recente da série fica marcado: desligar ou excluir esse lançamento encerra a repetição;
+  - para ligar, a data precisa ser do último ano (ou futura);
+  - dois aparelhos sincronizados criam o mesmo lançamento, sem duplicar.
 
 ## Funções novas da referência
 
 Aprovadas pelo mantenedor em 2026-12-08, para depois das telas, cada uma em sua fatia: "Repetir todo mês" e os
-períodos Semana e Personalizado. As regras de cada uma serão especificadas antes do código.
+períodos Semana e Personalizado. As regras estão em FR-009 a FR-011.
 
 ## Success Criteria
 
