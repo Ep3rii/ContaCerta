@@ -8,20 +8,15 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -55,7 +50,6 @@ import br.app.contacerta.R
 import br.app.contacerta.domain.format.DataBr
 import br.app.contacerta.domain.importacao.ImportacaoRegistrada
 import br.app.contacerta.domain.importacao.ModoImportacao
-import br.app.contacerta.domain.importacao.ResumoImportacao
 import br.app.contacerta.ui.components.Cartao
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
@@ -142,10 +136,10 @@ fun ImportarConteudo(
                     pluralStringResource(R.plurals.importar_linhas_lidas, e.linhasLidas, e.linhasLidas),
                     acoes.cancelar,
                 )
-            is EtapaImportacao.Resumo -> Resumo(e, acoes)
+            is EtapaImportacao.Resumo -> ResumoDaImportacao(e, acoes)
             EtapaImportacao.Gravando -> Progresso(stringResource(R.string.importar_gravando), null, null)
-            is EtapaImportacao.Concluida -> Concluida(e.importados, acoes)
-            is EtapaImportacao.Erro -> Erro(e.tipo, acoes)
+            is EtapaImportacao.Concluida -> ImportacaoConcluida(e.importados, acoes)
+            is EtapaImportacao.Erro -> ErroDaImportacao(e.tipo, acoes)
         }
     }
     if (estado.confirmandoDesfazer && estado.desfazivel != null) {
@@ -194,7 +188,7 @@ private fun EscolhaDeModo(
     nomeArquivo: String,
     acoes: AcoesImportar,
 ) {
-    Titulo(stringResource(R.string.importar_modo_titulo))
+    TituloDaImportacao(stringResource(R.string.importar_modo_titulo))
     Text(stringResource(R.string.importar_modo_texto, nomeArquivo))
     OpcaoModo(R.string.importar_acrescentar, R.string.importar_acrescentar_desc, TagsImportar.ACRESCENTAR) {
         acoes.escolherModo(ModoImportacao.ACRESCENTAR)
@@ -244,152 +238,7 @@ private fun Progresso(
 }
 
 @Composable
-private fun Resumo(
-    etapa: EtapaImportacao.Resumo,
-    acoes: AcoesImportar,
-) {
-    val plano = etapa.plano
-    val r = plano.resumo
-    Titulo(stringResource(R.string.importar_resumo_titulo, plano.nomeArquivo))
-    Text(
-        stringResource(
-            if (plano.modo ==
-                ModoImportacao.SUBSTITUIR
-            ) {
-                R.string.importar_modo_substituir_info
-            } else {
-                R.string.importar_modo_acrescentar_info
-            },
-        ),
-        style = MaterialTheme.typography.bodySmall,
-    )
-    Cartao(Modifier.fillMaxWidth().testTag(TagsImportar.RESUMO)) {
-        Column(Modifier.padding(vertical = 8.dp)) {
-            Numero(R.string.importar_a_importar, r.importados, destaque = true)
-            if (plano.modo == ModoImportacao.ACRESCENTAR) Numero(R.string.importar_duplicados, r.duplicados)
-            Numero(R.string.importar_sem_data, r.semData)
-            Numero(R.string.importar_sem_valor, r.semValor)
-            if (r.invalidas > 0) Numero(R.string.importar_invalidas, r.invalidas)
-        }
-    }
-    Listas(r)
-    if (r.importados == 0) Text(stringResource(R.string.importar_nada), style = MaterialTheme.typography.bodyMedium)
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        OutlinedButton(onClick = acoes.cancelar, modifier = Modifier.weight(1f).testTag(TagsImportar.CANCELAR)) {
-            Text(stringResource(R.string.cancelar))
-        }
-        Button(onClick = acoes.importar, enabled = r.importados > 0, modifier = Modifier.weight(1f).testTag(TagsImportar.CONFIRMAR)) {
-            Text(stringResource(R.string.importar_confirmar))
-        }
-    }
-    if (etapa.confirmandoSubstituir) {
-        AlertDialog(
-            onDismissRequest = acoes.voltarDaConfirmacao,
-            title = { Text(stringResource(R.string.importar_substituir_confirmacao_titulo)) },
-            text = { Text(pluralStringResource(R.plurals.importar_substituir_confirmacao_texto, r.importados, r.importados)) },
-            confirmButton = {
-                TextButton(
-                    onClick = acoes.importar,
-                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
-                ) { Text(stringResource(R.string.importar_substituir)) }
-            },
-            dismissButton = { TextButton(onClick = acoes.voltarDaConfirmacao) { Text(stringResource(R.string.cancelar)) } },
-        )
-    }
-}
-
-@Composable
-private fun Numero(
-    rotulo: Int,
-    valor: Int,
-    destaque: Boolean = false,
-) {
-    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-        val estilo = if (destaque) MaterialTheme.typography.titleMedium else MaterialTheme.typography.bodyMedium
-        Text(stringResource(rotulo), style = estilo, modifier = Modifier.weight(1f))
-        Text(valor.toString(), style = estilo)
-    }
-}
-
-@Composable
-private fun Listas(r: ResumoImportacao) {
-    val itens =
-        listOfNotNull(
-            r.abasLidas.takeIf { it.isNotEmpty() }?.let { stringResource(R.string.importar_abas_lidas, it.joinToString(", ")) },
-            r.abasIgnoradas.takeIf { it.isNotEmpty() }?.let { stringResource(R.string.importar_abas_ignoradas, it.joinToString(", ")) },
-            r.contasCriadas.takeIf { it.isNotEmpty() }?.let { stringResource(R.string.importar_contas_criadas, it.joinToString(", ")) },
-            r.categoriasCriadas.takeIf {
-                it.isNotEmpty()
-            }?.let { stringResource(R.string.importar_categorias_criadas, it.joinToString(", ")) },
-            r.subcategoriasCriadas.takeIf {
-                it.isNotEmpty()
-            }?.let { stringResource(R.string.importar_subcategorias_criadas, it.joinToString(", ")) },
-            r.gruposCriados.takeIf { it.isNotEmpty() }?.let { stringResource(R.string.importar_grupos_criados, it.joinToString(", ")) },
-        )
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        itens.forEachIndexed { i, texto ->
-            if (i > 0) HorizontalDivider()
-            Text(texto, style = MaterialTheme.typography.bodyMedium)
-        }
-    }
-}
-
-@Composable
-private fun Concluida(
-    importados: Int,
-    acoes: AcoesImportar,
-) {
-    Column(
-        Modifier.fillMaxWidth().padding(top = 48.dp).testTag(TagsImportar.CONCLUIDA),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        Icon(Icons.Filled.CheckCircle, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(56.dp))
-        Text(
-            pluralStringResource(R.plurals.importar_concluida, importados, importados),
-            style = MaterialTheme.typography.titleLarge,
-            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-        )
-        OutlinedButton(onClick = acoes.recomecar) { Text(stringResource(R.string.importar_outra)) }
-    }
-}
-
-@Composable
-private fun Erro(
-    tipo: ErroImportacao,
-    acoes: AcoesImportar,
-) {
-    Column(
-        Modifier.fillMaxWidth().padding(top = 32.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        Icon(Icons.Filled.ErrorOutline, contentDescription = null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(48.dp))
-        val titulo =
-            when (tipo) {
-                ErroImportacao.FORMATO -> R.string.importar_erro_formato_titulo
-                ErroImportacao.SEM_ABAS -> R.string.importar_erro_sem_abas_titulo
-                ErroImportacao.GRAVACAO -> R.string.importar_titulo
-            }
-        Text(stringResource(titulo), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
-        val texto = if (tipo == ErroImportacao.GRAVACAO) R.string.importar_erro_gravacao else R.string.importar_erro_formato_texto
-        Text(
-            stringResource(texto),
-            style = MaterialTheme.typography.bodyMedium,
-            modifier =
-                Modifier.semantics {
-                    liveRegion =
-                        LiveRegionMode.Polite
-                },
-        )
-        Button(onClick = acoes.escolherArquivo, modifier = Modifier.testTag(TagsImportar.ESCOLHER)) {
-            Text(stringResource(R.string.importar_escolher))
-        }
-    }
-}
-
-@Composable
-private fun Titulo(texto: String) {
+internal fun TituloDaImportacao(texto: String) {
     Text(texto, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
 }
 
