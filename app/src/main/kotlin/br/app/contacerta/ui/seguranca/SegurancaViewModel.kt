@@ -67,6 +67,11 @@ sealed interface EtapaRestauracao {
     ) : EtapaRestauracao
 }
 
+/** Escolha do diálogo "Gerar backup": com [senha], ou `null` para "Sem senha". */
+private class ProtecaoBackup(
+    val senha: String?,
+)
+
 /** Segurança e backup (T162, US8). */
 @HiltViewModel
 class SegurancaViewModel
@@ -113,16 +118,31 @@ class SegurancaViewModel
             return "contacerta-backup-%04d%02d%02d-%02d%02d.contacerta".format(d.year, d.month.ordinal + 1, d.day, d.hour, d.minute)
         }
 
-        /** Grava o backup no documento [uri] escolhido pelo usuário. */
-        fun gerarBackup(
-            uri: String,
-            senha: String?,
-        ) {
+        /** Proteção escolhida para o próximo backup; `null` quando não há escolha pendente. */
+        private var protecao: ProtecaoBackup? = null
+
+        /**
+         * Guarda a escolha enquanto o seletor de arquivos está aberto. Fica aqui, e não na tela, para não se
+         * perder quando o aparelho é girado: sem ela, um backup com senha sairia sem proteção.
+         */
+        fun prepararBackup(senha: String?) {
+            protecao = ProtecaoBackup(senha)
+        }
+
+        /** Grava o backup no documento [uri] escolhido pelo usuário, com a proteção de [prepararBackup]. */
+        fun gerarBackup(uri: String) {
+            val escolhida = protecao
+            protecao = null
+            if (escolhida == null) {
+                // O sistema encerrou o app com o seletor aberto: melhor falhar do que gravar sem a senha.
+                _aviso.value = AvisoSeguranca.BACKUP_ERRO
+                return
+            }
             viewModelScope.launch {
                 _gerando.value = true
                 _aviso.value =
                     try {
-                        arquivos.abrirSaida(uri).use { writer.gerar(it, senha?.toCharArray()) }
+                        arquivos.abrirSaida(uri).use { writer.gerar(it, escolhida.senha?.toCharArray()) }
                         AvisoSeguranca.BACKUP_SALVO
                     } catch (e: IOException) {
                         Timber.w(e, "Falha ao gravar o backup")
