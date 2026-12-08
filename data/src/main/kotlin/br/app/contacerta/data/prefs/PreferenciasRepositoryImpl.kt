@@ -17,7 +17,8 @@ import java.util.UUID
 
 /**
  * Preferências deste aparelho em DataStore, conforme data-model.md `Preferências.periodo_mes`,
- * `Preferências.periodo_ano`, `Preferências.periodo_inicio`, `Preferências.tema`, `Preferências.bloqueio_ativo`,
+ * `Preferências.periodo_ano`, `Preferências.periodo_inicio`, `Preferências.periodo_fim`,
+ * `Preferências.tema`, `Preferências.bloqueio_ativo`,
  * `Preferências.tempo_bloqueio_s`, `Preferências.ocultar_valores`, `Preferências.device_id` e
  * `Preferências.primeira_abertura_concluida`. Nunca são sincronizadas.
  */
@@ -32,6 +33,7 @@ class PreferenciasRepositoryImpl(
             prefs[PERIODO_MES] = novo.periodoMes
             prefs[PERIODO_ANO] = novo.periodoAno
             prefs[PERIODO_INICIO] = novo.periodoInicio?.toString().orEmpty()
+            prefs[PERIODO_FIM] = novo.periodoFim?.toString().orEmpty()
             prefs[TEMA] = novo.tema.name
             prefs[BLOQUEIO_ATIVO] = novo.bloqueioAtivo
             prefs[TEMPO_BLOQUEIO_S] = novo.tempoBloqueioS
@@ -57,6 +59,7 @@ class PreferenciasRepositoryImpl(
             periodoMes = this[PERIODO_MES] ?: 0,
             periodoAno = this[PERIODO_ANO] ?: 0,
             periodoInicio = this[PERIODO_INICIO]?.let { LocalDate.Formats.ISO.parseOrNull(it) },
+            periodoFim = this[PERIODO_FIM]?.let { LocalDate.Formats.ISO.parseOrNull(it) },
             tema = this[TEMA]?.let { runCatching { Tema.valueOf(it) }.getOrNull() } ?: Tema.SISTEMA,
             bloqueioAtivo = this[BLOQUEIO_ATIVO] ?: false,
             tempoBloqueioS = this[TEMPO_BLOQUEIO_S] ?: Preferencias.TEMPO_BLOQUEIO_PADRAO_S,
@@ -81,6 +84,7 @@ class PreferenciasRepositoryImpl(
         val PERIODO_MES = intPreferencesKey("periodo_mes")
         val PERIODO_ANO = intPreferencesKey("periodo_ano")
         val PERIODO_INICIO = stringPreferencesKey("periodo_inicio")
+        val PERIODO_FIM = stringPreferencesKey("periodo_fim")
         val TEMA = stringPreferencesKey("tema")
         val BLOQUEIO_ATIVO = booleanPreferencesKey("bloqueio_ativo")
         val TEMPO_BLOQUEIO_S = intPreferencesKey("tempo_bloqueio_s")

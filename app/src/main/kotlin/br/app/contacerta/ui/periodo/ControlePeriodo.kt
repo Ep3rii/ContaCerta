@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.datetime.LocalDate
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -33,7 +34,10 @@ class ControlePeriodo
     ) {
         val estado: Flow<EstadoPeriodo> =
             combine(preferencias.preferencias, resumos.observarAnosComDados()) { p, anos ->
-                EstadoPeriodo(SeletorPeriodo.sanear(p.periodoMes, p.periodoAno, anos, hoje.data().year, p.periodoInicio), anos)
+                EstadoPeriodo(
+                    SeletorPeriodo.sanear(p.periodoMes, p.periodoAno, anos, hoje.data().year, p.periodoInicio, p.periodoFim),
+                    anos,
+                )
             }.distinctUntilChanged()
 
         suspend fun escolherMes(mes: Int) {
@@ -48,10 +52,16 @@ class ControlePeriodo
         /** Muda entre semana, mês, ano e tudo (spec 003). */
         suspend fun escolherModo(modo: ModoPeriodo) = salvar(SeletorPeriodo.comModo(estado.first().periodo, modo, hoje.data()))
 
+        /** Passa a usar as datas escolhidas (spec 003). */
+        suspend fun escolherDatas(
+            inicio: LocalDate,
+            fim: LocalDate,
+        ) = salvar(Periodo.entre(inicio, fim))
+
         /** Avança ou volta [passos] períodos (spec 003). */
         suspend fun mover(passos: Int) = salvar(SeletorPeriodo.mover(estado.first().periodo, passos))
 
         private suspend fun salvar(p: Periodo) {
-            preferencias.atualizar { it.copy(periodoMes = p.mes, periodoAno = p.ano, periodoInicio = p.inicio) }
+            preferencias.atualizar { it.copy(periodoMes = p.mes, periodoAno = p.ano, periodoInicio = p.inicio, periodoFim = p.fim) }
         }
     }

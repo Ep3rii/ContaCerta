@@ -90,6 +90,12 @@ class VisaoGeralScreenshotTest {
     fun semana() = capturar("visao_geral_semana") { VisaoGeralConteudo(carregado.copy(periodo = Periodo.semana(LocalDate(2026, 3, 10)))) }
 
     @Test
+    fun personalizado() =
+        capturar("visao_geral_personalizado") {
+            VisaoGeralConteudo(carregado.copy(periodo = Periodo.entre(LocalDate(2026, 2, 20), LocalDate(2026, 3, 10))))
+        }
+
+    @Test
     fun resultadoNegativoSemDespesasPorCategoria() =
         capturar("visao_geral_negativo") {
             VisaoGeralConteudo(

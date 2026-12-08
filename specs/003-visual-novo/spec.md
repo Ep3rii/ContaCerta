@@ -43,6 +43,8 @@ Nova transação, Relatórios, Regra 50/30/20 e Contas seguem a referência, com
 - **FR-009**: O período Semana vai de domingo a sábado, vale para todas as telas como os outros e é lembrado. Começa
   na semana atual ou, se o período anterior não inclui hoje, na primeira semana dele. O gráfico mensal mostra o ano do
   último dia da semana.
+- **FR-010**: O período Personalizado usa as datas escolhidas num calendário, incluindo a primeira e a última. As setas
+  andam a mesma quantidade de dias. Vale para todas as telas e é lembrado.
 
 ## Funções novas da referência
 

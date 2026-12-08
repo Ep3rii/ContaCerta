@@ -25,6 +25,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.datetime.LocalDate
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -98,6 +99,13 @@ class CategoriasViewModel
 
         fun escolherModo(modo: ModoPeriodo) {
             viewModelScope.launch { controlePeriodo.escolherModo(modo) }
+        }
+
+        fun escolherDatas(
+            inicio: LocalDate,
+            fim: LocalDate,
+        ) {
+            viewModelScope.launch { controlePeriodo.escolherDatas(inicio, fim) }
         }
 
         fun mover(passos: Int) {

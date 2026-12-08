@@ -111,8 +111,12 @@ class VisaoGeralViewModelTest {
             vm.mover(1)
             assertEquals(LocalDate(2026, 3, 8), prefs.estado.value.periodoInicio)
             assertEquals(Money(5_00), vm.estado.value.resumo.despesas)
+            vm.escolherDatas(LocalDate(2026, 3, 7), LocalDate(2026, 3, 8))
+            assertEquals(Money(35_00), vm.estado.value.resumo.despesas)
+            assertEquals(LocalDate(2026, 3, 8), prefs.estado.value.periodoFim)
             vm.escolherModo(ModoPeriodo.TUDO)
             assertEquals(null, prefs.estado.value.periodoInicio)
+            assertEquals(null, prefs.estado.value.periodoFim)
         }
 
     @Test
