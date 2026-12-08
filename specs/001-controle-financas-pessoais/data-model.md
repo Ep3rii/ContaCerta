@@ -84,6 +84,7 @@ da [spec](spec.md).
 | origem | enum `MANUAL, IMPORTACAO` | sem `EXEMPLO` (FR-026) |
 | importacao_id | UUID? | importação que criou o registro (FR-023a); não é FK na nuvem |
 | transferencia_id | UUID? | liga os dois lados de uma transferência criada no app (FR-001a) |
+| repetir_dia | Int? | dia (1–31) da repetição mensal, só no lançamento mais recente da série (spec 003, FR-011) |
 | eh_transferencia | Boolean | materializado na gravação pela regra T1 (research R11) |
 | dedupe_key | String | hash da regra de duplicidade (regra I3) |
 

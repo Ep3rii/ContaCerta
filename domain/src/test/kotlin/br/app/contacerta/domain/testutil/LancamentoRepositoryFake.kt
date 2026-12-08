@@ -51,4 +51,17 @@ class LancamentoRepositoryFake : LancamentoRepository {
     override suspend fun desfazerExclusao(excluidos: List<Lancamento>) {
         ativos.value = ativos.value + excluidos.associateBy { it.id }
     }
+
+    override suspend fun obterRepetindo() = ativos.value.values.filter { it.repetirDia != null }
+
+    override suspend fun avancarRepeticao(
+        origens: List<Id>,
+        copias: List<Lancamento>,
+    ): Boolean {
+        val repetiam = origens.all { ativos.value[it]?.repetirDia != null }
+        val novas = copias.none { it.id in ativos.value }
+        ativos.value += origens.mapNotNull { ativos.value[it] }.associate { it.id to it.copy(repetirDia = null) }
+        if (repetiam && novas) ativos.value += copias.associateBy { it.id }
+        return repetiam && novas
+    }
 }

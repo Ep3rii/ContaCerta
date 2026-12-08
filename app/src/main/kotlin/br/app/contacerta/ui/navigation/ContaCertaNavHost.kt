@@ -169,7 +169,10 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
                             // SnackbarDuration.Long mantém o "Desfazer" visível por pelo menos 5 s (FR-003).
                             val r =
                                 snackbar.showSnackbar(
-                                    message = recursos.getString(R.string.excluido),
+                                    message =
+                                        recursos.getString(
+                                            if (excluidos.any { it.repetirDia != null }) R.string.excluido_repeticao else R.string.excluido,
+                                        ),
                                     actionLabel = recursos.getString(R.string.desfazer),
                                     duration = SnackbarDuration.Long,
                                 )

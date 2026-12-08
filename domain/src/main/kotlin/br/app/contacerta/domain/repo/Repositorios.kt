@@ -70,6 +70,18 @@ interface LancamentoRepository {
     /** Os dois lados da transferência [transferenciaId], se existirem. */
     suspend fun obterTransferencia(transferenciaId: Id): List<Lancamento>
 
+    /** Lançamentos ativos que repetem todo mês (os dois lados, numa transferência). */
+    suspend fun obterRepetindo(): List<Lancamento>
+
+    /**
+     * Em uma única transação, tira a marca de repetição de [origens] e grava [copias]. Se uma origem já não repete
+     * ou uma cópia já existiu (mesmo excluída), não grava as cópias e retorna `false`.
+     */
+    suspend fun avancarRepeticao(
+        origens: List<Id>,
+        copias: List<Lancamento>,
+    ): Boolean
+
     /** Exclusão lógica; numa transferência, exclui os dois lados. Retorna os registros excluídos. */
     suspend fun excluir(id: Id): List<Lancamento>
 

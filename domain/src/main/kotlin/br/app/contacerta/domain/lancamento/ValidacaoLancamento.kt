@@ -25,6 +25,7 @@ enum class ErroCampo {
     MESMA_CONTA,
     SUBCATEGORIA_INVALIDA,
     CATEGORIA_INCOMPATIVEL,
+    REPETICAO_ANTIGA,
 }
 
 /**
@@ -42,6 +43,7 @@ data class FormularioLancamento(
     val grupoId: Id? = null,
     val valorTexto: String = "",
     val observacao: String = "",
+    val repetir: Boolean = false,
 )
 
 /** Categorias que podem aparecer no formulário para cada tipo de lançamento (FR-014a). */

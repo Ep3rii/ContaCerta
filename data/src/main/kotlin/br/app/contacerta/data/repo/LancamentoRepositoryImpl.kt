@@ -65,6 +65,24 @@ class LancamentoRepositoryImpl(
     override suspend fun obterTransferencia(transferenciaId: Id): List<Lancamento> =
         dao.obterPorTransferencia(transferenciaId).filter { it.deletedAt == null }.map { it.paraDominio() }
 
+    override suspend fun obterRepetindo(): List<Lancamento> = gravar { dao.obterRepetindo().map { it.paraDominio() } }
+
+    override suspend fun avancarRepeticao(
+        origens: List<Id>,
+        copias: List<Lancamento>,
+    ): Boolean =
+        gravar {
+            db.withTransaction {
+                val repetindo = origens.mapNotNull { dao.obter(it) }.filter { it.deletedAt == null && it.repetirDia != null }
+                val podeCopiar = repetindo.size == origens.size && copias.all { dao.obter(it.id) == null }
+                val agora = meta.agora()
+                val aparelho = meta.deviceId()
+                dao.upsertTodos(repetindo.map { it.copy(repetirDia = null, updatedAt = agora, deviceId = aparelho, dirty = true) })
+                if (podeCopiar) dao.upsertTodos(copias.map { paraEntidade(it) })
+                podeCopiar
+            }
+        }
+
     override suspend fun excluir(id: Id): List<Lancamento> =
         gravar {
             db.withTransaction {
@@ -161,6 +179,7 @@ class LancamentoRepositoryImpl(
             deviceId = meta.deviceId(),
             dirty = true,
             serverRevision = atual?.serverRevision,
+            repetirDia = l.repetirDia,
         )
     }
 

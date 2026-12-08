@@ -51,6 +51,7 @@ class MainActivity : FragmentActivity() {
         enableEdgeToEdge()
         // Com conta ativa: ciclo completo ao abrir/voltar ao app e pull a cada 30 s enquanto visível (SC-006).
         lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.STARTED) { syncScheduler.emPrimeiroPlano() } }
+        lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.STARTED) { viewModel.atualizarRepeticoes() } }
         setContent {
             val prefs by viewModel.preferencias.collectAsStateWithLifecycle()
             val estadoBloqueio by bloqueio.estado.collectAsStateWithLifecycle()
