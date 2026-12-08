@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.17.0](https://github.com/Ep3rii/ContaCerta/compare/v0.16.1...v0.17.0) (2026-12-08)
+
+
+### Novidades
+
+* regra 50/30/20 na categoria, sem grupos nas telas ([#55](https://github.com/Ep3rii/ContaCerta/issues/55)) ([fadfd45](https://github.com/Ep3rii/ContaCerta/commit/fadfd459efbbcdfe2747b78a861c85fbf1ee4319))
+
 ## [0.16.1](https://github.com/Ep3rii/ContaCerta/compare/v0.16.0...v0.16.1) (2026-12-08)
 
 
