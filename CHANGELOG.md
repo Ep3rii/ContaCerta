@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.0](https://github.com/Ep3rii/ContaCerta/compare/v0.10.0...v0.11.0) (2026-12-08)
+
+
+### Novidades
+
+* relatórios redesenhados ([#37](https://github.com/Ep3rii/ContaCerta/issues/37)) ([d85bd2f](https://github.com/Ep3rii/ContaCerta/commit/d85bd2f0e439105f7a4d742d0d62e1d414a2d651))
+
 ## [0.10.0](https://github.com/Ep3rii/ContaCerta/compare/v0.9.0...v0.10.0) (2026-12-08)
 
 
