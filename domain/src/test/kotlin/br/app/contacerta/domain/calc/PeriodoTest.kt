@@ -71,4 +71,24 @@ class PeriodoTest {
         assertEquals("Todos os meses de todos os anos", Periodo.TODOS.rotulo())
         assertEquals(12, Periodo.MESES.size)
     }
+
+    @Test
+    fun `trocar de modo mantem o ano e completa com hoje (spec 003)`() {
+        val hoje = LocalDate(2026, 12, 8)
+        assertEquals(Periodo(12, 2026), SeletorPeriodo.comModo(Periodo.TODOS, ModoPeriodo.MES, hoje))
+        assertEquals(Periodo(12, 2024), SeletorPeriodo.comModo(Periodo(0, 2024), ModoPeriodo.MES, hoje))
+        assertEquals(Periodo(0, 2024), SeletorPeriodo.comModo(Periodo(3, 2024), ModoPeriodo.ANO, hoje))
+        assertEquals(Periodo(3, 2024), SeletorPeriodo.comModo(Periodo(3, 2024), ModoPeriodo.MES, hoje))
+        assertEquals(Periodo.TODOS, SeletorPeriodo.comModo(Periodo(3, 2024), ModoPeriodo.TUDO, hoje))
+    }
+
+    @Test
+    fun `mover vira o ano e nao sai dos limites (spec 003)`() {
+        assertEquals(Periodo(1, 2027), SeletorPeriodo.mover(Periodo(12, 2026), 1))
+        assertEquals(Periodo(12, 2025), SeletorPeriodo.mover(Periodo(1, 2026), -1))
+        assertEquals(Periodo(0, 2025), SeletorPeriodo.mover(Periodo(0, 2026), -1))
+        assertEquals(Periodo.TODOS, SeletorPeriodo.mover(Periodo.TODOS, 1))
+        assertEquals(Periodo(1, 1900), SeletorPeriodo.mover(Periodo(1, 1900), -1))
+        assertEquals(Periodo(0, 2200), SeletorPeriodo.mover(Periodo(0, 2200), 1))
+    }
 }

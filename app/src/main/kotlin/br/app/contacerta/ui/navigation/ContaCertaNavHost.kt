@@ -1,5 +1,6 @@
 package br.app.contacerta.ui.navigation
 
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
@@ -132,7 +133,8 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
         NavHost(
             navController = navController,
             startDestination = Destino.INICIO.rota,
-            modifier = Modifier.padding(padding),
+            // Espaço das barras do sistema já aplicado: as telas internas não o somam de novo.
+            modifier = Modifier.padding(padding).consumeWindowInsets(padding),
         ) {
             composable(Destino.INICIO.rota) {
                 val mais: MaisViewModel = hiltViewModel()
@@ -149,7 +151,9 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
                     ),
                 )
             }
-            composable(Destino.RELATORIOS.rota) { VisaoGeralScreen() }
+            composable(Destino.RELATORIOS.rota) {
+                VisaoGeralScreen(onAbrirCategoria = { navController.abrir(RotaRegra.detalhe(it)) })
+            }
             composable(ROTA_LANCAMENTOS) {
                 LancamentosScreen(
                     onVoltar = { navController.popBackStack() },

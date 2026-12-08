@@ -33,6 +33,8 @@ Nova transação, Relatórios, Regra 50/30/20 e Contas seguem a referência, com
 - **FR-004**: A barra inferior desta spec substitui a do FR-038 da feature 001.
 - **FR-005**: O app MUST NOT mostrar os valores de exemplo da referência, nem "automático" ou "Sincronizado" antes
   de isso ser verdade.
+- **FR-006**: Em Relatórios, uma lista com barras (7 maiores categorias e "Outras", com percentual e valor)
+  substitui a rosca e o ranking do FR-009 da feature 001. O gráfico mensal continua com os 12 meses do ano.
 
 ## Funções novas da referência
 

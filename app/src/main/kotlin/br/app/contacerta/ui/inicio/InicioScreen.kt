@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -27,7 +26,6 @@ import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -68,6 +66,7 @@ import br.app.contacerta.domain.model.FaixaRegra
 import br.app.contacerta.domain.model.Money
 import br.app.contacerta.domain.model.TipoLancamento
 import br.app.contacerta.ui.cadastros.rotulo
+import br.app.contacerta.ui.components.BarraProporcao
 import br.app.contacerta.ui.components.Cartao
 import br.app.contacerta.ui.components.EstadoErro
 import br.app.contacerta.ui.components.EstiloValor
@@ -386,14 +385,7 @@ private fun Faixa(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        LinearProgressIndicator(
-            progress = { (f.realizado.cents.toFloat() / receitas.cents).coerceIn(0f, 1f) },
-            color = cor,
-            trackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-            gapSize = 0.dp,
-            drawStopIndicator = {},
-            modifier = Modifier.fillMaxWidth().height(6.dp).clearAndSetSemantics {},
-        )
+        BarraProporcao(f.realizado.cents.toFloat() / receitas.cents, cor)
     }
 }
 
