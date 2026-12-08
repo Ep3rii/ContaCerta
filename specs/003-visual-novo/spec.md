@@ -1,0 +1,45 @@
+# Feature Specification: visual e layout novos
+
+**Created**: 2026-12-08 · **Status**: em andamento
+
+**Input**: "Antes da próxima fatia preciso que o app adquira o visual e layout novo." Referência: canvas
+"ContaCerta — telas do app", com Home (clara e escura), Nova transação, Relatórios, Regra 50/30/20, Contas e
+sincronização, e o fluxo de navegação.
+
+## User Scenarios & Testing
+
+### User Story 1 - App com a identidade nova (P1)
+
+1. **Given** qualquer tela, no tema claro ou escuro, **Then** cores, fontes e cartões seguem a referência.
+2. **Given** a gaveta de apps do celular, **Then** o ContaCerta aparece com a logo própria.
+
+### User Story 2 - Chegar a tudo a partir do Início (P1)
+
+1. **Given** qualquer tela principal, **Then** a barra inferior mostra Início, Relatórios, botão +, 50/30/20 e Contas.
+2. **Given** o Início, **Then** há saldo total, receitas e despesas do mês, ações rápidas (Entrada, Saída e
+   Transferir), resumo 50/30/20 e últimas transações, cada um levando à tela correspondente.
+
+### User Story 3 - Telas redesenhadas (P2)
+
+Nova transação, Relatórios, Regra 50/30/20 e Contas seguem a referência, com os dados reais da pessoa.
+
+## Requirements
+
+- **FR-001**: Nenhuma função existente pode deixar de ser alcançável. O que a referência não mostra
+  (lista completa com filtros, categorias, importação, exportação, segurança, Sobre) MUST ter um caminho visível.
+- **FR-002**: Textos e contornos MUST manter o contraste WCAG AA. Onde a cor da referência não atinge, usa-se o
+  tom mais próximo que atinge (ex.: botão com texto branco em #0B7D3E, e não #12A150).
+- **FR-003**: As fontes MUST vir no app, sem buscar nada na internet.
+- **FR-004**: A barra inferior desta spec substitui a do FR-038 da feature 001.
+- **FR-005**: O app MUST NOT mostrar os valores de exemplo da referência, nem "automático" ou "Sincronizado" antes
+  de isso ser verdade.
+
+## Funções novas da referência
+
+Aprovadas pelo mantenedor em 2026-12-08, para depois das telas, cada uma em sua fatia: "Repetir todo mês" e os
+períodos Semana e Personalizado. As regras de cada uma serão especificadas antes do código.
+
+## Success Criteria
+
+- **SC-001**: O mantenedor aprova cada fatia no próprio celular.
+- **SC-002**: Todas as funções da v0.7.0 continuam acessíveis ao fim da última fatia.

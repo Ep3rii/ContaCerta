@@ -512,5 +512,5 @@
     <string name="sobre_privacidade_titulo">Privacidade</string>
     <string name="sobre_privacidade">O ContaCerta não tem anúncios nem rastreamento. Descrições, valores e nomes de contas nunca são enviados a terceiros: com conta ativa, vão apenas para a sua área privada na nuvem do app, protegida por usuário.</string>
     <string name="sobre_bibliotecas_titulo">Bibliotecas de código aberto</string>
-    <string name="sobre_bibliotecas">AndroidX e Jetpack Compose, Kotlin e kotlinx, Dagger Hilt, Room, SQLCipher, Apache POI, supabase-kt, Ktor, OkHttp e Timber, sob as licenças Apache 2.0, BSD ou MIT de cada projeto.</string>
+    <string name="sobre_bibliotecas">AndroidX e Jetpack Compose, Kotlin e kotlinx, Dagger Hilt, Room, SQLCipher, Apache POI, supabase-kt, Ktor, OkHttp e Timber, sob as licenças Apache 2.0, BSD ou MIT de cada projeto. Fontes DM Sans e Inter, sob a SIL Open Font License 1.1.</string>
 </resources>

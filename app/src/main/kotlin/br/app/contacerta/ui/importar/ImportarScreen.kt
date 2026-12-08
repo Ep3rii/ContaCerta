@@ -19,7 +19,6 @@ import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -27,7 +26,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -58,6 +56,7 @@ import br.app.contacerta.domain.format.DataBr
 import br.app.contacerta.domain.importacao.ImportacaoRegistrada
 import br.app.contacerta.domain.importacao.ModoImportacao
 import br.app.contacerta.domain.importacao.ResumoImportacao
+import br.app.contacerta.ui.components.Cartao
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Instant
@@ -197,7 +196,7 @@ private fun Inicio(
         Text(stringResource(R.string.importar_escolher))
     }
     if (desfazivel != null) {
-        OutlinedCard(Modifier.fillMaxWidth()) {
+        Cartao(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
                     stringResource(R.string.importar_ultima, desfazivel.nomeArquivo, dataHora(desfazivel.iniciadaEm)),
@@ -238,7 +237,7 @@ private fun OpcaoModo(
     tag: String,
     onEscolher: () -> Unit,
 ) {
-    Card(Modifier.fillMaxWidth().selectable(selected = false, role = Role.RadioButton, onClick = onEscolher).testTag(tag)) {
+    Cartao(Modifier.fillMaxWidth().selectable(selected = false, role = Role.RadioButton, onClick = onEscolher).testTag(tag)) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             RadioButton(selected = false, onClick = null)
             Column(Modifier.weight(1f)) {
@@ -289,7 +288,7 @@ private fun Resumo(
         ),
         style = MaterialTheme.typography.bodySmall,
     )
-    OutlinedCard(Modifier.fillMaxWidth().testTag(TagsImportar.RESUMO)) {
+    Cartao(Modifier.fillMaxWidth().testTag(TagsImportar.RESUMO)) {
         Column(Modifier.padding(vertical = 8.dp)) {
             Numero(R.string.importar_a_importar, r.importados, destaque = true)
             if (plano.modo == ModoImportacao.ACRESCENTAR) Numero(R.string.importar_duplicados, r.duplicados)

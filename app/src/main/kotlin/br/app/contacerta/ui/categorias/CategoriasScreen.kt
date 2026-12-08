@@ -17,11 +17,9 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -48,6 +46,7 @@ import br.app.contacerta.domain.model.FaixaRegra
 import br.app.contacerta.domain.model.Id
 import br.app.contacerta.domain.model.Money
 import br.app.contacerta.ui.cadastros.rotulo
+import br.app.contacerta.ui.components.Cartao
 import br.app.contacerta.ui.components.EstadoErro
 import br.app.contacerta.ui.components.EstiloValor
 import br.app.contacerta.ui.components.LocalOcultarValores
@@ -123,7 +122,7 @@ private fun CardRegra(
     regra: ResultadoRegra,
     onAjustarMetas: () -> Unit,
 ) {
-    ElevatedCard(Modifier.fillMaxWidth().testTag(TagsCategorias.REGRA)) {
+    Cartao(Modifier.fillMaxWidth().testTag(TagsCategorias.REGRA)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(
                 stringResource(R.string.regra_titulo),
@@ -187,7 +186,7 @@ private fun LinhaFaixa(
 
 @Composable
 private fun CardAlertas(alertas: List<Alerta>) {
-    OutlinedCard(Modifier.fillMaxWidth().testTag(TagsCategorias.ALERTAS)) {
+    Cartao(Modifier.fillMaxWidth().testTag(TagsCategorias.ALERTAS)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(
                 stringResource(R.string.alertas_titulo),

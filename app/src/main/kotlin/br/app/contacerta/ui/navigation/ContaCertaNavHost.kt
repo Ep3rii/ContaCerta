@@ -162,6 +162,8 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
                     onClick = { navController.navigate(RotaFormulario.novo()) },
                     icon = { Icon(Icons.Filled.Add, contentDescription = null) },
                     text = { Text(rotuloNovo) },
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary,
                     // O Material não expõe o texto do botão estendido à acessibilidade: descrição explícita (TalkBack).
                     modifier = Modifier.semantics { contentDescription = rotuloNovo }.testTag(TAG_NOVO_LANCAMENTO),
                 )
