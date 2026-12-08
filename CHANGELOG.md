@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.6.0](https://github.com/Ep3rii/ContaCerta/compare/v0.5.0...v0.6.0) (2026-12-08)
+
+
+### Novidades
+
+* criar arquivo sync ([#28](https://github.com/Ep3rii/ContaCerta/issues/28)) ([26c6f0a](https://github.com/Ep3rii/ContaCerta/commit/26c6f0aca3d8e457c145e2d7e998da9be2854d23))
+
+
+### Correções
+
+* backup senha ao girar ([#26](https://github.com/Ep3rii/ContaCerta/issues/26)) ([e3eb088](https://github.com/Ep3rii/ContaCerta/commit/e3eb0881a5fddd4e0921f0ea0b9e4db8aa948b86))
+
+
+### Documentação
+
+* constituicao arquivo nuvem ([#27](https://github.com/Ep3rii/ContaCerta/issues/27)) ([37ccf52](https://github.com/Ep3rii/ContaCerta/commit/37ccf525cf91d0d3fe2568662d2d9591bb4888f9))
+* especificar a sincronização por arquivo na nuvem da pessoa ([#24](https://github.com/Ep3rii/ContaCerta/issues/24)) ([7a492f3](https://github.com/Ep3rii/ContaCerta/commit/7a492f33e196635192bb0af2415c598fa933669c))
+
 ## [0.5.0](https://github.com/Ep3rii/ContaCerta/compare/v0.4.0...v0.5.0) (2026-12-08)
 
 
