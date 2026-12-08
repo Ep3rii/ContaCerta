@@ -17,6 +17,8 @@ plugins {
     alias(libs.plugins.ktlint) apply false
 }
 
+apply(from = "gradle/codigo-limpo.gradle.kts")
+
 subprojects {
     apply(plugin = "org.jlleitschuh.gradle.ktlint")
     apply(plugin = "io.gitlab.arturbosch.detekt")

@@ -101,18 +101,20 @@ object XlsxReader {
             aoFechar: (String) -> Unit = {},
         ): Boolean {
             val e = entrada(caminho) ?: return false
-            e.use {
-                val p = parser(it)
-                while (p.next() != XmlPullParser.END_DOCUMENT) {
-                    when (p.eventType) {
-                        XmlPullParser.START_TAG -> aoAbrir(p)
-                        XmlPullParser.TEXT -> aoLerTexto(p.text)
-                        XmlPullParser.END_TAG -> aoFechar(p.local)
-                    }
+            val aoReceber: (XmlPullParser) -> Unit = { p ->
+                when (p.eventType) {
+                    XmlPullParser.START_TAG -> aoAbrir(p)
+                    XmlPullParser.TEXT -> aoLerTexto(p.text)
+                    XmlPullParser.END_TAG -> aoFechar(p.local)
                 }
             }
+            e.use { eventos(parser(it)).forEach(aoReceber) }
             return true
         }
+
+        /** O próprio [parser] a cada evento, até o fim do documento. */
+        private fun eventos(parser: XmlPullParser): Sequence<XmlPullParser> =
+            generateSequence { parser.takeIf { it.next() != XmlPullParser.END_DOCUMENT } }
 
         private fun lerWorkbook(): Triple<List<String>, List<String>, Boolean> {
             val rels = mutableMapOf<String, String>()

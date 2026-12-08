@@ -42,14 +42,16 @@ object CsvReader {
                 .onMalformedInput(CodingErrorAction.REPORT)
                 .onUnmappableCharacter(CodingErrorAction.REPORT)
         return try {
-            InputStreamReader(arquivo.inputStream(), decodificador).use { r ->
-                val buffer = CharArray(TAMANHO_BLOCO)
-                while (r.read(buffer) >= 0) Unit
-            }
+            InputStreamReader(arquivo.inputStream(), decodificador).use(::lerAteOFim)
             true
         } catch (_: CharacterCodingException) {
             false
         }
+    }
+
+    private fun lerAteOFim(leitor: InputStreamReader) {
+        val buffer = CharArray(TAMANHO_BLOCO)
+        while (leitor.read(buffer) >= 0) Unit
     }
 
     private fun leitor(
@@ -123,14 +125,13 @@ private class LeitorRegistros(
     /** Próximo registro, ou `null` no fim do arquivo. */
     fun proximo(): List<Celula>? {
         if (fim) return null
-        while (true) {
-            val c = r.read()
-            if (c < 0) {
-                fim = true
-                return if (temConteudo || campos.isNotEmpty()) registro() else null
-            }
-            if (consumir(c.toChar())) return registro()
+        var lido = r.read()
+        while (lido >= 0) {
+            if (consumir(lido.toChar())) return registro()
+            lido = r.read()
         }
+        fim = true
+        return if (temConteudo || campos.isNotEmpty()) registro() else null
     }
 
     /** Trata um caractere; devolve `true` quando ele encerra o registro. */

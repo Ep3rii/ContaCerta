@@ -85,10 +85,8 @@ class ExportacaoRepositoryImpl(
             }.map { it.paraDominio() }.groupBy { it.transferenciaId }
         val ordenados = LinkedHashMap<String, Lancamento>()
         for (l in visiveis) {
-            ordenados.putIfAbsent(l.id, l)
-            l.transferenciaId?.let { tid ->
-                lados[tid].orEmpty().sortedByDescending { it.id == l.id }.forEach { ordenados.putIfAbsent(it.id, it) }
-            }
+            val par = l.transferenciaId?.let { lados[it] }.orEmpty()
+            (listOf(l) + par).forEach { ordenados.putIfAbsent(it.id, it) }
         }
         val contas = dao.nomesContas().associate { it.id to it.nome }
         val categorias = dao.nomesCategorias().associate { it.id to it.nome }
