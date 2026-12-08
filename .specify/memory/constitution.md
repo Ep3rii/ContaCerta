@@ -1,6 +1,10 @@
 <!--
 Sync Impact Report
-- Version change: 1.0.0 → 1.1.0 (2026-12-06)
+- Version change: 1.1.0 → 1.2.0 (2026-12-08)
+- Princípio I ampliado: regra para a sincronização por arquivo na nuvem da própria pessoa, decidida pelo
+  mantenedor em 2026-12-07. A regra de isolamento por registro continua valendo enquanto o código do
+  Supabase existir.
+- Version change anterior: 1.0.0 → 1.1.0 (2026-12-06)
 - Seção alterada: Fluxo de Desenvolvimento e Qualidade — "Merge" e "Dependências": o auto-merge do
   GitHub foi desativado (o CI completo em todo PR atrasava a integração); o merge por squash passa a ser
   feito pelo mantenedor ou pelo agente, sempre depois do `ci-ok` verde.
@@ -27,6 +31,9 @@ Sync Impact Report
   trafegar apenas via TLS.
 - Na nuvem, cada registro MUST ser isolado por usuário (row-level security); nenhum
   usuário pode ler ou escrever dados de outro.
+- Quando a nuvem é um arquivo no serviço escolhido pela própria pessoa (spec 002), todo o
+  conteúdo financeiro MUST ser cifrado no aparelho, com uma senha que só ela conhece,
+  antes de ser gravado; o app MUST NOT depender de servidor do mantenedor.
 - É PROIBIDO enviar dados financeiros a serviços de analytics, logs ou terceiros.
   Logs e relatórios de erro MUST omitir descrições e valores.
 - O usuário MUST poder exportar todos os seus dados e excluir a conta (local + nuvem).
@@ -156,4 +163,4 @@ pelo usuário.
   princípios; MINOR para novos princípios/seções; PATCH para esclarecimentos.
 - Revisão de conformidade a cada release minor.
 
-**Version**: 1.1.0 | **Ratified**: 2026-12-04 | **Last Amended**: 2026-12-06
+**Version**: 1.2.0 | **Ratified**: 2026-12-04 | **Last Amended**: 2026-12-08
