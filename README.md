@@ -18,7 +18,7 @@ gastos com a regra **50/30/20** — funcionando sem internet e com sincronizaç�
 
 Baixe o `ContaCerta-vX.Y.Z.apk` da versão mais recente em
 [Releases](https://github.com/Ep3rii/ContaCerta/releases) e abra no aparelho (Android 8.0 ou mais
-novo). Cada arquivo vem com o SHA-256 para conferência. Como as versões são geradas e publicadas:
+novo). O app está em **pré-alfa**: faça backup dos seus dados. Cada arquivo vem com o SHA-256 para conferência. Como as versões são geradas e publicadas:
 [docs/processo/releases-e-deploy.md](docs/processo/releases-e-deploy.md).
 
 ## Como rodar

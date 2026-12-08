@@ -61,6 +61,9 @@ Desde 2026-12-08, com o app em pré-alfa, as versões saem só em *Releases*: `d
 `release.yml` impede que cada publicação apareça também na aba *Deployments*. Para voltar a registrar,
 remova essa linha.
 
+As versões 0.x saem marcadas como *Pre-release* (`prerelease` no `release-please-config.json`). A partir da
+1.0.0 o release-please volta a publicá-las como versões normais.
+
 Opcionalmente, em *Settings → Environments → producao*, você pode exigir aprovação manual
 (*Required reviewers*) antes de cada publicação.
 
