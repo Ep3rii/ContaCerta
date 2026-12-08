@@ -14,10 +14,10 @@ import br.app.contacerta.domain.calc.ResultadoFaixa
 import br.app.contacerta.domain.calc.ResultadoRegra
 import br.app.contacerta.domain.model.FaixaRegra
 import br.app.contacerta.domain.model.Money
+import br.app.contacerta.ui.components.BarraNavegacao
 import br.app.contacerta.ui.lancamentos.ItemLancamento
 import br.app.contacerta.ui.lancamentos.OPCOES
 import br.app.contacerta.ui.lancamentos.TipoItem
-import br.app.contacerta.ui.navigation.BarraNavegacao
 import br.app.contacerta.ui.theme.ContaCertaTheme
 import com.github.takahirom.roborazzi.captureRoboImage
 import kotlinx.datetime.LocalDate

@@ -1,13 +1,7 @@
 package br.app.contacerta.ui.lancamentos
 
-import androidx.compose.foundation.layout.Box
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Download
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -21,6 +15,8 @@ import br.app.contacerta.R
 import br.app.contacerta.data.repo.FormatoExportacao
 import br.app.contacerta.ui.components.AcaoJanela
 import br.app.contacerta.ui.components.Janela
+import br.app.contacerta.ui.components.MenuIcone
+import br.app.contacerta.ui.components.OpcaoMenu
 import br.app.contacerta.ui.components.TextoCorpo
 
 /** Identificadores da exportação para testes de UI. */
@@ -51,29 +47,17 @@ fun ExportarMenu(
         }
     }
     var formato by rememberSaveable { mutableStateOf<FormatoExportacao?>(null) }
-    Box {
-        IconButton(onClick = { menuAberto = true }, modifier = Modifier.testTag(TagsExportar.MENU)) {
-            Icon(Icons.Filled.Download, contentDescription = stringResource(R.string.exportar))
-        }
-        DropdownMenu(expanded = menuAberto, onDismissRequest = { menuAberto = false }) {
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.exportar_csv)) },
-                onClick = {
-                    menuAberto = false
-                    formato = FormatoExportacao.CSV
-                },
-                modifier = Modifier.testTag(TagsExportar.CSV),
-            )
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.exportar_xlsx)) },
-                onClick = {
-                    menuAberto = false
-                    formato = FormatoExportacao.XLSX
-                },
-                modifier = Modifier.testTag(TagsExportar.XLSX),
-            )
-        }
-    }
+    MenuIcone(
+        Icons.Filled.Download,
+        stringResource(R.string.exportar),
+        menuAberto,
+        { menuAberto = it },
+        listOf(
+            OpcaoMenu(stringResource(R.string.exportar_csv), TagsExportar.CSV) { formato = FormatoExportacao.CSV },
+            OpcaoMenu(stringResource(R.string.exportar_xlsx), TagsExportar.XLSX) { formato = FormatoExportacao.XLSX },
+        ),
+        Modifier.testTag(TagsExportar.MENU),
+    )
     formato?.let { f ->
         Janela(
             stringResource(R.string.exportar_como_titulo, f.extensao.uppercase()),

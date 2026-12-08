@@ -4,22 +4,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Button
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -28,9 +18,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -42,10 +29,16 @@ import br.app.contacerta.R
 import br.app.contacerta.domain.lancamento.CampoLancamento
 import br.app.contacerta.domain.model.TipoLancamento
 import br.app.contacerta.ui.cadastros.rotulo
+import br.app.contacerta.ui.components.BarraTitulo
+import br.app.contacerta.ui.components.BotaoPrincipal
 import br.app.contacerta.ui.components.CampoValorDestaque
 import br.app.contacerta.ui.components.Cartao
 import br.app.contacerta.ui.components.EstadoVazio
 import br.app.contacerta.ui.components.SeletorFaixaRegra
+import br.app.contacerta.ui.components.SeletorTipoLancamento
+import br.app.contacerta.ui.components.TextoApoio
+import br.app.contacerta.ui.components.TextoErro
+import br.app.contacerta.ui.components.corTipo
 
 /** Formulário de lançamento (FR-001). [onConcluir] recebe a mensagem de confirmação. */
 @Composable
@@ -84,7 +77,6 @@ fun LancamentoFormScreen(
 }
 
 /** Formulário sem ViewModel (usado nos screenshots). "Salvar" fica fixo embaixo, acima do teclado. */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LancamentoFormConteudo(
     estado: FormUiState,
@@ -93,14 +85,7 @@ fun LancamentoFormConteudo(
     val disponivel = !estado.carregando && estado.indisponivel == null
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text(stringResource(if (estado.editando) R.string.form_titulo_editar else R.string.form_titulo_nova)) },
-                navigationIcon = {
-                    IconButton(onClick = acoes.onVoltar) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.voltar))
-                    }
-                },
-            )
+            BarraTitulo(stringResource(if (estado.editando) R.string.form_titulo_editar else R.string.form_titulo_nova), acoes.onVoltar)
         },
         bottomBar = { if (disponivel) BotaoSalvar(estado, acoes.onSalvar) },
     ) { padding ->
@@ -145,13 +130,7 @@ fun LancamentoFormConteudo(
                     tag = TagsFormulario::faixa,
                 )
             }
-            Text(
-                stringResource(R.string.form_salvo_no_aparelho),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth(),
-            )
+            TextoApoio(stringResource(R.string.form_salvo_no_aparelho), Modifier.fillMaxWidth(), TextAlign.Center)
         }
     }
 }
@@ -162,26 +141,13 @@ private fun BotaoSalvar(
     onSalvar: () -> Unit,
 ) {
     Column(Modifier.fillMaxWidth().navigationBarsPadding().imePadding().padding(horizontal = 20.dp, vertical = 12.dp)) {
-        if (estado.falhaGravacao) {
-            Text(
-                stringResource(R.string.erro_gravacao),
-                color = MaterialTheme.colorScheme.error,
-                modifier = Modifier.padding(bottom = 8.dp).semantics { liveRegion = LiveRegionMode.Assertive },
-            )
-        }
-        Button(
-            onClick = onSalvar,
-            enabled = !estado.salvando,
-            shape = MaterialTheme.shapes.medium,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag(TagsFormulario.SALVAR),
-        ) {
-            val texto =
-                when (estado.form.tipo) {
-                    TipoLancamento.ENTRADA -> R.string.form_salvar_entrada
-                    TipoLancamento.TRANSFERENCIA -> R.string.form_salvar_transferencia
-                    else -> R.string.form_salvar_saida
-                }
-            Text(stringResource(texto))
-        }
+        if (estado.falhaGravacao) TextoErro(stringResource(R.string.erro_gravacao), Modifier.padding(bottom = 8.dp))
+        val texto =
+            when (estado.form.tipo) {
+                TipoLancamento.ENTRADA -> R.string.form_salvar_entrada
+                TipoLancamento.TRANSFERENCIA -> R.string.form_salvar_transferencia
+                else -> R.string.form_salvar_saida
+            }
+        BotaoPrincipal(stringResource(texto), onSalvar, Modifier.testTag(TagsFormulario.SALVAR), ativo = !estado.salvando)
     }
 }

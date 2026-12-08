@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
@@ -33,6 +32,8 @@ import br.app.contacerta.ui.cadastros.ContaEditViewModel
 import br.app.contacerta.ui.categorias.CategoriasScreen
 import br.app.contacerta.ui.categorias.DetalheCategoriaScreen
 import br.app.contacerta.ui.categorias.DetalheCategoriaViewModel
+import br.app.contacerta.ui.components.AvisosRapidos
+import br.app.contacerta.ui.components.BarraNavegacao
 import br.app.contacerta.ui.contas.AcoesContas
 import br.app.contacerta.ui.contas.ContasScreen
 import br.app.contacerta.ui.contas.MovimentoContasScreen
@@ -85,7 +86,7 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
     val rotaAtual = entrada?.destination?.route
     val comBarra = rotaAtual in listOf(ROTA_LANCAMENTOS, ROTA_MAIS, ROTA_MOVIMENTO) || Destino.entries.any { it.rota == rotaAtual }
     Scaffold(
-        snackbarHost = { SnackbarHost(snackbar) },
+        snackbarHost = { AvisosRapidos(snackbar) },
         bottomBar = {
             if (comBarra) {
                 BarraNavegacao(rotaAtual, onNovo = { navController.abrir(RotaFormulario.novo()) }) { d -> irPara(navController, d) }

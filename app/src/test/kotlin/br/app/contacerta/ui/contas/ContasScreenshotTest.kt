@@ -24,8 +24,8 @@ import br.app.contacerta.ui.cadastros.ContaEditUiState
 import br.app.contacerta.ui.cadastros.FormCategoria
 import br.app.contacerta.ui.cadastros.ListaCategorias
 import br.app.contacerta.ui.cadastros.PaginaCategoria
+import br.app.contacerta.ui.components.CartaoSincronizacaoConteudo
 import br.app.contacerta.ui.lancamentos.OPCOES
-import br.app.contacerta.ui.sincronizacao.CartaoSincronizacaoConteudo
 import br.app.contacerta.ui.sincronizacao.SincronizacaoUiState
 import br.app.contacerta.ui.theme.ContaCertaTheme
 import com.github.takahirom.roborazzi.captureRoboImage

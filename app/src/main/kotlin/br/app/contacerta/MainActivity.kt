@@ -9,7 +9,6 @@ import androidx.activity.viewModels
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Surface
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -25,6 +24,7 @@ import br.app.contacerta.seguranca.Autenticador
 import br.app.contacerta.seguranca.BloqueioApp
 import br.app.contacerta.seguranca.EstadoBloqueio
 import br.app.contacerta.seguranca.TelaBloqueio
+import br.app.contacerta.ui.components.Fundo
 import br.app.contacerta.ui.components.LocalOcultarValores
 import br.app.contacerta.ui.navigation.ContaCertaNavHost
 import br.app.contacerta.ui.onboarding.OnboardingScreen
@@ -58,7 +58,7 @@ class MainActivity : FragmentActivity() {
                 }
             ContaCertaTheme(escuro = escuro) {
                 CompositionLocalProvider(LocalOcultarValores provides (prefs?.ocultarValores == true)) {
-                    Surface {
+                    Fundo {
                         val bloqueado = estadoBloqueio != EstadoBloqueio.LIVRE
                         // O app continua composto por baixo (a navegação não se perde ao desbloquear), mas sem
                         // semântica para o TalkBack e coberto por uma camada opaca que não deixa passar toques.
@@ -70,7 +70,7 @@ class MainActivity : FragmentActivity() {
                             }
                         }
                         if (bloqueado) {
-                            Surface(Modifier.fillMaxSize()) {
+                            Fundo(Modifier.fillMaxSize()) {
                                 if (estadoBloqueio == EstadoBloqueio.BLOQUEADO) {
                                     LaunchedEffect(Unit) { pedirDesbloqueio() }
                                     TelaBloqueio(onDesbloquear = ::pedirDesbloqueio)

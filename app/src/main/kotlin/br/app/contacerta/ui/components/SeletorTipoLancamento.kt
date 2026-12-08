@@ -1,4 +1,4 @@
-package br.app.contacerta.ui.lancamentos
+package br.app.contacerta.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -21,19 +21,9 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.unit.dp
 import br.app.contacerta.R
 import br.app.contacerta.domain.model.TipoLancamento
-import br.app.contacerta.ui.components.LinhaUnica
 import br.app.contacerta.ui.theme.LocalCoresFinanceiras
 
-@Composable
-internal fun corTipo(tipo: TipoLancamento): Color {
-    val cores = LocalCoresFinanceiras.current
-    return when (tipo) {
-        TipoLancamento.ENTRADA -> cores.entrada
-        TipoLancamento.TRANSFERENCIA -> cores.transferencia
-        else -> cores.saida
-    }
-}
-
+/** Abas Entrada, Saída e Transferência do formulário. */
 @Composable
 internal fun SeletorTipoLancamento(
     atual: TipoLancamento,
@@ -60,6 +50,16 @@ internal fun SeletorTipoLancamento(
                 LinhaUnica(stringResource(rotuloTipo(t)), MaterialTheme.typography.labelLarge.copy(color = cor))
             }
         }
+    }
+}
+
+@Composable
+internal fun corTipo(tipo: TipoLancamento): Color {
+    val cores = LocalCoresFinanceiras.current
+    return when (tipo) {
+        TipoLancamento.ENTRADA -> cores.entrada
+        TipoLancamento.TRANSFERENCIA -> cores.transferencia
+        else -> cores.saida
     }
 }
 

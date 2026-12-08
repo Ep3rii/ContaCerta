@@ -1,9 +1,6 @@
 package br.app.contacerta.ui.lancamentos
 
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -18,10 +15,12 @@ import br.app.contacerta.domain.lancamento.ErroCampo
 import br.app.contacerta.domain.model.Lancamento
 import br.app.contacerta.domain.model.TipoLancamento
 import br.app.contacerta.ui.cadastros.rotulo
+import br.app.contacerta.ui.components.DivisorCartao
 import br.app.contacerta.ui.components.LinhaData
 import br.app.contacerta.ui.components.LinhaInterruptor
 import br.app.contacerta.ui.components.LinhaSelecao
 import br.app.contacerta.ui.components.LinhaTexto
+import br.app.contacerta.ui.components.TextoApoio
 
 @Composable
 internal fun FormUiState.erro(campo: CampoLancamento): String? = erros[campo]?.let { stringResource(mensagemErro(it)) }
@@ -33,7 +32,6 @@ internal fun LinhasLancamento(
 ) {
     val f = estado.form
     val contas = estado.contas.map { it.id to it.nome }
-    val divisor = @Composable { HorizontalDivider(Modifier.padding(horizontal = 16.dp)) }
     LinhaTexto(
         rotulo = stringResource(R.string.campo_descricao),
         texto = f.descricao,
@@ -41,7 +39,7 @@ internal fun LinhasLancamento(
         erro = estado.erro(CampoLancamento.DESCRICAO),
         modifier = Modifier.testTag(TagsFormulario.DESCRICAO),
     )
-    divisor()
+    DivisorCartao()
     if (f.tipo == TipoLancamento.TRANSFERENCIA) {
         LinhaSelecao(
             stringResource(R.string.form_de),
@@ -51,7 +49,7 @@ internal fun LinhasLancamento(
             acoes.onConta,
             TagsFormulario.CONTA,
         )
-        divisor()
+        DivisorCartao()
         LinhaSelecao(
             stringResource(R.string.form_para),
             contas,
@@ -60,10 +58,10 @@ internal fun LinhasLancamento(
             acoes.onContaDestino,
             TagsFormulario.CONTA_DESTINO,
         )
-        divisor()
-        LinhasCategoria(estado, acoes, divisor)
+        DivisorCartao()
+        LinhasCategoria(estado, acoes)
     } else {
-        LinhasCategoria(estado, acoes, divisor)
+        LinhasCategoria(estado, acoes)
         LinhaSelecao(
             stringResource(R.string.campo_conta),
             contas,
@@ -72,10 +70,10 @@ internal fun LinhasLancamento(
             acoes.onConta,
             TagsFormulario.CONTA,
         )
-        divisor()
+        DivisorCartao()
     }
     LinhaData(stringResource(R.string.campo_data), f.data, estado.erro(CampoLancamento.DATA), acoes.onData)
-    divisor()
+    DivisorCartao()
     LinhaInterruptor(
         stringResource(R.string.form_repetir),
         stringResource(R.string.form_repetir_ajuda).takeIf { f.repetir },
@@ -83,7 +81,7 @@ internal fun LinhasLancamento(
         acoes.onRepetir,
         Modifier.testTag(TagsFormulario.REPETIR),
     )
-    divisor()
+    DivisorCartao()
     LinhaTexto(
         rotulo = stringResource(R.string.campo_observacao),
         texto = f.observacao,
@@ -97,7 +95,6 @@ internal fun LinhasLancamento(
 private fun LinhasCategoria(
     estado: FormUiState,
     acoes: AcoesForm,
-    divisor: @Composable () -> Unit,
 ) {
     val f = estado.form
     LinhaSelecao(
@@ -109,13 +106,12 @@ private fun LinhasCategoria(
         TagsFormulario.CATEGORIA,
     )
     if (estado.sugestaoAplicada) {
-        Text(
+        TextoApoio(
             stringResource(R.string.sugestao_aplicada),
-            style = MaterialTheme.typography.bodySmall,
-            modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp).semantics { liveRegion = LiveRegionMode.Polite },
+            Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp).semantics { liveRegion = LiveRegionMode.Polite },
         )
     }
-    divisor()
+    DivisorCartao()
     if (estado.subcategorias.isNotEmpty()) {
         LinhaSelecao(
             stringResource(R.string.form_subcategoria),
@@ -125,7 +121,7 @@ private fun LinhasCategoria(
             { acoes.onSubcategoria(it.ifEmpty { null }) },
             TagsFormulario.SUBCATEGORIA,
         )
-        divisor()
+        DivisorCartao()
     }
 }
 

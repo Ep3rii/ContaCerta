@@ -33,7 +33,7 @@ abstract class VerificarPecasVisuais : DefaultTask() {
         /** Tema, estrutura da tela e comportamento: não desenham nada sozinhos. */
         val LIVRES =
             setOf(
-                "MaterialTheme", "Scaffold", "SnackbarHostState", "SnackbarResult", "SnackbarDuration", "rememberModalBottomSheetState",
+                "MaterialTheme", "Scaffold", "isSystemInDarkTheme", "SnackbarHostState", "SnackbarResult", "SnackbarDuration", "rememberModalBottomSheetState",
                 "clickable", "verticalScroll", "horizontalScroll", "rememberScrollState", "KeyboardOptions", "KeyboardActions",
             )
     }

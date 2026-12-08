@@ -1,4 +1,4 @@
-package br.app.contacerta.ui.inicio
+package br.app.contacerta.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -23,12 +23,13 @@ import androidx.compose.ui.unit.sp
 import br.app.contacerta.R
 import br.app.contacerta.domain.model.Money
 import br.app.contacerta.ui.cadastros.rotulo
-import br.app.contacerta.ui.components.EstiloValor
-import br.app.contacerta.ui.components.ValorMonetario
+import br.app.contacerta.ui.inicio.AcoesInicio
+import br.app.contacerta.ui.inicio.InicioUiState
 import br.app.contacerta.ui.theme.CoresEscuras
 import br.app.contacerta.ui.theme.LocalCoresFinanceiras
 import br.app.contacerta.ui.theme.LocalCoresMarca
 
+/** Saldo total e, embaixo, receitas e despesas do mês. */
 @Composable
 internal fun CartaoSaldo(
     estado: InicioUiState,

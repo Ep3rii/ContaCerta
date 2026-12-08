@@ -10,12 +10,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import br.app.contacerta.R
 
 /** Estado vazio explicativo com ação opcional (edge case "primeira abertura sem dados"). */
 @Composable
@@ -35,20 +33,4 @@ fun EstadoVazio(
         Text(texto, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
         if (acao != null) Button(onClick = onAcao) { Text(acao) }
     }
-}
-
-/** Estado de erro com "Tentar novamente". */
-@Composable
-fun EstadoErro(
-    mensagem: String,
-    modifier: Modifier = Modifier,
-    onTentarNovamente: (() -> Unit)? = null,
-) {
-    EstadoVazio(
-        titulo = mensagem,
-        texto = "",
-        modifier = modifier,
-        acao = onTentarNovamente?.let { stringResource(R.string.tentar_novamente) },
-        onAcao = { onTentarNovamente?.invoke() },
-    )
 }

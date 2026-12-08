@@ -5,22 +5,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExposedDropdownMenuAnchorType
-import androidx.compose.material3.ExposedDropdownMenuBox
-import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import br.app.contacerta.R
@@ -60,19 +50,19 @@ fun SeletorPeriodoBar(
     val opcoesAno = listOf(0 to todos) + listaAnos.map { it to it.toString() }
     Column(modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
         val mes = @Composable { m: Modifier ->
-            SeletorSimples(
+            SeletorOpcoes<Int?>(
                 stringResource(R.string.periodo_mes),
                 opcoesMes,
                 periodo.mes.takeIf {
                     periodo.inicio == null
                 },
-                onMes,
+                { it?.let(onMes) },
                 TagsPeriodo.MES,
                 m,
             )
         }
         val ano = @Composable { m: Modifier ->
-            SeletorSimples(stringResource(R.string.periodo_ano), opcoesAno, periodo.ano, onAno, TagsPeriodo.ANO, m)
+            SeletorOpcoes(stringResource(R.string.periodo_ano), opcoesAno, periodo.ano, onAno, TagsPeriodo.ANO, m)
         }
         if (empilhado) {
             mes(Modifier)
@@ -84,41 +74,5 @@ fun SeletorPeriodoBar(
             }
         }
         Text(periodo.rotulo(), style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(top = 4.dp))
-    }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun SeletorSimples(
-    rotulo: String,
-    opcoes: List<Pair<Int, String>>,
-    selecionado: Int?,
-    onSelecionar: (Int) -> Unit,
-    tag: String,
-    modifier: Modifier,
-) {
-    var aberto by remember { mutableStateOf(false) }
-    ExposedDropdownMenuBox(expanded = aberto, onExpandedChange = { aberto = it }, modifier = modifier) {
-        OutlinedTextField(
-            value = opcoes.firstOrNull { it.first == selecionado }?.second.orEmpty(),
-            onValueChange = {},
-            readOnly = true,
-            singleLine = true,
-            label = { Text(rotulo) },
-            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = aberto) },
-            modifier = Modifier.fillMaxWidth().menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable).testTag(tag),
-        )
-        DropdownMenu(expanded = aberto, onDismissRequest = { aberto = false }, modifier = Modifier.exposedDropdownSize()) {
-            opcoes.forEach { (valor, nome) ->
-                DropdownMenuItem(
-                    text = { Text(nome) },
-                    onClick = {
-                        aberto = false
-                        onSelecionar(valor)
-                    },
-                    modifier = Modifier.testTag("$tag:$valor"),
-                )
-            }
-        }
     }
 }
