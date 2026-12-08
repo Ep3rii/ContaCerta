@@ -1,6 +1,7 @@
 package br.app.contacerta.ui.periodo
 
 import br.app.contacerta.di.Hoje
+import br.app.contacerta.domain.calc.ModoPeriodo
 import br.app.contacerta.domain.calc.Periodo
 import br.app.contacerta.domain.calc.SeletorPeriodo
 import br.app.contacerta.domain.repo.PreferenciasRepository
@@ -43,6 +44,12 @@ class ControlePeriodo
         suspend fun escolherAno(ano: Int) {
             salvar(SeletorPeriodo.escolherAno(estado.first().periodo, ano))
         }
+
+        /** Muda entre mês, ano e tudo (spec 003). */
+        suspend fun escolherModo(modo: ModoPeriodo) = salvar(SeletorPeriodo.comModo(estado.first().periodo, modo, hoje.data()))
+
+        /** Avança ou volta [passos] períodos (spec 003). */
+        suspend fun mover(passos: Int) = salvar(SeletorPeriodo.mover(estado.first().periodo, passos))
 
         private suspend fun salvar(p: Periodo) {
             preferencias.atualizar { it.copy(periodoMes = p.mes, periodoAno = p.ano) }

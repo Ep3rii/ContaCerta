@@ -64,8 +64,7 @@ class VisaoGeralScreenshotTest {
                         }
                     },
                 ),
-            rosca = categorias.take(7) + TotalCategoria(null, "Outras", Money(61_240)),
-            ranking = categorias.take(8),
+            categorias = categorias.take(7) + TotalCategoria(null, "Outras", Money(61_240)),
         )
 
     private fun capturar(
@@ -78,13 +77,13 @@ class VisaoGeralScreenshotTest {
     }
 
     @Test
-    fun vazio() = capturar("visao_geral_vazia") { VisaoGeralConteudo(VisaoGeralUiState(carregando = false), {}, {}) }
+    fun vazio() = capturar("visao_geral_vazia") { VisaoGeralConteudo(VisaoGeralUiState(carregando = false)) }
 
     @Test
-    fun carregado() = capturar("visao_geral_carregada") { VisaoGeralConteudo(carregado, {}, {}) }
+    fun carregado() = capturar("visao_geral_carregada") { VisaoGeralConteudo(carregado) }
 
     @Test
-    fun carregadoEscuro() = capturar("visao_geral_carregada_escuro", escuro = true) { VisaoGeralConteudo(carregado, {}, {}) }
+    fun carregadoEscuro() = capturar("visao_geral_carregada_escuro", escuro = true) { VisaoGeralConteudo(carregado) }
 
     @Test
     fun resultadoNegativoSemDespesasPorCategoria() =
@@ -92,16 +91,13 @@ class VisaoGeralScreenshotTest {
             VisaoGeralConteudo(
                 carregado.copy(
                     resumo = Resumo(Money(100_00), Money(250_00), Money(-150_00), Money.ZERO, 3),
-                    rosca = emptyList(),
-                    ranking = emptyList(),
+                    categorias = emptyList(),
                 ),
-                {},
-                {},
             )
         }
 
     @Test
-    fun erro() = capturar("visao_geral_erro") { VisaoGeralConteudo(VisaoGeralUiState(carregando = false, erro = true), {}, {}) }
+    fun erro() = capturar("visao_geral_erro") { VisaoGeralConteudo(VisaoGeralUiState(carregando = false, erro = true)) }
 
     @Test
     fun anoSemValores() =
@@ -109,11 +105,8 @@ class VisaoGeralScreenshotTest {
             VisaoGeralConteudo(
                 carregado.copy(
                     grafico = GraficoAno(2026, (1..12).map { TotalMes(it, Money.ZERO, Money.ZERO) }),
-                    rosca = emptyList(),
-                    ranking = emptyList(),
+                    categorias = emptyList(),
                 ),
-                {},
-                {},
             )
         }
 
@@ -126,7 +119,7 @@ class VisaoGeralScreenshotTest {
             CompositionLocalProvider(LocalDensity provides Density(d.density, fontScale = 2f)) {
                 Column {
                     BarraNavegacao(rotaAtual = "visao_geral", onNovo = {}) {}
-                    VisaoGeralConteudo(carregado, {}, {})
+                    VisaoGeralConteudo(carregado)
                 }
             }
         }

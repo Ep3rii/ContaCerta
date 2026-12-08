@@ -1,6 +1,7 @@
 package br.app.contacerta.ui.visaogeral
 
 import br.app.contacerta.di.Hoje
+import br.app.contacerta.domain.calc.ModoPeriodo
 import br.app.contacerta.domain.calc.Periodo
 import br.app.contacerta.domain.model.Lancamento
 import br.app.contacerta.domain.model.Money
@@ -89,7 +90,7 @@ class VisaoGeralViewModelTest {
             assertEquals(Money(487_30), s.resumo.despesas)
             assertEquals(Money(9_512_70), s.resumo.resultado)
             assertEquals(2, s.resumo.quantidade)
-            assertEquals(listOf("Alimentação"), s.rosca.map { it.nome })
+            assertEquals(listOf("Alimentação"), s.categorias.map { it.nome })
             assertEquals(2026, s.grafico!!.ano)
             assertEquals(3, prefs.estado.value.periodoMes)
             assertEquals(2026, prefs.estado.value.periodoAno)
@@ -105,6 +106,22 @@ class VisaoGeralViewModelTest {
             vm.escolherMes(3)
             assertTrue(vm.estado.value.semDespesas)
             vm.escolherAno(0)
+            assertEquals(Periodo.TODOS, vm.estado.value.periodo)
+        }
+
+    @Test
+    fun `setas e modos mudam o periodo global (spec 003)`() =
+        runTest {
+            lancar("sal", LocalDate(2026, 3, 5), entrada = 100_00)
+            val vm = vm()
+            backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.estado.collect {} }
+            vm.escolherModo(ModoPeriodo.MES)
+            vm.mover(1)
+            assertEquals(Periodo(1, 2027), vm.estado.value.periodo)
+            vm.escolherModo(ModoPeriodo.ANO)
+            vm.mover(-1)
+            assertEquals(Periodo(0, 2026), vm.estado.value.periodo)
+            vm.escolherModo(ModoPeriodo.TUDO)
             assertEquals(Periodo.TODOS, vm.estado.value.periodo)
         }
 

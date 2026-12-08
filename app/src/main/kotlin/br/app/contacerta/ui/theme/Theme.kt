@@ -38,6 +38,8 @@ data class CoresMarca(
     val sobreDestaqueSuave = Color(0xFFB8C7DC)
     val desejos = Color(0xFFF5A524)
     val futuro = Color(0xFF12A150)
+    val barraReceitas = Color(0xFF12A150)
+    val barraDespesas = Color(0xFFE5484D)
 }
 
 internal val MarcaClara = CoresMarca(Color(0xFF0B2545), Color(0xFF0B2545), Color(0xFF0B2545), Color(0xFF12A150))

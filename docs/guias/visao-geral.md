@@ -3,12 +3,12 @@
 > Fica na aba **Relatórios**. O **Início** mostra o saldo total das contas ativas, o mês atual, a regra 50/30/20 e as
 > três últimas transações. **Ver todas** abre a lista completa, e o menu no topo abre a tela **Mais**.
 
-Guia da User Story 2 da [spec 001](../../specs/001-controle-financas-pessoais/spec.md). É a tela inicial
-do app.
+Guia da User Story 2 da [spec 001](../../specs/001-controle-financas-pessoais/spec.md).
 
 ## Período global
 
-No topo da Visão geral e da lista de Lançamentos há dois seletores: **Mês** (Todos, Janeiro…Dezembro) e
+Em **Relatórios**, escolha **Mês**, **Ano** ou **Tudo** e use as setas para avançar ou voltar. Tocar no nome do
+período abre os dois seletores que também aparecem em outras telas: **Mês** (Todos, Janeiro…Dezembro) e
 **Ano** (Todos e os anos que têm lançamentos). O período escolhido vale para todas as telas e é lembrado
 na próxima abertura do app (FR-006).
 
@@ -25,7 +25,7 @@ na próxima abertura do app (FR-006).
 | --- | --- |
 | Receitas | Soma das entradas que não são transferência |
 | Despesas | Soma das saídas que não são transferência |
-| Resultado | Receitas − Despesas; verde se ≥ 0, vermelho se < 0 |
+| Sobrou ou Faltou | Receitas − Despesas; verde se ≥ 0, vermelho se < 0 |
 | Transferido | Valor recebido em transferências entre suas contas; fica fora do resultado |
 | Lançamentos | Quantidade de registros no período (cada lado de uma transferência conta 1, como na planilha) |
 
@@ -37,9 +37,8 @@ recebida (divergência D1).
 
 - **Receitas × despesas por mês**: barras de janeiro a dezembro do ano escolhido; com "Todos os anos",
   usa o ano mais recente com lançamentos. Transferências não entram (FR-009).
-- **Despesas por categoria**: rosca com as 7 maiores categorias e o restante somado em "Outras", com
-  percentual (até uma casa decimal) e valor.
-- **Maiores categorias de despesa**: as 8 maiores, com barra proporcional à maior.
+- **Para onde vai seu dinheiro**: as 7 maiores categorias e o restante somado em "Outras", com percentual (até
+  uma casa decimal), valor e barra proporcional à maior. Tocar numa categoria abre o detalhe dela.
 
 Sem lançamentos no período, a tela explica que não há nada para mostrar; sem despesas, os gráficos de
 categoria mostram "Nenhuma despesa registrada neste período" (US2-5). Leitores de tela (TalkBack) leem os
