@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.0](https://github.com/Ep3rii/ContaCerta/compare/v0.8.0...v0.9.0) (2026-12-08)
+
+
+### Novidades
+
+* tela Início e barra inferior novas ([#33](https://github.com/Ep3rii/ContaCerta/issues/33)) ([25919f7](https://github.com/Ep3rii/ContaCerta/commit/25919f769dc5ac8c9d1f2695f12ef5dec212fc85))
+
 ## [0.8.0](https://github.com/Ep3rii/ContaCerta/compare/v0.7.0...v0.8.0) (2026-12-08)
 
 
