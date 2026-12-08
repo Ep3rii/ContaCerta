@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.0](https://github.com/Ep3rii/ContaCerta/compare/v0.6.0...v0.7.0) (2026-12-08)
+
+
+### Novidades
+
+* ligar outro aparelho ao arquivo de sincronização ([#29](https://github.com/Ep3rii/ContaCerta/issues/29)) ([27bf94c](https://github.com/Ep3rii/ContaCerta/commit/27bf94c3a49523c9a25bd6d8e3c7b5fec7022ab9))
+
 ## [0.6.0](https://github.com/Ep3rii/ContaCerta/compare/v0.5.0...v0.6.0) (2026-12-08)
 
 
