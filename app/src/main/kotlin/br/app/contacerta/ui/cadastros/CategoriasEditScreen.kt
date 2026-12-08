@@ -5,7 +5,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -14,21 +13,17 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -43,7 +38,6 @@ import br.app.contacerta.domain.model.Subcategoria
 import br.app.contacerta.domain.model.TipoCategoria
 import br.app.contacerta.domain.repo.TipoCadastro
 import br.app.contacerta.ui.components.Cartao
-import br.app.contacerta.ui.components.SeletorOpcoes
 
 /** Identificadores das telas de categorias e grupos para testes de UI. */
 object TagsCadastros {
@@ -198,128 +192,4 @@ fun CategoriasConteudo(
             }
         }
     }
-}
-
-@Composable
-private fun CategoriaDialog(
-    form: FormCategoria,
-    estado: CadastrosUiState,
-    onAlterar: ((FormCategoria) -> FormCategoria) -> Unit,
-    onSalvar: () -> Unit,
-    onExcluir: () -> Unit,
-    onCancelar: () -> Unit,
-) {
-    val nenhum = stringResource(R.string.nenhuma)
-    FormularioDialog(
-        titulo = stringResource(if (form.id == null) R.string.categoria_nova_titulo else R.string.categoria_editar_titulo),
-        nome = form.nome,
-        erro = form.erro,
-        onNome = { t -> onAlterar { it.copy(nome = t) } },
-        arquivado = form.arquivada.takeIf { form.id != null },
-        rotuloArquivado = stringResource(R.string.categoria_arquivada),
-        onArquivado = { v -> onAlterar { it.copy(arquivada = v) } },
-        onSalvar = onSalvar,
-        onExcluir = onExcluir.takeIf { form.id != null },
-        onCancelar = onCancelar,
-    ) {
-        SeletorOpcoes(
-            rotulo = stringResource(R.string.categoria_tipo),
-            opcoes = TipoCategoria.entries.map { it to stringResource(it.rotulo()) },
-            selecionado = form.tipo,
-            onSelecionar = { t -> onAlterar { it.copy(tipo = t) } },
-            tag = TagsCadastros.TIPO,
-        )
-        SeletorOpcoes<Id?>(
-            rotulo = stringResource(R.string.categoria_grupo_padrao),
-            opcoes =
-                listOf<Pair<Id?, String>>(null to nenhum) +
-                    estado.grupos.filter { !it.arquivado || it.id == form.grupoPadraoId }.map { it.id to it.nome },
-            selecionado = form.grupoPadraoId,
-            onSelecionar = { g -> onAlterar { it.copy(grupoPadraoId = g) } },
-            tag = TagsCadastros.GRUPO_PADRAO,
-        )
-    }
-}
-
-@Composable
-private fun SubcategoriaDialog(
-    form: FormSubcategoria,
-    onAlterar: ((FormSubcategoria) -> FormSubcategoria) -> Unit,
-    onSalvar: () -> Unit,
-    onExcluir: () -> Unit,
-    onCancelar: () -> Unit,
-) {
-    FormularioDialog(
-        titulo = stringResource(if (form.id == null) R.string.subcategoria_nova else R.string.subcategoria_editar_titulo),
-        nome = form.nome,
-        erro = form.erro,
-        onNome = { t -> onAlterar { it.copy(nome = t) } },
-        arquivado = form.arquivada.takeIf { form.id != null },
-        rotuloArquivado = stringResource(R.string.categoria_arquivada),
-        onArquivado = { v -> onAlterar { it.copy(arquivada = v) } },
-        onSalvar = onSalvar,
-        onExcluir = onExcluir.takeIf { form.id != null },
-        onCancelar = onCancelar,
-    )
-}
-
-/** Diálogo comum dos cadastros: nome, campos extras, "arquivado", salvar, excluir e cancelar. */
-@Composable
-fun FormularioDialog(
-    titulo: String,
-    nome: String,
-    erro: ErroCadastro?,
-    onNome: (String) -> Unit,
-    arquivado: Boolean?,
-    rotuloArquivado: String,
-    onArquivado: (Boolean) -> Unit,
-    onSalvar: () -> Unit,
-    onExcluir: (() -> Unit)?,
-    onCancelar: () -> Unit,
-    extras: @Composable () -> Unit = {},
-) {
-    AlertDialog(
-        onDismissRequest = onCancelar,
-        title = { Text(titulo) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                val textoErro =
-                    when (erro) {
-                        ErroCadastro.NOME_OBRIGATORIO -> stringResource(R.string.erro_obrigatorio)
-                        ErroCadastro.NOME_LONGO -> stringResource(R.string.erro_texto_longo)
-                        ErroCadastro.NOME_DUPLICADO -> stringResource(R.string.erro_nome_duplicado)
-                        null -> null
-                    }
-                OutlinedTextField(
-                    value = nome,
-                    onValueChange = onNome,
-                    label = { Text(stringResource(R.string.conta_nome)) },
-                    isError = textoErro != null,
-                    supportingText = textoErro?.let { { Text(it) } },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth().testTag(TagsCadastros.NOME),
-                )
-                extras()
-                if (arquivado != null) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(rotuloArquivado, modifier = Modifier.weight(1f))
-                        Switch(checked = arquivado, onCheckedChange = onArquivado, modifier = Modifier.testTag(TagsCadastros.ARQUIVADO))
-                    }
-                }
-            }
-        },
-        confirmButton = {
-            TextButton(onClick = onSalvar, modifier = Modifier.testTag(TagsCadastros.SALVAR)) { Text(stringResource(R.string.salvar)) }
-        },
-        dismissButton = {
-            Row {
-                if (onExcluir != null) {
-                    TextButton(onClick = onExcluir, modifier = Modifier.testTag(TagsCadastros.EXCLUIR)) {
-                        Text(stringResource(R.string.excluir))
-                    }
-                }
-                TextButton(onClick = onCancelar) { Text(stringResource(R.string.cancelar)) }
-            }
-        },
-    )
 }

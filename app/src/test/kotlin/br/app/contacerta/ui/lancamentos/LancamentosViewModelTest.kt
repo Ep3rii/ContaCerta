@@ -9,7 +9,6 @@ import br.app.contacerta.domain.filter.CampoOrdenacao
 import br.app.contacerta.domain.filter.FiltroLancamentos
 import br.app.contacerta.domain.filter.Ordenacao
 import br.app.contacerta.domain.lancamento.ExcluirLancamento
-import br.app.contacerta.domain.model.Lancamento
 import br.app.contacerta.domain.model.Money
 import br.app.contacerta.domain.model.TipoLancamento
 import br.app.contacerta.testutil.ArquivosFake
@@ -54,35 +53,6 @@ class LancamentosViewModelTest {
     @After
     fun tearDown() = Dispatchers.resetMain()
 
-    private fun l(
-        id: String,
-        data: LocalDate = LocalDate(2026, 3, 10),
-        entrada: Long = 0,
-        saida: Long = 0,
-        te: Long = 0,
-        ts: Long = 0,
-        tid: String? = null,
-        conta: String = Dados.nubank.id,
-        vinc: String? = null,
-        tipo: TipoLancamento = TipoLancamento.SAIDA,
-    ) = Lancamento(
-        id,
-        data,
-        tipo,
-        conta,
-        vinc,
-        "Desc $id",
-        Dados.alimentacao.id,
-        null,
-        Dados.necessidades.id,
-        Money(entrada),
-        Money(saida),
-        Money(te),
-        Money(ts),
-        transferenciaId = tid,
-        ehTransferencia = tid != null,
-    )
-
     private val consulta = ConsultaLancamentosRepositoryFake(lancamentos)
     private val cadastros = CadastroRepositoryFake()
     private val exportacao = ExportacaoRepositoryFake(consulta)
@@ -117,53 +87,28 @@ class LancamentosViewModelTest {
 
     private suspend fun LancamentosViewModel.ids() = itens().map { it.id }
 
-    private val nomesContas = mapOf(Dados.nubank.id to "Nubank", Dados.inter.id to "Inter")
-    private val nomesCategorias = mapOf(Dados.alimentacao.id to "Alimentação")
-
-    @Test
-    fun `transferencia mostra origem e destino nos dois lados, futuro e misto`() {
-        val saida =
-            LancamentosViewModel.paraItem(
-                l("s", ts = 500_00, tid = "t", conta = Dados.inter.id, vinc = Dados.nubank.id, tipo = TipoLancamento.TRANSFERENCIA),
-                nomesContas,
-                nomesCategorias,
-                hoje,
-            )
-        assertEquals(TipoItem.TRANSFERENCIA, saida.tipo)
-        assertEquals("Inter" to "Nubank", saida.transferenciaDePara)
-        assertEquals(Money(500_00), saida.valor)
-        val entrada =
-            LancamentosViewModel.paraItem(
-                l("e", te = 500_00, tid = "t", conta = Dados.nubank.id, vinc = Dados.inter.id, tipo = TipoLancamento.TRANSFERENCIA),
-                nomesContas,
-                nomesCategorias,
-                hoje,
-            )
-        assertEquals("Inter" to "Nubank", entrada.transferenciaDePara)
-        assertTrue(
-            LancamentosViewModel.paraItem(l("f", data = LocalDate(2026, 3, 25), saida = 1), nomesContas, nomesCategorias, hoje).futuro,
-        )
-        val r = LancamentosViewModel.paraItem(l("r", entrada = 100_00, tipo = TipoLancamento.ENTRADA), nomesContas, nomesCategorias, hoje)
-        assertEquals(TipoItem.ENTRADA, r.tipo)
-        assertEquals("Alimentação • Nubank", r.detalhe)
-        val m =
-            LancamentosViewModel.paraItem(
-                l("m", entrada = 5_00, saida = 7_00, tipo = TipoLancamento.MISTO),
-                nomesContas,
-                nomesCategorias,
-                hoje,
-            )
-        assertEquals(Money(-2_00), m.valor)
-    }
-
     @Test
     fun `par de transferencia aparece uma vez na lista`() =
         runTest {
             lancamentos.salvar(
-                l("s", ts = 500_00, tid = "t", conta = Dados.inter.id, vinc = Dados.nubank.id, tipo = TipoLancamento.TRANSFERENCIA),
+                lancamentoDeTeste(
+                    "s",
+                    ts = 500_00,
+                    tid = "t",
+                    conta = Dados.inter.id,
+                    vinc = Dados.nubank.id,
+                    tipo = TipoLancamento.TRANSFERENCIA,
+                ),
             )
             lancamentos.salvar(
-                l("e", te = 500_00, tid = "t", conta = Dados.nubank.id, vinc = Dados.inter.id, tipo = TipoLancamento.TRANSFERENCIA),
+                lancamentoDeTeste(
+                    "e",
+                    te = 500_00,
+                    tid = "t",
+                    conta = Dados.nubank.id,
+                    vinc = Dados.inter.id,
+                    tipo = TipoLancamento.TRANSFERENCIA,
+                ),
             )
             assertEquals(listOf("s"), criarVm().ids())
         }
@@ -171,9 +116,9 @@ class LancamentosViewModelTest {
     @Test
     fun `cabecalhos por dia so na ordenacao por data (US3-6)`() =
         runTest {
-            lancamentos.salvar(l("a", data = LocalDate(2026, 3, 10), saida = 1))
-            lancamentos.salvar(l("b", data = LocalDate(2026, 3, 10), saida = 2))
-            lancamentos.salvar(l("c", data = LocalDate(2026, 3, 4), saida = 3))
+            lancamentos.salvar(lancamentoDeTeste("a", data = LocalDate(2026, 3, 10), saida = 1))
+            lancamentos.salvar(lancamentoDeTeste("b", data = LocalDate(2026, 3, 10), saida = 2))
+            lancamentos.salvar(lancamentoDeTeste("c", data = LocalDate(2026, 3, 4), saida = 3))
             val vm = criarVm()
             val linhas = vm.linhas.foto()
             assertEquals(2, linhas.count { it is LinhaLista.Cabecalho })
@@ -185,9 +130,9 @@ class LancamentosViewModelTest {
     @Test
     fun `busca e filtros combinados, totais e limpar filtros (US3-1, US3-2, US3-3, US3-5)`() =
         runTest {
-            lancamentos.salvar(l("mercado", saida = 100_00).copy(descricao = "Supermercado Pão"))
-            lancamentos.salvar(l("salario", entrada = 1_000_00, tipo = TipoLancamento.ENTRADA).copy(descricao = "Salário"))
-            lancamentos.salvar(l("inter", saida = 50_00, conta = Dados.inter.id).copy(descricao = "Padaria"))
+            lancamentos.salvar(lancamentoDeTeste("mercado", saida = 100_00).copy(descricao = "Supermercado Pão"))
+            lancamentos.salvar(lancamentoDeTeste("salario", entrada = 1_000_00, tipo = TipoLancamento.ENTRADA).copy(descricao = "Salário"))
+            lancamentos.salvar(lancamentoDeTeste("inter", saida = 50_00, conta = Dados.inter.id).copy(descricao = "Padaria"))
             val vm = criarVm()
             assertEquals(3, vm.estado.value.totais.quantidade)
 
@@ -214,9 +159,9 @@ class LancamentosViewModelTest {
     @Test
     fun `ordenar pelo mesmo campo inverte o sentido (US3-4)`() =
         runTest {
-            lancamentos.salvar(l("a", data = LocalDate(2026, 3, 1), saida = 30_00))
-            lancamentos.salvar(l("b", data = LocalDate(2026, 3, 2), saida = 10_00))
-            lancamentos.salvar(l("c", data = LocalDate(2026, 3, 3), saida = 20_00))
+            lancamentos.salvar(lancamentoDeTeste("a", data = LocalDate(2026, 3, 1), saida = 30_00))
+            lancamentos.salvar(lancamentoDeTeste("b", data = LocalDate(2026, 3, 2), saida = 10_00))
+            lancamentos.salvar(lancamentoDeTeste("c", data = LocalDate(2026, 3, 3), saida = 20_00))
             val vm = criarVm()
             assertEquals(listOf("c", "b", "a"), vm.ids())
             vm.ordenarPor(CampoOrdenacao.SAIDA)
@@ -231,7 +176,7 @@ class LancamentosViewModelTest {
     @Test
     fun `confirmar exclusao emite evento com os excluidos e cancelar nao exclui`() =
         runTest {
-            lancamentos.salvar(l("a", saida = 1))
+            lancamentos.salvar(lancamentoDeTeste("a", saida = 1))
             val vm = criarVm()
             val item = vm.itens().single()
             vm.pedirExclusao(item)
@@ -242,7 +187,7 @@ class LancamentosViewModelTest {
             assertEquals(listOf("a"), evento.excluidos.map { it.id })
             assertTrue(vm.itens().isEmpty())
 
-            lancamentos.salvar(l("b", saida = 1))
+            lancamentos.salvar(lancamentoDeTeste("b", saida = 1))
             vm.pedirExclusao(vm.itens().single())
             vm.cancelarExclusao()
             assertEquals(null, vm.estado.value.confirmandoExclusao)
@@ -252,8 +197,8 @@ class LancamentosViewModelTest {
     @Test
     fun `lista respeita o periodo global (US2-6)`() =
         runTest {
-            lancamentos.salvar(l("mar", data = LocalDate(2026, 3, 10), saida = 1))
-            lancamentos.salvar(l("abr", data = LocalDate(2026, 4, 10), saida = 1))
+            lancamentos.salvar(lancamentoDeTeste("mar", data = LocalDate(2026, 3, 10), saida = 1))
+            lancamentos.salvar(lancamentoDeTeste("abr", data = LocalDate(2026, 4, 10), saida = 1))
             val vm = criarVm()
             assertEquals(2, vm.ids().size)
             vm.escolherMes(4)
@@ -266,7 +211,7 @@ class LancamentosViewModelTest {
     @Test
     fun `falha ao ler mostra erro e tentar novamente recupera`() =
         runTest {
-            lancamentos.salvar(l("a", saida = 1))
+            lancamentos.salvar(lancamentoDeTeste("a", saida = 1))
             consulta.falhar = true
             val vm = criarVm()
             assertTrue(vm.estado.value.erro)
@@ -279,8 +224,8 @@ class LancamentosViewModelTest {
     @Test
     fun `exportar usa a lista atual e avisa a quantidade`() =
         runTest {
-            lancamentos.salvar(l("mar", data = LocalDate(2026, 3, 10), saida = 1).copy(descricao = "Padaria"))
-            lancamentos.salvar(l("abr", data = LocalDate(2026, 4, 10), saida = 1).copy(descricao = "Feira"))
+            lancamentos.salvar(lancamentoDeTeste("mar", data = LocalDate(2026, 3, 10), saida = 1).copy(descricao = "Padaria"))
+            lancamentos.salvar(lancamentoDeTeste("abr", data = LocalDate(2026, 4, 10), saida = 1).copy(descricao = "Feira"))
             val vm = criarVm()
             vm.escolherMes(3)
             vm.filtrar { it.copy(texto = "pad") }
@@ -297,7 +242,7 @@ class LancamentosViewModelTest {
     @Test
     fun `compartilhar gera arquivo e pede o compartilhamento, falha vira aviso`() =
         runTest {
-            lancamentos.salvar(l("a", saida = 1))
+            lancamentos.salvar(lancamentoDeTeste("a", saida = 1))
             val vm = criarVm()
             vm.compartilhar(FormatoExportacao.XLSX)
             val evento = assertIs<EventoLista.Compartilhar>(vm.eventos.first())
@@ -311,8 +256,8 @@ class LancamentosViewModelTest {
     @Test
     fun `card de conta abre a lista filtrada pela conta (US5-6)`() =
         runTest {
-            lancamentos.salvar(l("nu", saida = 1))
-            lancamentos.salvar(l("in", saida = 2, conta = Dados.inter.id))
+            lancamentos.salvar(lancamentoDeTeste("nu", saida = 1))
+            lancamentos.salvar(lancamentoDeTeste("in", saida = 2, conta = Dados.inter.id))
             val vm = criarVm()
             navegacao.filtrarPorConta(Dados.inter.id)
             assertEquals(Dados.inter.id, vm.estado.value.filtro.contaId)
