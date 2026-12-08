@@ -333,7 +333,14 @@
     <!-- Regra 50/30/20 (US6) -->
     <string name="regra_titulo">Regra 50/30/20</string>
     <string name="regra_sem_receitas">Sem receitas no período para calcular a regra.</string>
-    <string name="regra_base">Base: receitas de %1$s</string>
+    <string name="regra_base">Renda do período: %1$s</string>
+    <string name="regra_renda_gasta">da renda gasta</string>
+    <string name="regra_faixa_titulo">%1$s · meta %2$d%%</string>
+    <string name="regra_valor_de_meta">%1$s de %2$s · %3$s da renda</string>
+    <string name="regra_acima">%1$s acima</string>
+    <string name="regra_faltam">faltam %1$s</string>
+    <string name="regra_guardar">Guarde %1$s para o futuro e feche o período dentro da regra.</string>
+    <string name="regra_guardar_como">Registre como saída e escolha Futuro. Transferências entre contas não contam.</string>
     <string name="regra_meta_max">meta até %1$d%%</string>
     <string name="regra_meta_min">meta de pelo menos %1$d%%</string>
     <string name="regra_dentro">Dentro da meta</string>
