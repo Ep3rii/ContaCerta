@@ -6,6 +6,7 @@ import br.app.contacerta.data.log.RegistroDeEventos
 import br.app.contacerta.domain.model.Categoria
 import br.app.contacerta.domain.model.Id
 import br.app.contacerta.domain.model.Subcategoria
+import br.app.contacerta.domain.model.TipoCategoria
 import br.app.contacerta.domain.model.novoIdAleatorio
 import br.app.contacerta.domain.regra.GarantirGrupos
 import br.app.contacerta.domain.repo.CadastroEmUsoException
@@ -49,8 +50,8 @@ class CadastrosViewModel
 
         // Categorias
 
-        fun novaCategoria() {
-            edicao.update { it.copy(categoria = FormCategoria(ordem = estado.value.categorias.size)) }
+        fun novaCategoria(tipo: TipoCategoria) {
+            edicao.update { it.copy(categoria = FormCategoria(tipo = tipo, ordem = estado.value.categorias.size)) }
         }
 
         fun editarCategoria(c: Categoria) {
@@ -97,6 +98,11 @@ class CadastrosViewModel
             }
         }
 
+        /** Volta da subcategoria para a página da categoria. */
+        fun fecharSubcategoria() {
+            edicao.update { it.copy(subcategoria = null) }
+        }
+
         /** Fecha qualquer formulário aberto. */
         fun fecharFormularios() {
             edicao.update { it.copy(categoria = null, subcategoria = null, erroGravacao = false) }
@@ -112,7 +118,7 @@ class CadastrosViewModel
             viewModelScope.launch {
                 val usos = cadastros.contarUsos(tipo, id)
                 val pedido = pedidoDeExclusao(estado.value, tipo, id, usos)
-                edicao.update { it.copy(excluindo = ExclusaoCadastro(tipo, pedido), categoria = null, subcategoria = null) }
+                edicao.update { it.copy(excluindo = ExclusaoCadastro(tipo, pedido), subcategoria = null) }
             }
         }
 
@@ -122,7 +128,7 @@ class CadastrosViewModel
 
         fun excluir(destino: Id?) {
             val ex = edicao.value.excluindo ?: return
-            gravar({ cadastros.excluir(ex.tipo, ex.pedido.id, destino) }) { it.copy(excluindo = null) }
+            gravar({ cadastros.excluir(ex.tipo, ex.pedido.id, destino) }) { depoisDeExcluir(it, ex) }
         }
 
         /** Arquivar no lugar de excluir (preserva o histórico). */
@@ -140,8 +146,14 @@ class CadastrosViewModel
                         )
                     TipoCadastro.CONTA, TipoCadastro.GRUPO -> Unit
                 }
-            }) { it.copy(excluindo = null) }
+            }) { depoisDeExcluir(it, ex) }
         }
+
+        /** Sem a categoria, a página dela fecha; sem a subcategoria, a página da categoria continua aberta. */
+        private fun depoisDeExcluir(
+            e: CadastrosUiState,
+            ex: ExclusaoCadastro,
+        ): CadastrosUiState = e.copy(excluindo = null, categoria = e.categoria.takeIf { ex.tipo == TipoCadastro.SUBCATEGORIA })
 
         private fun gravar(
             bloco: suspend () -> Unit,

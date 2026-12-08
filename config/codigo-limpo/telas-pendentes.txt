@@ -1,6 +1,5 @@
 app/src/main/kotlin/br/app/contacerta/MainActivity.kt
 app/src/main/kotlin/br/app/contacerta/seguranca/TelaBloqueio.kt
-app/src/main/kotlin/br/app/contacerta/ui/cadastros/CategoriasEditScreen.kt
 app/src/main/kotlin/br/app/contacerta/ui/cadastros/ContaEditScreen.kt
 app/src/main/kotlin/br/app/contacerta/ui/cadastros/ExcluirCadastroDialog.kt
 app/src/main/kotlin/br/app/contacerta/ui/cadastros/FormularioDialog.kt

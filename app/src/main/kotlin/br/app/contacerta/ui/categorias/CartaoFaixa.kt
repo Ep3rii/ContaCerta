@@ -31,6 +31,7 @@ import br.app.contacerta.domain.format.PercentualBr
 import br.app.contacerta.domain.model.FaixaRegra
 import br.app.contacerta.ui.cadastros.rotulo
 import br.app.contacerta.ui.components.Cartao
+import br.app.contacerta.ui.components.cor
 import br.app.contacerta.ui.theme.LocalCoresMarca
 
 /** Fração da renda que enche as barras: a mesma nas três, com folga depois da maior meta. */

@@ -166,14 +166,14 @@ class ContasViewModelTest {
         runTest {
             val vm = CadastrosViewModel(cadastros, GarantirGrupos(cadastros))
             backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.estado.collect {} }
-            vm.novaCategoria()
+            vm.novaCategoria(TipoCategoria.DESPESA)
             vm.alterarCategoria { it.copy(nome = "Pets", tipo = TipoCategoria.DESPESA, grupoPadraoId = Dados.desejos.id) }
             vm.salvarCategoria()
             val pets = vm.estado.value.categorias.single { it.nome == "Pets" }
             assertEquals(Dados.desejos.id, pets.grupoPadraoId)
             assertEquals(null, vm.estado.value.categoria)
 
-            vm.novaCategoria()
+            vm.novaCategoria(TipoCategoria.DESPESA)
             vm.alterarCategoria { it.copy(nome = "pets") }
             vm.salvarCategoria()
             assertEquals(ErroCadastro.NOME_DUPLICADO, vm.estado.value.categoria?.erro)

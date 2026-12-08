@@ -5,7 +5,7 @@ Ordem e entregas: [roadmap](../../docs/roadmap.md).
 - [X] C1 Regra na categoria e na transação, sem "Grupo" (US1)
 - [X] C2 Verificação automática das peças visuais e lista de telas pendentes (FR-006)
 - [X] C3 Transferência para Poupança ou Investimento conta como Futuro (US2)
-- [ ] C4 Nova tela de Categorias (US3)
+- [X] C4 Nova tela de Categorias (US3)
 - [ ] C5 Tela Mais em cartões (US3)
 - [ ] C6 Entradas e saídas por conta (US3)
 - [ ] C7 Rosca e textos da tela 50/30/20 (US3)

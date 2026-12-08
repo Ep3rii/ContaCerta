@@ -38,6 +38,7 @@ import br.app.contacerta.domain.model.Money
 import br.app.contacerta.ui.cadastros.rotulo
 import br.app.contacerta.ui.components.Cartao
 import br.app.contacerta.ui.components.LinhaUnica
+import br.app.contacerta.ui.components.cor
 
 /** Tudo o que vem antes da lista de categorias. */
 @Composable

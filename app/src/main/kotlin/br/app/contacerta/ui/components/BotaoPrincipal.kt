@@ -1,0 +1,28 @@
+package br.app.contacerta.ui.components
+
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+
+/** Ação principal da tela, na largura toda. */
+@Composable
+fun BotaoPrincipal(
+    texto: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    ativo: Boolean = true,
+) {
+    Button(
+        onClick = onClick,
+        enabled = ativo,
+        shape = MaterialTheme.shapes.medium,
+        modifier = modifier.fillMaxWidth().heightIn(min = 52.dp),
+    ) {
+        Text(texto)
+    }
+}

@@ -312,7 +312,12 @@
     <string name="mais_categorias">Categorias e subcategorias</string>
     <string name="mais_categorias_desc">Tipo, regra 50/30/20, arquivar e excluir</string>
     <string name="categorias_titulo">Categorias</string>
-    <string name="categorias_nova">Nova categoria</string>
+    <string name="categorias_nova">Nova</string>
+    <string name="categorias_aba_despesas">Despesas</string>
+    <string name="categorias_aba_receitas">Receitas</string>
+    <string name="categorias_aba_transferencias">Transferências</string>
+    <string name="categorias_arquivadas">Arquivadas</string>
+    <string name="categoria_excluir">Excluir categoria</string>
     <string name="categoria_nova_titulo">Nova categoria</string>
     <string name="categoria_editar_titulo">Editar categoria</string>
     <string name="categoria_tipo">Tipo</string>
