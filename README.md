@@ -8,11 +8,9 @@ App **Android** de controle de finanças pessoais: registre entradas, saídas e 
 suas contas, acompanhe receitas × despesas por período, veja para onde vai seu dinheiro e compare seus
 gastos com a regra **50/30/20** — funcionando sem internet e com sincronização opcional na nuvem.
 
-> **Status**: v1 completa: as oito histórias da [spec 001](specs/001-controle-financas-pessoais/spec.md)
-> estão implementadas, testadas e documentadas, da US1 (lançamentos) à US8 (segurança, backup e exclusão
-> de conta). Em andamento: acabamento (desempenho medido com Macrobenchmark, acessibilidade e validação
-> final do roteiro do [quickstart](specs/001-controle-financas-pessoais/quickstart.md)). Progresso:
-> [tasks.md](specs/001-controle-financas-pessoais/tasks.md).
+> **Status**: pré-alfa. As funcionalidades da [spec 001](specs/001-controle-financas-pessoais/spec.md), o visual novo e a
+> reorganização do código estão prontos. Em andamento: categorias ligadas à regra 50/30/20, todos os elementos visuais
+> modularizados e a sincronização automática por arquivo. O que vem a seguir: **[roadmap](docs/roadmap.md)**.
 
 ## Instalar
 
@@ -49,7 +47,7 @@ O app evolui o protótipo web "Finanças Pessoal" (HTML com Visão geral, Lança
 Categorias 50/30/20 e Importação de planilhas). As regras de cálculo do protótipo são preservadas e
 a planilha atual pode ser importada sem perda de dados.
 
-## Funcionalidades da v1
+## Funcionalidades
 
 | Prioridade | Funcionalidade |
 |------------|----------------|
@@ -57,9 +55,9 @@ a planilha atual pode ser importada sem perda de dados.
 | P1 | Visão geral do período: receitas, despesas, resultado, transferido, gráficos e ranking de categorias |
 | P2 | Busca, filtros combinados, ordenação e totais |
 | P2 | Importação de planilhas .xlsx/.xls/.csv e exportação CSV/XLSX |
-| P2 | Contas, categorias, subcategorias e grupos personalizáveis, com saldo por conta |
-| P3 | Regra 50/30/20 com metas configuráveis, detalhamento por subcategoria e alertas |
-| P3 | Conta na nuvem e sincronização entre aparelhos |
+| P2 | Contas, categorias e subcategorias personalizáveis, com saldo por conta |
+| P3 | Regra 50/30/20 por categoria, com metas configuráveis, detalhamento por subcategoria e alertas |
+| P3 | Sincronização entre aparelhos por um arquivo cifrado na nuvem da própria pessoa (hoje, ao tocar em "Atualizar") |
 | P3 | Bloqueio por biometria, ocultar valores, backup completo e exclusão de conta |
 
 Detalhes, critérios de aceite e requisitos: [spec 001](specs/001-controle-financas-pessoais/spec.md).
@@ -77,6 +75,7 @@ minSdk 26. Justificativas em [docs/adr](docs/adr/).
   memory/constitution.md   Princípios não negociáveis do projeto
 specs/               Uma pasta por funcionalidade (spec.md, plan.md, tasks.md, ...)
 docs/
+  roadmap.md         O que falta em todas as specs, na ordem
   adr/               Registros de decisões de arquitetura
   processo/          Automação do GitHub, releases e fluxo de trabalho
 .github/             CI, PR automático, release, Dependabot, templates
@@ -110,5 +109,6 @@ docs/referencia/     protótipo de referência e divergências decididas
 5. Interface acessível e em português.
 6. Documentação detalhada e descritiva no mesmo PR que o código.
 7. Simplicidade: só o que a spec pede.
+8. Código limpo: arquivos curtos, um tipo por arquivo e nomes buscáveis.
 
 Texto completo: [constituição](.specify/memory/constitution.md).

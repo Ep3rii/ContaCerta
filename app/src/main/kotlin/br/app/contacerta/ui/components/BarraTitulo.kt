@@ -16,16 +16,18 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import br.app.contacerta.R
 
-/** Título compacto com "Voltar", para telas que mantêm a barra inferior. */
+/** Título da tela com "Voltar" e, à direita, uma [acao] opcional. */
 @Composable
 fun BarraTitulo(
     titulo: String,
     onVoltar: () -> Unit,
+    acao: @Composable () -> Unit = {},
 ) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         IconButton(onClick = onVoltar) {
             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.voltar))
         }
-        Text(titulo, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+        Text(titulo, style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f).semantics { heading() })
+        acao()
     }
 }

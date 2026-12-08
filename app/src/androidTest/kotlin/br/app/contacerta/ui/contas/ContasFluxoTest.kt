@@ -197,7 +197,7 @@ class ContasFluxoTest {
         rolarAte("Saúde")
         compose.onNode(hasText("Saúde", substring = true) and hasClickAction()).performClick()
         esperarTag(TagsCadastros.EXCLUIR)
-        compose.onNodeWithTag(TagsCadastros.EXCLUIR).performClick()
+        compose.onNodeWithTag(TagsCadastros.EXCLUIR).performScrollTo().performClick()
         // US5-3: em uso, pede destino (ou oferece arquivar).
         esperarTexto("1 lançamento usa este cadastro")
         compose.onNodeWithTag(TagsExcluirCadastro.ARQUIVAR).assertIsDisplayed()

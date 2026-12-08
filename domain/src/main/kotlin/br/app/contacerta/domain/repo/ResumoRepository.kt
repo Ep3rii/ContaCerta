@@ -28,6 +28,9 @@ interface ResumoRepository {
     /** Despesas (saídas não-transferência) por grupo no [periodo] — base da regra 50/30/20 (M1). */
     fun observarDespesasPorGrupo(periodo: Periodo): Flow<Map<Id, Money>>
 
+    /** Dinheiro guardado em Poupança e Investimento no [periodo], em centavos (mesma conta de `DinheiroGuardado`). */
+    fun observarGuardado(periodo: Periodo): Flow<Money>
+
     /** Despesas da [categoriaId] no [periodo] por subcategoria; chave nula = sem subcategoria (FR-021). */
     fun observarDespesasPorSubcategoria(
         periodo: Periodo,

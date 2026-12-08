@@ -37,13 +37,7 @@ fun FormularioDialog(
         title = { Text(titulo) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                val textoErro =
-                    when (erro) {
-                        ErroCadastro.NOME_OBRIGATORIO -> stringResource(R.string.erro_obrigatorio)
-                        ErroCadastro.NOME_LONGO -> stringResource(R.string.erro_texto_longo)
-                        ErroCadastro.NOME_DUPLICADO -> stringResource(R.string.erro_nome_duplicado)
-                        null -> null
-                    }
+                val textoErro = erro?.let { stringResource(it.mensagem()) }
                 OutlinedTextField(
                     value = nome,
                     onValueChange = onNome,

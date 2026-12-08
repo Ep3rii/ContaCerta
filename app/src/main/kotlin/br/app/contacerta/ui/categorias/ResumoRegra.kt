@@ -38,6 +38,7 @@ import br.app.contacerta.domain.model.Money
 import br.app.contacerta.ui.cadastros.rotulo
 import br.app.contacerta.ui.components.Cartao
 import br.app.contacerta.ui.components.LinhaUnica
+import br.app.contacerta.ui.components.cor
 
 /** Tudo o que vem antes da lista de categorias. */
 @Composable
@@ -52,10 +53,10 @@ internal fun ResumoRegra(
                 Text(stringResource(R.string.regra_sem_receitas), Modifier.padding(16.dp).testTag(TagsCategorias.SEM_RECEITAS))
             }
         } else {
-            CartaoRosca(regra, estado.totalDespesas)
+            CartaoRosca(regra, regra.totalDestinado(estado.totalDespesas))
             val escala = escalaBarras(regra)
             regra.faixas.forEach { CartaoFaixa(it, regra, escala) }
-            regra.faixa(FaixaRegra.FUTURO)?.let(regra::diferenca)?.takeIf { it.isPositive }?.let { CartaoFuturo(it, acoes.onNovaSaida) }
+            regra.faixa(FaixaRegra.FUTURO)?.let(regra::diferenca)?.takeIf { it.isPositive }?.let { CartaoFuturo(it, acoes.onGuardar) }
         }
         OutlinedButton(onClick = acoes.onAjustarMetas, modifier = Modifier.fillMaxWidth().testTag(TagsCategorias.AJUSTAR_METAS)) {
             Text(stringResource(R.string.regra_ajustar_metas))
@@ -74,12 +75,12 @@ internal fun ResumoRegra(
 @Composable
 private fun CartaoRosca(
     regra: ResultadoRegra,
-    totalDespesas: Money,
+    totalDestinado: Money,
 ) {
-    val foraDaRegra = totalDespesas - Money.sum(regra.faixas.map { it.realizado })
+    val foraDaRegra = totalDestinado - Money.sum(regra.faixas.map { it.realizado })
     val partes =
         regra.faixas.map { it.faixa to it.realizado } + listOfNotNull((FaixaRegra.NENHUMA to foraDaRegra).takeIf { foraDaRegra.isPositive })
-    val gasto = totalDespesas - (regra.faixa(FaixaRegra.FUTURO)?.realizado ?: Money.ZERO)
+    val gasto = totalDestinado - (regra.faixa(FaixaRegra.FUTURO)?.realizado ?: Money.ZERO)
     Cartao(Modifier.fillMaxWidth().testTag(TagsCategorias.REGRA)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(stringResource(R.string.regra_base, valorTexto(regra.receitas)), style = MaterialTheme.typography.bodyMedium)
@@ -89,8 +90,8 @@ private fun CartaoRosca(
                 itemVerticalAlignment = Alignment.CenterVertically,
             ) {
                 Box(Modifier.size(140.dp), contentAlignment = Alignment.Center) {
-                    // Gastando mais do que a renda, a volta completa passa a ser o total das despesas.
-                    RoscaRegra(partes.map { it.first.cor() to it.second.cents }, maxOf(regra.receitas.cents, totalDespesas.cents))
+                    // Gastando mais do que a renda, a volta completa passa a ser o total destinado.
+                    RoscaRegra(partes.map { it.first.cor() to it.second.cents }, maxOf(regra.receitas.cents, totalDestinado.cents))
                     Column(Modifier.width(88.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                         LinhaUnica(PercentualBr.formatar(gasto, regra.receitas), MaterialTheme.typography.titleLarge)
                         LinhaUnica(

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.KeyboardArrowDown
@@ -50,7 +51,8 @@ data class AcoesPeriodo(
 
 /**
  * Título da tela com o período global (FR-006): setas para o período anterior e o próximo, modos Semana,
- * Mês, Ano, Tudo e Personalizado, e a escolha direta de mês e ano ao tocar no nome do período.
+ * Mês, Ano, Tudo e Personalizado, e a escolha direta de mês e ano ao tocar no nome do período. Com [onVoltar], a seta
+ * de voltar aparece antes do título.
  */
 @Composable
 fun CabecalhoPeriodo(
@@ -58,11 +60,17 @@ fun CabecalhoPeriodo(
     periodo: Periodo,
     anos: List<Int>,
     acoes: AcoesPeriodo,
+    onVoltar: (() -> Unit)? = null,
 ) {
     var escolhendo by rememberSaveable { mutableStateOf(false) }
     var escolhendoDatas by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
+            onVoltar?.let {
+                IconButton(onClick = it) {
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.voltar))
+                }
+            }
             Column(
                 Modifier
                     .weight(1f)
