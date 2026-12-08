@@ -238,24 +238,21 @@ class SyncEngineTest {
         }
 
     @Test
-    fun `sem rede e sessao expirada viram codigos no log e nada se perde`() =
+    fun `sem rede vira codigo no log e nada se perde`() =
         runTest {
             a.cadastros.carregarListaSugerida()
             remoto.semRede = true
             assertEquals(ResultadoSync.Falha(SyncEngine.CODIGO_SEM_REDE), a.sync.sincronizar())
             assertTrue(a.pendentes() > 0)
             remoto.semRede = false
-            remoto.sessaoExpirada = true
-            assertEquals(ResultadoSync.Falha(SyncEngine.CODIGO_SESSAO), a.sync.sincronizar())
-            remoto.sessaoExpirada = false
             assertEquals(ResultadoSync.Sucesso, a.sync.sincronizar())
             val log = a.db.syncDao().observarLog().first()
-            assertEquals(listOf("SUCESSO", "ERRO", "ERRO"), log.map { it.resultado })
-            assertEquals(listOf(null, SyncEngine.CODIGO_SESSAO, SyncEngine.CODIGO_SEM_REDE), log.map { it.codigoErro })
+            assertEquals(listOf("SUCESSO", "ERRO"), log.map { it.resultado })
+            assertEquals(listOf(null, SyncEngine.CODIGO_SEM_REDE), log.map { it.codigoErro })
         }
 
     @Test
-    fun `primeiro login marca tudo para envio e o log guarda no maximo 50 linhas`() =
+    fun `primeira sincronizacao marca tudo para envio e o log guarda no maximo 50 linhas`() =
         runTest {
             a.cadastros.carregarListaSugerida()
             a.sync.sincronizar()

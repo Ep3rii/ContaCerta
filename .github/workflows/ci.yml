@@ -23,14 +23,12 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       has_app: ${{ steps.check.outputs.has_app }}
-      has_supabase: ${{ steps.check.outputs.has_supabase }}
     steps:
       - uses: actions/checkout@v7
       - id: check
         shell: bash
         run: |
           if [ -f gradlew ]; then echo "has_app=true" >> "$GITHUB_OUTPUT"; else echo "has_app=false" >> "$GITHUB_OUTPUT"; fi
-          if [ -d supabase/migrations ]; then echo "has_supabase=true" >> "$GITHUB_OUTPUT"; else echo "has_supabase=false" >> "$GITHUB_OUTPUT"; fi
 
   pr-title:
     name: Título do PR (Conventional Commits)
@@ -80,7 +78,7 @@ jobs:
           if echo "$LABELS" | grep -q "sem-doc"; then
             echo "::notice::Rótulo 'sem-doc' presente — verificação ignorada (justifique no PR)."; exit 0
           fi
-          code=$(echo "$changed" | grep -E '^app/src/main/|^data/src/main/|^domain/src/main/|^supabase/' || true)
+          code=$(echo "$changed" | grep -E '^app/src/main/|^data/src/main/|^domain/src/main/' || true)
           docs=$(echo "$changed" | grep -E '^docs/|^specs/|^README\.md$|\.md$' || true)
           if [ -n "$code" ] && [ -z "$docs" ]; then
             echo "::error::Código de produção alterado sem atualização em docs/, specs/ ou README. Atualize a documentação ou aplique o rótulo 'sem-doc' com justificativa."
@@ -163,47 +161,10 @@ jobs:
           path: "**/build/reports/androidTests/"
           retention-days: 14
 
-  supabase:
-    name: Nuvem (RLS, triggers e sincronização)
-    needs: detect
-    if: needs.detect.outputs.has_supabase == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v7
-      - uses: supabase/setup-cli@v3
-        with:
-          version: latest
-      # As portas do Supabase (5432x) ficam na faixa de portas temporárias do Linux: sem reservá-las, uma
-      # conexão qualquer do runner às vezes ocupa uma delas antes ("address already in use").
-      - name: Reservar as portas do Supabase
-        run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329
-      - name: Subir Supabase local
-        run: supabase start
-      - name: Testes de banco (pgTAP)
-        run: supabase test db
-      - uses: actions/setup-node@v7
-        if: hashFiles('supabase/functions/**/*.test.ts') != ''
-        with:
-          node-version: "24"
-      - name: Testes das Edge Functions
-        if: hashFiles('supabase/functions/**/*.test.ts') != ''
-        run: node --test supabase/functions/*/index.test.ts
-      - uses: actions/setup-java@v6
-        if: hashFiles('data/src/syncIntegrationTest/**') != ''
-        with:
-          distribution: temurin
-          java-version: "21"
-      - uses: gradle/actions/setup-gradle@v6
-        if: hashFiles('data/src/syncIntegrationTest/**') != ''
-      - name: Testes de integração da sincronização
-        if: hashFiles('data/src/syncIntegrationTest/**') != ''
-        run: ./gradlew :data:syncIntegrationTest --stacktrace
-
   ci-ok:
     name: ci-ok
     if: always()
-    needs: [detect, pr-title, docs-check, android, android-instrumentado, supabase]
+    needs: [detect, pr-title, docs-check, android, android-instrumentado]
     runs-on: ubuntu-latest
     steps:
       - name: Consolidar resultado

@@ -20,7 +20,6 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import br.app.contacerta.data.sync.SyncScheduler
 import br.app.contacerta.domain.model.Tema
 import br.app.contacerta.seguranca.Autenticador
 import br.app.contacerta.seguranca.BloqueioApp
@@ -38,8 +37,6 @@ import javax.inject.Inject
 class MainActivity : FragmentActivity() {
     private val viewModel: MainViewModel by viewModels()
 
-    @Inject lateinit var syncScheduler: SyncScheduler
-
     @Inject lateinit var bloqueio: BloqueioApp
 
     @Inject lateinit var autenticador: Autenticador
@@ -49,8 +46,6 @@ class MainActivity : FragmentActivity() {
         protegerNosRecentes()
         bloqueio.iniciar()
         enableEdgeToEdge()
-        // Com conta ativa: ciclo completo ao abrir/voltar ao app e pull a cada 30 s enquanto visível (SC-006).
-        lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.STARTED) { syncScheduler.emPrimeiroPlano() } }
         lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.STARTED) { viewModel.atualizarRepeticoes() } }
         setContent {
             val prefs by viewModel.preferencias.collectAsStateWithLifecycle()

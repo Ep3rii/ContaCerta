@@ -3,9 +3,8 @@ package br.app.contacerta.data.sync
 import kotlinx.serialization.json.JsonObject
 
 /**
- * Acesso à nuvem usado pelo [SyncEngine]. A implementação real usa o Postgrest do Supabase
- * ([RemotoSupabase]); os testes usam um remoto em memória com as mesmas regras do servidor.
- * Registros trafegam como JSON com os nomes das colunas da nuvem (contracts/supabase-schema.sql).
+ * O outro lado da sincronização, para o [SyncEngine]: o conteúdo do arquivo da pessoa, carregado em [RemotoEmMemoria].
+ * Os registros são JSON com os mesmos nomes de campos do backup.
  */
 interface RemotoSync {
     /** Upsert de um lote. @throws ConflitoUnicidadeException se algum cadastro violar a unicidade por nome. */

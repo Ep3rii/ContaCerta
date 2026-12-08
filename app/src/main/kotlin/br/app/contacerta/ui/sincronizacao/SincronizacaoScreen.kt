@@ -43,7 +43,7 @@ import br.app.contacerta.R
 import br.app.contacerta.data.arquivonuvem.VinculoNuvem
 import br.app.contacerta.data.backup.BackupCripto
 import br.app.contacerta.ui.components.Cartao
-import br.app.contacerta.ui.conta.formatarInstante
+import br.app.contacerta.ui.components.formatarInstante
 import br.app.contacerta.ui.seguranca.CampoSenha
 
 /** Sincronização por arquivo na nuvem da própria pessoa (spec 002). */

@@ -42,7 +42,7 @@ import br.app.contacerta.R
 import br.app.contacerta.data.arquivonuvem.VinculoNuvem
 import br.app.contacerta.ui.components.Cartao
 import br.app.contacerta.ui.components.FONTE_AMPLIADA
-import br.app.contacerta.ui.conta.formatarInstante
+import br.app.contacerta.ui.components.formatarInstante
 
 /** Sincronização resumida na aba Contas (spec 003). Ligar exige escolher arquivo e senha, então abre a tela completa. */
 @Composable

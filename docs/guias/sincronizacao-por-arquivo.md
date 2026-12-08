@@ -40,5 +40,5 @@ comum não serve aqui: abra-o em **Restaurar backup**.
   manifesto. A chave derivada da senha fica no aparelho, cifrada pelo Keystore; a senha não é guardada.
 - Para juntar os dados, o conteúdo do arquivo é carregado em `RemotoEmMemoria` e passa pelo `SyncEngine`, numa
   transação só. Depois o banco é gravado no arquivo. Arquivo ilegível nunca é sobrescrito.
-- Builds com `SUPABASE_URL` ainda abrem a conta antiga; ela sai na última fatia.
-- Testes: `SincronizacaoArquivoTest`, `LigarAparelhoTest` e `SincronizacaoScreenshotTest`.
+- O app não tem permissão de internet: quem envia e baixa o arquivo é o app do serviço.
+- Testes: `SincronizacaoArquivoTest`, `LigarAparelhoTest`, `ConvergenciaArquivoTest` (100 ciclos com dois aparelhos) e `SincronizacaoScreenshotTest`.
