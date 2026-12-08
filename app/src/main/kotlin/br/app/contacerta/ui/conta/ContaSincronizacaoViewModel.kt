@@ -5,8 +5,6 @@ import androidx.lifecycle.viewModelScope
 import br.app.contacerta.data.sync.AuthRepository
 import br.app.contacerta.data.sync.ExcluirContaRepository
 import br.app.contacerta.data.sync.ResultadoExclusao
-import br.app.contacerta.data.sync.SessaoNuvem
-import br.app.contacerta.data.sync.StatusSync
 import br.app.contacerta.data.sync.StatusSyncRepository
 import br.app.contacerta.data.sync.SyncScheduler
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -17,15 +15,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-
-/** Estado da tela "Conta e sincronização". */
-data class ContaUiState(
-    val nuvemDisponivel: Boolean,
-    val sessao: SessaoNuvem = SessaoNuvem.Carregando,
-    val status: StatusSync = StatusSync(emAndamento = false, pendentes = 0, log = emptyList()),
-    val excluindo: Boolean = false,
-    val falhaExclusao: ResultadoExclusao? = null,
-)
 
 /** Conta, indicador de sincronização, "Sincronizar agora" e saída (T145, FR-031, US7-6). */
 @HiltViewModel

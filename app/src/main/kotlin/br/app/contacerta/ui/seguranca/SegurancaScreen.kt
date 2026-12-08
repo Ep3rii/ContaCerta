@@ -43,33 +43,6 @@ import br.app.contacerta.R
 import br.app.contacerta.domain.model.Preferencias
 import br.app.contacerta.ui.components.SeletorOpcoes
 
-/** Identificadores da tela de Segurança para testes de UI. */
-object TagsSeguranca {
-    const val BLOQUEIO = "seg_bloqueio"
-    const val TEMPO = "seg_tempo"
-    const val OCULTAR = "seg_ocultar"
-    const val GERAR = "seg_gerar_backup"
-    const val RESTAURAR = "seg_restaurar_backup"
-    const val APAGAR = "seg_apagar_dados"
-}
-
-/** Estado da tela sem ViewModel (screenshots). */
-data class SegurancaUiState(
-    val prefs: Preferencias,
-    val autenticacaoDisponivel: Boolean,
-)
-
-/** Ações da tela. */
-data class AcoesSeguranca(
-    val onBloqueio: (Boolean) -> Unit = {},
-    val onTempo: (Int) -> Unit = {},
-    val onOcultar: (Boolean) -> Unit = {},
-    val onGerarBackup: () -> Unit = {},
-    val onRestaurar: () -> Unit = {},
-    val onApagar: () -> Unit = {},
-    val onVoltar: () -> Unit = {},
-)
-
 /** Tela "Segurança e backup" (T162). */
 @Composable
 fun SegurancaScreen(

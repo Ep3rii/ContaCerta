@@ -10,41 +10,6 @@ import br.app.contacerta.domain.model.Money
 import br.app.contacerta.domain.model.Subcategoria
 import kotlinx.datetime.LocalDate
 
-/** Uma linha da planilha já interpretada, ainda com nomes de cadastros (os ids são resolvidos no plano). */
-data class LinhaImportada(
-    val data: LocalDate,
-    val conta: String,
-    val descricao: String,
-    val categoria: String,
-    val subcategoria: String,
-    val entrada: Money,
-    val saida: Money,
-    val transfEntrada: Money,
-    val transfSaida: Money,
-    val contaVinculada: String,
-    val grupo: String,
-)
-
-/** Resultado da leitura de uma linha (regra I2). */
-sealed interface ResultadoLinha {
-    /** Linha aproveitada. */
-    data class Valida(
-        val linha: LinhaImportada,
-    ) : ResultadoLinha
-
-    /** Linha totalmente vazia: pulada sem contar no resumo (como no protótipo). */
-    data object Vazia : ResultadoLinha
-
-    /** Data ausente ou inválida (ex.: 31/02/2026). */
-    data object SemData : ResultadoLinha
-
-    /** Nenhum dos quatro valores preenchido (ou todos zero). */
-    data object SemValor : ResultadoLinha
-
-    /** Valor ilegível ou acima de R$ 999.999.999,99. */
-    data object Invalida : ResultadoLinha
-}
-
 /**
  * Regra I2: interpreta uma linha da aba com o [mapeamento] da regra I1.
  * - Datas: `dd/mm/aaaa`, `dd-mm-aa`, `aaaa-mm-dd`, serial do Excel ou célula de data.

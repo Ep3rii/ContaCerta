@@ -86,7 +86,7 @@ você digitou** no formulário para tentar de novo.
 ## Para desenvolvedores
 
 - Regras: `domain/.../calc/TransferenciaRule.kt` (T1/T2/L1), `domain/.../lancamento/ValidacaoLancamento.kt`,
-  `SugestaoCategoria.kt`, `CasosDeUsoLancamento.kt`, `domain/.../importacao/DedupeKey.kt` (I3).
+  `SugestaoCategoria.kt`, `SalvarLancamento.kt`, `domain/.../importacao/DedupeKey.kt` (I3).
 - Gravação: `data/.../repo/LancamentoRepositoryImpl.kt` materializa `tipo`, `eh_transferencia`,
   `descricao_norm` e `dedupe_key` e marca cada registro como pendente de sincronização.
 - Desfazer: se a exclusão ainda não foi enviada à nuvem, o registro é reativado; se já foi, ele é

@@ -9,13 +9,6 @@ import br.app.contacerta.domain.model.TipoCategoria
 import br.app.contacerta.domain.model.TipoConta
 import java.util.UUID
 
-/** Cadastros da lista sugerida, prontos para gravar. Não contém lançamentos (FR-026). */
-data class CadastrosSugeridos(
-    val contas: List<Conta>,
-    val grupos: List<Grupo>,
-    val categorias: List<Categoria>,
-)
-
 /**
  * Lista sugerida do documento de referência (FR-015, FR-017).
  *

@@ -3,8 +3,6 @@ package br.app.contacerta.data.db.entity
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import androidx.room.TypeConverter
-import kotlinx.serialization.json.Json
 
 /**
  * Registro local de uma importação (data-model.md › Dados locais › Importacao). Nunca sincronizado. Guarda os
@@ -28,14 +26,3 @@ data class ImportacaoEntity(
     @ColumnInfo(name = "grupos_criados") val gruposCriados: List<String>,
     val desfeita: Boolean = false,
 )
-
-/** Conversão de listas de texto para JSON nas colunas de [ImportacaoEntity]. */
-class ConversoresListas {
-    /** Lista → JSON (ex.: `["a","b"]`). */
-    @TypeConverter
-    fun paraJson(lista: List<String>): String = Json.encodeToString(lista)
-
-    /** JSON → lista. */
-    @TypeConverter
-    fun deJson(json: String): List<String> = Json.decodeFromString(json)
-}

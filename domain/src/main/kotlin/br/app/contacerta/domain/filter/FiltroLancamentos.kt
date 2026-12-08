@@ -7,33 +7,6 @@ import br.app.contacerta.domain.model.Money
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.number
 
-/** Campo usado para ordenar a lista de lançamentos (FR-011). */
-enum class CampoOrdenacao { DATA, ENTRADA, SAIDA }
-
-/** Ordenação da lista; o padrão é data mais recente primeiro (US3-4). */
-data class Ordenacao(
-    val campo: CampoOrdenacao,
-    val crescente: Boolean,
-) {
-    /** Escolher o mesmo campo inverte o sentido; escolher outro campo começa do maior para o menor. */
-    fun alternar(novo: CampoOrdenacao): Ordenacao = if (novo == campo) copy(crescente = !crescente) else Ordenacao(novo, crescente = false)
-
-    companion object {
-        /** Data, mais recente primeiro. */
-        val PADRAO = Ordenacao(CampoOrdenacao.DATA, crescente = false)
-    }
-}
-
-/** Totais do rodapé da lista filtrada (FR-012): entradas, saídas e saldo sem transferências. */
-data class TotaisFiltro(
-    val quantidade: Int,
-    val entradas: Money,
-    val saidas: Money,
-) {
-    /** Entradas − saídas. */
-    val saldo: Money get() = entradas - saidas
-}
-
 /**
  * Filtros da lista de lançamentos (regra F1, FR-010): texto da descrição (sem diferenciar maiúsculas e
  * acentos), conta, categoria, grupo, mês (1–12, de qualquer ano) e intervalo de datas, combinados com AND

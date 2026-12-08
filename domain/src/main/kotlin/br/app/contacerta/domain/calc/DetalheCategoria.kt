@@ -5,13 +5,6 @@ import br.app.contacerta.domain.model.Lancamento
 import br.app.contacerta.domain.model.Money
 import br.app.contacerta.domain.model.Subcategoria
 
-/** Linha do detalhamento de uma categoria: subcategoria (ou "Sem subcategoria", com id nulo) e valor. */
-data class ItemDetalhe(
-    val subcategoriaId: Id?,
-    val nome: String,
-    val valor: Money,
-)
-
 /** Detalhamento de uma categoria por subcategoria (FR-021, US6-4): despesas do período, maior primeiro. */
 object DetalheCategoria {
     /** Nome da linha dos lançamentos sem subcategoria. */

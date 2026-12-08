@@ -66,28 +66,6 @@ import br.app.contacerta.ui.components.FONTE_AMPLIADA
 import br.app.contacerta.ui.components.ValorMonetario
 import br.app.contacerta.ui.sincronizacao.CartaoSincronizacao
 
-/** Identificadores da aba Contas para testes de UI. */
-object TagsContas {
-    const val NOVA = "contas_nova"
-    const val MOVIMENTO = "contas_movimento"
-    const val TRANSFERIR = "contas_transferir"
-    const val ARQUIVADAS = "contas_arquivadas"
-    const val REORDENAR = "contas_reordenar"
-
-    fun card(id: Id) = "conta_card_$id"
-
-    fun editar(id: Id) = "conta_editar_$id"
-}
-
-/** Destinos alcançados a partir da aba Contas. */
-data class AcoesContas(
-    val onAbrirLancamentos: () -> Unit = {},
-    val onEditarConta: (Id?) -> Unit = {},
-    val onMovimento: () -> Unit = {},
-    val onTransferir: () -> Unit = {},
-    val onSincronizacao: () -> Unit = {},
-)
-
 /** Aba Contas (spec 003): saldo de cada conta, transferência e sincronização. Tocar numa conta abre a lista filtrada (US5-6). */
 @Composable
 fun ContasScreen(

@@ -20,24 +20,6 @@ import br.app.contacerta.R
 import br.app.contacerta.domain.model.Id
 import br.app.contacerta.ui.components.SeletorOpcoes
 
-/** Identificadores do diálogo de exclusão para testes de UI. */
-object TagsExcluirCadastro {
-    const val DESTINO = "excluir_destino"
-    const val CONFIRMAR = "excluir_confirmar"
-    const val ARQUIVAR = "excluir_arquivar"
-}
-
-/** Pedido de exclusão em andamento: o cadastro, quantos lançamentos o usam e os destinos possíveis. */
-data class PedidoExclusao(
-    val id: Id,
-    val nome: String,
-    val usos: Int,
-    /** Destinos possíveis (id, nome), sem o próprio cadastro. */
-    val destinos: List<Pair<Id, String>>,
-    /** `true` quando é permitido não escolher destino (subcategoria → "Sem subcategoria"). */
-    val destinoOpcional: Boolean = false,
-)
-
 /**
  * Exclusão de um cadastro (FR-016): sem uso, só confirma; em uso, exige escolher para onde vão os lançamentos,
  * com a alternativa de arquivar (que preserva o histórico).

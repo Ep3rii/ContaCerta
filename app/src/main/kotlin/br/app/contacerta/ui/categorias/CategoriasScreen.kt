@@ -70,28 +70,6 @@ import br.app.contacerta.ui.components.ValorMonetario
 import br.app.contacerta.ui.theme.CoresEscuras
 import br.app.contacerta.ui.theme.LocalCoresMarca
 
-/** Identificadores da aba 50/30/20 para testes de UI. */
-object TagsCategorias {
-    const val REGRA = "regra_503020"
-    const val SEM_RECEITAS = "regra_sem_receitas"
-    const val ALERTAS = "alertas"
-    const val AJUSTAR_METAS = "regra_ajustar_metas"
-    const val GUARDAR = "regra_guardar"
-
-    fun faixa(f: FaixaRegra) = "regra_faixa_${f.name}"
-
-    fun categoria(id: Id?) = "despesa_categoria_$id"
-}
-
-/** Destinos e ações da aba 50/30/20. */
-data class AcoesRegra(
-    val onAbrirCategoria: (Id) -> Unit = {},
-    val onAjustarMetas: () -> Unit = {},
-    val onNovaSaida: () -> Unit = {},
-    val onTentarNovamente: () -> Unit = {},
-    val periodo: AcoesPeriodo = AcoesPeriodo(),
-)
-
 /** Aba 50/30/20 (US6, com o visual da spec 003): regra, alertas e despesas por categoria (toque abre o detalhe). */
 @Composable
 fun CategoriasScreen(
@@ -449,4 +427,5 @@ private fun LinhaCategoria(
 }
 
 private const val FOLGA_META = 1.2f
+
 private const val OCULTO = "R$ ••••"

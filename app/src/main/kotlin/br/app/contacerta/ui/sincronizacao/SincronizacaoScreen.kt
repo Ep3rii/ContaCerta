@@ -46,29 +46,6 @@ import br.app.contacerta.ui.components.Cartao
 import br.app.contacerta.ui.conta.formatarInstante
 import br.app.contacerta.ui.seguranca.CampoSenha
 
-/** Identificadores da tela de sincronização para testes de UI. */
-object TagsSincronizacao {
-    const val CRIAR = "sync_criar"
-    const val JA_TENHO = "sync_ja_tenho"
-    const val LIGAR = "sync_ligar"
-    const val SENHA = "sync_senha"
-    const val SENHA_CONFIRMAR = "sync_senha_confirmar"
-    const val ESCOLHER_LOCAL = "sync_escolher_local"
-    const val ATUALIZAR = "sync_atualizar"
-    const val DESLIGAR = "sync_desligar"
-    const val CARTAO = "sync_cartao"
-    const val INTERRUPTOR = "sync_interruptor"
-}
-
-/** Ações da tela. */
-data class AcoesSincronizacao(
-    val onCriar: () -> Unit = {},
-    val onJaTenho: () -> Unit = {},
-    val onAtualizar: () -> Unit = {},
-    val onDesligar: () -> Unit = {},
-    val onVoltar: () -> Unit = {},
-)
-
 /** Sincronização por arquivo na nuvem da própria pessoa (spec 002). */
 @Composable
 fun SincronizacaoScreen(

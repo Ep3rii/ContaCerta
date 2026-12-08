@@ -56,24 +56,6 @@ import br.app.contacerta.ui.contas.PALETA_CONTAS
 import br.app.contacerta.ui.contas.ROTULOS_ICONE
 import br.app.contacerta.ui.contas.rotulo
 
-/** Identificadores da edição de conta para testes de UI. */
-object TagsContaEdit {
-    const val NOME = "conta_nome"
-    const val TIPO = "conta_tipo"
-    const val SALDO = "conta_saldo"
-    const val ARQUIVADA = "conta_arquivada"
-    const val SALVAR = "conta_salvar"
-    const val EXCLUIR = "conta_excluir"
-}
-
-/** Ações do formulário de conta. */
-data class AcoesContaEdit(
-    val alterar: ((ContaEditUiState) -> ContaEditUiState) -> Unit = {},
-    val escolherTipo: (TipoConta) -> Unit = {},
-    val salvar: () -> Unit = {},
-    val pedirExclusao: () -> Unit = {},
-)
-
 /** Criar ou editar uma conta (FR-013): nome, tipo, saldo inicial, cor, ícone, arquivar e excluir com destino. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

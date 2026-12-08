@@ -4,33 +4,6 @@ import androidx.room.Dao
 import androidx.room.Query
 import kotlinx.coroutines.flow.Flow
 
-/** Linha do resumo do período (centavos). */
-data class ResumoLinha(
-    val receitas: Long,
-    val despesas: Long,
-    val transferido: Long,
-    val quantidade: Int,
-)
-
-/** Totais de um mês (1–12). */
-data class MesLinha(
-    val mes: Int,
-    val receitas: Long,
-    val despesas: Long,
-)
-
-/** Despesas de uma categoria. */
-data class CategoriaLinha(
-    val categoriaId: String,
-    val valor: Long,
-)
-
-/** Total de despesas por um id (grupo ou subcategoria; nulo = sem subcategoria). */
-data class TotalPorIdLinha(
-    val id: String?,
-    val valor: Long,
-)
-
 /**
  * Agregações em SQL (research R11) sobre lançamentos ativos, usando `eh_transferencia` materializado.
  * Datas são `epochDay`; o mês/ano sai de `strftime` sobre `data * 86400` segundos (UTC, sem fuso).

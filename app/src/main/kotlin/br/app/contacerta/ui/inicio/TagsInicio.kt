@@ -1,0 +1,12 @@
+package br.app.contacerta.ui.inicio
+
+import br.app.contacerta.domain.model.TipoLancamento
+
+/** Identificadores do Início para testes de UI. */
+object TagsInicio {
+    const val MENU = "inicio_menu"
+    const val NUVEM = "inicio_nuvem"
+    const val VER_TODAS = "inicio_ver_todas"
+
+    fun acao(tipo: TipoLancamento) = "inicio_acao_${tipo.name}"
+}

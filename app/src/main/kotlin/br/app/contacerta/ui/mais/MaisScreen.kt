@@ -31,30 +31,6 @@ import androidx.compose.ui.unit.dp
 import br.app.contacerta.R
 import br.app.contacerta.ui.components.BarraTitulo
 
-/** Identificadores da aba Mais para testes de UI. */
-object TagsMais {
-    const val IMPORTAR = "mais_importar"
-    const val EXPORTAR = "mais_exportar"
-    const val CATEGORIAS = "mais_categorias"
-    const val GRUPOS = "mais_grupos"
-    const val METAS = "mais_metas"
-    const val CONTA = "mais_conta"
-    const val SEGURANCA = "mais_seguranca"
-    const val SOBRE = "mais_sobre"
-}
-
-/** Destinos da aba Mais. */
-data class AcoesMais(
-    val onImportar: () -> Unit = {},
-    val onExportar: () -> Unit = {},
-    val onCategorias: () -> Unit = {},
-    val onGrupos: () -> Unit = {},
-    val onMetas: () -> Unit = {},
-    val onConta: () -> Unit = {},
-    val onSeguranca: () -> Unit = {},
-    val onSobre: () -> Unit = {},
-)
-
 /** Tela "Mais", aberta pelo menu do Início: conta e proteção, cadastros e metas, planilhas e Sobre. */
 @Composable
 fun MaisScreen(

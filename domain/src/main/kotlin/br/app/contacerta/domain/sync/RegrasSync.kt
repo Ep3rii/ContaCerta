@@ -5,28 +5,6 @@ import br.app.contacerta.domain.model.Id
 import br.app.contacerta.domain.model.Lancamento
 import br.app.contacerta.domain.model.Subcategoria
 
-/** Versão de um registro para a regra "última alteração vence" (research R7, contracts/sync-protocol.md). */
-data class Versao(
-    /** Instante da última alteração no aparelho que editou (epoch ms). */
-    val updatedAt: Long,
-    /** Aparelho que fez a última alteração (desempate). */
-    val deviceId: String,
-    /** `true` se o registro está excluído (tombstone). */
-    val excluido: Boolean,
-)
-
-/** O que fazer com um registro recebido no pull. */
-enum class DecisaoPull {
-    /** Não existe localmente: inserir. */
-    INSERIR,
-
-    /** Substituir o local pelo remoto e marcar como enviado (`dirty = false`). */
-    SUBSTITUIR,
-
-    /** O local tem uma alteração mais nova ainda não enviada: manter e reenviar. */
-    MANTER_LOCAL,
-}
-
 /**
  * Regras puras da sincronização:
  * - **LWW**: vence a maior `updated_at`; empate, o maior `device_id` (igual ao trigger `lww_guard` da nuvem).

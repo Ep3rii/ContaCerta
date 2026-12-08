@@ -14,12 +14,6 @@ import kotlinx.datetime.LocalDate
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** Período global e anos disponíveis, para o seletor. */
-data class EstadoPeriodo(
-    val periodo: Periodo,
-    val anos: List<Int>,
-)
-
 /**
  * Período global compartilhado por todas as telas e lembrado entre sessões (FR-006, US2-6), salvo nas
  * preferências do aparelho. Aplica a regra P1 ao escolher mês/ano e ao ler valores salvos.

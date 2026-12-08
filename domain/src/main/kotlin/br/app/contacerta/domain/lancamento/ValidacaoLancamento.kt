@@ -7,68 +7,7 @@ import br.app.contacerta.domain.model.Id
 import br.app.contacerta.domain.model.Lancamento
 import br.app.contacerta.domain.model.Money
 import br.app.contacerta.domain.model.Subcategoria
-import br.app.contacerta.domain.model.TipoCategoria
 import br.app.contacerta.domain.model.TipoLancamento
-import kotlinx.datetime.LocalDate
-
-/** Campos do formulário de lançamento (FR-001). */
-enum class CampoLancamento { DATA, CONTA, CONTA_DESTINO, DESCRICAO, CATEGORIA, SUBCATEGORIA, GRUPO, VALOR, OBSERVACAO }
-
-/** Erros mostrados no próprio campo (FR-002). */
-enum class ErroCampo {
-    OBRIGATORIO,
-    TEXTO_LONGO,
-    VALOR_ZERO,
-    VALOR_INVALIDO,
-    VALOR_ACIMA_LIMITE,
-    CONTA_ARQUIVADA,
-    MESMA_CONTA,
-    SUBCATEGORIA_INVALIDA,
-    CATEGORIA_INCOMPATIVEL,
-    REPETICAO_ANTIGA,
-}
-
-/**
- * Dados digitados no formulário. [tipo] é `ENTRADA`, `SAIDA` ou `TRANSFERENCIA`; numa transferência,
- * [contaId] é a origem e [contaDestinoId] o destino. O valor fica como texto até ser validado.
- */
-data class FormularioLancamento(
-    val tipo: TipoLancamento = TipoLancamento.SAIDA,
-    val data: LocalDate? = null,
-    val contaId: Id? = null,
-    val contaDestinoId: Id? = null,
-    val descricao: String = "",
-    val categoriaId: Id? = null,
-    val subcategoriaId: Id? = null,
-    val grupoId: Id? = null,
-    val valorTexto: String = "",
-    val observacao: String = "",
-    val repetir: Boolean = false,
-)
-
-/** Categorias que podem aparecer no formulário para cada tipo de lançamento (FR-014a). */
-object CategoriasCompativeis {
-    /**
-     * `true` se uma categoria do tipo [tipoCategoria] serve para um lançamento [tipo]: saída aceita DESPESA ou AMBOS,
-     * entrada aceita RECEITA ou AMBOS, transferência só TRANSFERENCIA, e MISTO (importado) aceita qualquer uma.
-     */
-    fun compativel(
-        tipo: TipoLancamento,
-        tipoCategoria: TipoCategoria,
-    ): Boolean =
-        when (tipo) {
-            TipoLancamento.SAIDA -> tipoCategoria == TipoCategoria.DESPESA || tipoCategoria == TipoCategoria.AMBOS
-            TipoLancamento.ENTRADA -> tipoCategoria == TipoCategoria.RECEITA || tipoCategoria == TipoCategoria.AMBOS
-            TipoLancamento.TRANSFERENCIA -> tipoCategoria == TipoCategoria.TRANSFERENCIA
-            TipoLancamento.MISTO -> true
-        }
-
-    /** Categorias ativas e compatíveis com [tipo], na ordem recebida. */
-    fun filtrar(
-        tipo: TipoLancamento,
-        categorias: List<Categoria>,
-    ): List<Categoria> = categorias.filter { !it.arquivada && compativel(tipo, it.tipo) }
-}
 
 /** Validação do formulário (FR-002, FR-014a), com as restrições de data-model.md › Lançamento. */
 object ValidacaoLancamento {
