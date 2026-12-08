@@ -3,7 +3,11 @@ package br.app.contacerta.di
 import br.app.contacerta.BuildConfig
 import br.app.contacerta.arquivos.ArquivosDoAparelho
 import br.app.contacerta.arquivos.ArquivosDoAparelhoImpl
+import br.app.contacerta.data.arquivonuvem.ArquivoRemoto
+import br.app.contacerta.data.arquivonuvem.SincronizacaoArquivo
+import br.app.contacerta.data.arquivonuvem.VinculoRepository
 import br.app.contacerta.data.backup.BackupWriter
+import br.app.contacerta.data.backup.RestaurarBackup
 import br.app.contacerta.data.db.ContaCertaDatabase
 import br.app.contacerta.domain.lancamento.CarregarFormulario
 import br.app.contacerta.domain.lancamento.DesfazerExclusao
@@ -22,6 +26,7 @@ import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import kotlinx.datetime.todayIn
+import javax.inject.Singleton
 import kotlin.time.Clock
 
 /** Data de hoje no fuso do aparelho (datas de lançamento são de calendário, sem hora). */
@@ -79,4 +84,13 @@ abstract class AutenticadorModule {
 object BackupModule {
     @Provides
     fun backupWriter(db: ContaCertaDatabase): BackupWriter = BackupWriter(db, BuildConfig.VERSION_NAME)
+
+    @Provides
+    @Singleton
+    fun sincronizacaoArquivo(
+        writer: BackupWriter,
+        restaurar: RestaurarBackup,
+        remoto: ArquivoRemoto,
+        vinculos: VinculoRepository,
+    ): SincronizacaoArquivo = SincronizacaoArquivo(writer, restaurar, remoto, vinculos)
 }

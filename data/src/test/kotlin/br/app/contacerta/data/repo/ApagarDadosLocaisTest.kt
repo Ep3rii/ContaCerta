@@ -3,6 +3,8 @@ package br.app.contacerta.data.repo
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.preferencesDataStoreFile
 import androidx.test.core.app.ApplicationProvider
+import br.app.contacerta.data.arquivonuvem.VinculoEmMemoria
+import br.app.contacerta.data.arquivonuvem.VinculoNuvem
 import br.app.contacerta.data.db.ContaCertaDatabase
 import br.app.contacerta.data.db.DatabaseFactory
 import br.app.contacerta.data.db.entity.SyncCursorEntity
@@ -33,6 +35,7 @@ class ApagarDadosLocaisTest {
     private lateinit var db: ContaCertaDatabase
     private lateinit var prefs: PreferenciasRepositoryImpl
     private val provedor = ProvedorAuthFalso()
+    private val vinculos = VinculoEmMemoria()
     private lateinit var apagar: ApagarDadosLocais
 
     @Before
@@ -40,7 +43,7 @@ class ApagarDadosLocaisTest {
         val ctx = ApplicationProvider.getApplicationContext<android.content.Context>()
         db = DatabaseFactory.emMemoria(ctx)
         prefs = PreferenciasRepositoryImpl(PreferenceDataStoreFactory.create { ctx.preferencesDataStoreFile("t-${UUID.randomUUID()}") })
-        apagar = ApagarDadosLocais(db, prefs, provedor)
+        apagar = ApagarDadosLocais(db, prefs, provedor, vinculos)
     }
 
     @After
@@ -51,6 +54,7 @@ class ApagarDadosLocaisTest {
         db.syncDao().gravarCursor(SyncCursorEntity("contas", 9))
         prefs.atualizar { it.copy(tema = Tema.ESCURO, ocultarValores = true, bloqueioAtivo = true, primeiraAberturaConcluida = true) }
         provedor.sessao.value = SessaoNuvem.Conectado("u1", "p@example.com")
+        vinculos.salvar(VinculoNuvem("content://x", "a", "", "", "", 1, 1))
         return prefs.deviceId()
     }
 
@@ -71,6 +75,7 @@ class ApagarDadosLocaisTest {
             assertEquals(deviceId, prefs.deviceId(), "device_id é mantido")
             assertEquals(SessaoNuvem.Desconectado, provedor.sessao.value)
             assertEquals(1, provedor.sessoesLocaisEncerradas)
+            assertEquals(null, vinculos.obter(), "sincronização por arquivo desligada")
             assertEquals(0, provedor.saidas + provedor.exclusoes, "nenhuma chamada à nuvem")
         }
 

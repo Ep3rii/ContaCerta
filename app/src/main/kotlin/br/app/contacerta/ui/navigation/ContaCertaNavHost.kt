@@ -65,6 +65,7 @@ import br.app.contacerta.ui.mais.MaisViewModel
 import br.app.contacerta.ui.mais.MetasScreen
 import br.app.contacerta.ui.mais.SobreScreen
 import br.app.contacerta.ui.seguranca.SegurancaScreen
+import br.app.contacerta.ui.sincronizacao.SincronizacaoScreen
 import br.app.contacerta.ui.visaogeral.VisaoGeralScreen
 import kotlinx.coroutines.launch
 
@@ -114,6 +115,9 @@ object RotaConta {
 
 /** Rota da tela de Segurança e backup (US8). */
 const val ROTA_SEGURANCA = "seguranca"
+
+/** Rota da sincronização por arquivo (spec 002). */
+const val ROTA_SINCRONIZACAO = "sincronizacao"
 
 /** Rota da tela Sobre. */
 const val ROTA_SOBRE = "sobre"
@@ -239,13 +243,14 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
                         onCategorias = { navController.navigate(RotaCadastros.CATEGORIAS) },
                         onGrupos = { navController.navigate(RotaCadastros.GRUPOS) },
                         onMetas = { navController.navigate(RotaRegra.METAS) },
-                        onConta = { navController.navigate(RotaConta.CONTA) },
+                        onConta = { navController.navigate(if (mais.contaSupabase) RotaConta.CONTA else ROTA_SINCRONIZACAO) },
                         onSeguranca = { navController.navigate(ROTA_SEGURANCA) },
                         onSobre = { navController.navigate(ROTA_SOBRE) },
                     ),
                 )
             }
             composable(ROTA_SEGURANCA) { SegurancaScreen(onVoltar = { navController.popBackStack() }) }
+            composable(ROTA_SINCRONIZACAO) { SincronizacaoScreen(onVoltar = { navController.popBackStack() }) }
             composable(ROTA_SOBRE) { SobreScreen(BuildConfig.VERSION_NAME, onVoltar = { navController.popBackStack() }) }
             composable(RotaConta.CONTA) {
                 ContaSincronizacaoScreen(

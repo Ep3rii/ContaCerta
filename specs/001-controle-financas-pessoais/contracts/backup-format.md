@@ -70,5 +70,8 @@ Requisitos: FR-025, FR-025a, US8-3. Decisão em [research.md](../research.md) (R
 
 ## Compatibilidade
 
+`versao_formato` 2 (arquivo de sincronização, spec 002): `compressao: "gzip"` indica que os dados foram
+comprimidos antes de cifrar, e `contagens` vem vazio. Os backups continuam no formato 1.
+
 `versao_esquema` menor que a atual → migração em memória antes da validação. Testes de contrato:
 gerar → restaurar em instalação limpa → bancos equivalentes; senha errada → nada muda.

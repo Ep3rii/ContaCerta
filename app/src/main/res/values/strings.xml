@@ -331,8 +331,27 @@
     <string name="metas_padrao">Voltar para 50/30/20</string>
     <string name="metas_salvas">Metas salvas</string>
     <!-- Conta e sincronização (US7) -->
-    <string name="mais_conta">Conta e sincronização</string>
-    <string name="mais_conta_desc">Entre para guardar seus dados na nuvem e usar em outros aparelhos</string>
+    <string name="mais_conta">Sincronização</string>
+    <string name="mais_conta_desc">Guarde seus dados cifrados no Drive ou em outro serviço seu</string>
+
+    <!-- Sincronização por arquivo na nuvem da própria pessoa (spec 002) -->
+    <string name="sync_titulo">Sincronização</string>
+    <string name="sync_explicacao">Guarde uma cópia dos seus dados na nuvem que você já usa, como Google Drive, OneDrive ou Dropbox. O arquivo é protegido por uma senha sua: sem ela, ninguém consegue ler.</string>
+    <string name="sync_etapa">Novidade em construção: por enquanto, o app só cria e atualiza o arquivo. Usar em outro aparelho chega nas próximas versões.</string>
+    <string name="sync_criar">Criar arquivo de sincronização</string>
+    <string name="sync_senha_titulo">Crie uma senha</string>
+    <string name="sync_senha_aviso">Guarde bem esta senha. Ela não pode ser recuperada e será pedida em cada aparelho novo.</string>
+    <string name="sync_servico_outro">Arquivo de sincronização</string>
+    <string name="sync_ultima">Última gravação: %1$s</string>
+    <string name="sync_manual">Ainda não é automático: toque em Atualizar para gravar os dados mais recentes. O serviço pode levar alguns instantes para enviar o arquivo.</string>
+    <string name="sync_atualizar">Atualizar arquivo agora</string>
+    <string name="sync_gravando">Gravando e conferindo o arquivo…</string>
+    <string name="sync_desligar">Desligar</string>
+    <string name="sync_desligar_titulo">Desligar a sincronização?</string>
+    <string name="sync_desligar_texto">Seus dados continuam neste aparelho e o arquivo continua na sua nuvem.</string>
+    <string name="sync_erro_acesso">Este serviço não deixa o app atualizar o arquivo depois. Escolha outro lugar.</string>
+    <string name="sync_erro_gravacao">Não foi possível gravar o arquivo. Seus dados no aparelho não mudaram. Confira a internet e o espaço livre no serviço e tente de novo.</string>
+    <string name="sync_erro_senha_perdida">O app foi reiniciado pelo sistema. Crie o arquivo de novo e apague o que ficou vazio.</string>
     <string name="conta_titulo">Conta e sincronização</string>
     <string name="conta_indisponivel">Esta versão do app não tem a sincronização na nuvem configurada. Seus dados ficam só neste aparelho.</string>
     <string name="conta_desconectado">Sem conta, tudo funciona normalmente e fica guardado só neste aparelho. Entrando, seus lançamentos, contas, categorias, grupos e metas são copiados para a nuvem e sincronizados entre seus aparelhos Android.</string>

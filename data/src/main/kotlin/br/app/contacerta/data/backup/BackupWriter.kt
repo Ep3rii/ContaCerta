@@ -3,14 +3,18 @@ package br.app.contacerta.data.backup
 import androidx.room.withTransaction
 import br.app.contacerta.data.db.ContaCertaDatabase
 import br.app.contacerta.data.sync.CodecSync
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.buildJsonObject
+import java.io.ByteArrayOutputStream
 import java.io.OutputStream
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Base64
+import java.util.zip.GZIPOutputStream
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 
@@ -40,33 +44,55 @@ class BackupWriter(
     ): Manifesto {
         require(senha == null || senha.size >= BackupCripto.SENHA_MINIMA) { "senha curta" }
         val conteudo = conteudo()
-        val dados = FormatoBackup.json.encodeToString(kotlinx.serialization.json.JsonObject.serializer(), json(conteudo)).toByteArray()
-        val geradoEm = DateTimeFormatter.ISO_OFFSET_DATE_TIME.format(Instant.ofEpochMilli(agora()).atZone(zona))
+        val dados = codificar(conteudo)
+        val cifrado = senha?.let { BackupCripto.cifrar(dados, it, iteracoes) }
+        val manifesto = manifesto(cifrado?.second).copy(contagens = conteudo.contagens())
+        escrever(saida, manifesto, cifrado?.first ?: dados)
+        return manifesto
+    }
+
+    /**
+     * Conteúdo do arquivo de sincronização (spec 002): todos os dados, comprimidos e cifrados com [chave]. O
+     * manifesto, que fica aberto, não leva nem as contagens.
+     */
+    suspend fun gerarSincronizacao(chave: ChaveBackup): ByteArray {
+        val conteudo = conteudo()
+        return withContext(Dispatchers.Default) {
+            val comprimido = ByteArrayOutputStream().also { o -> GZIPOutputStream(o).use { it.write(codificar(conteudo)) } }.toByteArray()
+            val (corpo, parametros) = BackupCripto.cifrar(comprimido, chave)
+            val manifesto =
+                manifesto(parametros).copy(versaoFormato = FormatoBackup.VERSAO_FORMATO_MAXIMA, compressao = FormatoBackup.GZIP)
+            ByteArrayOutputStream().also { escrever(it, manifesto, corpo) }.toByteArray()
+        }
+    }
+
+    private fun codificar(c: ConteudoBackup): ByteArray =
+        FormatoBackup.json.encodeToString(kotlinx.serialization.json.JsonObject.serializer(), json(c)).toByteArray()
+
+    private fun manifesto(parametros: ParametrosCifra?): Manifesto {
         val base64 = Base64.getEncoder()
-        val (corpo, manifesto) =
-            if (senha == null) {
-                dados to Manifesto(geradoEm = geradoEm, appVersao = appVersao, cifrado = false, contagens = conteudo.contagens())
-            } else {
-                val (cifrado, p) = BackupCripto.cifrar(dados, senha, iteracoes)
-                cifrado to
-                    Manifesto(
-                        geradoEm = geradoEm,
-                        appVersao = appVersao,
-                        cifrado = true,
-                        kdf = KdfManifesto(BackupCripto.KDF_NOME, p.iteracoes, base64.encodeToString(p.salt)),
-                        cifra = CifraManifesto(BackupCripto.CIFRA_NOME, base64.encodeToString(p.nonce), TAG_BITS),
-                        contagens = conteudo.contagens(),
-                    )
-            }
+        return Manifesto(
+            geradoEm = DateTimeFormatter.ISO_OFFSET_DATE_TIME.format(Instant.ofEpochMilli(agora()).atZone(zona)),
+            appVersao = appVersao,
+            cifrado = parametros != null,
+            kdf = parametros?.let { KdfManifesto(BackupCripto.KDF_NOME, it.iteracoes, base64.encodeToString(it.salt)) },
+            cifra = parametros?.let { CifraManifesto(BackupCripto.CIFRA_NOME, base64.encodeToString(it.nonce), TAG_BITS) },
+        )
+    }
+
+    private fun escrever(
+        saida: OutputStream,
+        manifesto: Manifesto,
+        corpo: ByteArray,
+    ) {
         ZipOutputStream(saida).use { zip ->
             zip.putNextEntry(ZipEntry(FormatoBackup.MANIFESTO))
             zip.write(FormatoBackup.json.encodeToString(Manifesto.serializer(), manifesto).toByteArray())
             zip.closeEntry()
-            zip.putNextEntry(ZipEntry(if (senha == null) FormatoBackup.DADOS_ABERTOS else FormatoBackup.DADOS_CIFRADOS))
+            zip.putNextEntry(ZipEntry(if (manifesto.cifrado) FormatoBackup.DADOS_CIFRADOS else FormatoBackup.DADOS_ABERTOS))
             zip.write(corpo)
             zip.closeEntry()
         }
-        return manifesto
     }
 
     private fun json(c: ConteudoBackup) =
