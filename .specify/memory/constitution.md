@@ -1,6 +1,10 @@
 <!--
 Sync Impact Report
-- Version change: 1.1.0 → 1.2.0 (2026-12-08)
+- Version change: 1.2.0 → 1.3.0 (2026-12-08)
+- Princípio VIII adicionado (Código Limpo), pedido pelo mantenedor em 2026-12-08.
+- Migração: spec 004 corrige o código existente em PRs pequenos; até lá, os arquivos fora da regra ficam numa
+  lista que só pode diminuir.
+- Version change anterior: 1.1.0 → 1.2.0 (2026-12-08)
 - Princípio I ampliado: regra para a sincronização por arquivo na nuvem da própria pessoa, decidida pelo
   mantenedor em 2026-12-07. A regra de isolamento por registro continua valendo enquanto o código do
   Supabase existir.
@@ -108,6 +112,33 @@ pelo usuário.
 
 **Racional**: menos código, menos bugs, entregas menores e mais frequentes.
 
+### VIII. Código Limpo
+
+1. **Tamanho**: arquivos de até 300 linhas (ideal: 200). Funções curtas, com um objetivo claro.
+2. **Responsabilidade única**: cada classe, interface, objeto ou enum de primeiro nível fica no próprio arquivo, com o
+   mesmo nome. Tipos aninhados são permitidos quando só fazem sentido dentro do tipo que os contém.
+3. **Nomes**: específicos e fáceis de achar numa busca. Evitar `data`, `helper`, `utils`, `handle`, `temp` e
+   abreviações ambíguas. `data` é aceito com o sentido de dia do calendário, e na camada `data` do Princípio IV.
+4. **Comentários**: explicam o porquê, nunca repetem o código. A documentação exigida pelo Princípio VI acrescenta
+   regra, unidade ou restrição.
+5. **Tipos explícitos** em parâmetros, retornos e estruturas públicas. `Any` e inferência obscura MUST NOT aparecer
+   nas bordas das camadas.
+6. **Sem repetição** de regra ou comportamento, e sem abstração para um caso único.
+7. **TDD** em funções novas e correções: teste falhando pelo motivo esperado, código mínimo, refatoração. Amplia o
+   Princípio III, que trata das regras de domínio.
+8. **Pastas previsíveis**: por camada e, dentro dela, por assunto.
+9. **Injeção de dependência**: banco, rede, arquivos, relógio e log chegam por parâmetro ou construtor.
+   O Timber é a exceção: é a fachada de log, e quem decide o destino é a árvore instalada na abertura do app.
+10. **Até 2 níveis de aninhamento** de controle (`if`, `when`, laços, `try`), com retorno antecipado. A árvore de
+    composables é layout, e não conta.
+11. **Erros com contexto**: o que falhou, o valor recebido e o esperado. Valores financeiros, senhas, chaves e textos
+    digitados pela pessoa MUST NOT entrar na mensagem.
+12. **Formatação** do ktlint e regras do detekt, sem exceção silenciosa.
+13. **Logs estruturados**: nome do evento e campos `chave=valor`. MUST NOT registrar segredos nem dados da pessoa
+    (Princípio I).
+
+**Racional**: código fácil de achar, ler e testar muda com menos risco.
+
 ## Restrições Técnicas e de Plataforma
 
 - **Linguagem/Framework**: Kotlin, Jetpack Compose, Material 3, Coroutines/Flow.
@@ -163,4 +194,4 @@ pelo usuário.
   princípios; MINOR para novos princípios/seções; PATCH para esclarecimentos.
 - Revisão de conformidade a cada release minor.
 
-**Version**: 1.2.0 | **Ratified**: 2026-12-04 | **Last Amended**: 2026-12-08
+**Version**: 1.3.0 | **Ratified**: 2026-12-04 | **Last Amended**: 2026-12-08
