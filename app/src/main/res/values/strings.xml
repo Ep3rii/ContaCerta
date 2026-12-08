@@ -215,6 +215,13 @@
         <item quantity="one">%1$d lançamento no período</item>
         <item quantity="other">%1$d lançamentos no período</item>
     </plurals>
+    <string name="contas_reordenar">Reordenar contas</string>
+    <string name="reordenar_titulo">Reordenar contas</string>
+    <string name="reordenar_ajuda">Arraste pela alça ou use as setas. A ordem vale em todo o app.</string>
+    <string name="reordenar_concluir">Concluir</string>
+    <string name="reordenar_subir">Mover %1$s para cima</string>
+    <string name="reordenar_descer">Mover %1$s para baixo</string>
+    <string name="reordenar_posicao">posição %1$d de %2$d</string>
     <string name="contas_nova">Nova conta</string>
     <string name="contas_editar">Editar %1$s</string>
     <string name="contas_abrir">Ver lançamentos de %1$s</string>

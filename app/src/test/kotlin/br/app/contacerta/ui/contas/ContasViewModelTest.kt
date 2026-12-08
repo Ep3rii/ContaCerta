@@ -107,6 +107,16 @@ class ContasViewModelTest {
         }
 
     @Test
+    fun `reordenar grava as ativas na ordem escolhida e as arquivadas no fim`() =
+        runTest {
+            val carteira = Conta("cart", "Carteira", TipoConta.CARTEIRA, cor = 0, icone = "carteira")
+            cadastros.contas.value = listOf(Dados.inter.copy(arquivada = true), Dados.nubank, carteira)
+            val vm = contasVm()
+            vm.reordenar(listOf("cart", Dados.nubank.id))
+            assertEquals(listOf("cart", Dados.nubank.id, Dados.inter.id), cadastros.contas.value.map { it.id })
+        }
+
+    @Test
     fun `nova conta valida nome e saldo e grava com saldo negativo`() =
         runTest {
             val vm = ContaEditViewModel(cadastros, SavedStateHandle())
