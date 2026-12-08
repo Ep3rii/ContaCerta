@@ -78,6 +78,9 @@ class ContasScreenshotTest {
     fun contasEscuro() = capturar("contas_escuro", escuro = true) { ContasConteudo(estado, {}, {}) }
 
     @Test
+    fun reordenar() = capturar("contas_reordenar") { ReordenarContas(listOf(nubank, carteira, Dados.inter), {}, {}) }
+
+    @Test
     fun contasVazia() = capturar("contas_vazia") { ContasConteudo(ContasUiState(carregando = false), {}, {}) }
 
     @Test
