@@ -2,6 +2,10 @@ package br.app.contacerta.data.di
 
 import android.content.Context
 import br.app.contacerta.data.BuildConfig
+import br.app.contacerta.data.arquivonuvem.ArquivoRemoto
+import br.app.contacerta.data.arquivonuvem.ArquivoSaf
+import br.app.contacerta.data.arquivonuvem.VinculoCifrado
+import br.app.contacerta.data.arquivonuvem.VinculoRepository
 import br.app.contacerta.data.backup.RestaurarBackup
 import br.app.contacerta.data.db.ContaCertaDatabase
 import br.app.contacerta.data.repo.ApagarDadosLocais
@@ -64,7 +68,22 @@ object SyncModule {
         db: ContaCertaDatabase,
         preferencias: PreferenciasRepository,
         provedor: ProvedorAuth,
-    ): ApagarDadosLocais = ApagarDadosLocais(db, preferencias, provedor)
+        vinculos: VinculoRepository,
+    ): ApagarDadosLocais = ApagarDadosLocais(db, preferencias, provedor, vinculos)
+
+    /** Vínculo com o arquivo de sincronização da pessoa (spec 002). */
+    @Provides
+    @Singleton
+    fun vinculos(
+        @ApplicationContext context: Context,
+    ): VinculoRepository = VinculoCifrado(context)
+
+    /** Arquivo no serviço escolhido pela pessoa. */
+    @Provides
+    @Singleton
+    fun arquivoRemoto(
+        @ApplicationContext context: Context,
+    ): ArquivoRemoto = ArquivoSaf(context)
 
     /** "Excluir minha conta" (FR-035). */
     @Provides

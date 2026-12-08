@@ -39,6 +39,8 @@ data class Manifesto(
     val kdf: KdfManifesto? = null,
     val cifra: CifraManifesto? = null,
     val contagens: Map<String, Int> = emptyMap(),
+    /** `gzip` quando os dados são comprimidos antes de cifrar (formato 2, arquivo de sincronização). */
+    val compressao: String? = null,
 )
 
 /** Todas as tabelas sincronizáveis, com tombstones. */
@@ -87,8 +89,14 @@ object FormatoBackup {
     /** Valor de `formato` no manifesto. */
     const val FORMATO = "contacerta-backup"
 
-    /** Versão do formato do arquivo que este app lê e grava. */
+    /** Versão do formato dos backups gerados. */
     const val VERSAO_FORMATO = 1
+
+    /** Versão mais nova que este app lê: a 2 aceita dados comprimidos e é a do arquivo de sincronização. */
+    const val VERSAO_FORMATO_MAXIMA = 2
+
+    /** Valor de `compressao` no manifesto. */
+    const val GZIP = "gzip"
 
     /** Versão do esquema dos dados. */
     const val VERSAO_ESQUEMA = 1

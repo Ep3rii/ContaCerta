@@ -14,8 +14,10 @@ import kotlinx.serialization.json.jsonObject
 import java.io.IOException
 import java.io.InputStream
 import java.util.Base64
+import java.util.zip.GZIPInputStream
 import java.util.zip.ZipException
 import java.util.zip.ZipInputStream
+import javax.crypto.SecretKey
 
 /** Como aplicar um backup quando o app já tem dados (FR-025a). */
 enum class ModoRestauracao {
@@ -55,26 +57,42 @@ class RestaurarBackup(
     fun ler(
         entrada: InputStream,
         senha: CharArray?,
+    ): BackupLido = ler(entrada) { dados, p -> BackupCripto.decifrar(dados, senha ?: throw SenhaNecessariaException(), p) }
+
+    /** Como [ler], com a chave já derivada (arquivo de sincronização). @throws SenhaIncorretaException, BackupInvalidoException */
+    fun lerComChave(
+        entrada: InputStream,
+        chave: SecretKey,
+    ): BackupLido = ler(entrada) { dados, p -> BackupCripto.decifrar(dados, chave, p) }
+
+    private fun ler(
+        entrada: InputStream,
+        decifrar: (ByteArray, ParametrosCifra) -> ByteArray,
     ): BackupLido {
         val arquivos = entradas(entrada)
         val manifesto = manifesto(arquivos)
-        val dados =
+        val bruto =
             if (manifesto.cifrado) {
-                if (senha == null) throw SenhaNecessariaException()
-                BackupCripto.decifrar(
-                    arquivos[FormatoBackup.DADOS_CIFRADOS] ?: invalido(),
-                    senha,
-                    parametros(manifesto),
-                )
+                decifrar(arquivos[FormatoBackup.DADOS_CIFRADOS] ?: invalido(), parametros(manifesto))
             } else {
                 arquivos[FormatoBackup.DADOS_ABERTOS] ?: invalido()
             }
         val conteudo =
             try {
+                val dados =
+                    if (manifesto.compressao ==
+                        FormatoBackup.GZIP
+                    ) {
+                        GZIPInputStream(bruto.inputStream()).use { it.readBytes() }
+                    } else {
+                        bruto
+                    }
                 decodificar(FormatoBackup.json.parseToJsonElement(dados.decodeToString()).jsonObject)
             } catch (e: SerializationException) {
                 invalido(e)
             } catch (e: IllegalArgumentException) {
+                invalido(e)
+            } catch (e: ZipException) {
                 invalido(e)
             }
         validar(conteudo)
@@ -175,7 +193,7 @@ class RestaurarBackup(
         val m = decodificarManifesto(arquivos[FormatoBackup.MANIFESTO])
         return when {
             m.formato != FormatoBackup.FORMATO -> throw BackupInvalidoException(MotivoBackupInvalido.NAO_E_BACKUP)
-            m.versaoFormato > FormatoBackup.VERSAO_FORMATO || m.versaoEsquema > FormatoBackup.VERSAO_ESQUEMA ->
+            m.versaoFormato > FormatoBackup.VERSAO_FORMATO_MAXIMA || m.versaoEsquema > FormatoBackup.VERSAO_ESQUEMA ->
                 throw BackupInvalidoException(MotivoBackupInvalido.VERSAO_NOVA)
             else -> m
         }

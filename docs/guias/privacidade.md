@@ -13,6 +13,7 @@ verificação a cada dependência nova e antes de cada release.
 | --- | --- | --- |
 | Supabase do app (Auth, Postgrest, Functions) | Só com conta ativa ou durante o login | E-mail e código no login; registros sincronizados do próprio usuário; pedido de exclusão da conta |
 | Google (Credential Manager) | Só ao tocar em "Entrar com Google" (desativado sem `GOOGLE_WEB_CLIENT_ID`) | Pedido de credencial com o nonce; nenhum dado financeiro |
+| Serviço de arquivos escolhido por você (Drive, OneDrive, Dropbox…) | Só com a sincronização por arquivo ligada | Todos os dados, cifrados no aparelho com a sua senha; o envio é feito pelo app do serviço |
 | Seletor de arquivos e compartilhamento do Android | Só quando você importa, exporta ou salva um backup | O arquivo que você escolheu, para o destino que você escolheu |
 
 Como foi conferido:
@@ -62,6 +63,7 @@ Lista conferida com `./gradlew :app:dependencies --configuration releaseRuntimeC
 | Dado | Proteção |
 | --- | --- |
 | Banco (lançamentos, cadastros, metas) | SQLCipher com chave de 256 bits guardada cifrada pelo Android Keystore |
+| Acesso ao arquivo de sincronização | Arquivo cifrado (AES-GCM, Keystore) fora do backup do Android; a senha não é guardada |
 | Sessão da nuvem | Arquivo cifrado (AES-GCM, Keystore) fora do backup do Android |
 | Preferências do aparelho | DataStore; não contêm dados financeiros |
 | Backup do Android | Desativado (`allowBackup="false"`); o backup do app é o arquivo `.contacerta`, opcionalmente cifrado com senha |

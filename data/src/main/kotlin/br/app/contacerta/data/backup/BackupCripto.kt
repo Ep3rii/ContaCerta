@@ -32,6 +32,16 @@ data class ParametrosCifra(
 }
 
 /**
+ * Chave já derivada da senha. O arquivo de sincronização a reutiliza, com um nonce novo a cada gravação, para
+ * não repetir a derivação (lenta de propósito) nem guardar a senha.
+ */
+class ChaveBackup(
+    val chave: SecretKey,
+    val salt: ByteArray,
+    val iteracoes: Int,
+)
+
+/**
  * Cifra do backup com senha (ADR 0004): chave de 256 bits derivada por PBKDF2-HMAC-SHA256 com
  * [ITERACOES] iterações e salt aleatório de 16 bytes; dados cifrados com AES-256-GCM (nonce de 12 bytes,
  * tag de 128 bits). A senha nunca é gravada; sem ela o arquivo não pode ser lido.
@@ -53,15 +63,26 @@ object BackupCripto {
         senha: CharArray,
         iteracoes: Int = ITERACOES,
     ): Pair<ByteArray, ParametrosCifra> {
-        val aleatorio = SecureRandom()
-        val parametros =
-            ParametrosCifra(
-                ByteArray(TAMANHO_SALT).also(aleatorio::nextBytes),
-                ByteArray(TAMANHO_NONCE).also(aleatorio::nextBytes),
-                iteracoes,
-            )
+        return cifrar(dados, novaChave(senha, iteracoes))
+    }
+
+    /** Deriva uma chave nova de [senha], com salt aleatório. */
+    fun novaChave(
+        senha: CharArray,
+        iteracoes: Int = ITERACOES,
+    ): ChaveBackup {
+        val salt = ByteArray(TAMANHO_SALT).also(SecureRandom()::nextBytes)
+        return ChaveBackup(derivar(senha, salt, iteracoes), salt, iteracoes)
+    }
+
+    /** Cifra [dados] com uma [chave] já derivada e um nonce novo. */
+    fun cifrar(
+        dados: ByteArray,
+        chave: ChaveBackup,
+    ): Pair<ByteArray, ParametrosCifra> {
+        val parametros = ParametrosCifra(chave.salt, ByteArray(TAMANHO_NONCE).also(SecureRandom()::nextBytes), chave.iteracoes)
         val cipher = Cipher.getInstance(TRANSFORMACAO)
-        cipher.init(Cipher.ENCRYPT_MODE, chave(senha, parametros), GCMParameterSpec(TAG_BITS, parametros.nonce))
+        cipher.init(Cipher.ENCRYPT_MODE, chave.chave, GCMParameterSpec(TAG_BITS, parametros.nonce))
         return cipher.doFinal(dados) to parametros
     }
 
@@ -70,9 +91,16 @@ object BackupCripto {
         cifrado: ByteArray,
         senha: CharArray,
         parametros: ParametrosCifra,
+    ): ByteArray = decifrar(cifrado, derivar(senha, parametros.salt, parametros.iteracoes), parametros)
+
+    /** Decifra com a [chave] já derivada; @throws SenhaIncorretaException se ela não for a do arquivo. */
+    fun decifrar(
+        cifrado: ByteArray,
+        chave: SecretKey,
+        parametros: ParametrosCifra,
     ): ByteArray {
         val cipher = Cipher.getInstance(TRANSFORMACAO)
-        cipher.init(Cipher.DECRYPT_MODE, chave(senha, parametros), GCMParameterSpec(TAG_BITS, parametros.nonce))
+        cipher.init(Cipher.DECRYPT_MODE, chave, GCMParameterSpec(TAG_BITS, parametros.nonce))
         return try {
             cipher.doFinal(cifrado)
         } catch (e: AEADBadTagException) {
@@ -80,11 +108,12 @@ object BackupCripto {
         }
     }
 
-    private fun chave(
+    private fun derivar(
         senha: CharArray,
-        parametros: ParametrosCifra,
+        salt: ByteArray,
+        iteracoes: Int,
     ): SecretKey {
-        val spec = PBEKeySpec(senha, parametros.salt, parametros.iteracoes, BITS_CHAVE)
+        val spec = PBEKeySpec(senha, salt, iteracoes, BITS_CHAVE)
         return try {
             SecretKeySpec(SecretKeyFactory.getInstance(KDF).generateSecret(spec).encoded, "AES")
         } finally {
