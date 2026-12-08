@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.16.0](https://github.com/Ep3rii/ContaCerta/compare/v0.15.0...v0.16.0) (2026-12-08)
+
+
+### Novidades
+
+* repetir todo mês ([#47](https://github.com/Ep3rii/ContaCerta/issues/47)) ([43890eb](https://github.com/Ep3rii/ContaCerta/commit/43890eb908cdebbc4dcfabaa9abfed515f648a4f))
+
 ## [0.15.0](https://github.com/Ep3rii/ContaCerta/compare/v0.14.0...v0.15.0) (2026-12-08)
 
 
