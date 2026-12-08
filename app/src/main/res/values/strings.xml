@@ -67,6 +67,9 @@
     <string name="form_salvar_entrada">Salvar entrada</string>
     <string name="form_salvar_saida">Salvar saída</string>
     <string name="form_salvar_transferencia">Salvar transferência</string>
+    <string name="form_repetir">Repetir todo mês</string>
+    <string name="form_repetir_ajuda">O próximo é criado quando a data chegar e você abrir o app. Para parar, desligue no lançamento mais recente.</string>
+    <string name="erro_repeticao_antiga">Para repetir, use uma data do último ano</string>
     <string name="form_salvo_no_aparelho">Fica salvo no aparelho, mesmo sem internet</string>
     <string name="campo_data">Data</string>
     <string name="campo_conta">Conta</string>
@@ -83,6 +86,7 @@
     <string name="cancelar">Cancelar</string>
     <string name="desfazer">Desfazer</string>
     <string name="excluido">Lançamento excluído</string>
+    <string name="excluido_repeticao">Lançamento excluído. Ele não se repete mais.</string>
     <string name="excluir_titulo">Excluir lançamento?</string>
     <string name="excluir_transferencia_aviso">Os dois lados da transferência serão excluídos.</string>
     <string name="futuro">futuro</string>

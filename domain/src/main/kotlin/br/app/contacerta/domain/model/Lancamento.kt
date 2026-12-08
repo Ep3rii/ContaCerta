@@ -12,6 +12,7 @@ enum class OrigemLancamento { MANUAL, IMPORTACAO }
 /**
  * Movimentação financeira (data-model.md › Lançamento). Valores em centavos, sempre ≥ 0.
  * Uma transferência criada no app são dois lançamentos com o mesmo [transferenciaId] (FR-001a).
+ * [repetirDia] (1 a 31) existe só no lançamento mais recente de uma repetição mensal (spec 003).
  */
 data class Lancamento(
     val id: Id,
@@ -32,6 +33,7 @@ data class Lancamento(
     val importacaoId: Id? = null,
     val transferenciaId: Id? = null,
     val ehTransferencia: Boolean = false,
+    val repetirDia: Int? = null,
 ) {
     val descricaoNorm: String get() = TextoNormalizado.normalizar(descricao)
 

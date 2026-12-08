@@ -62,6 +62,7 @@ import br.app.contacerta.ui.components.CampoValorDestaque
 import br.app.contacerta.ui.components.Cartao
 import br.app.contacerta.ui.components.EstadoVazio
 import br.app.contacerta.ui.components.LinhaData
+import br.app.contacerta.ui.components.LinhaInterruptor
 import br.app.contacerta.ui.components.LinhaSelecao
 import br.app.contacerta.ui.components.LinhaTexto
 import br.app.contacerta.ui.components.LinhaUnica
@@ -97,6 +98,7 @@ fun LancamentoFormScreen(
                 onGrupo = viewModel::onGrupo,
                 onValor = viewModel::onValor,
                 onObservacao = viewModel::onObservacao,
+                onRepetir = viewModel::onRepetir,
                 onSalvar = viewModel::salvar,
                 onVoltar = { onConcluir(null) },
             ),
@@ -115,6 +117,7 @@ data class AcoesForm(
     val onGrupo: (String) -> Unit = {},
     val onValor: (String) -> Unit = {},
     val onObservacao: (String) -> Unit = {},
+    val onRepetir: (Boolean) -> Unit = {},
     val onSalvar: () -> Unit = {},
     val onVoltar: () -> Unit = {},
 )
@@ -306,6 +309,14 @@ private fun Linhas(
     }
     LinhaData(stringResource(R.string.campo_data), f.data, estado.erro(CampoLancamento.DATA), acoes.onData)
     divisor()
+    LinhaInterruptor(
+        stringResource(R.string.form_repetir),
+        stringResource(R.string.form_repetir_ajuda).takeIf { f.repetir },
+        f.repetir,
+        acoes.onRepetir,
+        Modifier.testTag(TagsFormulario.REPETIR),
+    )
+    divisor()
     LinhaSelecao(
         stringResource(R.string.campo_grupo),
         estado.grupos.map { it.id to it.nome },
@@ -400,6 +411,7 @@ object TagsFormulario {
     const val VALOR = "form_valor"
     const val GRUPO = "form_grupo"
     const val SALVAR = "form_salvar"
+    const val REPETIR = "form_repetir"
 
     fun faixa(f: FaixaRegra) = "form_faixa_${f.name}"
 }
@@ -422,4 +434,5 @@ private fun mensagemErro(e: ErroCampo): Int =
         ErroCampo.MESMA_CONTA -> R.string.erro_mesma_conta
         ErroCampo.SUBCATEGORIA_INVALIDA -> R.string.erro_subcategoria
         ErroCampo.CATEGORIA_INCOMPATIVEL -> R.string.erro_categoria_incompativel
+        ErroCampo.REPETICAO_ANTIGA -> R.string.erro_repeticao_antiga
     }

@@ -10,6 +10,7 @@ import br.app.contacerta.domain.lancamento.CategoriasCompativeis
 import br.app.contacerta.domain.lancamento.ContextoCadastros
 import br.app.contacerta.domain.lancamento.ErroCampo
 import br.app.contacerta.domain.lancamento.FormularioLancamento
+import br.app.contacerta.domain.lancamento.GerarRepeticoes
 import br.app.contacerta.domain.lancamento.ResultadoSalvar
 import br.app.contacerta.domain.lancamento.SalvarLancamento
 import br.app.contacerta.domain.lancamento.SugestaoCategoria
@@ -35,7 +36,10 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.minus
+import timber.log.Timber
 import javax.inject.Inject
 
 /** Estado imutável do formulário de lançamento (Princípio IV). */
@@ -67,6 +71,7 @@ sealed interface EventoForm {
  * pré-seleciona o grupo padrão (US5-4), sugere categoria pelo histórico (FR-004) e mantém o que foi
  * digitado se a gravação falhar (edge case "armazenamento cheio").
  */
+@Suppress("TooManyFunctions") // Uma função por campo do formulário.
 @HiltViewModel
 class LancamentoFormViewModel
     @Inject
@@ -76,6 +81,7 @@ class LancamentoFormViewModel
         private val lancamentos: LancamentoRepository,
         private val salvarLancamento: SalvarLancamento,
         private val carregarFormulario: CarregarFormulario,
+        private val gerarRepeticoes: GerarRepeticoes,
         private val hoje: Hoje,
     ) : ViewModel() {
         private val idEditado: Id? = savedStateHandle[RotaFormulario.ARG_ID]
@@ -217,6 +223,8 @@ class LancamentoFormViewModel
 
         fun onObservacao(texto: String) = editar(CampoLancamento.OBSERVACAO) { it.copy(observacao = texto) }
 
+        fun onRepetir(repetir: Boolean) = editar(CampoLancamento.DATA) { it.copy(repetir = repetir) }
+
         fun onGrupo(id: Id) = editar(CampoLancamento.GRUPO) { it.copy(grupoId = id) }
 
         fun onSubcategoria(id: Id?) = editar(CampoLancamento.SUBCATEGORIA) { it.copy(subcategoriaId = id) }
@@ -266,11 +274,19 @@ class LancamentoFormViewModel
 
         fun salvar() {
             if (_estado.value.salvando) return
+            val form = _estado.value.form
+            // Cada mês passado ganha uma cópia: um ano digitado errado criaria centenas delas.
+            if (form.repetir && form.data?.let { it < hoje.data().minus(1, DateTimeUnit.YEAR) } == true) {
+                _estado.update { it.copy(erros = it.erros + (CampoLancamento.DATA to ErroCampo.REPETICAO_ANTIGA)) }
+                return
+            }
             _estado.update { it.copy(salvando = true, falhaGravacao = false) }
             viewModelScope.launch {
                 val contexto = ContextoCadastros(todasContas, todasCategorias, todasSubcategorias)
                 when (val r = salvarLancamento(_estado.value.form, contexto, idEditado)) {
                     ResultadoSalvar.Sucesso -> {
+                        // Já está salvo: se a cópia dos meses passados falhar, o app tenta de novo na próxima abertura.
+                        if (form.repetir) gerarRepeticoes(hoje.data())?.let { Timber.w(it, "Falha ao criar lançamentos que repetem") }
                         _estado.update { it.copy(salvando = false) }
                         _eventos.send(EventoForm.Salvo)
                     }

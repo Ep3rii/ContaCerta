@@ -56,4 +56,5 @@ fun LancamentoEntity.paraDominio() =
         importacaoId = importacaoId,
         transferenciaId = transferenciaId,
         ehTransferencia = ehTransferencia,
+        repetirDia = repetirDia,
     )

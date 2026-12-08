@@ -10,4 +10,4 @@ Uma fatia por PR e por versão, aprovada no celular pelo mantenedor antes da pr�
 - [X] V6 Contas, com a sincronização (US3)
 - [X] V7 Período Semana
 - [X] V8 Período Personalizado
-- [ ] V9 Repetir todo mês
+- [X] V9 Repetir todo mês

@@ -3,6 +3,7 @@ package br.app.contacerta.data.repo
 import androidx.test.core.app.ApplicationProvider
 import br.app.contacerta.data.db.ContaCertaDatabase
 import br.app.contacerta.data.db.DatabaseFactory
+import br.app.contacerta.data.sync.CodecSync
 import br.app.contacerta.data.testutil.MetadadosFake
 import br.app.contacerta.domain.importacao.DedupeKey
 import br.app.contacerta.domain.model.Categoria
@@ -15,6 +16,8 @@ import br.app.contacerta.domain.model.TipoLancamento
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.LocalDate
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
@@ -179,4 +182,23 @@ class LancamentoRepositoryTest {
             repo.salvar(lanc("b", saida = 1).copy(data = LocalDate(2026, 5, 1)))
             assertEquals(listOf("b", "a"), repo.observarTodos().first().map { it.id })
         }
+
+    @Test
+    fun `repeticao passa a marca para a copia e nao recria a que foi excluida (spec 003)`() =
+        runTest {
+            val origem = lanc("a", saida = 10_00).copy(repetirDia = 10)
+            val copia = origem.copy(id = "b", data = LocalDate(2026, 4, 10))
+            repo.salvar(origem)
+            assertEquals(true, repo.avancarRepeticao(listOf("a"), listOf(copia)))
+            assertEquals(listOf("b"), repo.obterRepetindo().map { it.id })
+            assertEquals(null, repo.obter("a")!!.repetirDia)
+            assertEquals(10, CodecSync.lancamento(CodecSync.json(db.lancamentoDao().obter("b")!!).comRevision()).repetirDia)
+            repo.excluir("b")
+            repo.salvar(origem)
+            assertEquals(false, repo.avancarRepeticao(listOf("a"), listOf(copia)))
+            assertEquals(null, repo.obter("b"))
+            assertEquals(emptyList(), repo.obterRepetindo())
+        }
+
+    private fun JsonObject.comRevision() = JsonObject(this + ("revision" to JsonPrimitive(1)))
 }
