@@ -102,19 +102,30 @@ class SyncEngine(
 
     private suspend fun push(tabela: TabelaSync) {
         var tentativas = 0
-        while (true) {
-            val lote = pendentes(tabela)
-            if (lote.isEmpty()) return
-            try {
-                remoto.enviar(tabela, lote.map { it.json })
-            } catch (e: ConflitoUnicidadeException) {
-                if (++tentativas > MAX_MESCLAS || !mesclarConflitos(tabela, lote)) throw e
-                continue
-            }
-            db.withTransaction { lote.forEach { it.marcarEnviado() } }
+        var lote = pendentes(tabela)
+        while (lote.isNotEmpty()) {
+            tentativas++
+            val enviado = enviarOuMesclar(tabela, lote, tentativas)
             // Se tudo mudou durante o envio, o próximo ciclo reenvia; evita laço infinito.
-            if (++tentativas > MAX_LOTES) return
+            if (enviado && tentativas > MAX_LOTES) return
+            lote = pendentes(tabela)
         }
+    }
+
+    /** `false` se houve nome repetido e os cadastros foram mesclados: o lote precisa ser montado de novo. */
+    private suspend fun enviarOuMesclar(
+        tabela: TabelaSync,
+        lote: List<Pendente>,
+        tentativa: Int,
+    ): Boolean {
+        try {
+            remoto.enviar(tabela, lote.map { it.json })
+        } catch (e: ConflitoUnicidadeException) {
+            if (tentativa > MAX_MESCLAS || !mesclarConflitos(tabela, lote)) throw e
+            return false
+        }
+        db.withTransaction { lote.forEach { it.marcarEnviado() } }
+        return true
     }
 
     /** Registro pendente com o JSON a enviar e a marcação de "enviado". */

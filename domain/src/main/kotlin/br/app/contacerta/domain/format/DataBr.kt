@@ -30,16 +30,18 @@ object DataBr {
         }
         regexDmy.matchEntire(s)?.let { m ->
             val (d, mes, a) = m.destructured
-            val ano =
-                if (a.length == 2) {
-                    val aa = a.toInt()
-                    if (aa < PIVO_SECULO) SECULO_21 + aa else SECULO_20 + aa
-                } else {
-                    a.toInt()
-                }
-            return criar(ano, mes.toInt(), d.toInt())
+            return criar(anoCompleto(a), mes.toInt(), d.toInt())
         }
         return null
+    }
+
+    private fun anoCompleto(digitos: String): Int {
+        val ano = digitos.toInt()
+        return when {
+            digitos.length > 2 -> ano
+            ano < PIVO_SECULO -> SECULO_21 + ano
+            else -> SECULO_20 + ano
+        }
     }
 
     /** Data serial do Excel (sistema 1900, incluindo o falso 29/02/1900 = serial 60, que vira `null`). */
