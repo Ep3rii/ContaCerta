@@ -72,11 +72,11 @@ class LancamentoFluxoTest {
     @Test
     fun salvarSemCamposMostraErrosNoCampo() {
         abrirFormulario()
-        compose.onNodeWithTag(TagsFormulario.SALVAR).performScrollTo().performClick()
+        compose.onNodeWithTag(TagsFormulario.SALVAR).performClick()
         // O formulário continua aberto, com erro no campo (o foco pode abrir o teclado).
         compose.fecharTeclado()
         compose.onAllNodesWithText("Campo obrigatório")[0].performScrollTo().assertIsDisplayed()
-        compose.onNodeWithTag(TagsFormulario.SALVAR).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag(TagsFormulario.SALVAR).assertIsDisplayed()
     }
 
     @Test

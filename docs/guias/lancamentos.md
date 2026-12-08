@@ -22,7 +22,7 @@ Gerais) ficam sem grupo padrão e o grupo é escolhido no lançamento.
 
 ## Novo lançamento
 
-Toque em **Novo lançamento** (disponível nas telas principais) e escolha o tipo:
+Toque no botão **+** da barra inferior, ou numa ação rápida do Início, e escolha o tipo:
 
 | Tipo | O que registra | Categorias oferecidas (FR-014a) |
 | --- | --- | --- |
@@ -35,7 +35,8 @@ valor (aceita vírgula: `487,30`, `1.234,56`), grupo e observação (opcional). 
 mostram a mensagem no próprio campo (FR-002); o valor precisa ser maior que zero e no máximo
 R$ 999.999.999,99.
 
-- **Grupo**: ao escolher a categoria, o grupo padrão dela é pré-selecionado e pode ser trocado.
+- **Grupo**: ao escolher a categoria, o grupo padrão dela é pré-selecionado e pode ser trocado. Numa saída, os
+  botões Necessidades, Desejos e Futuro são atalhos: cada um escolhe o primeiro grupo daquela faixa.
 - **Sugestão**: ao digitar a descrição de um lançamento novo, o app procura o lançamento mais recente
   com a mesma descrição (sem diferenciar maiúsculas e acentos) ou, se não houver, com as mesmas 3
   primeiras palavras, e sugere a categoria, a subcategoria e o grupo dele (FR-004). Escolher uma
