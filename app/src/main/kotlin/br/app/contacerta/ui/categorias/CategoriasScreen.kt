@@ -22,7 +22,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -32,7 +31,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import br.app.contacerta.R
 import br.app.contacerta.domain.calc.TotalCategoria
 import br.app.contacerta.domain.format.PercentualBr
-import br.app.contacerta.domain.model.FaixaRegra
 import br.app.contacerta.domain.model.Id
 import br.app.contacerta.domain.model.Money
 import br.app.contacerta.ui.components.AcoesPeriodo
@@ -48,7 +46,7 @@ import br.app.contacerta.ui.theme.LocalCoresMarca
 fun CategoriasScreen(
     onAbrirCategoria: (Id) -> Unit,
     onAjustarMetas: () -> Unit,
-    onNovaSaida: () -> Unit,
+    onGuardar: () -> Unit,
     viewModel: CategoriasViewModel = hiltViewModel(),
 ) {
     val estado by viewModel.estado.collectAsStateWithLifecycle()
@@ -57,7 +55,7 @@ fun CategoriasScreen(
         AcoesRegra(
             onAbrirCategoria,
             onAjustarMetas,
-            onNovaSaida,
+            onGuardar,
             viewModel::tentarNovamente,
             AcoesPeriodo(
                 viewModel::escolherMes,
@@ -95,27 +93,18 @@ fun CategoriasConteudo(
     }
 }
 
-@Composable
-internal fun FaixaRegra.cor(): Color =
-    when (this) {
-        FaixaRegra.NECESSIDADES -> MaterialTheme.colorScheme.secondary
-        FaixaRegra.DESEJOS -> LocalCoresMarca.current.desejos
-        FaixaRegra.FUTURO -> LocalCoresMarca.current.futuro
-        FaixaRegra.NENHUMA -> MaterialTheme.colorScheme.outline
-    }
-
 /**
- * Quanto falta para a meta do Futuro. Leva a uma nova saída, e não a uma transferência: transferências entre
- * contas próprias ficam fora da regra (FR-008).
+ * Quanto falta para a meta do Futuro. Leva a uma transferência: guardar em Poupança ou Investimento conta como Futuro
+ * (spec 005, US2).
  */
 @Composable
 internal fun CartaoFuturo(
     falta: Money,
-    onNovaSaida: () -> Unit,
+    onGuardar: () -> Unit,
 ) {
     val marca = LocalCoresMarca.current
     Surface(
-        onClick = onNovaSaida,
+        onClick = onGuardar,
         shape = MaterialTheme.shapes.large,
         color = marca.destaque,
         contentColor = marca.sobreDestaque,

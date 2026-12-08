@@ -258,6 +258,9 @@
         <item quantity="one">%1$d lançamento no período</item>
         <item quantity="other">%1$d lançamentos no período</item>
     </plurals>
+    <string name="contas_sem_lancamentos">Nenhum lançamento no período</string>
+    <string name="contas_sem_movimento">Sem movimento no período</string>
+    <string name="contas_movimento_titulo">Movimento</string>
     <string name="contas_reordenar">Reordenar contas</string>
     <string name="reordenar_titulo">Reordenar contas</string>
     <string name="reordenar_ajuda">Arraste pela alça ou use as setas. A ordem vale em todo o app.</string>
@@ -309,10 +312,15 @@
     <string name="cadastro_erro_gravacao">Não foi possível gravar no aparelho. Libere espaço e tente de novo.</string>
 
     <!-- Categorias (US5) -->
-    <string name="mais_categorias">Categorias e subcategorias</string>
-    <string name="mais_categorias_desc">Tipo, regra 50/30/20, arquivar e excluir</string>
+    <string name="mais_categorias">Categorias</string>
+    <string name="mais_categorias_desc">Subcategorias e faixa da regra 50/30/20</string>
     <string name="categorias_titulo">Categorias</string>
-    <string name="categorias_nova">Nova categoria</string>
+    <string name="categorias_nova">Nova</string>
+    <string name="categorias_aba_despesas">Despesas</string>
+    <string name="categorias_aba_receitas">Receitas</string>
+    <string name="categorias_aba_transferencias">Transferências</string>
+    <string name="categorias_arquivadas">Arquivadas</string>
+    <string name="categoria_excluir">Excluir categoria</string>
     <string name="categoria_nova_titulo">Nova categoria</string>
     <string name="categoria_editar_titulo">Editar categoria</string>
     <string name="categoria_tipo">Tipo</string>
@@ -341,7 +349,7 @@
     <string name="regra_acima">%1$s acima</string>
     <string name="regra_faltam">faltam %1$s</string>
     <string name="regra_guardar">Guarde %1$s para o futuro e feche o período dentro da regra.</string>
-    <string name="regra_guardar_como">Registre como saída e escolha Futuro. Transferências entre contas não contam.</string>
+    <string name="regra_guardar_como">Transfira para uma conta Poupança ou Investimento, ou registre uma saída em Futuro.</string>
     <string name="regra_meta_max">meta até %1$d%%</string>
     <string name="regra_meta_min">meta de pelo menos %1$d%%</string>
     <string name="regra_dentro">Dentro da meta</string>

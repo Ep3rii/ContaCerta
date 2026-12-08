@@ -1,126 +1,46 @@
 package br.app.contacerta.ui.cadastros
 
-import androidx.annotation.StringRes
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import br.app.contacerta.R
-import br.app.contacerta.domain.model.Categoria
-import br.app.contacerta.domain.model.FaixaRegra
-import br.app.contacerta.domain.model.Id
-import br.app.contacerta.domain.model.Subcategoria
-import br.app.contacerta.domain.model.TipoCategoria
 import br.app.contacerta.domain.repo.TipoCadastro
-import br.app.contacerta.ui.components.Cartao
 
-/** Identificadores da tela de categorias para testes de UI. */
-object TagsCadastros {
-    const val NOVA_CATEGORIA = "categorias_nova"
-    const val NOME = "cadastro_nome"
-    const val TIPO = "cadastro_tipo"
-    const val REGRA = "cadastro_regra"
-    const val ARQUIVADO = "cadastro_arquivado"
-    const val SALVAR = "cadastro_salvar"
-    const val EXCLUIR = "cadastro_excluir"
-
-    fun categoria(id: Id): String = "categoria_$id"
-
-    fun novaSubcategoria(categoriaId: Id): String = "subcategoria_nova_$categoriaId"
-
-    fun subcategoria(id: Id): String = "subcategoria_$id"
-}
-
-/** Nome exibido do tipo de categoria. */
-@StringRes
-fun TipoCategoria.rotulo(): Int =
-    when (this) {
-        TipoCategoria.RECEITA -> R.string.tipo_categoria_receita
-        TipoCategoria.DESPESA -> R.string.tipo_categoria_despesa
-        TipoCategoria.TRANSFERENCIA -> R.string.tipo_categoria_transferencia
-        TipoCategoria.AMBOS -> R.string.tipo_categoria_ambos
-    }
-
-/** Só despesas entram na regra 50/30/20. */
-internal fun TipoCategoria.temRegra(): Boolean = this == TipoCategoria.DESPESA || this == TipoCategoria.AMBOS
-
-/** Nome exibido da faixa da regra 50/30/20. */
-@StringRes
-fun FaixaRegra.rotulo(): Int =
-    when (this) {
-        FaixaRegra.NECESSIDADES -> R.string.faixa_necessidades
-        FaixaRegra.DESEJOS -> R.string.faixa_desejos
-        FaixaRegra.FUTURO -> R.string.faixa_futuro
-        FaixaRegra.NENHUMA -> R.string.faixa_nenhuma
-    }
-
-/** Categorias e subcategorias (FR-014): tipo, regra 50/30/20 (spec 005), arquivar e excluir com destino (US5-3). */
-@OptIn(ExperimentalMaterial3Api::class)
+/** Categorias e subcategorias (FR-014, spec 005): a lista por faixa da regra e, ao tocar numa categoria, a página dela. */
 @Composable
 fun CategoriasEditScreen(
     onVoltar: () -> Unit,
     viewModel: CadastrosViewModel = hiltViewModel(),
 ) {
     val estado by viewModel.estado.collectAsStateWithLifecycle()
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text(stringResource(R.string.categorias_titulo)) },
-                navigationIcon = {
-                    IconButton(onClick = onVoltar) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.voltar))
-                    }
-                },
-                actions = {
-                    TextButton(onClick = viewModel::novaCategoria, modifier = Modifier.testTag(TagsCadastros.NOVA_CATEGORIA)) {
-                        Icon(Icons.Filled.Add, contentDescription = null)
-                        Text(stringResource(R.string.categorias_nova))
-                    }
-                },
-            )
-        },
-    ) { padding ->
-        CategoriasConteudo(
+    var aba by rememberSaveable { mutableStateOf(AbaCategorias.DESPESAS) }
+    val rolagem = rememberLazyListState()
+    BackHandler(enabled = estado.categoria != null, onBack = viewModel::fecharFormularios)
+    val form = estado.categoria
+    if (form == null) {
+        ListaCategorias(
             estado,
-            onEditar = viewModel::editarCategoria,
-            onNovaSubcategoria = viewModel::novaSubcategoria,
-            onEditarSubcategoria = viewModel::editarSubcategoria,
-            modifier = Modifier.padding(padding),
+            aba,
+            AcoesListaCategorias({ aba = it }, { viewModel.novaCategoria(aba.tipoNovo) }, viewModel::editarCategoria, onVoltar),
+            rolagem,
         )
-    }
-    estado.categoria?.let { f ->
-        CategoriaDialog(
-            form = f,
-            estado = estado,
-            onAlterar = viewModel::alterarCategoria,
-            onSalvar = viewModel::salvarCategoria,
-            onExcluir = { f.id?.let { viewModel.pedirExclusao(TipoCadastro.CATEGORIA, it) } },
-            onCancelar = viewModel::fecharFormularios,
+    } else {
+        PaginaCategoria(
+            form,
+            estado,
+            AcoesCategoria(
+                onAlterar = viewModel::alterarCategoria,
+                onSalvar = viewModel::salvarCategoria,
+                onExcluir = { form.id?.let { viewModel.pedirExclusao(TipoCadastro.CATEGORIA, it) } },
+                onNovaSubcategoria = { form.id?.let(viewModel::novaSubcategoria) },
+                onSubcategoria = viewModel::editarSubcategoria,
+                onVoltar = viewModel::fecharFormularios,
+            ),
         )
     }
     estado.subcategoria?.let { f ->
@@ -129,7 +49,7 @@ fun CategoriasEditScreen(
             onAlterar = viewModel::alterarSubcategoria,
             onSalvar = viewModel::salvarSubcategoria,
             onExcluir = { f.id?.let { viewModel.pedirExclusao(TipoCadastro.SUBCATEGORIA, it) } },
-            onCancelar = viewModel::fecharFormularios,
+            onCancelar = viewModel::fecharSubcategoria,
         )
     }
     estado.excluindo?.let { ex ->
@@ -139,56 +59,5 @@ fun CategoriasEditScreen(
             onArquivar = viewModel::arquivar,
             onCancelar = viewModel::cancelarExclusao,
         )
-    }
-}
-
-/** Lista de categorias com as subcategorias (sem estado; usada também nos screenshots). */
-@Composable
-fun CategoriasConteudo(
-    estado: CadastrosUiState,
-    onEditar: (Categoria) -> Unit,
-    onNovaSubcategoria: (Id) -> Unit,
-    onEditarSubcategoria: (Subcategoria) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val subs = estado.subcategoriasPorCategoria
-    LazyColumn(
-        modifier.fillMaxSize(),
-        contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        if (estado.erroGravacao) item { Text(stringResource(R.string.cadastro_erro_gravacao), color = MaterialTheme.colorScheme.error) }
-        items(estado.categorias, key = { it.id }) { c ->
-            Cartao(Modifier.fillMaxWidth()) {
-                Column(Modifier.clickable { onEditar(c) }.padding(16.dp).testTag(TagsCadastros.categoria(c.id))) {
-                    Text(c.nome, style = MaterialTheme.typography.titleMedium)
-                    val detalhes =
-                        listOfNotNull(
-                            stringResource(c.tipo.rotulo()),
-                            stringResource(estado.faixa(c.grupoPadraoId)?.rotulo() ?: R.string.categoria_regra_escolher)
-                                .takeIf { c.tipo.temRegra() },
-                            stringResource(R.string.contas_arquivada).takeIf { c.arquivada },
-                        )
-                    Text(detalhes.joinToString(" • "), style = MaterialTheme.typography.bodySmall)
-                }
-                HorizontalDivider()
-                Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
-                    subs[c.id].orEmpty().forEach { s ->
-                        Text(
-                            if (s.arquivada) "${s.nome} (${stringResource(R.string.contas_arquivada)})" else s.nome,
-                            style = MaterialTheme.typography.bodyMedium,
-                            modifier =
-                                Modifier.fillMaxWidth().clickable {
-                                    onEditarSubcategoria(s)
-                                }.padding(vertical = 10.dp).testTag(TagsCadastros.subcategoria(s.id)),
-                        )
-                    }
-                    TextButton(onClick = { onNovaSubcategoria(c.id) }, modifier = Modifier.testTag(TagsCadastros.novaSubcategoria(c.id))) {
-                        Icon(Icons.Filled.Add, contentDescription = null)
-                        Text(stringResource(R.string.subcategoria_nova), modifier = Modifier.padding(start = 4.dp))
-                    }
-                }
-            }
-        }
     }
 }

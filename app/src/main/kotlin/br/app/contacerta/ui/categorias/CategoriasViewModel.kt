@@ -46,12 +46,12 @@ class CategoriasViewModel
                 .flatMapLatest { ep ->
                     combine(
                         resumos.observarResumo(ep.periodo),
-                        resumos.observarDespesasPorGrupo(ep.periodo),
+                        combine(resumos.observarDespesasPorGrupo(ep.periodo), resumos.observarGuardado(ep.periodo), ::Pair),
                         resumos.observarDespesasPorCategoria(ep.periodo),
                         cadastros.observarGrupos(),
                         config.observar(),
-                    ) { resumo, porGrupo, porCategoria, grupos, metas ->
-                        val regra = Regra503020.calcular(resumo.receitas, porGrupo, grupos, metas)
+                    ) { resumo, (porGrupo, guardado), porCategoria, grupos, metas ->
+                        val regra = Regra503020.calcular(resumo.receitas, porGrupo, grupos, metas, guardado)
                         CategoriasUiState(
                             carregando = false,
                             periodo = ep.periodo,

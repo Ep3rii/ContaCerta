@@ -18,6 +18,7 @@ plugins {
 }
 
 apply(from = "gradle/codigo-limpo.gradle.kts")
+apply(from = "gradle/pecas-visuais.gradle.kts")
 
 subprojects {
     apply(plugin = "org.jlleitschuh.gradle.ktlint")

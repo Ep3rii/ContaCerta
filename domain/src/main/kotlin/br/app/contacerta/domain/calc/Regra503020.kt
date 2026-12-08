@@ -18,26 +18,32 @@ object Regra503020 {
 
     private const val CEM = 100L
 
-    /** Calcula as faixas a partir das despesas por grupo (como o banco entrega) e da faixa de cada grupo. */
+    /**
+     * Calcula as faixas a partir das despesas por grupo (como o banco entrega) e da faixa de cada grupo. O dinheiro
+     * [guardado] ([DinheiroGuardado]) entra em Futuro, que não fica negativo quando há mais resgates.
+     */
     fun calcular(
         receitas: Money,
         despesasPorGrupo: Map<Id, Money>,
         grupos: List<Grupo>,
         config: ConfigUsuario,
+        guardado: Money = Money.ZERO,
     ): ResultadoRegra {
         if (!receitas.isPositive) return ResultadoRegra(receitas, emptyList())
         val faixaDoGrupo = grupos.associate { it.id to it.faixa }
         val porFaixa = despesasPorGrupo.entries.groupBy({ faixaDoGrupo[it.key] ?: FaixaRegra.NENHUMA }, { it.value })
         val faixas =
             FAIXAS.map { f ->
-                val realizado = Money.sum(porFaixa[f].orEmpty())
+                val despesas = Money.sum(porFaixa[f].orEmpty())
+                val realizado = if (f == FaixaRegra.FUTURO) maxOf(Money.ZERO, despesas + guardado) else despesas
                 val meta = meta(f, config)
                 val limite = receitas.cents.toBigInteger() * meta.toBigInteger()
                 val gasto = realizado.cents.toBigInteger() * CEM.toBigInteger()
                 val dentro = if (f == FaixaRegra.FUTURO) gasto >= limite else gasto <= limite
                 ResultadoFaixa(f, realizado, meta, dentro)
             }
-        return ResultadoRegra(receitas, faixas)
+        val despesasFuturo = Money.sum(porFaixa[FaixaRegra.FUTURO].orEmpty())
+        return ResultadoRegra(receitas, faixas, maxOf(Money.ZERO, despesasFuturo + guardado) - despesasFuturo)
     }
 
     /** Despesas (saídas não-transferência) por grupo no período, calculadas sobre os lançamentos. */

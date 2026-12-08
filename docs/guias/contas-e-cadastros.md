@@ -23,7 +23,8 @@ Lançamentos com data futura ficam de fora.
 
 ### Entradas e saídas por conta
 
-Usa o mesmo período global das outras telas. O primeiro cartão soma todas as contas; os outros são de cada uma.
+Usa o mesmo período global das outras telas, com os botões Semana, Mês, Ano, Tudo e Personalizado. O primeiro cartão
+soma todas as contas; os outros são de cada uma. As contas sem movimento no período ficam juntas no fim.
 
 | Valor | Como é calculado (FR-018) |
 | --- | --- |
@@ -51,7 +52,8 @@ vale em todas as telas imediatamente, inclusive nos lançamentos antigos.
 
 ## Categorias e subcategorias
 
-Em **Mais → Categorias e subcategorias**:
+Em **Mais → Categorias**, as abas Despesas, Receitas e Transferências. As despesas aparecem separadas pela faixa da
+regra 50/30/20, e as arquivadas ficam no fim. Tocar numa categoria abre a página dela:
 
 - **Tipo** da categoria: Receita, Despesa, Transferência ou "Receita e despesa". O formulário de lançamento
   mostra só as compatíveis com o tipo escolhido (FR-014a). Mudar uma categoria para "Transferência" (ou

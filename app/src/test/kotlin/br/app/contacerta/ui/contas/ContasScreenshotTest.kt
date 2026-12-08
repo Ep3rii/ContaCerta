@@ -14,11 +14,16 @@ import br.app.contacerta.domain.model.Conta
 import br.app.contacerta.domain.model.Money
 import br.app.contacerta.domain.model.TipoConta
 import br.app.contacerta.testutil.Dados
+import br.app.contacerta.ui.cadastros.AbaCategorias
+import br.app.contacerta.ui.cadastros.AcoesCategoria
 import br.app.contacerta.ui.cadastros.AcoesContaEdit
+import br.app.contacerta.ui.cadastros.AcoesListaCategorias
 import br.app.contacerta.ui.cadastros.CadastrosUiState
-import br.app.contacerta.ui.cadastros.CategoriasConteudo
 import br.app.contacerta.ui.cadastros.ContaEditConteudo
 import br.app.contacerta.ui.cadastros.ContaEditUiState
+import br.app.contacerta.ui.cadastros.FormCategoria
+import br.app.contacerta.ui.cadastros.ListaCategorias
+import br.app.contacerta.ui.cadastros.PaginaCategoria
 import br.app.contacerta.ui.lancamentos.OPCOES
 import br.app.contacerta.ui.sincronizacao.CartaoSincronizacaoConteudo
 import br.app.contacerta.ui.sincronizacao.SincronizacaoUiState
@@ -135,11 +140,26 @@ class ContasScreenshotTest {
 
     private val cadastros =
         CadastrosUiState(
-            categorias = listOf(Dados.alimentacao, Dados.lazer.copy(arquivada = true), Dados.receitas, Dados.transfSaida),
+            categorias =
+                listOf(
+                    Dados.alimentacao,
+                    Dados.lazer,
+                    Dados.lazer.copy(id = "c-car", nome = "Cartão de Crédito", grupoPadraoId = null),
+                    Dados.lazer.copy(id = "c-ant", nome = "Viagem 2024", arquivada = true),
+                    Dados.receitas,
+                    Dados.transfSaida,
+                ),
             subcategorias = listOf(Dados.mercado),
             grupos = listOf(Dados.necessidades, Dados.desejos, Dados.transferencia),
         )
 
     @Test
-    fun categorias() = capturar("categorias") { CategoriasConteudo(cadastros, {}, {}, {}) }
+    fun categorias() = capturar("categorias") { ListaCategorias(cadastros, AbaCategorias.DESPESAS, AcoesListaCategorias()) }
+
+    @Test
+    fun paginaCategoria() =
+        capturar("categoria_pagina") {
+            val a = Dados.alimentacao
+            PaginaCategoria(FormCategoria(a.id, a.nome, a.tipo, a.grupoPadraoId), cadastros, AcoesCategoria())
+        }
 }

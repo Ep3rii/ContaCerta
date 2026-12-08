@@ -1,8 +1,9 @@
 package br.app.contacerta.ui.mais
 
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -14,66 +15,80 @@ import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Percent
 import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.UploadFile
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.ListItem
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import br.app.contacerta.R
 import br.app.contacerta.ui.components.BarraTitulo
+import br.app.contacerta.ui.components.Cartao
+import br.app.contacerta.ui.components.DivisorCartao
+import br.app.contacerta.ui.components.LinhaNavegacao
+import br.app.contacerta.ui.components.TituloSecao
 
-/** Tela "Mais", aberta pelo menu do Início: conta e proteção, cadastros e metas, planilhas e Sobre. */
+/** Tela "Mais", aberta pelo menu do Início: um cartão por assunto. */
 @Composable
 fun MaisScreen(
     acoes: AcoesMais,
     onVoltar: () -> Unit,
 ) {
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+    Column(Modifier.fillMaxSize()) {
         BarraTitulo(stringResource(R.string.nav_mais), onVoltar)
-        Secao(R.string.mais_secao_conta)
-        Item(R.string.mais_conta, R.string.mais_conta_desc, Icons.Filled.Cloud, TagsMais.CONTA, acoes.onConta)
-        Item(R.string.mais_seguranca, R.string.mais_seguranca_desc, Icons.Filled.Security, TagsMais.SEGURANCA, acoes.onSeguranca)
-        Secao(R.string.mais_secao_cadastros)
-        Item(R.string.mais_categorias, R.string.mais_categorias_desc, Icons.Filled.Category, TagsMais.CATEGORIAS, acoes.onCategorias)
-        Item(R.string.mais_metas, R.string.mais_metas_desc, Icons.Filled.Percent, TagsMais.METAS, acoes.onMetas)
-        Secao(R.string.mais_secao_dados)
-        Item(R.string.mais_importar, R.string.mais_importar_desc, Icons.Filled.UploadFile, TagsMais.IMPORTAR, acoes.onImportar)
-        Item(R.string.mais_exportar, R.string.mais_exportar_desc, Icons.Filled.Download, TagsMais.EXPORTAR, acoes.onExportar)
-        HorizontalDivider()
-        Item(R.string.mais_sobre, R.string.mais_sobre_desc, Icons.Filled.Info, TagsMais.SOBRE, acoes.onSobre)
+        Column(
+            Modifier.verticalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 32.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            Secao(
+                R.string.mais_secao_conta,
+                ItemMais(R.string.mais_conta, R.string.mais_conta_desc, Icons.Filled.Cloud, TagsMais.CONTA, acoes.onConta),
+                ItemMais(
+                    R.string.mais_seguranca,
+                    R.string.mais_seguranca_desc,
+                    Icons.Filled.Security,
+                    TagsMais.SEGURANCA,
+                    acoes.onSeguranca,
+                ),
+            )
+            Secao(
+                R.string.mais_secao_cadastros,
+                ItemMais(
+                    R.string.mais_categorias,
+                    R.string.mais_categorias_desc,
+                    Icons.Filled.Category,
+                    TagsMais.CATEGORIAS,
+                    acoes.onCategorias,
+                ),
+                ItemMais(R.string.mais_metas, R.string.mais_metas_desc, Icons.Filled.Percent, TagsMais.METAS, acoes.onMetas),
+            )
+            Secao(
+                R.string.mais_secao_dados,
+                ItemMais(R.string.mais_importar, R.string.mais_importar_desc, Icons.Filled.UploadFile, TagsMais.IMPORTAR, acoes.onImportar),
+                ItemMais(R.string.mais_exportar, R.string.mais_exportar_desc, Icons.Filled.Download, TagsMais.EXPORTAR, acoes.onExportar),
+            )
+            Secao(null, ItemMais(R.string.mais_sobre, R.string.mais_sobre_desc, Icons.Filled.Info, TagsMais.SOBRE, acoes.onSobre))
+        }
     }
 }
 
 @Composable
-private fun Secao(titulo: Int) {
-    Text(
-        stringResource(titulo),
-        style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.padding(start = 16.dp, top = 16.dp, bottom = 4.dp).semantics { heading() },
-    )
-}
-
-@Composable
-private fun Item(
-    titulo: Int,
-    descricao: Int,
-    icone: ImageVector,
-    tag: String,
-    onClick: () -> Unit,
+private fun Secao(
+    titulo: Int?,
+    vararg itens: ItemMais,
 ) {
-    ListItem(
-        headlineContent = { Text(stringResource(titulo)) },
-        supportingContent = { Text(stringResource(descricao)) },
-        leadingContent = { Icon(icone, contentDescription = null) },
-        modifier = Modifier.clickable(onClick = onClick).testTag(tag),
-    )
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        titulo?.let { TituloSecao(stringResource(it)) }
+        Cartao(Modifier.fillMaxWidth()) {
+            itens.forEachIndexed { i, item ->
+                if (i > 0) DivisorCartao()
+                LinhaNavegacao(
+                    stringResource(item.titulo),
+                    item.onClick,
+                    Modifier.testTag(item.tag),
+                    detalhe = stringResource(item.descricao),
+                    icone = item.icone,
+                )
+            }
+        }
+    }
 }
