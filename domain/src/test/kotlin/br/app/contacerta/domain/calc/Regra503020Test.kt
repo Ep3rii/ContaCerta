@@ -102,4 +102,15 @@ class Regra503020Test {
             assertEquals(Money(esperado["futuro"]!!.jsonPrimitive.long), r.faixa(FaixaRegra.FUTURO)!!.realizado, "futuro $rotulo")
         }
     }
+
+    @Test
+    fun `valor da meta e diferenca em centavos (spec 003)`() {
+        val grupos =
+            listOf(Grupo("n", "N", FaixaRegra.NECESSIDADES), Grupo("d", "D", FaixaRegra.DESEJOS), Grupo("f", "F", FaixaRegra.FUTURO))
+        // Receitas de R$ 100,01: 50% = 50,005 (máximo 50,00), 30% = 30,003 e 20% = 20,002 (mínimo 20,01).
+        val gastos = mapOf("n" to Money(50_01), "d" to Money(30_00), "f" to Money(20_00))
+        val r = Regra503020.calcular(Money(100_01), gastos, grupos, ConfigUsuario())
+        assertEquals(listOf(Money(50_00), Money(30_00), Money(20_01)), r.faixas.map(r::valorMeta))
+        assertEquals(listOf(Money(1), Money.ZERO, Money(1)), r.faixas.map(r::diferenca))
+    }
 }

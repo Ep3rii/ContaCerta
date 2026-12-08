@@ -19,6 +19,7 @@ class ContrasteTest {
     private fun conferir(
         c: ColorScheme,
         f: CoresFinanceiras,
+        m: CoresMarca,
     ) {
         val fundos = listOf(c.surface, c.surfaceContainerLowest, c.surfaceContainer, c.surfaceContainerHigh)
         val textos = listOf(c.onSurface, c.onSurfaceVariant, c.primary, c.tertiary, c.error, f.entrada, f.saida, f.transferencia)
@@ -37,14 +38,19 @@ class ContrasteTest {
                     c.onSurfaceVariant to c.surfaceContainerHighest,
                     c.inverseOnSurface to c.inverseSurface,
                     c.inversePrimary to c.inverseSurface,
+                    m.avisoTexto to m.avisoFundo,
+                    m.sobreDestaque to m.destaque,
+                    m.sobreDestaqueSuave to m.destaque,
+                    CoresEscuras.entrada to m.destaque,
+                    CoresEscuras.saida to m.destaque,
                 )
         pares.forEach { (texto, fundo) -> assertTrue("$texto sobre $fundo: ${contraste(texto, fundo)}", contraste(texto, fundo) >= 4.5f) }
         fundos.forEach { assertTrue("contorno sobre $it: ${contraste(c.outline, it)}", contraste(c.outline, it) >= 3f) }
     }
 
     @Test
-    fun claro() = conferir(Claro, CoresClaras)
+    fun claro() = conferir(Claro, CoresClaras, MarcaClara)
 
     @Test
-    fun escuro() = conferir(Escuro, CoresEscuras)
+    fun escuro() = conferir(Escuro, CoresEscuras, MarcaEscura)
 }

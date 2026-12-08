@@ -65,7 +65,7 @@ fun LinhaUnica(
         style = estilo,
         maxLines = 1,
         softWrap = false,
-        autoSize = TextAutoSize.StepBased(minFontSize = 6.sp, maxFontSize = estilo.fontSize),
+        autoSize = TextAutoSize.StepBased(minFontSize = 4.sp, maxFontSize = estilo.fontSize),
         modifier = modifier,
     )
 }
