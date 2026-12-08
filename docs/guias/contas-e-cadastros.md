@@ -81,7 +81,7 @@ sincronizados como qualquer alteração.
 
 ## Para desenvolvedores
 
-- Regras: `domain/.../calc/Contas.kt` — `SaldoConta` (S1) e `ResumoPorConta` (C1); `ContasTest` confere o
+- Regras: `domain/.../calc/{SaldoConta,ResumoPorConta}.kt` — `SaldoConta` (S1) e `ResumoPorConta` (C1); `ContasTest` confere o
   resultado por conta com o golden do protótipo.
 - SQL: `data/.../db/dao/ContaResumoDao.kt` e `data/.../repo/ResumoContasRepositoryImpl.kt`; o `ResumoDaoTest`
   compara com o domínio. Exclusão com destino e recálculo de transferência:

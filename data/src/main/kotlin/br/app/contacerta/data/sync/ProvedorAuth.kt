@@ -1,28 +1,6 @@
 package br.app.contacerta.data.sync
 
 import kotlinx.coroutines.flow.Flow
-import java.io.IOException
-
-/** Estado da sessão na nuvem. */
-sealed interface SessaoNuvem {
-    /** Lendo a sessão salva. */
-    data object Carregando : SessaoNuvem
-
-    /** Sem conta: o app funciona só no aparelho. */
-    data object Desconectado : SessaoNuvem
-
-    /** Conta ativa; [email] é exibido só na tela "Conta e sincronização". */
-    data class Conectado(
-        val userId: String,
-        val email: String?,
-    ) : SessaoNuvem
-}
-
-/** O código digitado está errado ou expirou (FR-028). */
-class CodigoInvalidoException : IOException("Código inválido ou expirado")
-
-/** O servidor recusou novos envios de código por enquanto. */
-class LimiteDeEnvioException : IOException("Limite de envios atingido")
 
 /**
  * Operações de login na nuvem. A implementação real é [SupabaseProvedorAuth]; os testes usam um provedor

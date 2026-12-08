@@ -53,7 +53,6 @@ import br.app.contacerta.R
 import br.app.contacerta.domain.calc.Regra503020
 import br.app.contacerta.domain.lancamento.CampoLancamento
 import br.app.contacerta.domain.lancamento.ErroCampo
-import br.app.contacerta.domain.model.FaixaRegra
 import br.app.contacerta.domain.model.Grupo
 import br.app.contacerta.domain.model.Lancamento
 import br.app.contacerta.domain.model.TipoLancamento
@@ -104,23 +103,6 @@ fun LancamentoFormScreen(
             ),
     )
 }
-
-/** Callbacks do formulário agrupados. */
-data class AcoesForm(
-    val onTipo: (TipoLancamento) -> Unit = {},
-    val onData: (kotlinx.datetime.LocalDate) -> Unit = {},
-    val onConta: (String) -> Unit = {},
-    val onContaDestino: (String) -> Unit = {},
-    val onDescricao: (String) -> Unit = {},
-    val onCategoria: (String) -> Unit = {},
-    val onSubcategoria: (String?) -> Unit = {},
-    val onGrupo: (String) -> Unit = {},
-    val onValor: (String) -> Unit = {},
-    val onObservacao: (String) -> Unit = {},
-    val onRepetir: (Boolean) -> Unit = {},
-    val onSalvar: () -> Unit = {},
-    val onVoltar: () -> Unit = {},
-)
 
 /** Formulário sem ViewModel (usado nos screenshots). "Salvar" fica fixo embaixo, acima do teclado. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -399,21 +381,6 @@ private fun AtalhosRegra(
             }
         }
     }
-}
-
-/** Identificadores estáveis dos campos para testes de UI (independentes do texto exibido). */
-object TagsFormulario {
-    const val CONTA = "form_conta"
-    const val CONTA_DESTINO = "form_conta_destino"
-    const val DESCRICAO = "form_descricao"
-    const val CATEGORIA = "form_categoria"
-    const val SUBCATEGORIA = "form_subcategoria"
-    const val VALOR = "form_valor"
-    const val GRUPO = "form_grupo"
-    const val SALVAR = "form_salvar"
-    const val REPETIR = "form_repetir"
-
-    fun faixa(f: FaixaRegra) = "form_faixa_${f.name}"
 }
 
 private fun rotuloTipo(t: TipoLancamento) =

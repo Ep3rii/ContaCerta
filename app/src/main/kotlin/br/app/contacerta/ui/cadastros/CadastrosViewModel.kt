@@ -3,11 +3,9 @@ package br.app.contacerta.ui.cadastros
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import br.app.contacerta.domain.model.Categoria
-import br.app.contacerta.domain.model.FaixaRegra
 import br.app.contacerta.domain.model.Grupo
 import br.app.contacerta.domain.model.Id
 import br.app.contacerta.domain.model.Subcategoria
-import br.app.contacerta.domain.model.TipoCategoria
 import br.app.contacerta.domain.repo.CadastroEmUsoException
 import br.app.contacerta.domain.repo.CadastroRepository
 import br.app.contacerta.domain.repo.FalhaDeGravacaoException
@@ -24,60 +22,6 @@ import kotlinx.coroutines.launch
 import timber.log.Timber
 import java.util.UUID
 import javax.inject.Inject
-
-/** Erro de um formulário de cadastro. */
-enum class ErroCadastro { NOME_OBRIGATORIO, NOME_LONGO, NOME_DUPLICADO }
-
-/** Formulário de categoria (FR-014). */
-data class FormCategoria(
-    val id: Id? = null,
-    val nome: String = "",
-    val tipo: TipoCategoria = TipoCategoria.DESPESA,
-    val grupoPadraoId: Id? = null,
-    val arquivada: Boolean = false,
-    val ordem: Int = 0,
-    val erro: ErroCadastro? = null,
-)
-
-/** Formulário de subcategoria (FR-014). */
-data class FormSubcategoria(
-    val id: Id? = null,
-    val categoriaId: Id,
-    val nome: String = "",
-    val arquivada: Boolean = false,
-    val erro: ErroCadastro? = null,
-)
-
-/** Formulário de grupo (FR-015). */
-data class FormGrupo(
-    val id: Id? = null,
-    val nome: String = "",
-    val faixa: FaixaRegra = FaixaRegra.NENHUMA,
-    val arquivado: Boolean = false,
-    val ordem: Int = 0,
-    val erro: ErroCadastro? = null,
-)
-
-/** Exclusão em andamento e de que tipo de cadastro. */
-data class ExclusaoCadastro(
-    val tipo: TipoCadastro,
-    val pedido: PedidoExclusao,
-)
-
-/** Estado das telas de categorias e grupos. */
-data class CadastrosUiState(
-    val categorias: List<Categoria> = emptyList(),
-    val subcategorias: List<Subcategoria> = emptyList(),
-    val grupos: List<Grupo> = emptyList(),
-    val categoria: FormCategoria? = null,
-    val subcategoria: FormSubcategoria? = null,
-    val grupo: FormGrupo? = null,
-    val excluindo: ExclusaoCadastro? = null,
-    val erroGravacao: Boolean = false,
-) {
-    /** Subcategorias de cada categoria, em ordem alfabética. */
-    val subcategoriasPorCategoria: Map<Id, List<Subcategoria>> get() = subcategorias.groupBy { it.categoriaId }
-}
 
 /** Gestão de categorias, subcategorias e grupos (US5-3, US5-4, FR-014 a FR-016). */
 @HiltViewModel

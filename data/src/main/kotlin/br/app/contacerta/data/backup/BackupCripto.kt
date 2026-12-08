@@ -1,6 +1,5 @@
 package br.app.contacerta.data.backup
 
-import java.security.GeneralSecurityException
 import java.security.SecureRandom
 import javax.crypto.AEADBadTagException
 import javax.crypto.Cipher
@@ -9,37 +8,6 @@ import javax.crypto.SecretKeyFactory
 import javax.crypto.spec.GCMParameterSpec
 import javax.crypto.spec.PBEKeySpec
 import javax.crypto.spec.SecretKeySpec
-
-/** Senha errada ou arquivo alterado: a tag GCM não confere e nada é restaurado. */
-class SenhaIncorretaException(
-    causa: Throwable? = null,
-) : GeneralSecurityException("Senha incorreta ou arquivo danificado", causa)
-
-/** Parâmetros públicos da cifra, gravados no `manifest.json` (contracts/backup-format.md). */
-data class ParametrosCifra(
-    val salt: ByteArray,
-    val nonce: ByteArray,
-    val iteracoes: Int = BackupCripto.ITERACOES,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is ParametrosCifra && salt.contentEquals(other.salt) && nonce.contentEquals(other.nonce) && iteracoes == other.iteracoes
-
-    override fun hashCode(): Int = (salt.contentHashCode() * HASH + nonce.contentHashCode()) * HASH + iteracoes
-
-    private companion object {
-        const val HASH = 31
-    }
-}
-
-/**
- * Chave já derivada da senha. O arquivo de sincronização a reutiliza, com um nonce novo a cada gravação, para
- * não repetir a derivação (lenta de propósito) nem guardar a senha.
- */
-class ChaveBackup(
-    val chave: SecretKey,
-    val salt: ByteArray,
-    val iteracoes: Int,
-)
 
 /**
  * Cifra do backup com senha (ADR 0004): chave de 256 bits derivada por PBKDF2-HMAC-SHA256 com

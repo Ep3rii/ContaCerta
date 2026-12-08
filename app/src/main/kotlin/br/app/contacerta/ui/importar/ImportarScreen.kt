@@ -61,18 +61,6 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Instant
 
-/** Identificadores da tela de importação para testes de UI. */
-object TagsImportar {
-    const val ESCOLHER = "importar_escolher"
-    const val ACRESCENTAR = "importar_modo_acrescentar"
-    const val SUBSTITUIR = "importar_modo_substituir"
-    const val CONFIRMAR = "importar_confirmar"
-    const val CANCELAR = "importar_cancelar"
-    const val DESFAZER = "importar_desfazer"
-    const val RESUMO = "importar_resumo"
-    const val CONCLUIDA = "importar_concluida"
-}
-
 /** Tipos de arquivo oferecidos no seletor do Android (.xlsx, .xls e .csv; alguns apps de arquivos usam tipos genéricos). */
 private val TIPOS_ACEITOS =
     arrayOf(
@@ -133,19 +121,6 @@ fun ImportarScreen(
         )
     }
 }
-
-/** Ações da tela de importação (permitem montar o conteúdo sem ViewModel nos testes de screenshot). */
-data class AcoesImportar(
-    val escolherArquivo: () -> Unit = {},
-    val escolherModo: (ModoImportacao) -> Unit = {},
-    val cancelar: () -> Unit = {},
-    val importar: () -> Unit = {},
-    val voltarDaConfirmacao: () -> Unit = {},
-    val recomecar: () -> Unit = {},
-    val pedirDesfazer: () -> Unit = {},
-    val confirmarDesfazer: () -> Unit = {},
-    val cancelarDesfazer: () -> Unit = {},
-)
 
 /** Conteúdo sem estado da importação. */
 @Composable

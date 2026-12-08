@@ -1,0 +1,20 @@
+package br.app.contacerta.ui.lancamentos
+
+import br.app.contacerta.domain.model.TipoLancamento
+
+/** Callbacks do formulário agrupados. */
+data class AcoesForm(
+    val onTipo: (TipoLancamento) -> Unit = {},
+    val onData: (kotlinx.datetime.LocalDate) -> Unit = {},
+    val onConta: (String) -> Unit = {},
+    val onContaDestino: (String) -> Unit = {},
+    val onDescricao: (String) -> Unit = {},
+    val onCategoria: (String) -> Unit = {},
+    val onSubcategoria: (String?) -> Unit = {},
+    val onGrupo: (String) -> Unit = {},
+    val onValor: (String) -> Unit = {},
+    val onObservacao: (String) -> Unit = {},
+    val onRepetir: (Boolean) -> Unit = {},
+    val onSalvar: () -> Unit = {},
+    val onVoltar: () -> Unit = {},
+)

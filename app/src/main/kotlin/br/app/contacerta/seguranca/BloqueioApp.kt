@@ -16,18 +16,6 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** Estado do bloqueio do app. */
-enum class EstadoBloqueio {
-    /** Abertura do zero: lendo as preferências antes de mostrar qualquer dado. */
-    VERIFICANDO,
-
-    /** Exige autenticação. */
-    BLOQUEADO,
-
-    /** Liberado. */
-    LIVRE,
-}
-
 /**
  * Bloqueio do app (T154, FR-033): observa o ciclo de vida do processo ([ProcessLifecycleOwner]); ao ir para
  * o segundo plano guarda o instante e, ao voltar, aplica a [BloqueioPolicy] com as preferências atuais.

@@ -8,44 +8,19 @@ import androidx.compose.material3.Shapes
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
-/** Cores semânticas de valores (verde = entrada/positivo, vermelho = saída/negativo), com contraste AA. */
-@Immutable
-data class CoresFinanceiras(
-    val entrada: Color,
-    val saida: Color,
-    val transferencia: Color,
-)
-
 internal val CoresClaras = CoresFinanceiras(Color(0xFF0B7D3E), Color(0xFFC62F35), Color(0xFF2459C9))
+
 internal val CoresEscuras = CoresFinanceiras(Color(0xFF2BD47A), Color(0xFFFF9EA1), Color(0xFF8DB4FF))
 
 val LocalCoresFinanceiras = staticCompositionLocalOf { CoresClaras }
 
-/** Cores da marca que o Material não cobre: cartão de saldo, logo e faixas da regra 50/30/20. */
-@Immutable
-data class CoresMarca(
-    val destaque: Color,
-    val bordaDestaque: Color,
-    val logoLetra: Color,
-    val logoSinal: Color,
-    val avisoFundo: Color,
-    val avisoTexto: Color,
-) {
-    val sobreDestaque = Color.White
-    val sobreDestaqueSuave = Color(0xFFB8C7DC)
-    val desejos = Color(0xFFF5A524)
-    val futuro = Color(0xFF12A150)
-    val barraReceitas = Color(0xFF12A150)
-    val barraDespesas = Color(0xFFE5484D)
-}
-
 internal val MarcaClara =
     CoresMarca(Color(0xFF0B2545), Color(0xFF0B2545), Color(0xFF0B2545), Color(0xFF12A150), Color(0xFFFEF3DC), Color(0xFF8A5A00))
+
 internal val MarcaEscura =
     CoresMarca(Color(0xFF0E3A6B), Color(0xFF2A5590), Color.White, Color(0xFF2BD47A), Color(0xFF3F4450), Color(0xFFFFD48A))
 

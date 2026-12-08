@@ -53,7 +53,7 @@ teste `PrototipoGoldenTest`, com números gerados pelo próprio protótipo (`scr
 
 ## Para desenvolvedores
 
-- Regras: `domain/.../calc/Periodo.kt` (P1), `ResumoPeriodo.kt` (R1), `Graficos.kt` (R2, R3),
+- Regras: `domain/.../calc/Periodo.kt` (P1), `ResumoPeriodo.kt` (R1), `{GraficoMensal,RankingCategorias}.kt` (R2, R3),
   `domain/.../format/PercentualBr.kt`.
 - Agregações em SQL: `data/.../db/dao/ResumoDao.kt` e `data/.../repo/ResumoRepositoryImpl.kt`
   (research R11); o teste `ResumoDaoTest` garante que o SQL dá os mesmos números que o domínio.

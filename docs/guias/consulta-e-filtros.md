@@ -75,7 +75,7 @@ lançamentos (US3-6). Filtros e totais são calculados no banco do aparelho, sem
 - Regra F1: `domain/.../filter/FiltroLancamentos.kt` (`FiltroLancamentos`, `Ordenacao`, `TotaisFiltro`)
   define o que entra, em que ordem e como somar. É a referência de comportamento.
 - SQL: `data/.../db/dao/LancamentoFiltroDao.kt` (`ConsultaSql` monta a consulta com parâmetros; a busca
-  usa a coluna `descricao_norm`, já sem acentos) e `data/.../repo/ConsultaLancamentos.kt` (Paging 3,
+  usa a coluna `descricao_norm`, já sem acentos) e `data/.../repo/ConsultaLancamentosRepositoryImpl.kt` (Paging 3,
   páginas de 60). O teste `LancamentoFiltroDaoTest` compara o SQL com o domínio em várias combinações de
   filtro, período e ordenação.
 - Tela: `app/.../ui/lancamentos/LancamentosViewModel.kt` (filtro, ordenação, cabeçalhos por dia com

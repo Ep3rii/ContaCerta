@@ -1,0 +1,48 @@
+package br.app.contacerta.data.arquivonuvem
+
+import android.content.Context
+import br.app.contacerta.data.security.CifraKeystore
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import kotlinx.serialization.json.Json
+import timber.log.Timber
+import java.io.File
+import java.io.IOException
+import java.security.GeneralSecurityException
+
+/** [VinculoRepository] num arquivo cifrado pelo Android Keystore, fora do backup do Android (FR-006). */
+class VinculoCifrado(
+    context: Context,
+) : VinculoRepository {
+    private val arquivo = File(context.noBackupFilesDir, "vinculo.bin")
+    private val cifra = CifraKeystore("contacerta_vinculo")
+    private val json = Json { ignoreUnknownKeys = true }
+
+    override suspend fun obter(): VinculoNuvem? =
+        withContext(Dispatchers.IO) {
+            if (!arquivo.exists()) return@withContext null
+            try {
+                json.decodeFromString(VinculoNuvem.serializer(), cifra.decifrar(arquivo.readBytes()).decodeToString())
+            } catch (e: GeneralSecurityException) {
+                ilegivel(e)
+            } catch (e: IOException) {
+                ilegivel(e)
+            } catch (e: IllegalArgumentException) {
+                ilegivel(e)
+            }
+        }
+
+    private fun ilegivel(e: Exception): VinculoNuvem? {
+        Timber.w(e, "Vínculo de sincronização ilegível")
+        return null
+    }
+
+    override suspend fun salvar(vinculo: VinculoNuvem) =
+        withContext(Dispatchers.IO) {
+            arquivo.writeBytes(cifra.cifrar(json.encodeToString(VinculoNuvem.serializer(), vinculo).encodeToByteArray()))
+        }
+
+    override suspend fun apagar() {
+        withContext(Dispatchers.IO) { arquivo.delete() }
+    }
+}

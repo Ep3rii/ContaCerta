@@ -42,30 +42,6 @@ import kotlinx.datetime.minus
 import timber.log.Timber
 import javax.inject.Inject
 
-/** Estado imutável do formulário de lançamento (Princípio IV). */
-data class FormUiState(
-    val carregando: Boolean = true,
-    val editando: Boolean = false,
-    val form: FormularioLancamento = FormularioLancamento(),
-    val erros: Map<CampoLancamento, ErroCampo> = emptyMap(),
-    val contas: List<Conta> = emptyList(),
-    val categorias: List<Categoria> = emptyList(),
-    val subcategorias: List<Subcategoria> = emptyList(),
-    val grupos: List<Grupo> = emptyList(),
-    val sugestaoAplicada: Boolean = false,
-    val salvando: Boolean = false,
-    val falhaGravacao: Boolean = false,
-    val indisponivel: Indisponivel? = null,
-)
-
-/** Motivo para o formulário não poder ser usado. */
-enum class Indisponivel { NAO_ENCONTRADO, VARIOS_VALORES }
-
-/** Eventos de uma só vez para a tela. */
-sealed interface EventoForm {
-    data object Salvo : EventoForm
-}
-
 /**
  * Formulário de novo lançamento, edição e duplicação (US1). Filtra categorias pelo tipo (FR-014a),
  * pré-seleciona o grupo padrão (US5-4), sugere categoria pelo histórico (FR-004) e mantém o que foi

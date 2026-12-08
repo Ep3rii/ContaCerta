@@ -8,7 +8,6 @@ import br.app.contacerta.data.backup.BackupInvalidoException
 import br.app.contacerta.data.backup.BackupLido
 import br.app.contacerta.data.backup.BackupWriter
 import br.app.contacerta.data.backup.ModoRestauracao
-import br.app.contacerta.data.backup.MotivoBackupInvalido
 import br.app.contacerta.data.backup.RestaurarBackup
 import br.app.contacerta.data.backup.SenhaIncorretaException
 import br.app.contacerta.data.backup.SenhaNecessariaException
@@ -30,47 +29,6 @@ import kotlinx.coroutines.withContext
 import timber.log.Timber
 import java.io.IOException
 import javax.inject.Inject
-
-/** Mensagens curtas da tela (snackbar). */
-enum class AvisoSeguranca { BACKUP_SALVO, BACKUP_ERRO }
-
-/** Etapas da restauração (contracts/backup-format.md › Restauração). */
-sealed interface EtapaRestauracao {
-    /** Nada em andamento. */
-    data object Nenhuma : EtapaRestauracao
-
-    /** Lendo ou gravando. */
-    data object Processando : EtapaRestauracao
-
-    /** Backup protegido: pedir a senha ([senhaIncorreta] depois de uma tentativa errada). */
-    data class PedirSenha(
-        val senhaIncorreta: Boolean = false,
-    ) : EtapaRestauracao
-
-    /** O app já tem dados: escolher substituir ou mesclar. */
-    data class EscolherModo(
-        val lancamentos: Int,
-    ) : EtapaRestauracao
-
-    /** Segunda confirmação de "substituir tudo". */
-    data object ConfirmarSubstituir : EtapaRestauracao
-
-    /** Concluída. */
-    data class Concluida(
-        val gravados: Int,
-        val ignorados: Int,
-    ) : EtapaRestauracao
-
-    /** Recusada; nada foi alterado. */
-    data class Erro(
-        val motivo: MotivoBackupInvalido?,
-    ) : EtapaRestauracao
-}
-
-/** Escolha do diálogo "Gerar backup": com [senha], ou `null` para "Sem senha". */
-private class ProtecaoBackup(
-    val senha: String?,
-)
 
 /** Segurança e backup (T162, US8). */
 @HiltViewModel

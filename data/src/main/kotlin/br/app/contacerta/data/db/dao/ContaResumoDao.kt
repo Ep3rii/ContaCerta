@@ -1,25 +1,8 @@
 package br.app.contacerta.data.db.dao
 
-import androidx.room.ColumnInfo
 import androidx.room.Dao
 import androidx.room.Query
 import kotlinx.coroutines.flow.Flow
-
-/** Movimento de uma conta no período (regra C1), em centavos. */
-data class ResumoContaLinha(
-    @ColumnInfo(name = "conta_id") val contaId: String,
-    val entradas: Long,
-    val saidas: Long,
-    val recebidas: Long,
-    val enviadas: Long,
-    val quantidade: Int,
-)
-
-/** Saldo atual de uma conta (regra S1), em centavos, já com o saldo inicial. */
-data class SaldoContaLinha(
-    val id: String,
-    val saldo: Long,
-)
 
 /** Consultas por conta (US5, FR-018), com as mesmas regras de `ResumoPorConta` e `SaldoConta`. */
 @Dao
