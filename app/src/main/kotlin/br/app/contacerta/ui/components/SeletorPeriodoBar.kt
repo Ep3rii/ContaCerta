@@ -41,7 +41,8 @@ object TagsPeriodo {
 
 /**
  * Seletor do período global (FR-006): mês (Todos, Janeiro…Dezembro) e ano (Todos, anos com dados).
- * [empilhado] serve a espaços estreitos.
+ * Com uma
+ * semana escolhida, o mês fica em branco. [empilhado] serve a espaços estreitos.
  */
 @Composable
 fun SeletorPeriodoBar(
@@ -58,7 +59,16 @@ fun SeletorPeriodoBar(
     val opcoesAno = listOf(0 to todos) + listaAnos.map { it to it.toString() }
     Column(modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
         val mes = @Composable { m: Modifier ->
-            SeletorSimples(stringResource(R.string.periodo_mes), opcoesMes, periodo.mes, onMes, TagsPeriodo.MES, m)
+            SeletorSimples(
+                stringResource(R.string.periodo_mes),
+                opcoesMes,
+                periodo.mes.takeIf {
+                    periodo.inicio == null
+                },
+                onMes,
+                TagsPeriodo.MES,
+                m,
+            )
         }
         val ano = @Composable { m: Modifier ->
             SeletorSimples(stringResource(R.string.periodo_ano), opcoesAno, periodo.ano, onAno, TagsPeriodo.ANO, m)
@@ -81,7 +91,7 @@ fun SeletorPeriodoBar(
 private fun SeletorSimples(
     rotulo: String,
     opcoes: List<Pair<Int, String>>,
-    selecionado: Int,
+    selecionado: Int?,
     onSelecionar: (Int) -> Unit,
     tag: String,
     modifier: Modifier,

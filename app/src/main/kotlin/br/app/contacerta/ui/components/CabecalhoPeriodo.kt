@@ -44,8 +44,8 @@ data class AcoesPeriodo(
 )
 
 /**
- * Título da tela com o período global (FR-006): setas para o período anterior e o próximo, modos Mês, Ano e
- * Tudo, e a escolha direta de mês e ano ao tocar no nome do período.
+ * Título da tela com o período global (FR-006): setas para o período anterior e o próximo, modos Semana,
+ * Mês, Ano e Tudo, e a escolha direta de mês e ano ao tocar no nome do período.
  */
 @Composable
 fun CabecalhoPeriodo(
@@ -106,6 +106,7 @@ fun CabecalhoPeriodo(
 
 private fun ModoPeriodo.rotulo(): Int =
     when (this) {
+        ModoPeriodo.SEMANA -> R.string.periodo_semana
         ModoPeriodo.MES -> R.string.periodo_mes
         ModoPeriodo.ANO -> R.string.periodo_ano
         ModoPeriodo.TUDO -> R.string.periodo_tudo

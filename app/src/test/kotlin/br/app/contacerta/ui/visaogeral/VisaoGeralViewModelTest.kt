@@ -98,6 +98,24 @@ class VisaoGeralViewModelTest {
         }
 
     @Test
+    fun `semana filtra pelos sete dias e fica lembrada (spec 003)`() =
+        runTest {
+            lancar("sal", LocalDate(2026, 3, 1), entrada = 100_00)
+            lancar("mer", LocalDate(2026, 3, 7), saida = 30_00)
+            lancar("fora", LocalDate(2026, 3, 8), saida = 5_00)
+            val vm = vm()
+            backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.estado.collect {} }
+            prefs.atualizar { it.copy(periodoInicio = LocalDate(2026, 3, 1)) }
+            assertEquals(Money(70_00), vm.estado.value.resumo.resultado)
+            assertEquals(2026, vm.estado.value.grafico!!.ano)
+            vm.mover(1)
+            assertEquals(LocalDate(2026, 3, 8), prefs.estado.value.periodoInicio)
+            assertEquals(Money(5_00), vm.estado.value.resumo.despesas)
+            vm.escolherModo(ModoPeriodo.TUDO)
+            assertEquals(null, prefs.estado.value.periodoInicio)
+        }
+
+    @Test
     fun `ano Todos zera o mes e periodo sem despesas tem graficos vazios (US2-5)`() =
         runTest {
             lancar("sal", LocalDate(2026, 3, 5), entrada = 100_00)

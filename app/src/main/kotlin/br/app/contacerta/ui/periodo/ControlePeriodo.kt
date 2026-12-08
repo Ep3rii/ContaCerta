@@ -33,7 +33,7 @@ class ControlePeriodo
     ) {
         val estado: Flow<EstadoPeriodo> =
             combine(preferencias.preferencias, resumos.observarAnosComDados()) { p, anos ->
-                EstadoPeriodo(SeletorPeriodo.sanear(p.periodoMes, p.periodoAno, anos, hoje.data().year), anos)
+                EstadoPeriodo(SeletorPeriodo.sanear(p.periodoMes, p.periodoAno, anos, hoje.data().year, p.periodoInicio), anos)
             }.distinctUntilChanged()
 
         suspend fun escolherMes(mes: Int) {
@@ -45,13 +45,13 @@ class ControlePeriodo
             salvar(SeletorPeriodo.escolherAno(estado.first().periodo, ano))
         }
 
-        /** Muda entre mês, ano e tudo (spec 003). */
+        /** Muda entre semana, mês, ano e tudo (spec 003). */
         suspend fun escolherModo(modo: ModoPeriodo) = salvar(SeletorPeriodo.comModo(estado.first().periodo, modo, hoje.data()))
 
         /** Avança ou volta [passos] períodos (spec 003). */
         suspend fun mover(passos: Int) = salvar(SeletorPeriodo.mover(estado.first().periodo, passos))
 
         private suspend fun salvar(p: Periodo) {
-            preferencias.atualizar { it.copy(periodoMes = p.mes, periodoAno = p.ano) }
+            preferencias.atualizar { it.copy(periodoMes = p.mes, periodoAno = p.ano, periodoInicio = p.inicio) }
         }
     }

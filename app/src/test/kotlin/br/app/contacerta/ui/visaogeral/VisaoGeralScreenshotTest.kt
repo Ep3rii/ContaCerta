@@ -18,6 +18,7 @@ import br.app.contacerta.ui.lancamentos.OPCOES
 import br.app.contacerta.ui.navigation.BarraNavegacao
 import br.app.contacerta.ui.theme.ContaCertaTheme
 import com.github.takahirom.roborazzi.captureRoboImage
+import kotlinx.datetime.LocalDate
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -84,6 +85,9 @@ class VisaoGeralScreenshotTest {
 
     @Test
     fun carregadoEscuro() = capturar("visao_geral_carregada_escuro", escuro = true) { VisaoGeralConteudo(carregado) }
+
+    @Test
+    fun semana() = capturar("visao_geral_semana") { VisaoGeralConteudo(carregado.copy(periodo = Periodo.semana(LocalDate(2026, 3, 10)))) }
 
     @Test
     fun resultadoNegativoSemDespesasPorCategoria() =

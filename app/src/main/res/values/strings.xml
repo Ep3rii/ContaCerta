@@ -112,6 +112,7 @@
     <string name="erro_nao_encontrado">Lançamento não encontrado.</string>
 
     <!-- Período global (FR-006) -->
+    <string name="periodo_semana">Semana</string>
     <string name="periodo_mes">Mês</string>
     <string name="periodo_ano">Ano</string>
     <string name="periodo_todos">Todos</string>
