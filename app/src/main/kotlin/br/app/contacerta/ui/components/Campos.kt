@@ -50,7 +50,7 @@ fun CampoMoeda(
         value = texto,
         onValueChange = { novo ->
             val sinal = if (permiteNegativo && novo.trimStart().startsWith("-")) "-" else ""
-            onTextoChange(sinal + novo.filter { it.isDigit() || it == ',' || it == '.' }.take(MAX_CARACTERES_VALOR))
+            onTextoChange(sinal + filtrarValor(novo))
         },
         label = { Text(rotulo) },
         prefix = { Text("R$ ") },
@@ -62,8 +62,10 @@ fun CampoMoeda(
     )
 }
 
+/** Mantém só o que pode fazer parte de um valor: algarismos, vírgula e ponto. */
+internal fun filtrarValor(texto: String): String = texto.filter { it.isDigit() || it == ',' || it == '.' }.take(MAX_CARACTERES_VALOR)
+
 /** Campo de data `dd/mm/aaaa` com seletor de calendário. Datas são de calendário, sem fuso. */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CampoData(
     data: LocalDate?,
@@ -96,19 +98,26 @@ fun CampoData(
         singleLine = true,
         modifier = modifier.fillMaxWidth(),
     )
-    if (aberto) {
-        val estado = rememberDatePickerState(initialSelectedDateMillis = data?.let { it.toEpochDays() * MILIS_POR_DIA })
-        DatePickerDialog(
-            onDismissRequest = { aberto = false },
-            confirmButton = {
-                TextButton(onClick = {
-                    estado.selectedDateMillis?.let {
-                        onDataChange(LocalDate.fromEpochDays((it / MILIS_POR_DIA).toInt()))
-                    }
-                    aberto = false
-                }) { Text(stringResource(R.string.ok)) }
-            },
-            dismissButton = { TextButton(onClick = { aberto = false }) { Text(stringResource(R.string.cancelar)) } },
-        ) { DatePicker(state = estado) }
-    }
+    if (aberto) DialogoData(data, onDataChange) { aberto = false }
+}
+
+/** Calendário para escolher uma data; abre em [data]. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun DialogoData(
+    data: LocalDate?,
+    onDataChange: (LocalDate) -> Unit,
+    onFechar: () -> Unit,
+) {
+    val estado = rememberDatePickerState(initialSelectedDateMillis = data?.let { it.toEpochDays() * MILIS_POR_DIA })
+    DatePickerDialog(
+        onDismissRequest = onFechar,
+        confirmButton = {
+            TextButton(onClick = {
+                estado.selectedDateMillis?.let { onDataChange(LocalDate.fromEpochDays((it / MILIS_POR_DIA).toInt())) }
+                onFechar()
+            }) { Text(stringResource(R.string.ok)) }
+        },
+        dismissButton = { TextButton(onClick = onFechar) { Text(stringResource(R.string.cancelar)) } },
+    ) { DatePicker(state = estado) }
 }

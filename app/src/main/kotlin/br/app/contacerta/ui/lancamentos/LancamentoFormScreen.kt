@@ -1,45 +1,51 @@
 package br.app.contacerta.ui.lancamentos
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExposedDropdownMenuAnchorType
-import androidx.compose.material3.ExposedDropdownMenuBox
-import androidx.compose.material3.ExposedDropdownMenuDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
@@ -47,13 +53,22 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import br.app.contacerta.R
+import br.app.contacerta.domain.calc.Regra503020
 import br.app.contacerta.domain.lancamento.CampoLancamento
 import br.app.contacerta.domain.lancamento.ErroCampo
+import br.app.contacerta.domain.model.FaixaRegra
+import br.app.contacerta.domain.model.Grupo
 import br.app.contacerta.domain.model.Lancamento
 import br.app.contacerta.domain.model.TipoLancamento
-import br.app.contacerta.ui.components.CampoData
-import br.app.contacerta.ui.components.CampoMoeda
+import br.app.contacerta.ui.cadastros.rotulo
+import br.app.contacerta.ui.components.CampoValorDestaque
+import br.app.contacerta.ui.components.Cartao
 import br.app.contacerta.ui.components.EstadoVazio
+import br.app.contacerta.ui.components.LinhaData
+import br.app.contacerta.ui.components.LinhaSelecao
+import br.app.contacerta.ui.components.LinhaTexto
+import br.app.contacerta.ui.components.LinhaUnica
+import br.app.contacerta.ui.theme.LocalCoresFinanceiras
 
 /** Formulário de lançamento (FR-001). [onConcluir] recebe a mensagem de confirmação. */
 @Composable
@@ -106,18 +121,18 @@ data class AcoesForm(
     val onVoltar: () -> Unit = {},
 )
 
+/** Formulário sem ViewModel (usado nos screenshots). "Salvar" fica fixo embaixo, acima do teclado. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LancamentoFormConteudo(
     estado: FormUiState,
     acoes: AcoesForm,
 ) {
+    val disponivel = !estado.carregando && estado.indisponivel == null
     Scaffold(
         topBar = {
             TopAppBar(
-                title = {
-                    Text(stringResource(if (estado.editando) R.string.editar_lancamento else R.string.novo_lancamento))
-                },
+                title = { Text(stringResource(if (estado.editando) R.string.form_titulo_editar else R.string.form_titulo_nova)) },
                 navigationIcon = {
                     IconButton(onClick = acoes.onVoltar) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.voltar))
@@ -125,181 +140,261 @@ fun LancamentoFormConteudo(
                 },
             )
         },
+        bottomBar = { if (disponivel) BotaoSalvar(estado, acoes.onSalvar) },
     ) { padding ->
-        val indisponivel = estado.indisponivel
-        if (indisponivel != null) {
+        estado.indisponivel?.let {
             EstadoVazio(
                 titulo =
                     stringResource(
-                        if (indisponivel == Indisponivel.VARIOS_VALORES) R.string.erro_varios_valores else R.string.erro_nao_encontrado,
+                        if (it ==
+                            Indisponivel.VARIOS_VALORES
+                        ) {
+                            R.string.erro_varios_valores
+                        } else {
+                            R.string.erro_nao_encontrado
+                        },
                     ),
                 texto = "",
                 modifier = Modifier.padding(padding),
             )
-            return@Scaffold
         }
-        if (estado.carregando) return@Scaffold
+        if (!disponivel) return@Scaffold
         val f = estado.form
-        val erro = { campo: CampoLancamento -> estado.erros[campo]?.let { mensagemErro(it) } }
         Column(
-            modifier =
-                Modifier
-                    .fillMaxSize()
-                    .padding(padding)
-                    .imePadding()
-                    .verticalScroll(rememberScrollState())
-                    .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            val tipos = listOf(TipoLancamento.ENTRADA, TipoLancamento.SAIDA, TipoLancamento.TRANSFERENCIA)
-            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                tipos.forEachIndexed { i, t ->
-                    SegmentedButton(
-                        selected = f.tipo == t,
-                        onClick = { acoes.onTipo(t) },
-                        shape = SegmentedButtonDefaults.itemShape(i, tipos.size),
-                    ) { Text(stringResource(rotuloTipo(t))) }
-                }
-            }
-            CampoData(
-                f.data,
-                acoes.onData,
-                stringResource(R.string.campo_data),
-                erro(CampoLancamento.DATA)?.let {
-                    stringResource(it)
-                },
-            )
-            val transferencia = f.tipo == TipoLancamento.TRANSFERENCIA
-            Seletor(
-                rotulo = stringResource(if (transferencia) R.string.campo_conta_origem else R.string.campo_conta),
-                opcoes = estado.contas.map { it.id to it.nome },
-                selecionado = f.contaId,
-                erro = erro(CampoLancamento.CONTA)?.let { stringResource(it) },
-                onSelecionar = acoes.onConta,
-                tag = TagsFormulario.CONTA,
-            )
-            if (transferencia) {
-                Seletor(
-                    rotulo = stringResource(R.string.campo_conta_destino),
-                    opcoes = estado.contas.map { it.id to it.nome },
-                    selecionado = f.contaDestinoId,
-                    erro = erro(CampoLancamento.CONTA_DESTINO)?.let { stringResource(it) },
-                    onSelecionar = acoes.onContaDestino,
-                    tag = TagsFormulario.CONTA_DESTINO,
-                )
-            }
-            OutlinedTextField(
-                value = f.descricao,
-                onValueChange = { acoes.onDescricao(it.take(Lancamento.DESCRICAO_MAX + 1)) },
-                label = { Text(stringResource(R.string.campo_descricao)) },
-                isError = estado.erros.containsKey(CampoLancamento.DESCRICAO),
-                supportingText = erro(CampoLancamento.DESCRICAO)?.let { { Text(stringResource(it)) } },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth().testTag(TagsFormulario.DESCRICAO),
-            )
-            Seletor(
-                rotulo = stringResource(R.string.campo_categoria),
-                opcoes = estado.categorias.map { it.id to it.nome },
-                selecionado = f.categoriaId,
-                erro = erro(CampoLancamento.CATEGORIA)?.let { stringResource(it) },
-                onSelecionar = acoes.onCategoria,
-                tag = TagsFormulario.CATEGORIA,
-            )
-            if (estado.sugestaoAplicada) {
-                Text(
-                    stringResource(R.string.sugestao_aplicada),
-                    style = MaterialTheme.typography.bodySmall,
-                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-                )
-            }
-            if (estado.subcategorias.isNotEmpty()) {
-                val nenhuma = stringResource(R.string.nenhuma)
-                Seletor(
-                    rotulo = stringResource(R.string.campo_subcategoria),
-                    opcoes = listOf("" to nenhuma) + estado.subcategorias.map { it.id to it.nome },
-                    selecionado = f.subcategoriaId ?: "",
-                    erro = erro(CampoLancamento.SUBCATEGORIA)?.let { stringResource(it) },
-                    onSelecionar = { acoes.onSubcategoria(it.ifEmpty { null }) },
-                    tag = TagsFormulario.SUBCATEGORIA,
-                )
-            }
-            CampoMoeda(
+            SeletorTipo(f.tipo, acoes.onTipo)
+            CampoValorDestaque(
                 texto = f.valorTexto,
                 onTextoChange = acoes.onValor,
                 rotulo = stringResource(R.string.campo_valor),
-                erro = erro(CampoLancamento.VALOR)?.let { stringResource(it) },
+                erro = estado.erro(CampoLancamento.VALOR),
+                cor = corTipo(f.tipo),
                 modifier = Modifier.testTag(TagsFormulario.VALOR),
             )
-            Seletor(
-                rotulo = stringResource(R.string.campo_grupo),
-                opcoes = estado.grupos.map { it.id to it.nome },
-                selecionado = f.grupoId,
-                erro = erro(CampoLancamento.GRUPO)?.let { stringResource(it) },
-                onSelecionar = acoes.onGrupo,
-                tag = TagsFormulario.GRUPO,
-            )
-            OutlinedTextField(
-                value = f.observacao,
-                onValueChange = acoes.onObservacao,
-                label = { Text(stringResource(R.string.campo_observacao)) },
-                isError = estado.erros.containsKey(CampoLancamento.OBSERVACAO),
-                supportingText = erro(CampoLancamento.OBSERVACAO)?.let { { Text(stringResource(it)) } },
+            Cartao(Modifier.fillMaxWidth()) { Linhas(estado, acoes) }
+            if (f.tipo == TipoLancamento.SAIDA) AtalhosRegra(estado.grupos, f.grupoId, acoes.onGrupo)
+            Text(
+                stringResource(R.string.form_salvo_no_aparelho),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth(),
             )
-            if (estado.falhaGravacao) {
-                Text(
-                    stringResource(R.string.erro_gravacao),
-                    color = MaterialTheme.colorScheme.error,
-                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Assertive },
-                )
-            }
-            Button(
-                onClick = acoes.onSalvar,
-                enabled = !estado.salvando,
-                modifier = Modifier.fillMaxWidth().testTag(TagsFormulario.SALVAR),
+        }
+    }
+}
+
+@Composable
+private fun FormUiState.erro(campo: CampoLancamento): String? = erros[campo]?.let { stringResource(mensagemErro(it)) }
+
+@Composable
+private fun BotaoSalvar(
+    estado: FormUiState,
+    onSalvar: () -> Unit,
+) {
+    Column(Modifier.fillMaxWidth().navigationBarsPadding().imePadding().padding(horizontal = 20.dp, vertical = 12.dp)) {
+        if (estado.falhaGravacao) {
+            Text(
+                stringResource(R.string.erro_gravacao),
+                color = MaterialTheme.colorScheme.error,
+                modifier = Modifier.padding(bottom = 8.dp).semantics { liveRegion = LiveRegionMode.Assertive },
+            )
+        }
+        Button(
+            onClick = onSalvar,
+            enabled = !estado.salvando,
+            shape = MaterialTheme.shapes.medium,
+            modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag(TagsFormulario.SALVAR),
+        ) {
+            val texto =
+                when (estado.form.tipo) {
+                    TipoLancamento.ENTRADA -> R.string.form_salvar_entrada
+                    TipoLancamento.TRANSFERENCIA -> R.string.form_salvar_transferencia
+                    else -> R.string.form_salvar_saida
+                }
+            Text(stringResource(texto))
+        }
+    }
+}
+
+@Composable
+private fun corTipo(tipo: TipoLancamento): Color {
+    val cores = LocalCoresFinanceiras.current
+    return when (tipo) {
+        TipoLancamento.ENTRADA -> cores.entrada
+        TipoLancamento.TRANSFERENCIA -> cores.transferencia
+        else -> cores.saida
+    }
+}
+
+@Composable
+private fun SeletorTipo(
+    atual: TipoLancamento,
+    onTipo: (TipoLancamento) -> Unit,
+) {
+    val c = MaterialTheme.colorScheme
+    Row(
+        Modifier.fillMaxWidth().background(c.surfaceContainerHighest, MaterialTheme.shapes.medium).padding(4.dp).selectableGroup(),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        listOf(TipoLancamento.ENTRADA, TipoLancamento.SAIDA, TipoLancamento.TRANSFERENCIA).forEach { t ->
+            val ativo = t == atual
+            Box(
+                Modifier
+                    .weight(1f)
+                    .clip(MaterialTheme.shapes.small)
+                    .background(if (ativo) c.surfaceContainerLowest else Color.Transparent)
+                    .selectable(selected = ativo, role = Role.Tab) { onTipo(t) }
+                    .heightIn(min = 48.dp)
+                    .padding(horizontal = 4.dp),
+                contentAlignment = Alignment.Center,
             ) {
-                Text(stringResource(R.string.salvar))
+                val cor = if (ativo) corTipo(t) else c.onSurfaceVariant
+                LinhaUnica(stringResource(rotuloTipo(t)), MaterialTheme.typography.labelLarge.copy(color = cor))
             }
         }
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun Seletor(
-    rotulo: String,
-    opcoes: List<Pair<String, String>>,
-    selecionado: String?,
-    erro: String?,
-    onSelecionar: (String) -> Unit,
-    tag: String,
+private fun Linhas(
+    estado: FormUiState,
+    acoes: AcoesForm,
 ) {
-    var aberto by remember { mutableStateOf(false) }
-    ExposedDropdownMenuBox(expanded = aberto, onExpandedChange = { aberto = it }) {
-        OutlinedTextField(
-            value = opcoes.firstOrNull { it.first == selecionado }?.second.orEmpty(),
-            onValueChange = {},
-            readOnly = true,
-            label = { Text(rotulo) },
-            isError = erro != null,
-            supportingText = erro?.let { { Text(it) } },
-            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = aberto) },
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
-                    .testTag(tag),
+    val f = estado.form
+    val contas = estado.contas.map { it.id to it.nome }
+    val divisor = @Composable { HorizontalDivider(Modifier.padding(horizontal = 16.dp)) }
+    LinhaTexto(
+        rotulo = stringResource(R.string.campo_descricao),
+        texto = f.descricao,
+        onTextoChange = { acoes.onDescricao(it.take(Lancamento.DESCRICAO_MAX + 1)) },
+        erro = estado.erro(CampoLancamento.DESCRICAO),
+        modifier = Modifier.testTag(TagsFormulario.DESCRICAO),
+    )
+    divisor()
+    if (f.tipo == TipoLancamento.TRANSFERENCIA) {
+        LinhaSelecao(
+            stringResource(R.string.form_de),
+            contas,
+            f.contaId,
+            estado.erro(CampoLancamento.CONTA),
+            acoes.onConta,
+            TagsFormulario.CONTA,
         )
-        DropdownMenu(expanded = aberto, onDismissRequest = { aberto = false }, modifier = Modifier.exposedDropdownSize()) {
-            opcoes.forEach { (id, nome) ->
-                DropdownMenuItem(
-                    text = { Text(nome) },
-                    onClick = {
-                        aberto = false
-                        onSelecionar(id)
-                    },
-                    modifier = Modifier.testTag("$tag:$id"),
-                )
+        divisor()
+        LinhaSelecao(
+            stringResource(R.string.form_para),
+            contas,
+            f.contaDestinoId,
+            estado.erro(CampoLancamento.CONTA_DESTINO),
+            acoes.onContaDestino,
+            TagsFormulario.CONTA_DESTINO,
+        )
+        divisor()
+        LinhasCategoria(estado, acoes, divisor)
+    } else {
+        LinhasCategoria(estado, acoes, divisor)
+        LinhaSelecao(
+            stringResource(R.string.campo_conta),
+            contas,
+            f.contaId,
+            estado.erro(CampoLancamento.CONTA),
+            acoes.onConta,
+            TagsFormulario.CONTA,
+        )
+        divisor()
+    }
+    LinhaData(stringResource(R.string.campo_data), f.data, estado.erro(CampoLancamento.DATA), acoes.onData)
+    divisor()
+    LinhaSelecao(
+        stringResource(R.string.campo_grupo),
+        estado.grupos.map { it.id to it.nome },
+        f.grupoId,
+        estado.erro(CampoLancamento.GRUPO),
+        acoes.onGrupo,
+        TagsFormulario.GRUPO,
+    )
+    divisor()
+    LinhaTexto(
+        rotulo = stringResource(R.string.campo_observacao),
+        texto = f.observacao,
+        onTextoChange = acoes.onObservacao,
+        erro = estado.erro(CampoLancamento.OBSERVACAO),
+        umaLinha = false,
+    )
+}
+
+@Composable
+private fun LinhasCategoria(
+    estado: FormUiState,
+    acoes: AcoesForm,
+    divisor: @Composable () -> Unit,
+) {
+    val f = estado.form
+    LinhaSelecao(
+        stringResource(R.string.campo_categoria),
+        estado.categorias.map { it.id to it.nome },
+        f.categoriaId,
+        estado.erro(CampoLancamento.CATEGORIA),
+        acoes.onCategoria,
+        TagsFormulario.CATEGORIA,
+    )
+    if (estado.sugestaoAplicada) {
+        Text(
+            stringResource(R.string.sugestao_aplicada),
+            style = MaterialTheme.typography.bodySmall,
+            modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp).semantics { liveRegion = LiveRegionMode.Polite },
+        )
+    }
+    divisor()
+    if (estado.subcategorias.isNotEmpty()) {
+        LinhaSelecao(
+            stringResource(R.string.form_subcategoria),
+            listOf("" to stringResource(R.string.nenhuma)) + estado.subcategorias.map { it.id to it.nome },
+            f.subcategoriaId ?: "",
+            estado.erro(CampoLancamento.SUBCATEGORIA),
+            { acoes.onSubcategoria(it.ifEmpty { null }) },
+            TagsFormulario.SUBCATEGORIA,
+        )
+        divisor()
+    }
+}
+
+/**
+ * Atalhos para a faixa da regra 50/30/20: cada um escolhe o primeiro grupo da faixa. Os grupos fora da regra
+ * continuam na linha "Grupo".
+ */
+@Composable
+private fun AtalhosRegra(
+    grupos: List<Grupo>,
+    grupoId: String?,
+    onGrupo: (String) -> Unit,
+) {
+    val porFaixa = Regra503020.FAIXAS.mapNotNull { faixa -> grupos.firstOrNull { it.faixa == faixa }?.let { faixa to it.id } }
+    if (porFaixa.isEmpty()) return
+    val atual = grupos.firstOrNull { it.id == grupoId }?.faixa
+    val c = MaterialTheme.colorScheme
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(stringResource(R.string.form_regra), style = MaterialTheme.typography.titleSmall)
+        Row(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            porFaixa.forEach { (faixa, id) ->
+                val ativo = faixa == atual
+                Surface(
+                    selected = ativo,
+                    // Tocar na faixa já escolhida mantém o grupo: pode ser outro da mesma faixa.
+                    onClick = { if (!ativo) onGrupo(id) },
+                    shape = CircleShape,
+                    color = if (ativo) c.secondary else c.surfaceContainerLowest,
+                    contentColor = if (ativo) c.onSecondary else c.onSurface,
+                    border = BorderStroke(1.dp, if (ativo) c.secondary else c.outlineVariant),
+                    modifier = Modifier.weight(1f).semantics { role = Role.RadioButton }.testTag(TagsFormulario.faixa(faixa)),
+                ) {
+                    Box(Modifier.heightIn(min = 40.dp).padding(horizontal = 8.dp), contentAlignment = Alignment.Center) {
+                        LinhaUnica(stringResource(faixa.rotulo()), MaterialTheme.typography.labelLarge)
+                    }
+                }
             }
         }
     }
@@ -315,6 +410,8 @@ object TagsFormulario {
     const val VALOR = "form_valor"
     const val GRUPO = "form_grupo"
     const val SALVAR = "form_salvar"
+
+    fun faixa(f: FaixaRegra) = "form_faixa_${f.name}"
 }
 
 private fun rotuloTipo(t: TipoLancamento) =

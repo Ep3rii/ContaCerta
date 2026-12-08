@@ -7,7 +7,6 @@ import androidx.compose.ui.test.junit4.AndroidComposeTestRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.printToString
 import br.app.contacerta.ui.lancamentos.TagsFormulario
@@ -21,7 +20,7 @@ private const val ESPERA_SALVAR_MS = 10_000L
  */
 fun AndroidComposeTestRule<*, out ComponentActivity>.salvarFormulario() {
     fecharTeclado()
-    onNodeWithTag(TagsFormulario.SALVAR).performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+    onNodeWithTag(TagsFormulario.SALVAR).performSemanticsAction(SemanticsActions.OnClick)
     try {
         waitUntil(ESPERA_SALVAR_MS) { onAllNodesWithTag(TagsFormulario.SALVAR).fetchSemanticsNodes().isEmpty() }
     } catch (e: ComposeTimeoutException) {
