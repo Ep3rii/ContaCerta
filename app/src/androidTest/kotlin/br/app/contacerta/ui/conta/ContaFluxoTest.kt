@@ -1,8 +1,6 @@
 package br.app.contacerta.ui.conta
 
 import android.util.Log
-import androidx.compose.ui.test.hasClickAction
-import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
@@ -19,8 +17,12 @@ import androidx.work.testing.SynchronousExecutor
 import androidx.work.testing.WorkManagerTestInitHelper
 import br.app.contacerta.MainActivity
 import br.app.contacerta.di.TesteNuvemModule
+import br.app.contacerta.ui.abrirAba
+import br.app.contacerta.ui.abrirMais
+import br.app.contacerta.ui.esperarInicio
 import br.app.contacerta.ui.fecharTeclado
 import br.app.contacerta.ui.mais.TagsMais
+import br.app.contacerta.ui.navigation.Destino
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import org.junit.Before
@@ -48,7 +50,7 @@ class ContaFluxoTest {
         hilt.inject()
         esperarTexto("Usar lista sugerida")
         compose.onNodeWithText("Usar lista sugerida").performClick()
-        esperarTexto("Mais")
+        compose.esperarInicio()
     }
 
     private fun esperarTexto(texto: String) {
@@ -60,7 +62,7 @@ class ContaFluxoTest {
     }
 
     private fun abrirConta() {
-        compose.onNode(hasText("Mais") and hasClickAction()).performClick()
+        compose.abrirMais()
         esperarTag(TagsMais.CONTA)
         compose.onNodeWithTag(TagsMais.CONTA).performScrollTo().performClick()
     }
@@ -111,7 +113,7 @@ class ContaFluxoTest {
         esperarTag(TagsConta.ENTRAR)
         compose.onNodeWithContentDescription("Voltar").performClick()
         esperarTag(TagsMais.CONTA)
-        compose.onNode(hasText("Contas") and hasClickAction()).performClick()
+        compose.abrirAba(Destino.CONTAS)
         esperarTexto("Banco do Brasil")
     }
 

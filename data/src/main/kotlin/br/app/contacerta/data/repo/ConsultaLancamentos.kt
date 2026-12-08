@@ -15,6 +15,7 @@ import br.app.contacerta.domain.model.Lancamento
 import br.app.contacerta.domain.model.Money
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import kotlinx.datetime.LocalDate
 
 /** Lista filtrada, paginada, e os totais do rodapé (US3). */
 interface ConsultaLancamentosRepository {
@@ -30,6 +31,12 @@ interface ConsultaLancamentosRepository {
         filtro: FiltroLancamentos,
         periodo: Periodo,
     ): Flow<TotaisFiltro>
+
+    /** As [limite] transações mais recentes até [ate], inclusive; uma transferência em par conta uma vez. */
+    fun observarRecentes(
+        ate: LocalDate,
+        limite: Int,
+    ): Flow<List<Lancamento>>
 
     /** Lista completa filtrada e ordenada (exportação da lista filtrada — FR-024). */
     suspend fun listar(
@@ -59,6 +66,14 @@ class ConsultaLancamentosRepositoryImpl(
         periodo: Periodo,
     ): Flow<TotaisFiltro> =
         dao.observarTotais(ConsultaSql.totais(filtro, periodo)).map { TotaisFiltro(it.quantidade, Money(it.entradas), Money(it.saidas)) }
+
+    override fun observarRecentes(
+        ate: LocalDate,
+        limite: Int,
+    ): Flow<List<Lancamento>> =
+        dao
+            .observarLista(ConsultaSql.lista(FiltroLancamentos(dataFinal = ate), Periodo.TODOS, Ordenacao.PADRAO, limite))
+            .map { lista -> lista.map { it.paraDominio() } }
 
     override suspend fun listar(
         filtro: FiltroLancamentos,

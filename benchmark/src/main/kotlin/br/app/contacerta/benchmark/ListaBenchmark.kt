@@ -31,7 +31,7 @@ class ListaBenchmark {
             setupBlock = {
                 if (iteration == 0) semear10Mil()
                 startActivityAndWait()
-                abrirAba("Lançamentos")
+                abrirAba("Ver todas")
             },
             measureBlock = acao,
         )

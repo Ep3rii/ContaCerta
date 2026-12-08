@@ -1,39 +1,18 @@
 package br.app.contacerta.ui.navigation
 
-import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.text.TextAutoSize
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.List
-import androidx.compose.material.icons.filled.AccountBalance
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.MoreHoriz
-import androidx.compose.material.icons.filled.PieChart
-import androidx.compose.material3.ExtendedFloatingActionButton
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalResources
-import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -46,6 +25,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import br.app.contacerta.BuildConfig
 import br.app.contacerta.R
+import br.app.contacerta.domain.model.TipoLancamento
 import br.app.contacerta.ui.cadastros.CategoriasEditScreen
 import br.app.contacerta.ui.cadastros.ContaEditScreen
 import br.app.contacerta.ui.cadastros.ContaEditViewModel
@@ -57,6 +37,8 @@ import br.app.contacerta.ui.conta.ContaSincronizacaoScreen
 import br.app.contacerta.ui.conta.EntrarScreen
 import br.app.contacerta.ui.contas.ContasScreen
 import br.app.contacerta.ui.importar.ImportarScreen
+import br.app.contacerta.ui.inicio.AcoesInicio
+import br.app.contacerta.ui.inicio.InicioScreen
 import br.app.contacerta.ui.lancamentos.LancamentoFormScreen
 import br.app.contacerta.ui.lancamentos.LancamentosScreen
 import br.app.contacerta.ui.mais.AcoesMais
@@ -69,21 +51,11 @@ import br.app.contacerta.ui.sincronizacao.SincronizacaoScreen
 import br.app.contacerta.ui.visaogeral.VisaoGeralScreen
 import kotlinx.coroutines.launch
 
-/** Identificador do botão "Novo lançamento" para testes de UI. */
-const val TAG_NOVO_LANCAMENTO = "fab_novo_lancamento"
+/** Rota da lista completa de lançamentos ("Ver todas" no Início). Mantém a barra inferior. */
+const val ROTA_LANCAMENTOS = "lancamentos"
 
-/** Destinos principais da barra inferior (FR-038). */
-enum class Destino(
-    val rota: String,
-    @StringRes val rotulo: Int,
-    val icone: ImageVector,
-) {
-    VISAO_GERAL("visao_geral", R.string.nav_visao_geral, Icons.Filled.Home),
-    LANCAMENTOS("lancamentos", R.string.nav_lancamentos, Icons.AutoMirrored.Filled.List),
-    CONTAS("contas", R.string.nav_contas, Icons.Filled.AccountBalance),
-    CATEGORIAS("categorias", R.string.nav_categorias, Icons.Filled.PieChart),
-    MAIS("mais", R.string.nav_mais, Icons.Filled.MoreHoriz),
-}
+/** Rota da tela "Mais": cadastros, planilhas, segurança e Sobre. Mantém a barra inferior. */
+const val ROTA_MAIS = "mais"
 
 /** Rota da importação de planilhas (US4), aberta pela aba Mais. */
 const val ROTA_IMPORTAR = "importar"
@@ -92,7 +64,7 @@ const val ROTA_IMPORTAR = "importar"
 object RotaCadastros {
     const val CONTA = "conta?${ContaEditViewModel.ARG_ID}={${ContaEditViewModel.ARG_ID}}"
 
-    // Prefixo próprio: "categorias" já é a rota da aba Categorias da barra inferior.
+    // Prefixo próprio: "categorias" já é a rota da aba 50/30/20 da barra inferior.
     const val CATEGORIAS = "cadastros/categorias"
     const val GRUPOS = "cadastros/grupos"
 
@@ -122,14 +94,15 @@ const val ROTA_SINCRONIZACAO = "sincronizacao"
 /** Rota da tela Sobre. */
 const val ROTA_SOBRE = "sobre"
 
-/** Rota do formulário de lançamento: novo, edição (`id`) ou duplicação (`duplicarDe`). */
+/** Rota do formulário de lançamento: novo (com `tipo` opcional), edição (`id`) ou duplicação (`duplicarDe`). */
 object RotaFormulario {
     const val BASE = "lancamento"
     const val ARG_ID = "id"
     const val ARG_DUPLICAR = "duplicarDe"
-    const val PADRAO = "$BASE?$ARG_ID={$ARG_ID}&$ARG_DUPLICAR={$ARG_DUPLICAR}"
+    const val ARG_TIPO = "tipo"
+    const val PADRAO = "$BASE?$ARG_ID={$ARG_ID}&$ARG_DUPLICAR={$ARG_DUPLICAR}&$ARG_TIPO={$ARG_TIPO}"
 
-    fun novo() = BASE
+    fun novo(tipo: TipoLancamento? = null) = if (tipo == null) BASE else "$BASE?$ARG_TIPO=${tipo.name}"
 
     fun editar(id: String) = "$BASE?$ARG_ID=$id"
 
@@ -147,37 +120,39 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
     }
     val entrada by navController.currentBackStackEntryAsState()
     val rotaAtual = entrada?.destination?.route
-    val naRaiz = Destino.entries.any { it.rota == rotaAtual }
+    val comBarra = rotaAtual == ROTA_LANCAMENTOS || rotaAtual == ROTA_MAIS || Destino.entries.any { it.rota == rotaAtual }
     Scaffold(
         snackbarHost = { SnackbarHost(snackbar) },
         bottomBar = {
-            if (naRaiz) {
-                BarraNavegacao(rotaAtual) { d -> irPara(navController, d) }
-            }
-        },
-        floatingActionButton = {
-            if (naRaiz && rotaAtual != Destino.MAIS.rota) {
-                val rotuloNovo = stringResource(R.string.novo_lancamento)
-                ExtendedFloatingActionButton(
-                    onClick = { navController.navigate(RotaFormulario.novo()) },
-                    icon = { Icon(Icons.Filled.Add, contentDescription = null) },
-                    text = { Text(rotuloNovo) },
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    contentColor = MaterialTheme.colorScheme.onPrimary,
-                    // O Material não expõe o texto do botão estendido à acessibilidade: descrição explícita (TalkBack).
-                    modifier = Modifier.semantics { contentDescription = rotuloNovo }.testTag(TAG_NOVO_LANCAMENTO),
-                )
+            if (comBarra) {
+                BarraNavegacao(rotaAtual, onNovo = { navController.abrir(RotaFormulario.novo()) }) { d -> irPara(navController, d) }
             }
         },
     ) { padding ->
         NavHost(
             navController = navController,
-            startDestination = Destino.VISAO_GERAL.rota,
+            startDestination = Destino.INICIO.rota,
             modifier = Modifier.padding(padding),
         ) {
-            composable(Destino.VISAO_GERAL.rota) { VisaoGeralScreen() }
-            composable(Destino.LANCAMENTOS.rota) {
+            composable(Destino.INICIO.rota) {
+                val mais: MaisViewModel = hiltViewModel()
+                InicioScreen(
+                    AcoesInicio(
+                        onNovo = { navController.abrir(RotaFormulario.novo(it)) },
+                        onEditar = { navController.abrir(RotaFormulario.editar(it)) },
+                        onRelatorios = { irPara(navController, Destino.RELATORIOS) },
+                        onRegra = { irPara(navController, Destino.REGRA) },
+                        onContas = { irPara(navController, Destino.CONTAS) },
+                        onVerTodas = { navController.abrir(ROTA_LANCAMENTOS) },
+                        onNuvem = { navController.abrir(if (mais.contaSupabase) RotaConta.CONTA else ROTA_SINCRONIZACAO) },
+                        onMenu = { navController.abrir(ROTA_MAIS) },
+                    ),
+                )
+            }
+            composable(Destino.RELATORIOS.rota) { VisaoGeralScreen() }
+            composable(ROTA_LANCAMENTOS) {
                 LancamentosScreen(
+                    onVoltar = { navController.popBackStack() },
                     onExcluido = { excluidos ->
                         escopo.launch {
                             // O "Desfazer" não espera na fila atrás de outra mensagem (ex.: "Lançamento salvo").
@@ -206,7 +181,7 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
             }
             composable(Destino.CONTAS.rota) {
                 ContasScreen(
-                    onAbrirLancamentos = { irPara(navController, Destino.LANCAMENTOS) },
+                    onAbrirLancamentos = { navController.abrir(ROTA_LANCAMENTOS) },
                     onEditarConta = { navController.navigate(RotaCadastros.conta(it)) },
                 )
             }
@@ -222,7 +197,7 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
             ) { ContaEditScreen(onConcluir = { navController.popBackStack() }) }
             composable(RotaCadastros.CATEGORIAS) { CategoriasEditScreen(onVoltar = { navController.popBackStack() }) }
             composable(RotaCadastros.GRUPOS) { GruposEditScreen(onVoltar = { navController.popBackStack() }) }
-            composable(Destino.CATEGORIAS.rota) {
+            composable(Destino.REGRA.rota) {
                 CategoriasScreen(
                     onAbrirCategoria = { navController.navigate(RotaRegra.detalhe(it)) },
                     onAjustarMetas = { navController.navigate(RotaRegra.METAS) },
@@ -233,14 +208,14 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
                 arguments = listOf(navArgument(DetalheCategoriaViewModel.ARG_ID) { type = NavType.StringType }),
             ) { DetalheCategoriaScreen(onVoltar = { navController.popBackStack() }) }
             composable(RotaRegra.METAS) { MetasScreen(onConcluir = { navController.popBackStack() }) }
-            composable(Destino.MAIS.rota) {
+            composable(ROTA_MAIS) {
                 val mais: MaisViewModel = hiltViewModel()
                 MaisScreen(
                     AcoesMais(
                         onImportar = { navController.navigate(ROTA_IMPORTAR) },
                         onExportar = {
                             mais.pedirExportacao()
-                            irPara(navController, Destino.LANCAMENTOS)
+                            navController.abrir(ROTA_LANCAMENTOS)
                         },
                         onCategorias = { navController.navigate(RotaCadastros.CATEGORIAS) },
                         onGrupos = { navController.navigate(RotaCadastros.GRUPOS) },
@@ -249,6 +224,7 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
                         onSeguranca = { navController.navigate(ROTA_SEGURANCA) },
                         onSobre = { navController.navigate(ROTA_SOBRE) },
                     ),
+                    onVoltar = { navController.popBackStack() },
                 )
             }
             composable(ROTA_SEGURANCA) { SegurancaScreen(onVoltar = { navController.popBackStack() }) }
@@ -276,6 +252,10 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
                             type = NavType.StringType
                             nullable = true
                         },
+                        navArgument(RotaFormulario.ARG_TIPO) {
+                            type = NavType.StringType
+                            nullable = true
+                        },
                     ),
             ) { entrada ->
                 LancamentoFormScreen(onConcluir = { mensagem ->
@@ -295,42 +275,21 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
     }
 }
 
+/** Abre uma tela sobre a atual; um toque duplo não a abre duas vezes. */
+private fun NavHostController.abrir(rota: String) = navigate(rota) { launchSingleTop = true }
+
 /** Navega para um destino da barra inferior, preservando o estado das outras abas. */
 private fun irPara(
     navController: NavHostController,
     destino: Destino,
 ) {
+    // Fecha antes as telas abertas sobre a aba (lista, menu): tocar na aba mostra sempre a tela dela.
+    while (Destino.entries.none { it.rota == navController.currentDestination?.route }) {
+        if (!navController.popBackStack()) break
+    }
     navController.navigate(destino.rota) {
         popUpTo(navController.graph.findStartDestination().id) { saveState = true }
         launchSingleTop = true
         restoreState = true
-    }
-}
-
-/** Barra inferior com os 5 destinos principais (FR-038). */
-@Composable
-fun BarraNavegacao(
-    rotaAtual: String?,
-    onDestino: (Destino) -> Unit,
-) {
-    NavigationBar {
-        Destino.entries.forEach { d ->
-            NavigationBarItem(
-                selected = rotaAtual == d.rota,
-                onClick = { onDestino(d) },
-                icon = { Icon(d.icone, contentDescription = null) },
-                label = {
-                    // Com fonte ampliada (FR-037) o rótulo encolhe até caber, sem cortar no meio da palavra.
-                    Text(
-                        stringResource(d.rotulo),
-                        style = MaterialTheme.typography.labelSmall,
-                        maxLines = 1,
-                        softWrap = false,
-                        // O mínimo também é multiplicado pela escala da fonte do sistema; 4sp cabe em 200%.
-                        autoSize = TextAutoSize.StepBased(minFontSize = 4.sp, maxFontSize = 11.sp),
-                    )
-                },
-            )
-        }
     }
 }

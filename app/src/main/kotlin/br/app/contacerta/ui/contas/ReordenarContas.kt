@@ -165,7 +165,7 @@ fun ReordenarContas(
             state = lista,
             modifier = Modifier.weight(1f).fillMaxWidth(),
             // Espaço para o botão "Novo lançamento", que flutua no canto inferior.
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 96.dp),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp),
         ) {
             itemsIndexed(ordem, key = { _, id -> id }) { i, id ->
                 val arrastado = arraste.arrastando == id

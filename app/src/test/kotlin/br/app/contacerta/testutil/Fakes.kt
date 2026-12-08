@@ -266,6 +266,12 @@ class ConsultaLancamentosRepositoryFake(
         periodo: Periodo,
     ): Flow<TotaisFiltro> = todos().map { FiltroLancamentos.totais(FiltroLancamentos.aplicar(it, filtro, periodo, Ordenacao.PADRAO)) }
 
+    override fun observarRecentes(
+        ate: kotlinx.datetime.LocalDate,
+        limite: Int,
+    ): Flow<List<Lancamento>> =
+        todos().map { FiltroLancamentos.aplicar(it, FiltroLancamentos(dataFinal = ate), Periodo.TODOS, Ordenacao.PADRAO).take(limite) }
+
     override suspend fun listar(
         filtro: FiltroLancamentos,
         periodo: Periodo,

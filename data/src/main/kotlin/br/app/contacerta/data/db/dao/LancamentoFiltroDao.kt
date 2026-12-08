@@ -30,6 +30,10 @@ interface LancamentoFiltroDao {
     @RawQuery(observedEntities = [LancamentoEntity::class])
     fun observarTotais(consulta: SupportSQLiteQuery): Flow<TotaisLinha>
 
+    /** Lista curta, atualizada quando a tabela muda (últimas transações do Início). */
+    @RawQuery(observedEntities = [LancamentoEntity::class])
+    fun observarLista(consulta: SupportSQLiteQuery): Flow<List<LancamentoEntity>>
+
     /** Lista completa (usada em testes e na exportação da lista filtrada). */
     @RawQuery
     suspend fun listar(consulta: SupportSQLiteQuery): List<LancamentoEntity>
@@ -43,11 +47,12 @@ interface LancamentoFiltroDao {
 object ConsultaSql {
     private const val ESCAPE = '\\'
 
-    /** SELECT ordenado para a lista/paginação. */
+    /** SELECT ordenado para a lista/paginação, com no máximo [limite] linhas, se informado. */
     fun lista(
         filtro: FiltroLancamentos,
         periodo: Periodo,
         ordenacao: Ordenacao,
+        limite: Int? = null,
     ): SimpleSQLiteQuery {
         val (where, args) = condicoes(filtro, periodo)
         val sentido = if (ordenacao.crescente) "ASC" else "DESC"
@@ -57,7 +62,8 @@ object ConsultaSql {
                 CampoOrdenacao.ENTRADA -> "entrada $sentido, data DESC, created_at DESC"
                 CampoOrdenacao.SAIDA -> "saida $sentido, data DESC, created_at DESC"
             }
-        return SimpleSQLiteQuery("SELECT * FROM lancamentos WHERE $where ORDER BY $ordem", args.toTypedArray())
+        val corte = limite?.let { " LIMIT $it" }.orEmpty()
+        return SimpleSQLiteQuery("SELECT * FROM lancamentos WHERE $where ORDER BY $ordem$corte", args.toTypedArray())
     }
 
     /** Totais do rodapé com os mesmos critérios da lista (FR-012). */

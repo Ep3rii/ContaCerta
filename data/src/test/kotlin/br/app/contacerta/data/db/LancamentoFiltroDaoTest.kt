@@ -56,6 +56,16 @@ class LancamentoFiltroDaoTest {
     @After
     fun tearDown() = db.close()
 
+    @Test
+    fun `recentes trazem as ultimas ate a data, na ordem da lista`() =
+        runTest {
+            popular()
+            val ate = LocalDate(2026, 6, 15)
+            val esperado = consulta.listar(FiltroLancamentos(dataFinal = ate), Periodo.TODOS, Ordenacao.PADRAO).take(3)
+            assertEquals(3, esperado.size)
+            assertEquals(esperado, consulta.observarRecentes(ate, 3).first())
+        }
+
     private suspend fun popular() {
         val r = Random(5)
         repeat(250) { i ->

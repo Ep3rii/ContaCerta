@@ -66,6 +66,7 @@ import br.app.contacerta.domain.filter.CampoOrdenacao
 import br.app.contacerta.domain.format.DataBr
 import br.app.contacerta.domain.format.MoedaBr
 import br.app.contacerta.domain.model.Lancamento
+import br.app.contacerta.ui.components.BarraTitulo
 import br.app.contacerta.ui.components.EstadoErro
 import br.app.contacerta.ui.components.EstadoVazio
 import br.app.contacerta.ui.components.EstiloValor
@@ -96,6 +97,7 @@ fun LancamentosScreen(
     onNovo: () -> Unit,
     onEditar: (String) -> Unit,
     onDuplicar: (String) -> Unit,
+    onVoltar: () -> Unit,
     onMensagem: (String) -> Unit = {},
     viewModel: LancamentosViewModel = hiltViewModel(),
 ) {
@@ -135,6 +137,7 @@ fun LancamentosScreen(
     }
     val exportarAgora by viewModel.exportacaoPendente.collectAsStateWithLifecycle()
     Column(Modifier.fillMaxSize()) {
+        BarraTitulo(stringResource(R.string.nav_lancamentos), onVoltar)
         SeletorPeriodoBar(estado.periodo, estado.anos, viewModel::escolherMes, viewModel::escolherAno)
         BarraConsulta(
             estado = estado,
@@ -267,8 +270,7 @@ fun BarraConsulta(
 fun RodapeTotais(estado: ListaUiState) {
     val t = estado.totais
     Surface(tonalElevation = 2.dp, modifier = Modifier.fillMaxWidth().testTag(TagsLista.RODAPE)) {
-        // Fica acima do botão "Novo lançamento", que flutua no canto inferior direito.
-        Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 80.dp)) {
+        Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
             Text(pluralStringResource(R.plurals.encontrados, t.quantidade, t.quantidade), style = MaterialTheme.typography.labelLarge)
             Text(
                 stringResource(R.string.rodape_entradas, MoedaBr.formatar(t.entradas)) + "  •  " +

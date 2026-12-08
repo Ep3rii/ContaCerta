@@ -13,6 +13,8 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import br.app.contacerta.MainActivity
+import br.app.contacerta.ui.abrirLancamentos
+import br.app.contacerta.ui.esperarInicio
 import br.app.contacerta.ui.fecharTeclado
 import br.app.contacerta.ui.navigation.TAG_NOVO_LANCAMENTO
 import br.app.contacerta.ui.salvarFormulario
@@ -39,8 +41,8 @@ class FiltrosFluxoTest {
         hilt.inject()
         compose.waitUntil(espera) { compose.onAllNodesWithText("Usar lista sugerida").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText("Usar lista sugerida").performClick()
-        compose.waitUntil(espera) { compose.onAllNodesWithText("Lançamentos").fetchSemanticsNodes().isNotEmpty() }
-        compose.onNode(hasText("Lançamentos") and hasClickAction()).performClick()
+        compose.esperarInicio()
+        compose.abrirLancamentos()
         compose.waitUntil(espera) { compose.onAllNodesWithText("Nenhum lançamento ainda").fetchSemanticsNodes().isNotEmpty() }
         lancar("Supermercado Pão de Açúcar", "Alimentação", "100")
         lancar("Padaria", "Alimentação", "20")
