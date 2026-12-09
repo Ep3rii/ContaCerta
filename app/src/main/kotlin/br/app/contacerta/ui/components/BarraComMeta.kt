@@ -22,6 +22,7 @@ fun BarraComMeta(
     cor: Color,
 ) {
     val trilho = MaterialTheme.colorScheme.surfaceContainerHighest
+    val progresso = progressoDeEntrada(fracao)
     val marca = MaterialTheme.colorScheme.onSurface
     val fundo = MaterialTheme.colorScheme.surfaceContainerLowest
     Canvas(Modifier.fillMaxWidth().height(16.dp)) {
@@ -29,7 +30,7 @@ fun BarraComMeta(
         val topo = (size.height - altura) / 2
         val canto = CornerRadius(altura / 2)
         drawRoundRect(trilho, Offset(0f, topo), Size(size.width, altura), canto)
-        drawRoundRect(cor, Offset(0f, topo), Size(size.width * fracao.coerceIn(0f, 1f), altura), canto)
+        drawRoundRect(cor, Offset(0f, topo), Size(size.width * fracao.coerceIn(0f, 1f) * progresso, altura), canto)
         // O contorno na cor do cartão destaca o traço mesmo sobre uma barra escura.
         val x = size.width * meta.coerceIn(0f, 1f)
         drawRect(fundo, Offset(x - 3.dp.toPx(), topo), Size(6.dp.toPx(), altura))

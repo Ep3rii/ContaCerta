@@ -20,6 +20,7 @@ fun RoscaRegra(
     total: Long,
 ) {
     val trilho = MaterialTheme.colorScheme.surfaceContainerHighest
+    val progresso = progressoDeEntrada(partes)
     Canvas(Modifier.fillMaxSize()) {
         val espessura = size.minDimension * 0.13f
         val traco = Stroke(espessura)
@@ -28,7 +29,7 @@ fun RoscaRegra(
         drawArc(trilho, 0f, 360f, useCenter = false, topLeft = canto, size = area, style = traco)
         var inicio = -90f
         partes.forEach { (cor, valor) ->
-            val angulo = 360f * valor / total.coerceAtLeast(1)
+            val angulo = 360f * progresso * valor / total.coerceAtLeast(1)
             drawArc(cor, inicio, angulo, useCenter = false, topLeft = canto, size = area, style = traco)
             inicio += angulo
         }
