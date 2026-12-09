@@ -1,5 +1,9 @@
 # Consulta e filtros de lançamentos
 
+[← Todos os guias](README.md)
+
+<img src="../../app/src/test/screenshots/filtros_lista.png" width="260" alt="Tela: Busca e filtros">
+
 Guia da User Story 3 da [spec 001](../../specs/001-controle-financas-pessoais/spec.md): encontrar
 lançamentos, combinar filtros, ordenar e ver os totais do que está na tela.
 

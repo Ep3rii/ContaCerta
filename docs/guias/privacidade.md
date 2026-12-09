@@ -1,5 +1,7 @@
 # Privacidade: verificação de que nenhum dado financeiro sai do app
 
+[← Documentação](../README.md)
+
 Registro da tarefa T169 (FR-036), feita em 2026-12-06 sobre a versão 0.3.0 + acabamento. Repita esta
 verificação a cada dependência nova e antes de cada release.
 

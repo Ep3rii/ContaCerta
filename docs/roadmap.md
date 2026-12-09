@@ -1,5 +1,7 @@
 # Roadmap
 
+[← Documentação](README.md)
+
 O que falta em todas as specs, na ordem em que será feito. Atualizado a cada implementação.
 
 ## Como funciona
@@ -47,3 +49,14 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 
 - **F6**: confirmar no celular que o Google Drive grava o arquivo com o aparelho parado por 20 minutos.
 - **T165**: um celular livre para a medição; o emulador não dá números confiáveis.
+
+## Outras pendências
+
+- **Licença**: escolher uma para o projeto.
+- **Lançamento com entrada e saída juntas** (só vem de planilhas): hoje não pode ser editado. Decidir entre documentar a
+  exceção ou oferecer "Separar em dois lançamentos".
+- **Testes com pessoas** (spec 001, SC-001 e SC-008): registrar um lançamento em até 15 segundos e importar a planilha sem
+  ajuda.
+- **Dependabot**: o [#18](https://github.com/Ep3rii/ContaCerta/pull/18) (Kotlin 2.5) espera uma versão compatível do Hilt;
+  o [#19](https://github.com/Ep3rii/ContaCerta/pull/19) (Apache POI 6) exige testar `.xls` no Android 8.
+- **Dívida técnica**: trocar APIs depreciadas do Compose e dos testes, e os recursos incompatíveis com o Gradle 10.

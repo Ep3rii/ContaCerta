@@ -1,5 +1,9 @@
 # Segurança, backup e controle dos dados
 
+[← Todos os guias](README.md)
+
+<img src="../../app/src/test/screenshots/seguranca.png" width="260" alt="Tela: Segurança e backup">
+
 Guia da User Story 8 da [spec 001](../../specs/001-controle-financas-pessoais/spec.md). O formato do
 backup está em [contracts/backup-format.md](../../specs/001-controle-financas-pessoais/contracts/backup-format.md)
 e as decisões de criptografia no [ADR 0004](../adr/0004-criptografia-e-backup.md).

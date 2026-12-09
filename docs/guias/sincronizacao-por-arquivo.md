@@ -1,5 +1,9 @@
 # Sincronização por arquivo na sua nuvem
 
+[← Todos os guias](README.md)
+
+<img src="../../app/src/test/screenshots/sync_ligada.png" width="260" alt="Tela: Sincronização ligada">
+
 Guia da [spec 002](../../specs/002-sync-arquivo-nuvem/spec.md), entregue em fatias. **Nesta versão** o app cria o
 arquivo, liga outros aparelhos a ele e o atualiza a pedido; sincronizar sozinho vem depois.
 
