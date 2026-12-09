@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/Ep3rii/ContaCerta/compare/v1.0.0...v1.1.0) (2026-12-09)
+
+
+### Novidades
+
+* período só no topo e despesas da regra num cartão ([#94](https://github.com/Ep3rii/ContaCerta/issues/94)) ([800cdfd](https://github.com/Ep3rii/ContaCerta/commit/800cdfd952c0f92bae86caab9baafe0af9ad4def))
+
 ## [1.0.0](https://github.com/Ep3rii/ContaCerta/compare/v0.32.0...v1.0.0) (2026-12-09)
 
 
