@@ -25,6 +25,7 @@ identidade visual."
 | 13 | Extrato do banco | Não mostrava quanto há na conta hoje | Cartão de destaque com o saldo atual (no cartão de crédito, o valor em aberto) e, embaixo, entradas, saídas e resultado do período |
 | 14 | Botões de período | Cinco pílulas soltas que rolavam para o lado e cortavam "Personalizado" | Controle segmentado numa só faixa, com o indicador deslizando até a opção escolhida; só rola quando a tela ou a fonte não comportam |
 | 15 | Busca | Campo padrão do Material, com rótulo que sobe e borda fina, diferente do resto do app | Caixa própria em pílula, nas cores do app, com lupa, texto de exemplo e botão de limpar que aparece ao digitar |
+| 17 | Formulário | Entrada, Saída e Transferência numa faixa com outro visual, logo acima da faixa de Forma de transação | Mesma faixa segmentada em todo o app; com até quatro opções, o texto encolhe com a fonte ampliada em vez de rolar |
 | 16 | Telas grandes e deitadas | Em tablet ou celular deitado, o conteúdo esticava de ponta a ponta e a barra inferior espalhava as abas | Conteúdo centralizado com largura máxima de leitura; barra inferior com as abas agrupadas no centro; telas testadas em celular pequeno, deitado e tablet |
 
 ## Requirements

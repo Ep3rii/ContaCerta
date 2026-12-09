@@ -94,6 +94,7 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 - [X] P11 Caixa de busca própria
 - [X] P12 Telas grandes, deitadas e pequenas
 - [X] P13 Auditoria visual no emulador em três tamanhos
+- [X] P14 Tipo do lançamento na mesma faixa segmentada
 
 ## Outras pendências
 

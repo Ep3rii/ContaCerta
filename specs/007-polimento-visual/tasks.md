@@ -13,3 +13,4 @@
 - [X] P11 Caixa de busca própria (item 15)
 - [X] P12 Telas grandes e deitadas (item 16)
 - [X] P13 Auditoria visual final no emulador em três tamanhos
+- [X] P14 Tipo do lançamento na mesma faixa segmentada (item 17)
