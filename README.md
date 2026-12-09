@@ -49,11 +49,12 @@ App Android gratuito para registrar gastos, acompanhar contas e seguir a regra 5
 | 📊 | Receitas e despesas por semana, mês, ano ou datas escolhidas, com gráfico que acompanha o período | [Relatórios](docs/guias/visao-geral.md) |
 | 🎯 | Regra 50/30/20 por categoria, com metas ajustáveis e alertas; guardar na poupança conta como Futuro | [Regra 50/30/20](docs/guias/regra-50-30-20.md) |
 | 💳 | Cartão de crédito com faturas, pagamento total ou parcial e compras parceladas | [Contas e categorias](docs/guias/contas-e-cadastros.md) |
-| 🏦 | Saldo de cada conta, categorias de entrada e de saída e subcategorias do seu jeito | [Contas e categorias](docs/guias/contas-e-cadastros.md) |
+| 🏦 | Saldo de cada conta, extrato por banco com o saldo atual, categorias de entrada e de saída e subcategorias do seu jeito | [Contas e categorias](docs/guias/contas-e-cadastros.md) |
 | 🔎 | Busca sem acentos, filtros combinados e totais do que foi encontrado | [Busca e filtros](docs/guias/consulta-e-filtros.md) |
 | 📄 | Importar `.xlsx`, `.xls` e `.csv`; exportar CSV e XLSX | [Planilhas](docs/guias/importacao-e-exportacao.md) |
 | ☁️ | Vários aparelhos por um arquivo cifrado no seu Google Drive ou em outro serviço, automaticamente | [Sincronização](docs/guias/sincronizacao-por-arquivo.md) |
 | 🔒 | Bloqueio por biometria, valores ocultos, backup com senha e recuperação de lançamentos excluídos | [Segurança e backup](docs/guias/seguranca-e-backup.md) |
+| 📱 | Funciona em celular pequeno, celular deitado e tablet, e com a fonte do sistema ampliada | [Lançamentos](docs/guias/lancamentos.md) |
 
 ## Instalar
 

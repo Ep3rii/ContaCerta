@@ -19,8 +19,8 @@ inicial + entradas − saídas + transferências recebidas − enviadas de **tod
 Lançamentos com data futura ficam de fora.
 
 - Tocar numa conta abre o **extrato dela**: a lista de lançamentos filtrada pela conta, com o nome no título, o período
-  como em Relatórios e as entradas, saídas e o resultado no topo (US5-6, spec 007); "Limpar filtros" volta à lista
-  completa. O lápis abre a edição. Contas arquivadas ficam em **Arquivadas (n)**.
+  como em Relatórios e, no topo, o saldo atual (no cartão de crédito, o valor em aberto) com as entradas, saídas e o
+  resultado do período (US5-6, spec 007). As linhas não repetem o nome do banco, e "Limpar filtros" mantém o extrato. O lápis abre a edição. Contas arquivadas ficam em **Arquivadas (n)**.
 - **Transferir entre contas** abre uma nova transferência.
 - **Entradas e saídas por conta** mostra o período escolhido (US5-5).
 - **Sincronização na nuvem**: o interruptor liga (abre a tela para escolher o arquivo e a senha) ou desliga;

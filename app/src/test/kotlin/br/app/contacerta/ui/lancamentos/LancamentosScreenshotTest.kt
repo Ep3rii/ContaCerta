@@ -52,9 +52,10 @@ fun linhasComCabecalhos(itens: List<ItemLancamento>): List<LinhaLista> =
 fun ListaParaScreenshot(
     estado: ListaUiState,
     linhas: List<LinhaLista>,
+    topo: (@Composable () -> Unit)? = null,
 ) {
     val paginas = flowOf(PagingData.from(linhas, sourceLoadStates = CARREGADO)).collectAsLazyPagingItems()
-    LancamentosConteudo(estado, paginas, {}, {}, {}, {})
+    LancamentosConteudo(estado, paginas, {}, {}, {}, {}, topo = topo)
 }
 
 /** T054 — screenshots da lista (vazio, carregado) e do formulário (carregado, erro). */

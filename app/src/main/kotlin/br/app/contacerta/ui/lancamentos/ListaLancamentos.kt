@@ -35,8 +35,65 @@ fun LancamentosConteudo(
     onExcluir: (ItemLancamento) -> Unit,
     onLimparFiltros: () -> Unit = {},
     onTentarNovamente: () -> Unit = {},
+    topo: (@Composable () -> Unit)? = null,
 ) {
     val carregandoPagina = linhas.loadState.refresh is LoadState.Loading
+    val semLinhas = estado.erro || linhas.loadState.refresh is LoadState.Error || estado.carregando || linhas.itemCount == 0
+    if (topo == null && semLinhas) {
+        SemLinhas(estado, linhas, carregandoPagina, onNovo, onLimparFiltros, onTentarNovamente)
+        return
+    }
+    // Tela baixa (celular deitado): o [topo] rola junto, para a lista não ficar espremida; a busca fica sempre no
+    // mesmo lugar da lista e não perde o foco quando o resultado esvazia.
+    LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 8.dp)) {
+        topo?.let { item(key = "topo", contentType = -1) { it() } }
+        if (semLinhas) {
+            item(key = "vazio", contentType = -2) {
+                Box(Modifier.fillMaxWidth().heightIn(min = 240.dp)) {
+                    SemLinhas(estado, linhas, carregandoPagina, onNovo, onLimparFiltros, onTentarNovamente)
+                }
+            }
+            return@LazyColumn
+        }
+        items(
+            count = linhas.itemCount,
+            key =
+                linhas.itemKey { linha ->
+                    if (linha is LinhaLista.Item) linha.item.id else "dia:${(linha as LinhaLista.Cabecalho).data}"
+                },
+            contentType = { i -> if (linhas.peek(i) is LinhaLista.Cabecalho) 0 else 1 },
+        ) { i ->
+            // Itens que entram, saem ou mudam de lugar se movem em vez de pular.
+            Column(
+                Modifier.animateItem(
+                    fadeInSpec = Movimento.medio(),
+                    placementSpec = Movimento.medio(),
+                    fadeOutSpec = Movimento.curto(),
+                ),
+            ) {
+                when (val linha = linhas[i]) {
+                    is LinhaLista.Cabecalho -> CabecalhoDia(linha.data)
+                    is LinhaLista.Item -> {
+                        LinhaLancamento(linha.item, onEditar, onDuplicar, onExcluir)
+                        DivisorCartao()
+                    }
+                    null -> Box(Modifier.fillMaxWidth().heightIn(min = 64.dp))
+                }
+            }
+        }
+    }
+}
+
+/** Erro, carregando ou lista vazia, cada um com a sua mensagem. */
+@Composable
+private fun SemLinhas(
+    estado: ListaUiState,
+    linhas: LazyPagingItems<LinhaLista>,
+    carregandoPagina: Boolean,
+    onNovo: () -> Unit,
+    onLimparFiltros: () -> Unit,
+    onTentarNovamente: () -> Unit,
+) {
     when {
         estado.erro || linhas.loadState.refresh is LoadState.Error ->
             EstadoErro(stringResource(R.string.erro_carregar), onTentarNovamente = onTentarNovamente)
@@ -60,34 +117,6 @@ fun LancamentosConteudo(
                 acao = if (estado.semContas) null else stringResource(R.string.novo_lancamento),
                 onAcao = onNovo,
             )
-        else ->
-            LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 8.dp)) {
-                items(
-                    count = linhas.itemCount,
-                    key =
-                        linhas.itemKey { linha ->
-                            if (linha is LinhaLista.Item) linha.item.id else "dia:${(linha as LinhaLista.Cabecalho).data}"
-                        },
-                    contentType = { i -> if (linhas.peek(i) is LinhaLista.Cabecalho) 0 else 1 },
-                ) { i ->
-                    // Itens que entram, saem ou mudam de lugar se movem em vez de pular.
-                    Column(
-                        Modifier.animateItem(
-                            fadeInSpec = Movimento.medio(),
-                            placementSpec = Movimento.medio(),
-                            fadeOutSpec = Movimento.curto(),
-                        ),
-                    ) {
-                        when (val linha = linhas[i]) {
-                            is LinhaLista.Cabecalho -> CabecalhoDia(linha.data)
-                            is LinhaLista.Item -> {
-                                LinhaLancamento(linha.item, onEditar, onDuplicar, onExcluir)
-                                DivisorCartao()
-                            }
-                            null -> Box(Modifier.fillMaxWidth().heightIn(min = 64.dp))
-                        }
-                    }
-                }
-            }
+        else -> Box(Modifier.fillMaxSize())
     }
 }

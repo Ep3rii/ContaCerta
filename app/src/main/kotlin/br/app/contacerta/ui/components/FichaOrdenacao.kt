@@ -28,7 +28,7 @@ fun FichaOrdenacao(
     FilterChip(
         selected = ativa,
         onClick = onClick,
-        label = { Text(nome) },
+        label = { Text(nome, maxLines = 1, softWrap = false) },
         trailingIcon = if (ativa) ({ Icon(seta, contentDescription = null) }) else null,
         modifier = modifier.semantics { contentDescription = if (ativa) "$ordenarPor $nome, $sentido" else nome },
     )

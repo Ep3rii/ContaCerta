@@ -74,4 +74,11 @@ class ItemLancamentoTest {
             )
         assertEquals(Money(-2_00), m.valor)
     }
+
+    @Test
+    fun `no extrato de um banco o nome da conta nao se repete na linha`() {
+        val l = lancamentoDeTeste("a", saida = 10_00).copy(categoriaId = Dados.alimentacao.id)
+        assertEquals("Alimentação • Nubank", LancamentosViewModel.paraItem(l, nomesContas, nomesCategorias, hoje).detalhe)
+        assertEquals("Alimentação", LancamentosViewModel.paraItem(l, nomesContas, nomesCategorias, hoje, semConta = true).detalhe)
+    }
 }

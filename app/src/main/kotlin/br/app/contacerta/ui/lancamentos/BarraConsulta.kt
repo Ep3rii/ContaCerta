@@ -1,11 +1,13 @@
 package br.app.contacerta.ui.lancamentos
 
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.FilterList
 import androidx.compose.runtime.Composable
@@ -32,9 +34,14 @@ fun BarraConsulta(
     acoes: @Composable () -> Unit = {},
 ) {
     val f = estado.filtro
-    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         CampoBusca(f.texto, onTexto, Modifier.testTag(TagsLista.BUSCA))
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        // Com a fonte ampliada, as fichas rolam para o lado em vez de quebrar o texto.
+        Row(
+            Modifier.horizontalScroll(rememberScrollState()),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
             listOf(
                 CampoOrdenacao.DATA to R.string.ordem_data,
                 CampoOrdenacao.ENTRADA to R.string.ordem_entrada,

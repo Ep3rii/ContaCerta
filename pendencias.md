@@ -20,7 +20,7 @@ O app está em **pré-alfa** e já serve para o uso diário. A versão mais rece
 | Relatórios por período, listas e calendário próprios, tela de abertura | ✅ Pronto (Entrega 4) |
 | Formas de transação, parcelas, transferência sem categoria e cartão de crédito | ✅ Pronto (Entrega 5) |
 | Faturas do cartão, filtro por forma e animações | ✅ Pronto (Entrega 6); spec 006 concluída |
-| Polimento visual: transições, faturas, cartão e textos | ✅ Pronto (Entrega 7, spec 007) |
+| Polimento visual: transições, faturas, cartão, textos, extrato do banco, busca e telas grandes | ✅ Pronto (Entrega 7, spec 007) |
 | Sincronização automática por arquivo | 🟡 Corrigida em 2026-12-08, depois que lançamentos sumiram entre dois aparelhos; falta confirmar nos celulares |
 | Desempenho com 10.000 lançamentos | 🔴 Ainda não medido |
 | Google Play | ⚪ Não planejado por enquanto |
@@ -58,6 +58,8 @@ Continuam valendo. Antes de mudar uma delas, leia o motivo.
 | Data | Decisão | Por que deu certo |
 | --- | --- | --- |
 | 2026-12-04 | Guardar tudo no aparelho, com o banco criptografado | O app funciona sem internet e sem cadastro |
+| 2026-12-09 | Conteúdo com largura máxima de 720 dp e topo da lista rolando junto em telas baixas | Tablet e celular deitado ficam legíveis sem uma segunda versão de cada tela |
+| 2026-12-09 | Faixa segmentada que mede os rótulos e só rola quando nada cabe | Os cinco períodos cabem em 360 dp sem cortar "Personalizado" |
 | 2026-12-04 | Dinheiro em centavos inteiros | Os totais batem ao centavo com a planilha original |
 | 2026-12-04 | Não criar dados de exemplo | Ninguém precisa limpar lançamentos falsos |
 | 2026-12-07 | Sincronizar por um arquivo cifrado na nuvem de cada pessoa | Não há servidor para pagar, manter ou proteger |
@@ -83,6 +85,8 @@ Ficam registradas para não serem repetidas.
 
 | O que foi decidido | O que deu errado | Como ficou | O que aprendemos |
 | --- | --- | --- | --- |
+| Caixa de busca ligada direto ao texto do ViewModel | Ao digitar rápido, letras sumiam e o cursor voltava ao início, porque o valor voltava atrasado | A caixa guarda o próprio texto e só aceita o de fora sem foco | Campo de texto não deve depender de um valor que chega depois |
+| "Limpar filtros" apagava também o banco do extrato | A tela saía do extrato e virava a lista geral | O extrato guarda o banco e o mantém ao limpar | Filtro que define a tela não é filtro da pessoa |
 | Nuvem própria com Supabase e login | Muito código, testes e segurança para um serviço que nunca entrou no ar | Removida em 2026-12-08 | Validar como o serviço será mantido antes de construir |
 | Mostrar "Grupos" além de categorias | 8 dos 9 grupos repetiam algo que já existia, e a regra podia ficar errada ao trocar de categoria | Os grupos saíram das telas em 2026-12-08 | Não levar para o app a estrutura da planilha sem questionar |
 | Pedir que o dinheiro guardado fosse lançado como saída | Guardar aparecia como gasto | Transferir para Poupança ou Investimento conta como Futuro | Seguir como a pessoa pensa, e não como a conta é feita |

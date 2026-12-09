@@ -4,14 +4,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
-import androidx.paging.insertSeparators
 import androidx.paging.map
-import br.app.contacerta.arquivos.ArquivosDoAparelho
 import br.app.contacerta.data.log.RegistroDeEventos
 import br.app.contacerta.data.repo.ConsultaLancamentosRepository
 import br.app.contacerta.data.repo.ExportacaoRepository
 import br.app.contacerta.data.repo.FormatoExportacao
-import br.app.contacerta.di.Agora
 import br.app.contacerta.di.Hoje
 import br.app.contacerta.domain.calc.ModoPeriodo
 import br.app.contacerta.domain.filter.CampoOrdenacao
@@ -24,6 +21,7 @@ import br.app.contacerta.domain.model.Lancamento
 import br.app.contacerta.domain.model.TipoLancamento
 import br.app.contacerta.domain.repo.CadastroRepository
 import br.app.contacerta.domain.repo.FalhaDeGravacaoException
+import br.app.contacerta.domain.repo.ResumoContasRepository
 import br.app.contacerta.ui.contas.NavegacaoLista
 import br.app.contacerta.ui.periodo.ControlePeriodo
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -65,14 +63,16 @@ class LancamentosViewModel
         private val excluirLancamento: ExcluirLancamento,
         private val hoje: Hoje,
         private val controlePeriodo: ControlePeriodo,
-        private val exportacao: ExportacaoRepository,
-        private val arquivos: ArquivosDoAparelho,
-        private val agora: Agora,
+        private val apoio: ApoioExportacao,
         private val navegacao: NavegacaoLista,
+        private val resumos: ResumoContasRepository,
     ) : ViewModel() {
         private val confirmando = MutableStateFlow<ItemLancamento?>(null)
         private val criterios = MutableStateFlow(FiltroLancamentos.VAZIO to Ordenacao.PADRAO)
         private val tentativa = MutableStateFlow(0)
+
+        /** Banco cujo extrato esta lista mostra, quando aberta pela aba Contas. */
+        private var contaDoExtrato: Id? = null
         private val _eventos = Channel<EventoLista>(Channel.BUFFERED)
         val eventos = _eventos.receiveAsFlow()
 
@@ -90,7 +90,10 @@ class LancamentosViewModel
                 .flatMapLatest { c ->
                     combine(consulta.paginar(c.filtro, c.periodo, c.ordenacao), nomes) { pagina, (contas, categorias) ->
                         val dia = hoje.data()
-                        val itens = pagina.map { LinhaLista.Item(paraItem(it, contas, categorias, dia)) as LinhaLista }
+                        val itens =
+                            pagina.map {
+                                LinhaLista.Item(paraItem(it, contas, categorias, dia, semConta = c.filtro.contaId != null)) as LinhaLista
+                            }
                         if (c.ordenacao.campo == CampoOrdenacao.DATA) comCabecalhos(itens) else itens
                     }
                 }.cachedIn(viewModelScope)
@@ -99,6 +102,7 @@ class LancamentosViewModel
             // Card de conta tocado na aba Contas (US5-6): a lista abre filtrada só por aquela conta.
             viewModelScope.launch {
                 navegacao.contaPendente.filterNotNull().collect { id ->
+                    contaDoExtrato = id
                     criterios.update { (_, o) -> FiltroLancamentos(contaId = id) to o }
                     navegacao.atendido()
                 }
@@ -120,9 +124,9 @@ class LancamentosViewModel
             combine(
                 consultaAtual.flatMapLatest { c -> consulta.observarTotais(c.filtro, c.periodo).map { c to it } },
                 combine(cadastros.observarContas(), cadastros.observarCategorias(), cadastros.observarGrupos(), ::Triple),
-                controlePeriodo.estado,
+                combine(controlePeriodo.estado, resumos.observarSaldos(hoje.data()), ::Pair),
                 confirmando,
-            ) { (c, totais), (contas, categorias, grupos), ep, conf ->
+            ) { (c, totais), (contas, categorias, grupos), (ep, saldos), conf ->
                 ListaUiState(
                     carregando = false,
                     semContas = contas.none { !it.arquivada },
@@ -133,6 +137,7 @@ class LancamentosViewModel
                     ordenacao = c.ordenacao,
                     totais = totais,
                     contas = contas,
+                    saldos = saldos,
                     categorias = categorias,
                     grupos = grupos,
                 )
@@ -150,9 +155,9 @@ class LancamentosViewModel
             criterios.update { (f, o) -> transformacao(f) to o }
         }
 
-        /** "Limpar filtros": volta tudo ao padrão, mantendo o período global (US3-5). */
+        /** "Limpar filtros": volta tudo ao padrão, mantendo o período global (US3-5) e, no extrato, o banco. */
         fun limparFiltros() {
-            criterios.update { (_, o) -> FiltroLancamentos.VAZIO to o }
+            criterios.update { (_, o) -> FiltroLancamentos(contaId = contaDoExtrato) to o }
         }
 
         /** Ordena pelo campo; repetir o mesmo campo inverte o sentido (US3-4). */
@@ -206,7 +211,7 @@ class LancamentosViewModel
         }
 
         /** Nome sugerido para o arquivo exportado (contracts/file-formats.md). */
-        fun nomeSugerido(formato: FormatoExportacao): String = ExportacaoRepository.nomeSugerido(formato, agora.dataHora())
+        fun nomeSugerido(formato: FormatoExportacao): String = ExportacaoRepository.nomeSugerido(formato, apoio.agora.dataHora())
 
         /** Exporta a lista atual para o documento [uri] criado pelo usuário ("Salvar em arquivo"). */
         fun exportarPara(
@@ -215,7 +220,7 @@ class LancamentosViewModel
         ) {
             viewModelScope.launch {
                 exportando {
-                    val linhas = arquivos.abrirSaida(uri).use { saida -> exportar(formato, saida) }
+                    val linhas = apoio.arquivos.abrirSaida(uri).use { saida -> exportar(formato, saida) }
                     _eventos.send(EventoLista.Exportado(linhas))
                 }
             }
@@ -225,9 +230,9 @@ class LancamentosViewModel
         fun compartilhar(formato: FormatoExportacao) {
             viewModelScope.launch {
                 exportando {
-                    val arquivo = arquivos.novoArquivoParaCompartilhar(nomeSugerido(formato))
+                    val arquivo = apoio.arquivos.novoArquivoParaCompartilhar(nomeSugerido(formato))
                     withContext(Dispatchers.IO) { arquivo.outputStream().use { exportar(formato, it) } }
-                    _eventos.send(EventoLista.Compartilhar(arquivos.uriParaCompartilhar(arquivo), formato.tipoMime))
+                    _eventos.send(EventoLista.Compartilhar(apoio.arquivos.uriParaCompartilhar(arquivo), formato.tipoMime))
                 }
             }
         }
@@ -238,7 +243,7 @@ class LancamentosViewModel
         ): Int {
             val (filtro, ordenacao) = criterios.value
             val periodo = controlePeriodo.estado.first().periodo
-            return exportacao.exportar(formato, filtro, periodo, ordenacao, saida)
+            return apoio.exportacao.exportar(formato, filtro, periodo, ordenacao, saida)
         }
 
         private suspend fun exportando(bloco: suspend () -> Unit) {
@@ -253,23 +258,17 @@ class LancamentosViewModel
         companion object {
             private const val STOP_TIMEOUT_MS = 5_000L
 
-            /** Insere um cabeçalho antes do primeiro lançamento de cada dia. */
-            fun comCabecalhos(itens: PagingData<LinhaLista>): PagingData<LinhaLista> =
-                itens.insertSeparators { antes, depois ->
-                    val dDepois = (depois as? LinhaLista.Item)?.item?.data ?: return@insertSeparators null
-                    val dAntes = (antes as? LinhaLista.Item)?.item?.data
-                    if (dAntes != dDepois) LinhaLista.Cabecalho(dDepois) else null
-                }
-
             /**
              * Converte um lançamento em item de lista. Numa transferência, mostra origem → destino: no lado de
-             * saída, a conta do lançamento é a origem; no lado de recebimento, é o destino.
+             * saída, a conta do lançamento é a origem; no lado de recebimento, é o destino. No extrato de um banco
+             * ([semConta]), o nome do banco não se repete em cada linha.
              */
             fun paraItem(
                 l: Lancamento,
                 nomeConta: Map<Id, String>,
                 nomeCategoria: Map<Id, String>,
                 hoje: LocalDate,
+                semConta: Boolean = false,
             ): ItemLancamento {
                 val conta = nomeConta[l.contaId].orEmpty()
                 val categoria = nomeCategoria[l.categoriaId].orEmpty()
@@ -288,7 +287,7 @@ class LancamentosViewModel
                         else -> TipoItem.SAIDA to l.saida
                     }
                 val parcela = l.parcela?.let { "$it/${l.parcelas}" }
-                val detalhe = listOfNotNull(parcela, categoria, conta).joinToString(" • ")
+                val detalhe = listOfNotNull(parcela, categoria, conta.takeUnless { semConta }).joinToString(" • ")
                 return ItemLancamento(l.id, l.data, l.descricao, detalhe, valor, tipo, futuro, parcela = parcela)
             }
         }

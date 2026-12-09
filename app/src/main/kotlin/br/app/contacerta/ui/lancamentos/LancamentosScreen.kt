@@ -14,15 +14,20 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.paging.compose.collectAsLazyPagingItems
 import br.app.contacerta.R
 import br.app.contacerta.data.repo.FormatoExportacao
 import br.app.contacerta.domain.model.Lancamento
+import br.app.contacerta.domain.model.TipoConta
+import br.app.contacerta.ui.components.ALTURA_BAIXA
 import br.app.contacerta.ui.components.AcoesPeriodo
 import br.app.contacerta.ui.components.CabecalhoPeriodo
 import br.app.contacerta.ui.components.ResumoDaConta
@@ -89,6 +94,13 @@ fun LancamentosScreen(
         }
     }
     val exportarAgora by viewModel.exportacaoPendente.collectAsStateWithLifecycle()
+    val foco = LocalFocusManager.current
+    // Sem o foco, a caixa de busca aceita o texto vazio que vem do ViewModel.
+    val limpar = {
+        foco.clearFocus()
+        viewModel.limparFiltros()
+    }
+    val baixa = LocalConfiguration.current.screenHeightDp.dp < ALTURA_BAIXA
     Column(Modifier.fillMaxSize()) {
         // Aberta a partir de um banco, a lista vira o extrato dele: o nome no título e os totais no topo.
         val conta = estado.filtro.contaId?.let { id -> estado.contas.firstOrNull { it.id == id } }
@@ -105,25 +117,33 @@ fun LancamentosScreen(
             ),
             onVoltar,
         )
-        if (conta != null && !estado.erro) ResumoDaConta(estado.totais)
-        BarraConsulta(
-            estado = estado,
-            onTexto = { t -> viewModel.filtrar { it.copy(texto = t) } },
-            onOrdenar = viewModel::ordenarPor,
-            onAbrirFiltros = { painelAberto = true },
-            onLimpar = viewModel::limparFiltros,
-            acoes = {
-                ExportarMenu(
-                    onSalvar = { f ->
-                        val nome = viewModel.nomeSugerido(f)
-                        if (f == FormatoExportacao.CSV) salvarCsv.launch(nome) else salvarXlsx.launch(nome)
-                    },
-                    onCompartilhar = viewModel::compartilhar,
-                    abrirAgora = exportarAgora,
-                    onAberto = viewModel::exportacaoAtendida,
-                )
-            },
-        )
+        val mostrarRodape = !estado.erro && estado.temLancamentos && estado.filtro.contaId == null
+        val topo: @Composable () -> Unit = {
+            // Tela baixa: os totais rolam junto com a lista, em vez de ocupar o rodapé.
+            if (baixa && mostrarRodape) RodapeTotais(estado)
+            if (conta != null && !estado.erro) {
+                ResumoDaConta(estado.saldos[conta.id] ?: conta.saldoInicial, conta.tipo == TipoConta.CARTAO_CREDITO, estado.totais)
+            }
+            BarraConsulta(
+                estado = estado,
+                onTexto = { t -> viewModel.filtrar { it.copy(texto = t) } },
+                onOrdenar = viewModel::ordenarPor,
+                onAbrirFiltros = { painelAberto = true },
+                onLimpar = limpar,
+                acoes = {
+                    ExportarMenu(
+                        onSalvar = { f ->
+                            val nome = viewModel.nomeSugerido(f)
+                            if (f == FormatoExportacao.CSV) salvarCsv.launch(nome) else salvarXlsx.launch(nome)
+                        },
+                        onCompartilhar = viewModel::compartilhar,
+                        abrirAgora = exportarAgora,
+                        onAberto = viewModel::exportacaoAtendida,
+                    )
+                },
+            )
+        }
+        if (!baixa) topo()
         Box(Modifier.weight(1f)) {
             LancamentosConteudo(
                 estado = estado,
@@ -132,20 +152,21 @@ fun LancamentosScreen(
                 onEditar = onEditar,
                 onDuplicar = onDuplicar,
                 onExcluir = viewModel::pedirExclusao,
-                onLimparFiltros = viewModel::limparFiltros,
+                onLimparFiltros = limpar,
                 onTentarNovamente = {
                     viewModel.tentarNovamente()
                     linhas.retry()
                 },
+                topo = if (baixa) topo else null,
             )
         }
-        if (!estado.erro && estado.temLancamentos && estado.filtro.contaId == null) RodapeTotais(estado)
+        if (!baixa && mostrarRodape) RodapeTotais(estado)
     }
     if (painelAberto) {
         FiltrosSheet(
             estado = estado,
             onFiltrar = viewModel::filtrar,
-            onLimpar = viewModel::limparFiltros,
+            onLimpar = limpar,
             onFechar = { painelAberto = false },
         )
     }

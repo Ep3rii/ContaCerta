@@ -89,6 +89,11 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 - [X] P6 Gesto de voltar sem encolher a tela
 - [X] P7 Espaço entre Mês e Ano
 - [X] P8 Extrato do banco
+- [X] P9 Saldo atual no extrato do banco
+- [X] P10 Faixa segmentada para os modos de período
+- [X] P11 Caixa de busca própria
+- [X] P12 Telas grandes, deitadas e pequenas
+- [X] P13 Auditoria visual no emulador em três tamanhos
 
 ## Outras pendências
 
