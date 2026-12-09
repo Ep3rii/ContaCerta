@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.22.0](https://github.com/Ep3rii/ContaCerta/compare/v0.21.0...v0.22.0) (2026-12-09)
+
+
+### Novidades
+
+* forma de transação, parcelas, transferência sem categoria e cartão de crédito ([#70](https://github.com/Ep3rii/ContaCerta/issues/70)) ([c88cb4f](https://github.com/Ep3rii/ContaCerta/commit/c88cb4f851d199a76c473bff8a874a986e7db8cf))
+
 ## [0.21.0](https://github.com/Ep3rii/ContaCerta/compare/v0.20.1...v0.21.0) (2026-12-09)
 
 
