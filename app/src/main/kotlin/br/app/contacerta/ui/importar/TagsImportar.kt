@@ -16,5 +16,10 @@ object TagsImportar {
     const val MAPA_CONTA = "mapa_conta"
     const val MAPA_CONTINUAR = "mapa_continuar"
 
+    const val REVISAO_USAR = "revisao_usar"
+    const val REVISAO_TODAS = "revisao_para_todas"
+
     fun coluna(i: Int): String = "mapa_coluna_$i"
+
+    fun problema(i: Int): String = "revisao_linha_$i"
 }

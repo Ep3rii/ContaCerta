@@ -1,5 +1,6 @@
 package br.app.contacerta.ui.importar
 
+import br.app.contacerta.domain.importacao.Correcoes
 import br.app.contacerta.domain.importacao.PlanoImportacao
 
 /** Etapas da importação (US4). */
@@ -27,6 +28,9 @@ sealed interface EtapaImportacao {
     data class Resumo(
         val plano: PlanoImportacao,
         val confirmandoSubstituir: Boolean = false,
+        /** O que a pessoa corrigiu na revisão (spec 011). */
+        val correcoes: Correcoes = Correcoes(),
+        val opcoes: OpcoesDaRevisao = OpcoesDaRevisao(),
     ) : EtapaImportacao
 
     data object Gravando : EtapaImportacao

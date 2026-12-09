@@ -6,10 +6,12 @@ import br.app.contacerta.data.repo.ImportacaoRepository
 import br.app.contacerta.data.repo.MapeamentosSalvos
 import br.app.contacerta.domain.importacao.AbaInspecionada
 import br.app.contacerta.domain.importacao.CampoPlanilha
+import br.app.contacerta.domain.importacao.Correcoes
 import br.app.contacerta.domain.importacao.DuvidaDaAba
 import br.app.contacerta.domain.importacao.EstadoAtual
 import br.app.contacerta.domain.importacao.ImportacaoRegistrada
 import br.app.contacerta.domain.importacao.InspecaoDeAba
+import br.app.contacerta.domain.importacao.LinhaCorrigida
 import br.app.contacerta.domain.importacao.MapeamentoManual
 import br.app.contacerta.domain.importacao.ModoImportacao
 import br.app.contacerta.domain.importacao.PlanoImportacao
@@ -28,6 +30,7 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
+import kotlinx.datetime.LocalDate
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
@@ -138,7 +141,7 @@ class ImportarViewModelTest {
             assertNull(vm.estado.value.desfazivel)
             repo.ultima.value = ImportacaoRegistrada("imp", "planilha.csv", 0, ModoImportacao.ACRESCENTAR, 2, false)
             assertEquals("imp", vm.estado.value.desfazivel?.id)
-            vm.pedirDesfazer()
+            vm.mostrarDesfazer(true)
             assertTrue(vm.estado.value.confirmandoDesfazer)
             vm.confirmarDesfazer()
             assertEquals(listOf("imp"), repo.desfeitos)
@@ -200,6 +203,27 @@ class ImportarViewModelTest {
             assertEquals(ModoImportacao.SUBSTITUIR, assertIs<EtapaImportacao.Resumo>(vm.estado.value.etapa).plano.modo)
         }
 
+    @Test
+    fun `revisao corrige uma linha e troca a categoria nova antes de importar`() =
+        runTest {
+            val vm = vm().also { coletar(it) }
+            vm.escolher("content://planilha")
+            val antes = assertIs<EtapaImportacao.Resumo>(vm.estado.value.etapa)
+            val problema = antes.plano.problemas.single()
+            assertEquals("planilha#4", problema.chave)
+            assertEquals("Sem data", problema.rascunho.descricao)
+            assertEquals(listOf("Nubank", "Inter"), antes.opcoes.contas)
+            vm.corrigir { it.comLinha(problema.chave, LinhaCorrigida(LocalDate(2026, 3, 12), Money(100), saida = true)) }
+            vm.corrigir { it.comCategoria("Não Classificado", "Alimentação") }
+            val depois = assertIs<EtapaImportacao.Resumo>(vm.estado.value.etapa)
+            assertEquals(3, depois.plano.resumo.importados)
+            assertEquals(0, depois.plano.resumo.semData)
+            assertEquals(listOf("Alimentação"), depois.plano.resumo.categoriasCriadas)
+            assertEquals(mapOf("Não Classificado" to "Alimentação"), depois.correcoes.categorias)
+            vm.importar()
+            assertEquals(EtapaImportacao.Concluida(3), vm.estado.value.etapa)
+        }
+
     private class SalvosFake : MapeamentosSalvos {
         val guardados = mutableMapOf<String, MapeamentoManual>()
 
@@ -229,12 +253,19 @@ class ImportarViewModelTest {
             nomeArquivo: String,
             modo: ModoImportacao,
             mapeamentos: Map<String, MapeamentoManual>,
+            correcoes: Correcoes,
             aoProgredir: (Int) -> Unit,
         ): PlanoImportacao {
             pausa?.await()
             val leitura = LeitorPlanilha.abrir(arquivo, nomeArquivo).use { lerPlanilha(it, mapeamentos, aoProgredir) }
             var n = 0
-            return leitura.montar(nomeArquivo, modo, EstadoAtual(emptyList(), emptyList(), emptyList(), emptyList(), emptySet()), "imp") {
+            return leitura.montar(
+                nomeArquivo,
+                modo,
+                EstadoAtual(emptyList(), emptyList(), emptyList(), emptyList(), emptySet()),
+                "imp",
+                correcoes,
+            ) {
                 "id${n++}"
             }
         }

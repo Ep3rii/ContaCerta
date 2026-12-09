@@ -21,4 +21,6 @@ data class PlanoImportacao(
     val novasCategorias: List<Categoria>,
     val novasSubcategorias: List<Subcategoria>,
     val lancamentos: List<Lancamento>,
+    /** Linhas que ficaram de fora e podem ser corrigidas na revisão (spec 011). */
+    val problemas: List<LinhaComProblema> = emptyList(),
 )

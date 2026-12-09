@@ -9,6 +9,7 @@ import br.app.contacerta.data.log.RegistroDeEventos
 import br.app.contacerta.data.repo.ImportacaoRepository
 import br.app.contacerta.data.repo.MapeamentosSalvos
 import br.app.contacerta.domain.importacao.AbaInspecionada
+import br.app.contacerta.domain.importacao.Correcoes
 import br.app.contacerta.domain.importacao.DuvidaDaAba
 import br.app.contacerta.domain.importacao.MapeamentoManual
 import br.app.contacerta.domain.importacao.ModoImportacao
@@ -45,6 +46,7 @@ class ImportarViewModel
         private var inspecao: List<AbaInspecionada> = emptyList()
         private var mapeamentos: Map<String, MapeamentoManual> = emptyMap()
         private var modoEscolhido: ModoImportacao? = null
+        private var correcoes = Correcoes()
 
         val estado: StateFlow<ImportarUiState> =
             combine(etapa, repo.observarUltima(), confirmandoDesfazer, aviso) { e, ultima, confirmando, a ->
@@ -67,6 +69,7 @@ class ImportarViewModel
                     descartarArquivo()
                     escolhido = arquivo
                     modoEscolhido = null
+                    correcoes = Correcoes()
                     inspecionar(arquivo)
                 }
         }
@@ -148,18 +151,32 @@ class ImportarViewModel
             leitura = viewModelScope.launch { analisar(arquivo, modo) }
         }
 
+        /** Uma correção na revisão antes de importar (spec 011): o resumo é refeito com ela, sem gravar nada. */
+        fun corrigir(mudanca: (Correcoes) -> Correcoes) {
+            val resumo = etapa.value as? EtapaImportacao.Resumo ?: return
+            val arquivo = escolhido ?: return
+            correcoes = mudanca(correcoes)
+            leitura?.cancel()
+            leitura = viewModelScope.launch { analisar(arquivo, resumo.plano.modo, mostrarLeitura = false) }
+        }
+
         private suspend fun analisar(
             arquivo: ArquivoEscolhido,
             modo: ModoImportacao,
+            mostrarLeitura: Boolean = true,
         ) {
-            etapa.value = EtapaImportacao.Lendo(arquivo.nome, 0)
+            if (mostrarLeitura) etapa.value = EtapaImportacao.Lendo(arquivo.nome, 0)
             try {
                 val plano =
-                    repo.analisar(arquivo.arquivo, arquivo.nome, modo, mapeamentos) { lidas ->
+                    repo.analisar(arquivo.arquivo, arquivo.nome, modo, mapeamentos, correcoes) { lidas ->
                         etapa.update { if (it is EtapaImportacao.Lendo) it.copy(linhasLidas = lidas) else it }
                     }
                 etapa.value =
-                    if (plano.resumo.semAbasValidas) EtapaImportacao.Erro(ErroImportacao.SEM_ABAS) else EtapaImportacao.Resumo(plano)
+                    if (plano.resumo.semAbasValidas) {
+                        EtapaImportacao.Erro(ErroImportacao.SEM_ABAS)
+                    } else {
+                        EtapaImportacao.Resumo(plano, correcoes = correcoes, opcoes = OpcoesDaRevisao.de(cadastros))
+                    }
             } catch (e: ArquivoIlegivelException) {
                 RegistroDeEventos.aviso("arquivo_ilegivel", e)
                 etapa.value = EtapaImportacao.Erro(ErroImportacao.FORMATO)
@@ -206,12 +223,9 @@ class ImportarViewModel
             }
         }
 
-        fun pedirDesfazer() {
-            confirmandoDesfazer.value = true
-        }
-
-        fun cancelarDesfazer() {
-            confirmandoDesfazer.value = false
+        /** Abre ou fecha a confirmação de "desfazer a última importação". */
+        fun mostrarDesfazer(aberta: Boolean) {
+            confirmandoDesfazer.value = aberta
         }
 
         /** Desfaz a última importação no modo acrescentar (FR-023a). */
