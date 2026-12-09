@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.25.0](https://github.com/Ep3rii/ContaCerta/compare/v0.24.0...v0.25.0) (2026-12-09)
+
+
+### Novidades
+
+* um só nome, lançamento, em todo o app ([#76](https://github.com/Ep3rii/ContaCerta/issues/76)) ([7696f24](https://github.com/Ep3rii/ContaCerta/commit/7696f2455ee7a860265b4f3b772f96c631f2a0f0))
+
 ## [0.24.0](https://github.com/Ep3rii/ContaCerta/compare/v0.23.0...v0.24.0) (2026-12-09)
 
 
