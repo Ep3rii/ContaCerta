@@ -58,6 +58,36 @@ class ParserLinha(
         grupo = texto(celulas, CampoPlanilha.GRUPO).ifEmpty { GRUPO_PADRAO }.take(Grupo.NOME_MAX),
     )
 
+    /**
+     * A linha como [LinhaComProblema] (spec 011), se ela ficou de fora por data ou valor e tem algum valor escrito;
+     * senão, `null`.
+     */
+    fun problema(
+        celulas: List<Celula>,
+        aba: String,
+        numero: Int,
+    ): LinhaComProblema? {
+        val motivo =
+            when (interpretar(celulas)) {
+                ResultadoLinha.SemData -> MotivoProblema.DATA
+                ResultadoLinha.Invalida -> MotivoProblema.VALOR
+                else -> return null
+            }
+        val textoValor =
+            (CAMPOS_VALOR + CampoPlanilha.VALOR).map { celula(celulas, it).comoTexto() }.filter { it.isNotBlank() }.joinToString(" · ")
+        val rascunho =
+            linha(
+                celulas,
+                DataFlexivel.deCelula(celula(celulas, CampoPlanilha.DATA), ordem) ?: SEM_DATA,
+                List(CAMPOS_VALOR.size) {
+                    Money.ZERO
+                },
+            )
+        // Sem nenhum valor (ex.: "Saldo anterior" sem data), não há o que corrigir.
+        if (textoValor.isBlank()) return null
+        return LinhaComProblema(aba, numero, motivo, celula(celulas, CampoPlanilha.DATA).comoTexto(), textoValor, rascunho)
+    }
+
     /** Entrada, saída, transferência recebida e enviada; `null` no lugar de um valor ilegível. */
     private fun valores(celulas: List<Celula>): List<Money?> {
         val comuns = CAMPOS_VALOR.map { valorAbsoluto(celula(celulas, it), mapeamento.ingles) }
@@ -94,6 +124,9 @@ class ParserLinha(
         private val CAMPOS_VALOR =
             listOf(CampoPlanilha.ENTRADA, CampoPlanilha.SAIDA, CampoPlanilha.TRANSF_ENTRADA, CampoPlanilha.TRANSF_SAIDA)
         private const val INDICE_TRANSF_SAIDA = 3
+
+        /** Data do rascunho de uma linha sem data: trocada pela data que a pessoa informar. */
+        private val SEM_DATA = LocalDate(1970, 1, 1)
 
         /** Data da célula no padrão brasileiro, ou `null` se ausente ou inválida. */
         fun data(celula: Celula): LocalDate? = DataFlexivel.deCelula(celula, OrdemData.DIA_MES)

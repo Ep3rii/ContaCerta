@@ -256,6 +256,26 @@
 
     <!-- Importação (US4) -->
     <string name="importar_titulo">Importar planilha</string>
+    <string name="revisao_titulo">Revisar antes de importar</string>
+    <string name="revisao_linhas_texto">Estas linhas ficaram de fora. Corrija as que quiser importar; as outras continuam ignoradas.</string>
+    <string name="revisao_onde">Linha %1$d · %2$s</string>
+    <string name="revisao_motivo_data">Data ilegível: %1$s</string>
+    <string name="revisao_motivo_valor">Valor ilegível: %1$s</string>
+    <string name="revisao_corrigida">Vai entrar em %1$s com %2$s</string>
+    <string name="revisao_corrigir">Corrigir</string>
+    <string name="revisao_ignorar">Ignorar</string>
+    <string name="revisao_mais_linhas">E mais %1$d linhas com problema, que continuam ignoradas.</string>
+    <string name="revisao_corrigir_titulo">Corrigir a linha %1$d</string>
+    <string name="revisao_original">\"%1$s\" · data: %2$s · valor: %3$s</string>
+    <string name="revisao_data">Data</string>
+    <string name="revisao_valor">Valor</string>
+    <string name="revisao_usar">Usar</string>
+    <string name="revisao_categorias_texto">Categorias que não existem no app. Crie cada uma ou use uma que você já tem.</string>
+    <string name="revisao_para_todas">Para todas as categorias novas</string>
+    <string name="revisao_criar_cada">Criar cada uma</string>
+    <string name="revisao_contas_texto">Contas que não existem no app. Crie cada uma ou use uma que você já tem.</string>
+    <string name="revisao_criar">Criar \"%1$s\"</string>
+    <string name="revisao_usar_existente">Usar \"%1$s\"</string>
     <string name="mapa_titulo">Ajuste as colunas</string>
     <string name="mapa_motivo_sem_cabecalho">O ContaCerta não reconheceu as colunas de \"%1$s\". Diga o que é cada uma; da próxima vez, uma planilha com as mesmas colunas entra direto.</string>
     <string name="mapa_motivo_sentido">Em \"%1$s\", os valores não têm sinal nem tipo. Diga se os positivos são entradas ou saídas (numa fatura de cartão, são saídas).</string>

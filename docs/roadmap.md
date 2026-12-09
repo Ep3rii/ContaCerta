@@ -106,6 +106,7 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 - [X] Q4 Primeira abertura no visual do app
 - [X] Q5 Importar planilhas em outros formatos: nível 1, reconhecimento automático em português e inglês ([spec 009](../specs/009-importar-planilhas-flexivel/spec.md))
 - [X] Q6 Importar: ajuste das colunas quando o app não tem certeza, guardado para a próxima vez (nível 2, [spec 010](../specs/010-importar-mapeamento/spec.md))
+- [X] Q7 Importar: revisar antes de gravar, corrigindo linhas e trocando categorias e contas novas por existentes (nível 3, [spec 011](../specs/011-importar-revisao/spec.md))
 
 ## Outras pendências
 

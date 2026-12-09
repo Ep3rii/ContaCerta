@@ -80,6 +80,20 @@ O ajuste fica **guardado neste aparelho** pelos títulos das colunas: a próxima
 extrato do mês seguinte, por exemplo) entra direto. No **resumo**, **Ajustar colunas** reabre a tela a qualquer
 momento, se algo saiu diferente do esperado.
 
+### Revisar antes de importar
+
+No resumo, a área **Revisar antes de importar** (spec 011) aparece quando há algo para decidir:
+
+- **Linhas com problema**: as linhas sem data válida ou com valor ilegível aparecem com a aba, o número da linha, a
+  descrição e o texto original. **Corrigir** abre uma janela para informar a data, o valor e se é entrada ou saída; a
+  linha passa a entrar na importação (e na checagem de duplicados). **Ignorar** desfaz a correção. Linhas sem nenhum
+  valor, como "Saldo anterior", não aparecem. São mostradas as 30 primeiras; as demais continuam ignoradas.
+- **Categorias novas**: para cada categoria que não existe no app, escolha **Criar** ou **Usar** uma que você já
+  tem. **Para todas as categorias novas** aplica a mesma escolha a todas de uma vez.
+- **Contas novas**: a mesma escolha, conta por conta.
+
+Cada escolha refaz o resumo na hora. Nada é gravado antes de **Importar**.
+
 Valores negativos nas colunas de entrada e saída viram positivos (a coluna já diz o sentido). Mais de duas casas
 decimais são arredondadas para centavos. São ignoradas e contadas no resumo: linhas sem data válida (ex.:
 `31/02/2026`), linhas sem nenhum valor e linhas com valor ilegível ou acima de R$ 999.999.999,99. Linhas totalmente

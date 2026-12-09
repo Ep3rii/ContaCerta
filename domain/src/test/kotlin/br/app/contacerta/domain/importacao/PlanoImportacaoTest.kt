@@ -62,7 +62,7 @@ class PlanoImportacaoTest {
                 ResultadoLinha.SemValor,
                 ResultadoLinha.Invalida,
                 ResultadoLinha.Vazia,
-            ).montar("planilha.xlsx", ModoImportacao.ACRESCENTAR, atual, "imp", ids())
+            ).montar("planilha.xlsx", ModoImportacao.ACRESCENTAR, atual, "imp", novoId = ids())
         val r = plano.resumo
         assertEquals(listOf("Lançamentos"), r.abasLidas)
         assertEquals(listOf("Resumo"), r.abasIgnoradas)
@@ -78,7 +78,7 @@ class PlanoImportacaoTest {
     fun `reaproveita cadastros pelo nome normalizado e marca a origem`() {
         val plano =
             leitura(linha("Feira", saida = 50_00, conta = " NUBANK", categoria = "alimentacao", sub = "MERCADO", grupo = "necessidades"))
-                .montar("a.csv", ModoImportacao.ACRESCENTAR, atual, "imp", ids())
+                .montar("a.csv", ModoImportacao.ACRESCENTAR, atual, "imp", novoId = ids())
         val l = plano.lancamentos.single()
         assertEquals("nubank", l.contaId)
         assertEquals("c-ali", l.categoriaId)
@@ -98,7 +98,7 @@ class PlanoImportacaoTest {
                 linha("Bônus", entrada = 500_00, conta = "inter", categoria = "receitas", grupo = "RECEITA"),
                 linha("Reserva", ts = 200_00, conta = "Inter", categoria = "TRANSF SAIDA", grupo = "Transferência", vinculada = "Caixinha"),
                 linha("Dívida", saida = 10_00, categoria = "Empréstimo", sub = "Parcela", grupo = "Dívida"),
-            ).montar("a.xlsx", ModoImportacao.ACRESCENTAR, vazio, "imp", ids())
+            ).montar("a.xlsx", ModoImportacao.ACRESCENTAR, vazio, "imp", novoId = ids())
         val r = plano.resumo
         assertEquals(listOf("Inter", "Caixinha", "Nubank"), r.contasCriadas)
         assertEquals(listOf("Receitas", "TRANSF SAIDA", "Empréstimo"), r.categoriasCriadas)
@@ -126,7 +126,7 @@ class PlanoImportacaoTest {
                 linha("Padaria", saida = 20_00),
                 linha("padaria", saida = 20_00),
                 linha("Padaria", saida = 20_01),
-            ).montar("a.csv", ModoImportacao.ACRESCENTAR, atual.copy(chaves = setOf(noBanco)), "imp", ids())
+            ).montar("a.csv", ModoImportacao.ACRESCENTAR, atual.copy(chaves = setOf(noBanco)), "imp", novoId = ids())
         assertEquals(2, plano.resumo.duplicados)
         assertEquals(listOf("Padaria", "Padaria"), plano.lancamentos.map { it.descricao })
         assertEquals(listOf(Money(20_00), Money(20_01)), plano.lancamentos.map { it.saida })
@@ -138,7 +138,7 @@ class PlanoImportacaoTest {
             DedupeKey.gerar(LocalDate(2026, 3, 10), "Nubank", "Mercado", Money.ZERO, Money(100_00), Money.ZERO, Money.ZERO)
         val plano =
             leitura(linha("Mercado", saida = 100_00), linha("Mercado", saida = 100_00))
-                .montar("a.csv", ModoImportacao.SUBSTITUIR, atual.copy(chaves = setOf(noBanco)), "imp", ids())
+                .montar("a.csv", ModoImportacao.SUBSTITUIR, atual.copy(chaves = setOf(noBanco)), "imp", novoId = ids())
         assertEquals(0, plano.resumo.duplicados)
         assertEquals(2, plano.resumo.importados)
         assertEquals(ModoImportacao.SUBSTITUIR, plano.modo)
@@ -146,7 +146,10 @@ class PlanoImportacaoTest {
 
     @Test
     fun `sem abas validas o resumo avisa`() {
-        val plano = LeituraPlanilha().apply { ignorarAba("Resumo") }.montar("x.xlsx", ModoImportacao.ACRESCENTAR, vazio, "imp", ids())
+        val plano =
+            LeituraPlanilha().apply {
+                ignorarAba("Resumo")
+            }.montar("x.xlsx", ModoImportacao.ACRESCENTAR, vazio, "imp", novoId = ids())
         assertTrue(plano.resumo.semAbasValidas)
         assertTrue(plano.lancamentos.isEmpty())
     }
@@ -156,7 +159,7 @@ class PlanoImportacaoTest {
         val l =
             leitura(
                 linha("Ajuste", entrada = 5_00, saida = 7_00),
-            ).montar("a", ModoImportacao.ACRESCENTAR, atual, "imp", ids()).lancamentos.single()
+            ).montar("a", ModoImportacao.ACRESCENTAR, atual, "imp", novoId = ids()).lancamentos.single()
         assertEquals(TipoLancamento.MISTO, l.tipo)
     }
 }

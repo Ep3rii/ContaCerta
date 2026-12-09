@@ -22,7 +22,7 @@ O app está em **pré-alfa** e já serve para o uso diário. A versão mais rece
 | Faturas do cartão, filtro por forma e animações | ✅ Pronto (Entrega 6); spec 006 concluída |
 | Polimento visual: transições, faturas, cartão, textos, extrato do banco, busca e telas grandes | ✅ Pronto (Entrega 7, spec 007) |
 | Primeira abertura, lista sugerida nova, nomes da regra e parcelas só com números | ✅ Pronto (Entrega 8, spec 008) |
-| Importar planilhas de bancos e outros apps, em português e inglês (nível 1) | ✅ Pronto (specs 009 e 010, níveis 1 e 2); nível 3 (correção linha a linha antes de gravar) a decidir |
+| Importar planilhas de bancos e outros apps, em português e inglês (nível 1) | ✅ Pronto (specs 009, 010 e 011: reconhecimento, ajuste das colunas e revisão antes de gravar) |
 | Sincronização automática por arquivo | 🟡 Corrigida em 2026-12-08, depois que lançamentos sumiram entre dois aparelhos; falta confirmar nos celulares |
 | Desempenho com 10.000 lançamentos | 🔴 Ainda não medido |
 | Google Play | ⚪ Não planejado por enquanto |
@@ -60,6 +60,7 @@ Continuam valendo. Antes de mudar uma delas, leia o motivo.
 | Data | Decisão | Por que deu certo |
 | --- | --- | --- |
 | 2026-12-04 | Guardar tudo no aparelho, com o banco criptografado | O app funciona sem internet e sem cadastro |
+| 2026-12-09 | Revisão antes de importar refaz a leitura do arquivo a cada correção, em vez de guardar o estado da leitura | Sem estado escondido entre telas; o arquivo já está no aparelho e a leitura é rápida |
 | 2026-12-09 | Tela de ajuste das colunas só quando o app não tem certeza, com o ajuste guardado pelos títulos | Planilhas conhecidas seguem direto; fatura de cartão e planilhas sem título deixam de entrar erradas |
 | 2026-12-09 | Importação reconhece sozinha cabeçalho, sinônimos em português e inglês, valor único e data pelo conteúdo | Extratos de banco entram sem a pessoa montar a planilha no modelo do app |
 | 2026-12-09 | Lista sugerida com os 10 bancos mais usados e 5 + 5 categorias que cobrem as três faixas da regra | Quem começa já tem onde lançar e a regra funciona sem cadastrar nada |

@@ -14,6 +14,7 @@ import br.app.contacerta.data.escrita.MetadadosEscrita
 import br.app.contacerta.data.files.LeitorPlanilha
 import br.app.contacerta.data.files.lerPlanilha
 import br.app.contacerta.domain.importacao.AbaInspecionada
+import br.app.contacerta.domain.importacao.Correcoes
 import br.app.contacerta.domain.importacao.DedupeKey
 import br.app.contacerta.domain.importacao.EstadoAtual
 import br.app.contacerta.domain.importacao.ImportacaoRegistrada
@@ -47,6 +48,7 @@ class ImportacaoRepositoryImpl(
         nomeArquivo: String,
         modo: ModoImportacao,
         mapeamentos: Map<String, MapeamentoManual>,
+        correcoes: Correcoes,
         aoProgredir: (Int) -> Unit,
     ): PlanoImportacao =
         withContext(Dispatchers.IO) {
@@ -59,7 +61,7 @@ class ImportacaoRepositoryImpl(
                     subcategorias = dao.subcategorias().map { it.paraDominio() },
                     chaves = if (modo == ModoImportacao.ACRESCENTAR) dao.chavesAtivas().toHashSet() else emptySet(),
                 )
-            leitura.montar(nomeArquivo, modo, atual, novoId(), novoId)
+            leitura.montar(nomeArquivo, modo, atual, novoId(), correcoes, novoId)
         }
 
     override suspend fun inspecionar(

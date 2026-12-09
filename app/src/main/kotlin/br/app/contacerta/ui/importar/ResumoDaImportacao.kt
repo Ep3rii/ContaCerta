@@ -48,6 +48,7 @@ internal fun ResumoDaImportacao(
         }
     }
     ListasDaImportacao(r)
+    RevisaoDaImportacao(etapa, acoes)
     if (r.importados == 0) TextoCorpo(stringResource(R.string.importar_nada))
     // Algo saiu errado (coluna trocada, compra como entrada): a pessoa ajusta as colunas (spec 010).
     BotaoTexto(stringResource(R.string.mapa_ajustar), acoes.ajustarColunas, Modifier.testTag(TagsImportar.AJUSTAR))

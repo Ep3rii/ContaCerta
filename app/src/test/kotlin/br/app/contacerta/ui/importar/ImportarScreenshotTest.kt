@@ -153,4 +153,44 @@ class ImportarScreenshotTest {
                 AcoesImportar(),
             )
         }
+
+    private fun planoComProblemas(correcoes: br.app.contacerta.domain.importacao.Correcoes): PlanoImportacao {
+        val mapa = br.app.contacerta.domain.importacao.MapeamentoColunas.deCabecalho(celulas("Data", "Descrição", "Categoria", "Valor"))!!
+        val parser = br.app.contacerta.domain.importacao.ParserLinha(mapa, "Extrato")
+        val leitura = br.app.contacerta.domain.importacao.LeituraPlanilha().apply { lerAba("Extrato") }
+        listOf(
+            celulas("10/03/2026", "Mercado", "Comida", "-50,00"),
+            celulas("31/02/2026", "Farmácia", "Saúde", "-20,00"),
+            celulas("12/03/2026", "Padaria", "Comida", "12,3,4"),
+        ).forEachIndexed { i, c -> leitura.registrar(parser.interpretar(c), parser.problema(c, "Extrato", i + 2)) }
+        val atual = br.app.contacerta.domain.importacao.EstadoAtual(emptyList(), emptyList(), emptyList(), emptyList(), emptySet())
+        var n = 0
+        return leitura.montar("extrato.csv", ModoImportacao.ACRESCENTAR, atual, "imp", correcoes) { "id${n++}" }
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h1800dp-xxhdpi")
+    fun resumoComRevisao() =
+        capturar("importar_revisao") {
+            val correcoes =
+                br.app.contacerta.domain.importacao.Correcoes()
+                    .comLinha(
+                        "Extrato#3",
+                        br.app.contacerta.domain.importacao.LinhaCorrigida(
+                            kotlinx.datetime.LocalDate(2026, 2, 28),
+                            br.app.contacerta.domain.model.Money(2_000),
+                            true,
+                        ),
+                    ).comCategoria("Saúde", "Alimentação")
+            ImportarConteudo(
+                ImportarUiState(
+                    EtapaImportacao.Resumo(
+                        planoComProblemas(correcoes),
+                        correcoes = correcoes,
+                        opcoes = OpcoesDaRevisao(listOf("Alimentação", "Moradia"), listOf("Nubank", "Itaú")),
+                    ),
+                ),
+                AcoesImportar(),
+            )
+        }
 }
