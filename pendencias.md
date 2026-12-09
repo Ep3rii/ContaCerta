@@ -41,7 +41,7 @@ O app está em **pré-alfa** e já serve para o uso diário. A versão mais rece
 
 | O quê | Prioridade |
 | --- | --- |
-| Spec 006: relatórios por período, seletores próprios, forma de transação, parcelas, fatura, tela de abertura e animações | Alta |
+| [Spec 006](specs/006-transacoes-e-visual/spec.md): relatórios por período, seletores próprios, forma de transação, parcelas, fatura, tela de abertura e animações | Alta |
 | Trocar APIs depreciadas do Compose e dos testes | Média |
 | Kotlin 2.5 ([#18](https://github.com/Ep3rii/ContaCerta/pull/18)): PR fechado em 2026-12-09; esperar uma versão compatível do Hilt | Baixa |
 | Apache POI 6 ([#19](https://github.com/Ep3rii/ContaCerta/pull/19)): PR fechado em 2026-12-09; falha nos testes instrumentados, e falta testar `.xls` no Android 8 | Baixa |
