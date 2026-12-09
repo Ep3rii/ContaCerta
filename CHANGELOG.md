@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.28.0](https://github.com/Ep3rii/ContaCerta/compare/v0.27.0...v0.28.0) (2026-12-09)
+
+
+### Novidades
+
+* tipo do lançamento na mesma faixa segmentada do app ([#82](https://github.com/Ep3rii/ContaCerta/issues/82)) ([281bf27](https://github.com/Ep3rii/ContaCerta/commit/281bf27639ab9a3aa5b97b3774612ab9fa868619))
+
 ## [0.27.0](https://github.com/Ep3rii/ContaCerta/compare/v0.26.0...v0.27.0) (2026-12-09)
 
 
