@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.27.0](https://github.com/Ep3rii/ContaCerta/compare/v0.26.0...v0.27.0) (2026-12-09)
+
+
+### Novidades
+
+* saldo no extrato do banco, faixa de período, busca própria e telas grandes ([#80](https://github.com/Ep3rii/ContaCerta/issues/80)) ([43bf640](https://github.com/Ep3rii/ContaCerta/commit/43bf6402996dc720aff6f946736e59337356e48c))
+
 ## [0.26.0](https://github.com/Ep3rii/ContaCerta/compare/v0.25.0...v0.26.0) (2026-12-09)
 
 
