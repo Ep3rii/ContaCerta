@@ -4,8 +4,8 @@
 
 <img src="../../app/src/test/screenshots/sync_ligada.png" width="260" alt="Tela: Sincronização ligada">
 
-Guia da [spec 002](../../specs/002-sync-arquivo-nuvem/spec.md), entregue em fatias. **Nesta versão** o app cria o
-arquivo, liga outros aparelhos a ele e o atualiza a pedido; sincronizar sozinho vem depois.
+Guia da [spec 002](../../specs/002-sync-arquivo-nuvem/spec.md): usar os mesmos dados em mais de um aparelho, por um arquivo
+cifrado no serviço que você já usa.
 
 ## Criar o arquivo
 
@@ -13,9 +13,38 @@ Em **Mais → Sincronização → Criar arquivo de sincronização**:
 1. Crie uma senha de pelo menos 8 caracteres. **Ela não pode ser recuperada.**
 2. Escolha onde salvar: Google Drive, OneDrive, Dropbox ou outro serviço instalado.
 
-O app grava todos os dados cifrados, lê de volta para conferir e mostra o serviço, o nome do arquivo e a hora.
-Em **Atualizar arquivo agora**, o app junta as novidades do arquivo e grava as deste aparelho. **Desligar** mantém os dados no aparelho e o
-arquivo na nuvem.
+O app grava todos os dados cifrados, lê de volta para conferir e passa a sincronizar sozinho.
+
+## Quando sincroniza
+
+| Quando | O que acontece |
+| --- | --- |
+| Ao abrir o app | Busca as novidades e envia as suas |
+| Depois de uma alteração | Envia alguns segundos depois |
+| Com o app aberto | Confere as novidades a cada 45 segundos |
+| Ao sair do app e em segundo plano | Envia o que faltou e confere cerca de uma vez por hora |
+| Ao tocar em **Sincronizar agora** | Na hora |
+
+O Android pode adiar o trabalho em segundo plano para poupar bateria. Quanto tempo leva para aparecer no outro aparelho
+depende também do serviço escolhido.
+
+## Situações
+
+| Situação | O que significa | O que fazer |
+| --- | --- | --- |
+| **Sincronizado** | Tudo em dia | Nada |
+| **Sincronizando…** | O arquivo está sendo lido ou gravado | Nada |
+| **Pendente** | Há dados que ainda não foram para o arquivo, por exemplo sem internet | Nada: o app tenta de novo sozinho |
+| **Precisa de atenção** | O arquivo sumiu, foi danificado ou a senha mudou em outro aparelho | Siga os botões da tela |
+
+Nenhum problema apaga dados do aparelho. Se precisar de você, ou depois de 7 dias sem sincronizar, o **Início** mostra um
+aviso.
+
+## Trocar ou desligar
+
+- **Trocar de arquivo**: cria outro ou usa um que já existe. O anterior continua no serviço.
+- **Trocar a senha**: os outros aparelhos pedem a senha nova na próxima sincronização.
+- **Desligar**: você escolhe entre manter o arquivo e apagá-lo do serviço. Os dados do aparelho sempre ficam.
 
 O arquivo também pode ser aberto em **Segurança e backup → Restaurar backup**, com a mesma senha.
 
@@ -45,4 +74,8 @@ comum não serve aqui: abra-o em **Restaurar backup**.
 - Para juntar os dados, o conteúdo do arquivo é carregado em `RemotoEmMemoria` e passa pelo `SyncEngine`, numa
   transação só. Depois o banco é gravado no arquivo. Arquivo ilegível nunca é sobrescrito.
 - O app não tem permissão de internet: quem envia e baixa o arquivo é o app do serviço.
-- Testes: `SincronizacaoArquivoTest`, `LigarAparelhoTest`, `ConvergenciaArquivoTest` (100 ciclos com dois aparelhos) e `SincronizacaoScreenshotTest`.
+- O arquivo só é gravado quando o aparelho tem algo que falta nele; com a data do arquivo igual e nada alterado, ele nem é
+  baixado. Os gatilhos ficam em `SincronizacaoAutomatica` e `SincronizacaoWorker`.
+- Cadastros que passam a ter o mesmo nome em aparelhos diferentes são unidos (`MesclaPorNome`), e quem ainda apontava para
+  o que saiu é corrigido (`ReparoDeReferenciasDao`).
+- Testes: `NomesRepetidosTest`, `SincronizacaoArquivoTest`, `LigarAparelhoTest`, `ConvergenciaArquivoTest` (100 ciclos com dois aparelhos) e `SincronizacaoScreenshotTest`.

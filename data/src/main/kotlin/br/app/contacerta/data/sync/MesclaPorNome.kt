@@ -7,7 +7,10 @@ import br.app.contacerta.data.escrita.MetadadosEscrita
 import br.app.contacerta.data.log.RegistroDeEventos
 import kotlinx.serialization.json.JsonObject
 
-/** Mescla por nome (FR-030a): o cadastro da nuvem vence, e as referências locais passam a apontar para ele. */
+/**
+ * Une cadastros com o mesmo nome (FR-011). As referências passam para o que fica, e o que sai é apagado; se o outro lado
+ * já o conhece, ele é marcado como excluído, para não voltar por outro aparelho.
+ */
 internal class MesclaPorNome(
     private val db: ContaCertaDatabase,
     private val remoto: RemotoSync,
@@ -15,54 +18,88 @@ internal class MesclaPorNome(
 ) {
     private val local: SyncLocalDao get() = db.syncLocalDao()
 
-    /** Mescla os cadastros do lote cujo nome já existe ativo na nuvem. Retorna `false` se nenhum foi mesclado. */
+    /** Une os cadastros do lote que repetem um nome, do outro lado ou no próprio lote. `false` se nenhum foi unido. */
     suspend fun mesclarConflitos(
         tabela: TabelaSync,
         lote: List<PendenteSync>,
     ): Boolean {
         if (!tabela.temNomeUnico) return false
-        var mesclou = false
-        for ((p, nome) in lote.mapNotNull { p -> p.nomeNorm?.let { p to it } }) {
-            val existente = remoto.buscarAtivoPorNome(tabela, nome, p.categoriaId)
-            if (existente != null && CodecSync.id(existente) != p.id) {
-                mesclar(tabela, p.id, existente)
-                mesclou = true
-            }
-        }
-        return mesclou
+        val comNome = lote.filter { it.nomeNorm != null }
+        val uniu = comNome.count { unirAoRemoto(tabela, it) } > 0
+        return uniu || unirRepetidosDoLote(tabela, comNome)
     }
 
-    private suspend fun mesclar(
+    private suspend fun unirAoRemoto(
         tabela: TabelaSync,
-        idLocal: String,
-        remotoJson: JsonObject,
+        pendente: PendenteSync,
+    ): Boolean {
+        val existente = remoto.buscarAtivoPorNome(tabela, requireNotNull(pendente.nomeNorm), pendente.categoriaId) ?: return false
+        val idRemoto = CodecSync.id(existente)
+        if (idRemoto == pendente.id) return false
+        // Os dois lados conhecem os dois cadastros: fica o de menor id, a mesma escolha em qualquer aparelho.
+        if (remoto.obter(tabela, pendente.id) != null && pendente.id < idRemoto) {
+            unir(tabela, sai = idRemoto, fica = pendente.id)
+        } else {
+            gravarRecebido(tabela, existente)
+            unir(tabela, sai = pendente.id, fica = idRemoto)
+        }
+        return true
+    }
+
+    /** Cadastros novos que só passaram a coincidir aqui, como subcategorias iguais de categorias que se juntaram. */
+    private suspend fun unirRepetidosDoLote(
+        tabela: TabelaSync,
+        lote: List<PendenteSync>,
+    ): Boolean {
+        val repetidos = lote.groupBy { it.nomeNorm to it.categoriaId }.values.filter { it.size > 1 }
+        repetidos.forEach { iguais ->
+            val fica = iguais.minOf { it.id }
+            iguais.filter { it.id != fica }.forEach { unir(tabela, it.id, fica) }
+        }
+        return repetidos.isNotEmpty()
+    }
+
+    private suspend fun gravarRecebido(
+        tabela: TabelaSync,
+        json: JsonObject,
     ) {
-        val idRemoto = CodecSync.id(remotoJson)
-        val agora = meta.agora()
+        when (tabela) {
+            TabelaSync.GRUPOS -> db.grupoDao().upsert(CodecSync.grupo(json))
+            TabelaSync.CONTAS -> db.contaDao().upsert(CodecSync.conta(json))
+            TabelaSync.CATEGORIAS -> db.categoriaDao().upsert(CodecSync.categoria(json))
+            TabelaSync.SUBCATEGORIAS -> db.subcategoriaDao().upsert(CodecSync.subcategoria(json))
+            TabelaSync.LANCAMENTOS, TabelaSync.CONFIG_USUARIO -> Unit
+        }
+    }
+
+    private suspend fun unir(
+        tabela: TabelaSync,
+        sai: String,
+        fica: String,
+    ) {
+        val conhecido = remoto.obter(tabela, sai)
+        // A exclusão precisa ser mais nova que a versão do outro lado, mesmo com o relógio deste aparelho atrasado.
+        val agora = maxOf(meta.agora(), (conhecido?.let(CodecSync::atualizadoEm) ?: 0) + 1)
         val aparelho = meta.deviceId()
         db.withTransaction {
             when (tabela) {
                 TabelaSync.GRUPOS -> {
-                    db.grupoDao().upsert(CodecSync.grupo(remotoJson))
-                    local.reapontarGrupoEmLancamentos(idLocal, idRemoto, agora, aparelho)
-                    local.reapontarGrupoEmCategorias(idLocal, idRemoto, agora, aparelho)
-                    local.apagarGrupo(idLocal)
+                    local.reapontarGrupoEmLancamentos(sai, fica, agora, aparelho)
+                    local.reapontarGrupoEmCategorias(sai, fica, agora, aparelho)
+                    if (conhecido == null) local.apagarGrupo(sai) else local.excluirGrupo(sai, agora, aparelho)
                 }
                 TabelaSync.CONTAS -> {
-                    db.contaDao().upsert(CodecSync.conta(remotoJson))
-                    local.reapontarConta(idLocal, idRemoto, agora, aparelho)
-                    local.apagarConta(idLocal)
+                    local.reapontarConta(sai, fica, agora, aparelho)
+                    if (conhecido == null) local.apagarConta(sai) else local.excluirConta(sai, agora, aparelho)
                 }
                 TabelaSync.CATEGORIAS -> {
-                    db.categoriaDao().upsert(CodecSync.categoria(remotoJson))
-                    local.reapontarCategoriaEmLancamentos(idLocal, idRemoto, agora, aparelho)
-                    local.reapontarCategoriaEmSubcategorias(idLocal, idRemoto, agora, aparelho)
-                    local.apagarCategoria(idLocal)
+                    local.reapontarCategoriaEmLancamentos(sai, fica, agora, aparelho)
+                    local.reapontarCategoriaEmSubcategorias(sai, fica, agora, aparelho)
+                    if (conhecido == null) local.apagarCategoria(sai) else local.excluirCategoria(sai, agora, aparelho)
                 }
                 TabelaSync.SUBCATEGORIAS -> {
-                    db.subcategoriaDao().upsert(CodecSync.subcategoria(remotoJson))
-                    local.reapontarSubcategoria(idLocal, idRemoto, agora, aparelho)
-                    local.apagarSubcategoria(idLocal)
+                    local.reapontarSubcategoria(sai, fica, agora, aparelho)
+                    if (conhecido == null) local.apagarSubcategoria(sai) else local.excluirSubcategoria(sai, agora, aparelho)
                 }
                 TabelaSync.LANCAMENTOS, TabelaSync.CONFIG_USUARIO -> Unit
             }

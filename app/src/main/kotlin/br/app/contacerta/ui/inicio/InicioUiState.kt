@@ -18,5 +18,7 @@ data class InicioUiState(
     val ultimas: List<ItemLancamento> = emptyList(),
     /** Existe um arquivo de sincronização ligado a este aparelho. */
     val nuvemLigada: Boolean = false,
+    /** A sincronização pede uma ação ou está parada há mais de 7 dias. */
+    val avisoNuvem: Boolean = false,
     val erro: Boolean = false,
 )

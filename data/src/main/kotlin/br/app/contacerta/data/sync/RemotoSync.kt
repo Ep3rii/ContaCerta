@@ -20,6 +20,12 @@ interface RemotoSync {
         limite: Int,
     ): List<JsonObject>
 
+    /** Registro com o [id], ativo ou excluído, ou `null` se o outro lado não o conhece. */
+    suspend fun obter(
+        tabela: TabelaSync,
+        id: String,
+    ): JsonObject?
+
     /** Cadastro ativo com o [nomeNorm] (e, em subcategorias, da [categoriaId]), se existir. */
     suspend fun buscarAtivoPorNome(
         tabela: TabelaSync,

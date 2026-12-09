@@ -17,6 +17,7 @@ import br.app.contacerta.testutil.ResumoContasRepositoryFake
 import br.app.contacerta.testutil.ResumoRepositoryFake
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -40,16 +41,18 @@ class InicioViewModelTest {
     private val consulta = ConsultaLancamentosRepositoryFake(lancamentos)
     private val vinculos =
         object : VinculoRepository {
-            var atual: VinculoNuvem? = null
+            val fluxo = MutableStateFlow<VinculoNuvem?>(null)
 
-            override suspend fun obter() = atual
+            override fun observar() = fluxo
+
+            override suspend fun obter() = fluxo.value
 
             override suspend fun salvar(vinculo: VinculoNuvem) {
-                atual = vinculo
+                fluxo.value = vinculo
             }
 
             override suspend fun apagar() {
-                atual = null
+                fluxo.value = null
             }
         }
 
@@ -129,11 +132,12 @@ class InicioViewModelTest {
     fun `nuvem so aparece ligada quando existe um arquivo vinculado`() =
         runTest {
             val vm = vm()
-            vm.conferirNuvem()
             assertFalse(vm.estado.value.nuvemLigada)
-            vinculos.atual = VinculoNuvem("content://x", "a", "Google Drive", "", "", 1, 1)
-            vm.conferirNuvem()
+            vinculos.salvar(VinculoNuvem("content://x", "a", "Google Drive", "", "", 1, Long.MAX_VALUE))
             assertTrue(vm.estado.value.nuvemLigada)
+            assertFalse(vm.estado.value.avisoNuvem)
+            vinculos.salvar(VinculoNuvem("content://x", "a", "Google Drive", "", "", 1, ultimaGravacao = 1))
+            assertTrue(vm.estado.value.avisoNuvem, "parada há mais de 7 dias")
         }
 
     @Test

@@ -3,6 +3,7 @@ package br.app.contacerta.data.arquivonuvem
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.provider.DocumentsContract
 import android.provider.OpenableColumns
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -44,6 +45,18 @@ class ArquivoSaf(
         return DescricaoArquivo(nome.orEmpty(), servico(u.authority.orEmpty()))
     }
 
+    override suspend fun versao(uri: String): Long? =
+        chamar {
+            resolver.query(Uri.parse(uri), arrayOf(DocumentsContract.Document.COLUMN_LAST_MODIFIED), null, null, null)?.use { c ->
+                if (c.moveToFirst() && !c.isNull(0)) c.getLong(0).takeIf { it > 0 } else null
+            }
+        }
+
+    override suspend fun apagar(uri: String): Unit =
+        chamar {
+            if (!DocumentsContract.deleteDocument(resolver, Uri.parse(uri))) throw IOException("O serviço não apagou o arquivo")
+        }
+
     override suspend fun ler(uri: String): ByteArray =
         chamar { (resolver.openInputStream(Uri.parse(uri)) ?: throw semResposta("leitura")).use { it.readBytes() } }
 
@@ -62,7 +75,9 @@ class ArquivoSaf(
             try {
                 bloco()
             } catch (e: SecurityException) {
-                throw IOException("Sem acesso ao arquivo", e)
+                throw ArquivoInacessivelException(e)
+            } catch (e: FileNotFoundException) {
+                throw ArquivoInacessivelException(e)
             } catch (e: IllegalArgumentException) {
                 throw IOException("O serviço recusou o pedido", e)
             } catch (e: IllegalStateException) {

@@ -4,6 +4,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
+import br.app.contacerta.data.arquivonuvem.ErroVinculo
 import br.app.contacerta.data.arquivonuvem.VinculoNuvem
 import br.app.contacerta.ui.lancamentos.OPCOES
 import br.app.contacerta.ui.theme.ContaCertaTheme
@@ -54,8 +55,12 @@ class SincronizacaoScreenshotTest {
 
     @Test
     fun arquivoEstranho() =
-        tela("sync_arquivo_estranho", SincronizacaoUiState(carregando = false, erro = ErroSincronizacao.NAO_RECONHECIDO))
+        tela("sync_arquivo_estranho", SincronizacaoUiState(carregando = false, falha = ErroSincronizacao.NAO_RECONHECIDO))
 
     @Test
-    fun erro() = tela("sync_erro", SincronizacaoUiState(carregando = false, vinculo = vinculo, erro = ErroSincronizacao.GRAVACAO))
+    fun erro() = tela("sync_erro", SincronizacaoUiState(carregando = false, vinculo = vinculo, falha = ErroSincronizacao.GRAVACAO))
+
+    @Test
+    fun semAcesso() =
+        tela("sync_sem_acesso", SincronizacaoUiState(carregando = false, vinculo = vinculo.copy(erro = ErroVinculo.SEM_ACESSO)))
 }

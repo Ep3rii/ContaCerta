@@ -56,7 +56,7 @@ flowchart LR
     S <-->|arquivo cifrado| B["Aparelho B"]
 ```
 
-Ao atualizar, o app lê o arquivo, junta os dados ao banco e grava o resultado, nessa ordem. No mesmo registro, vale a
+Ao sincronizar, o app lê o arquivo, junta os dados ao banco e grava o resultado, nessa ordem. No mesmo registro, vale a
 alteração mais recente, e uma exclusão nunca é desfeita. Um arquivo que não pôde ser lido nunca é sobrescrito. Detalhes
 em [Sincronização por arquivo](guias/sincronizacao-por-arquivo.md).
 
