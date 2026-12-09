@@ -23,9 +23,10 @@ import androidx.paging.compose.collectAsLazyPagingItems
 import br.app.contacerta.R
 import br.app.contacerta.data.repo.FormatoExportacao
 import br.app.contacerta.domain.model.Lancamento
-import br.app.contacerta.ui.components.BarraTitulo
+import br.app.contacerta.ui.components.AcoesPeriodo
+import br.app.contacerta.ui.components.CabecalhoPeriodo
+import br.app.contacerta.ui.components.ResumoDaConta
 import br.app.contacerta.ui.components.RodapeTotais
-import br.app.contacerta.ui.components.SeletorPeriodoBar
 
 /** Identificadores da consulta para testes de UI. */
 object TagsLista {
@@ -89,8 +90,22 @@ fun LancamentosScreen(
     }
     val exportarAgora by viewModel.exportacaoPendente.collectAsStateWithLifecycle()
     Column(Modifier.fillMaxSize()) {
-        BarraTitulo(stringResource(R.string.nav_lancamentos), onVoltar)
-        SeletorPeriodoBar(estado.periodo, estado.anos, viewModel::escolherMes, viewModel::escolherAno)
+        // Aberta a partir de um banco, a lista vira o extrato dele: o nome no título e os totais no topo.
+        val conta = estado.filtro.contaId?.let { id -> estado.contas.firstOrNull { it.id == id } }
+        CabecalhoPeriodo(
+            conta?.nome ?: stringResource(R.string.nav_lancamentos),
+            estado.periodo,
+            estado.anos,
+            AcoesPeriodo(
+                viewModel::escolherMes,
+                viewModel::escolherAno,
+                viewModel::escolherModo,
+                viewModel::moverPeriodo,
+                viewModel::escolherDatas,
+            ),
+            onVoltar,
+        )
+        if (conta != null && !estado.erro) ResumoDaConta(estado.totais)
         BarraConsulta(
             estado = estado,
             onTexto = { t -> viewModel.filtrar { it.copy(texto = t) } },
@@ -124,7 +139,7 @@ fun LancamentosScreen(
                 },
             )
         }
-        if (!estado.erro && estado.temLancamentos) RodapeTotais(estado)
+        if (!estado.erro && estado.temLancamentos && estado.filtro.contaId == null) RodapeTotais(estado)
     }
     if (painelAberto) {
         FiltrosSheet(

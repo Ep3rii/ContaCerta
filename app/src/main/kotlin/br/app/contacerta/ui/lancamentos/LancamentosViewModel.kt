@@ -13,6 +13,7 @@ import br.app.contacerta.data.repo.ExportacaoRepository
 import br.app.contacerta.data.repo.FormatoExportacao
 import br.app.contacerta.di.Agora
 import br.app.contacerta.di.Hoje
+import br.app.contacerta.domain.calc.ModoPeriodo
 import br.app.contacerta.domain.filter.CampoOrdenacao
 import br.app.contacerta.domain.filter.FiltroLancamentos
 import br.app.contacerta.domain.filter.Ordenacao
@@ -165,6 +166,21 @@ class LancamentosViewModel
 
         fun escolherAno(ano: Int) {
             viewModelScope.launch { controlePeriodo.escolherAno(ano) }
+        }
+
+        fun escolherModo(modo: ModoPeriodo) {
+            viewModelScope.launch { controlePeriodo.escolherModo(modo) }
+        }
+
+        fun moverPeriodo(passos: Int) {
+            viewModelScope.launch { controlePeriodo.mover(passos) }
+        }
+
+        fun escolherDatas(
+            inicio: LocalDate,
+            fim: LocalDate,
+        ) {
+            viewModelScope.launch { controlePeriodo.escolherDatas(inicio, fim) }
         }
 
         fun pedirExclusao(item: ItemLancamento) {

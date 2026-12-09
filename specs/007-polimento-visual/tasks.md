@@ -5,3 +5,6 @@
 - [X] P3 Resumo, botões e confirmação nas faturas (item 5)
 - [X] P4 Relatórios: formas com o visual das categorias (item 6)
 - [X] P5 Lista, valor digitado e escopo das parcelas (itens 7, 8 e 9)
+- [X] P6 Gesto de voltar sem encolher a tela (item 10)
+- [X] P7 Espaço entre Mês e Ano (item 11)
+- [X] P8 Extrato do banco (item 12)

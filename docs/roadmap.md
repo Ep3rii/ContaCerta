@@ -86,6 +86,9 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 - [X] P3 Resumo, botões e confirmação nas faturas
 - [X] P4 Relatórios: formas com o visual das categorias
 - [X] P5 Lista, valor digitado e escopo das parcelas
+- [X] P6 Gesto de voltar sem encolher a tela
+- [X] P7 Espaço entre Mês e Ano
+- [X] P8 Extrato do banco
 
 ## Outras pendências
 

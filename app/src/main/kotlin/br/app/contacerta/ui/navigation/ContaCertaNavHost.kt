@@ -102,6 +102,8 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
             exitTransition = TransicoesDeTela.sair,
             popEnterTransition = TransicoesDeTela.voltarEntrar,
             popExitTransition = TransicoesDeTela.voltarSair,
+            predictivePopEnterTransition = TransicoesDeTela.gestoEntrar,
+            predictivePopExitTransition = TransicoesDeTela.gestoSair,
         ) {
             tela(Destino.INICIO.rota) {
                 InicioScreen(

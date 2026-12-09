@@ -19,6 +19,9 @@ identidade visual."
 | 7 | Lista | Selo "futuro" grande, maior que o texto | Selo pequeno, como os outros do app |
 | 8 | Formulário | Valor sem separador de milhar enquanto se digita | "15.000" já ao digitar |
 | 9 | Parcelas | Janela de escopo com descrições vazias e todas as opções em vermelho | Cada opção explicada; só "Todas" em vermelho ao excluir |
+| 10 | Gesto de voltar | A tela encolhia num cartão enquanto o dedo arrastava | A tela acompanha o dedo, deslizando inteira, como no botão voltar |
+| 11 | Escolher período | Mês e Ano colados um no outro | Espaço entre os dois |
+| 12 | Lista de um banco | Abria só com "Filtros (1)", sem dizer qual banco nem os totais | Nome do banco no título, período igual ao de Relatórios e entradas, saídas e resultado no topo |
 
 ## Requirements
 

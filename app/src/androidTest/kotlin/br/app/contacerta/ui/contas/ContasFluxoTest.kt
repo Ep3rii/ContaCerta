@@ -133,7 +133,8 @@ class ContasFluxoTest {
         // Ação semântica de clique: a linha pode ficar no rodapé, sob a snackbar.
         compose.onNode(linha).performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
         // US5-6: a lista abre filtrada pela conta.
-        esperarTexto("1 encontrado")
+        // Spec 007: a lista vira o extrato do banco, com os totais do período no topo.
+        esperarTexto("1 lançamento no período")
         compose.onNodeWithText("Filtros (1)").assertIsDisplayed()
     }
 

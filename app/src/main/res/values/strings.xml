@@ -209,6 +209,8 @@
     <string name="parcela_so_esta_desc">As outras parcelas continuam como estão</string>
     <string name="parcela_proximas_desc">Também as que ainda vão vencer</string>
     <string name="parcela_todas_desc">Inclusive as que já passaram</string>
+    <string name="conta_entradas">Entradas</string>
+    <string name="conta_saidas">Saídas</string>
     <string name="buscar_opcao">Buscar</string>
     <string name="buscar">Buscar na descrição</string>
     <string name="limpar_busca">Limpar busca</string>
