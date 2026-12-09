@@ -19,6 +19,11 @@ sealed interface ResultadoArquivo {
     /** O arquivo não foi encontrado ou o acesso a ele foi retirado; nada mudou. */
     data object SemAcesso : ResultadoArquivo
 
+    /** O arquivo apagaria muitos lançamentos deste aparelho; nada mudou, e a pessoa decide. */
+    data class ExclusaoEmMassa(
+        val quantidade: Int,
+    ) : ResultadoArquivo
+
     /** Os dados do arquivo já estão no aparelho, mas não foi possível gravar o resultado de volta. */
     data class GravacaoPendente(
         val vinculo: VinculoNuvem,

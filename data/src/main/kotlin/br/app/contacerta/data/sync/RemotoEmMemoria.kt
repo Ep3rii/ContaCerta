@@ -8,7 +8,7 @@ import kotlinx.serialization.json.contentOrNull
 
 /**
  * Estado sincronizado em memória, com as regras que o servidor aplicava: `revision` crescente, vale a versão
- * mais recente (desempate por `device_id`), exclusão definitiva e nome único entre registros ativos. Com o
+ * mais recente (desempate por `device_id`), inclusive para exclusões, e nome único entre registros ativos. Com o
  * conteúdo do arquivo de sincronização (spec 002), permite usar o [SyncEngine] sem servidor.
  */
 class RemotoEmMemoria(
@@ -67,11 +67,7 @@ class RemotoEmMemoria(
         val tNovo = CodecSync.ms(requireNotNull(novo.txt("updated_at")) { "Registro sincronizado sem o campo updated_at" })
         val tAntigo = CodecSync.ms(requireNotNull(antigo.txt("updated_at")) { "Registro sincronizado sem o campo updated_at" })
         val maisRecente = tNovo > tAntigo || (tNovo == tAntigo && novo.txt("device_id").orEmpty() > antigo.txt("device_id").orEmpty())
-        return when {
-            !maisRecente -> null
-            antigo.txt("deleted_at") != null -> JsonObject(novo + ("deleted_at" to antigo.getValue("deleted_at")))
-            else -> novo
-        }
+        return novo.takeIf { maisRecente }
     }
 
     override suspend fun enviar(

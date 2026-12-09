@@ -7,6 +7,7 @@ import androidx.datastore.preferences.preferencesDataStore
 import br.app.contacerta.data.db.ContaCertaDatabase
 import br.app.contacerta.data.db.DatabaseFactory
 import br.app.contacerta.data.escrita.MetadadosEscrita
+import br.app.contacerta.data.escrita.RelogioDeGravacao
 import br.app.contacerta.data.prefs.PreferenciasRepositoryImpl
 import br.app.contacerta.data.repo.CadastroRepositoryImpl
 import br.app.contacerta.data.repo.ConsultaLancamentosRepository
@@ -31,12 +32,18 @@ private val Context.dataStorePreferencias: DataStore<Preferences> by preferences
 @Module
 @InstallIn(SingletonComponent::class)
 object DataModule {
+    /** Relógio único das gravações, compartilhado com o banco. */
+    @Provides
+    @Singleton
+    fun relogio(): RelogioDeGravacao = RelogioDeGravacao()
+
     /** Banco Room criptografado com a chave guardada pelo [CofreDaChaveDoBanco] (research R3). */
     @Provides
     @Singleton
     fun database(
         @ApplicationContext context: Context,
-    ): ContaCertaDatabase = DatabaseFactory.criptografado(context, CofreDaChaveDoBanco(context).chaveDoBanco())
+        relogio: RelogioDeGravacao,
+    ): ContaCertaDatabase = DatabaseFactory.criptografado(context, CofreDaChaveDoBanco(context).chaveDoBanco(), relogio)
 
     /** Preferências por aparelho (DataStore `preferencias`, data-model.md › Preferências); não sincronizadas. */
     @Provides
@@ -53,9 +60,14 @@ object DataModule {
     /** Instante atual (epoch ms) e `device_id` deste aparelho para os campos de sincronização de cada gravação. */
     @Provides
     @Singleton
-    fun metadados(prefs: PreferenciasRepositoryImpl): MetadadosEscrita =
+    fun metadados(
+        prefs: PreferenciasRepositoryImpl,
+        relogio: RelogioDeGravacao,
+    ): MetadadosEscrita =
         object : MetadadosEscrita {
-            override fun agora(): Long = System.currentTimeMillis()
+            override fun agora(): Long = relogio.agora()
+
+            override fun avancarPara(instante: Long): Unit = relogio.avancarPara(instante)
 
             override suspend fun deviceId(): String = prefs.deviceId()
         }

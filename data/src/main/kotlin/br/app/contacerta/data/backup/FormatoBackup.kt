@@ -10,8 +10,11 @@ object FormatoBackup {
     /** Versão do formato dos backups gerados. */
     const val VERSAO_FORMATO = 1
 
-    /** Versão mais nova que este app lê: a 2 aceita dados comprimidos e é a do arquivo de sincronização. */
-    const val VERSAO_FORMATO_MAXIMA = 2
+    /**
+     * Versão mais nova que este app lê, e a do arquivo de sincronização. A 2 trouxe dados comprimidos. A 3 impede que
+     * versões antigas do app, que deixavam a exclusão sempre vencer, gravem no mesmo arquivo.
+     */
+    const val VERSAO_FORMATO_MAXIMA = 3
 
     /** Valor de `compressao` no manifesto. */
     const val GZIP = "gzip"

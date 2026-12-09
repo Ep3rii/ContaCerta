@@ -7,8 +7,8 @@ import br.app.contacerta.domain.model.Subcategoria
 
 /**
  * Regras puras da sincronização:
- * - **LWW**: vence a maior `updated_at`; empate, o maior `device_id` (igual ao trigger `lww_guard` da nuvem).
- * - **Tombstone definitivo**: um registro excluído nunca volta a ficar ativo (FR-030).
+ * - **LWW**: vence a maior `updated_at`; empate, o maior `device_id`.
+ *   Vale também para exclusões: excluir depois apaga, e restaurar ou editar depois traz de volta. Na dúvida, nada se perde.
  * - **Mescla por nome (FR-030a, U1)**: o cadastro da nuvem vence; as referências ao local são reapontadas.
  */
 object RegrasSync {
@@ -30,15 +30,6 @@ object RegrasSync {
             remotoVence(local, remota) -> DecisaoPull.SUBSTITUIR
             else -> DecisaoPull.MANTER_LOCAL
         }
-
-    /**
-     * Exclusão depois de aplicar a decisão: se qualquer lado já está excluído, o resultado fica excluído —
-     * mesmo quando a versão ativa venceria pelo LWW (o tombstone é definitivo).
-     */
-    fun excluidoApos(
-        local: Versao?,
-        remota: Versao,
-    ): Boolean = remota.excluido || local?.excluido == true
 
     /** Reaponta as referências de um lançamento segundo o mapa `id local → id da nuvem` da mescla. */
     fun reapontar(

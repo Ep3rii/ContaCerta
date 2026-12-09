@@ -31,6 +31,10 @@ internal class ConteudoDoArquivo(
         chave: ChaveBackup,
     ): ConteudoBackup = withContext(Dispatchers.Default) { restaurar.lerComChave(bytes.inputStream(), chave.chave).conteudo }
 
+    /** `true` se o arquivo foi gravado por uma versão antiga do app e precisa passar para o formato atual. */
+    fun formatoAntigo(bytes: ByteArray): Boolean =
+        restaurar.lerManifesto(bytes.inputStream()).versaoFormato < FormatoBackup.VERSAO_FORMATO_MAXIMA
+
     /** Grava e lê de volta: só vale se o que está no arquivo puder ser decifrado e estiver íntegro (FR-003). */
     suspend fun gravarEConferir(
         uri: String,

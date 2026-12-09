@@ -11,6 +11,7 @@ import br.app.contacerta.data.backup.RestaurarBackup
 import br.app.contacerta.data.db.ContaCertaDatabase
 import br.app.contacerta.data.escrita.MetadadosEscrita
 import br.app.contacerta.data.repo.ApagarDadosLocais
+import br.app.contacerta.data.repo.LancamentosExcluidos
 import br.app.contacerta.domain.repo.PreferenciasRepository
 import dagger.Module
 import dagger.Provides
@@ -46,6 +47,13 @@ object SyncModule {
         @ApplicationContext context: Context,
         sincronizacao: SincronizacaoArquivo,
     ): SincronizacaoAutomatica = SincronizacaoAutomatica(context, sincronizacao)
+
+    /** Recuperação de lançamentos excluídos. */
+    @Provides
+    fun lancamentosExcluidos(
+        db: ContaCertaDatabase,
+        meta: MetadadosEscrita,
+    ): LancamentosExcluidos = LancamentosExcluidos(db, meta)
 
     /** Arquivo no serviço escolhido pela pessoa. */
     @Provides

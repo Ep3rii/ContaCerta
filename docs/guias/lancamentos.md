@@ -92,4 +92,4 @@ você digitou** no formulário para tentar de novo.
 - Gravação: `data/.../repo/LancamentoRepositoryImpl.kt` materializa `tipo`, `eh_transferencia`,
   `descricao_norm` e `dedupe_key` e marca cada registro como pendente de sincronização.
 - Desfazer: se a exclusão ainda não foi enviada à nuvem, o registro é reativado; se já foi, ele é
-  recriado com novo id (a nuvem nunca reativa registros excluídos — contracts/sync-protocol.md).
+  recriado com novo id (o outro aparelho pode já ter recebido a exclusão).
