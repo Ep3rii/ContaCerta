@@ -48,13 +48,33 @@ R$ 999.999.999,99.
   categoria manualmente desliga a sugestão.
 - **Data futura** é permitida e aparece marcada como "futuro" na lista.
 
+## Forma de transação e parcelas
+
+Toda saída, entrada e transferência tem uma **forma**: Pix, Débito, Crédito ou Boleto. Ela vem preenchida com a última
+usada, e cada forma tem as próprias opções:
+
+| Forma | Opções |
+| --- | --- |
+| Pix | Na hora, agendado ou parcelado |
+| Débito | Na hora, automático ou parcelado |
+| Crédito | À vista ou parcelado, no cartão escolhido |
+| Boleto | Único ou carnê |
+
+Lançamentos antigos ficam sem forma até você escolher uma.
+
+**Parcelado** (só nas saídas): digite o **total** e a quantidade, de 2 a 72. O app cria uma parcela por mês, a partir
+da data escolhida, e os centavos que sobram ficam na primeira. Uma compra no dia 31 tem a parcela de fevereiro no dia
+28. Cada parcela aparece com "2/10" na lista. Ao editar ou excluir uma parcela, você escolhe **só esta**, **esta e as
+próximas** ou **todas**; as datas não mudam. Parcelas com data futura não entram no saldo de hoje.
+
 ## Transferências
 
 Uma transferência entre contas suas é gravada como **dois lançamentos ligados** (FR-001a): uma
 "Transf. Saída" na conta de origem e uma "Transf. Entrada" na conta de destino, com o mesmo valor. Na
 lista ela aparece **uma vez** (ex.: `Inter → Banco do Brasil`), e editar ou excluir altera os dois lados.
-Se você escolher a categoria "TRANSF SAIDA" ou "TRANSF ENTRADA", cada lado recebe a sua, como na
-planilha. Transferências nunca entram em Receitas, Despesas ou Resultado (FR-008).
+A tela pede só as duas contas, a forma, a data e a descrição: a categoria é gravada sozinha, "TRANSF SAIDA" num lado
+e "TRANSF ENTRADA" no outro, como na planilha (spec 006). Transferências nunca entram em Receitas, Despesas ou
+Resultado (FR-008).
 
 Um lançamento é tratado como transferência quando tem valor nas colunas de transferência **ou** quando
 a categoria é do tipo transferência — mesmo que a categoria tenha sido renomeada.

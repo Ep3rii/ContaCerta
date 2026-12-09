@@ -42,7 +42,9 @@ soma todas as contas; os outros são de cada uma. As contas sem movimento no per
 Toque no **+** do topo (ou no lápis de uma conta) para definir:
 
 - **Nome** (até 60 caracteres, sem repetir: "Itaú" e "ITAU" são o mesmo nome);
-- **Tipo**: conta corrente, poupança, investimento, carteira ou cartão/outros;
+- **Tipo**: conta corrente, poupança, investimento, carteira, cartão/outros ou **cartão de crédito**. O cartão de
+  crédito pede os dias em que a fatura fecha e vence; as compras no crédito vão para ele e ficam fora do saldo total,
+  que só muda quando a fatura é paga;
 - **Saldo inicial**, que pode ser negativo (ex.: `-150,00`);
 - **Cor** e **ícone** do card.
 
