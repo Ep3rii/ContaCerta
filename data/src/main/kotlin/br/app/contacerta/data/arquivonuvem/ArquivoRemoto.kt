@@ -11,7 +11,13 @@ interface ArquivoRemoto {
     /** Nome do arquivo e do serviço. */
     suspend fun descrever(uri: String): DescricaoArquivo
 
-    /** Conteúdo completo. */
+    /** Instante da última alteração informado pelo serviço, ou `null` se ele não informar. Não baixa o arquivo. */
+    suspend fun versao(uri: String): Long?
+
+    /** Apaga o arquivo do serviço. */
+    suspend fun apagar(uri: String)
+
+    /** Conteúdo completo. @throws ArquivoInacessivelException se ele não existir mais ou o acesso tiver sido retirado. */
     suspend fun ler(uri: String): ByteArray
 
     /** Substitui todo o conteúdo. */

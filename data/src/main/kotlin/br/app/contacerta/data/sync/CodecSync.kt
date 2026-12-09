@@ -55,6 +55,9 @@ internal object CodecSync {
     /** `revision` atribuída pela nuvem. */
     fun revision(j: JsonObject): Long = j.longo("revision")
 
+    /** Última alteração do registro (epoch ms). */
+    fun atualizadoEm(j: JsonObject): Long = ms(j.texto("updated_at"))
+
     /** `id` do registro (em `config_usuario`, não há id: retorna o `user_id`). */
     fun id(j: JsonObject): String = j.textoOuNulo("id") ?: j.texto("user_id")
 

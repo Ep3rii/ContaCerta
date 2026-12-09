@@ -14,6 +14,7 @@ import br.app.contacerta.ui.theme.LocalCoresMarca
 fun Selo(
     texto: String,
     aviso: Boolean,
+    modifier: Modifier = Modifier,
 ) {
     val marca = LocalCoresMarca.current
     val c = MaterialTheme.colorScheme
@@ -22,7 +23,7 @@ fun Selo(
         style = MaterialTheme.typography.labelMedium,
         color = if (aviso) marca.avisoTexto else c.onPrimaryContainer,
         modifier =
-            Modifier
+            modifier
                 .background(if (aviso) marca.avisoFundo else c.primaryContainer, MaterialTheme.shapes.small)
                 .padding(horizontal = 10.dp, vertical = 4.dp),
     )

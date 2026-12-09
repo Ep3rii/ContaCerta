@@ -3,6 +3,8 @@ package br.app.contacerta.data.di
 import android.content.Context
 import br.app.contacerta.data.arquivonuvem.ArquivoRemoto
 import br.app.contacerta.data.arquivonuvem.ArquivoSaf
+import br.app.contacerta.data.arquivonuvem.SincronizacaoArquivo
+import br.app.contacerta.data.arquivonuvem.SincronizacaoAutomatica
 import br.app.contacerta.data.arquivonuvem.VinculoCifrado
 import br.app.contacerta.data.arquivonuvem.VinculoRepository
 import br.app.contacerta.data.backup.RestaurarBackup
@@ -36,6 +38,14 @@ object SyncModule {
     fun vinculos(
         @ApplicationContext context: Context,
     ): VinculoRepository = VinculoCifrado(context)
+
+    /** Sincronização sem a pessoa pedir. */
+    @Provides
+    @Singleton
+    fun sincronizacaoAutomatica(
+        @ApplicationContext context: Context,
+        sincronizacao: SincronizacaoArquivo,
+    ): SincronizacaoAutomatica = SincronizacaoAutomatica(context, sincronizacao)
 
     /** Arquivo no serviço escolhido pela pessoa. */
     @Provides

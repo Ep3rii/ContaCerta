@@ -51,7 +51,7 @@ App Android gratuito para registrar gastos, acompanhar contas e seguir a regra 5
 | 🏦 | Saldo de cada conta, categorias e subcategorias do seu jeito | [Contas e categorias](docs/guias/contas-e-cadastros.md) |
 | 🔎 | Busca sem acentos, filtros combinados e totais do que foi encontrado | [Busca e filtros](docs/guias/consulta-e-filtros.md) |
 | 📄 | Importar `.xlsx`, `.xls` e `.csv`; exportar CSV e XLSX | [Planilhas](docs/guias/importacao-e-exportacao.md) |
-| ☁️ | Vários aparelhos por um arquivo cifrado no seu Google Drive ou em outro serviço (hoje, ao tocar em "Atualizar") | [Sincronização](docs/guias/sincronizacao-por-arquivo.md) |
+| ☁️ | Vários aparelhos por um arquivo cifrado no seu Google Drive ou em outro serviço, automaticamente | [Sincronização](docs/guias/sincronizacao-por-arquivo.md) |
 | 🔒 | Bloqueio por biometria, valores ocultos e backup com senha | [Segurança e backup](docs/guias/seguranca-e-backup.md) |
 
 ## Instalar

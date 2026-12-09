@@ -15,6 +15,11 @@ class RemotoEmMemoria(
     inicial: ConteudoBackup? = null,
 ) : RemotoSync {
     private var revision = 0L
+
+    /** `true` se o aparelho tinha algo que o conteúdo inicial não tinha: só então o arquivo precisa ser gravado. */
+    var mudou = false
+        private set
+
     private val tabelas = TabelaSync.entries.associateWith { LinkedHashMap<String, JsonObject>() }
 
     init {
@@ -85,6 +90,7 @@ class RemotoEmMemoria(
                 throw ConflitoUnicidadeException()
             }
         }
+        mudou = mudou || aceitos.isNotEmpty()
         aceitos.forEach { dados[chave(tabela, it)] = comRevision(it) }
     }
 
@@ -99,6 +105,11 @@ class RemotoEmMemoria(
             .filter { CodecSync.revision(it) > depoisDe }
             .sortedBy { CodecSync.revision(it) }
             .take(limite)
+
+    override suspend fun obter(
+        tabela: TabelaSync,
+        id: String,
+    ): JsonObject? = tabelas.getValue(tabela)[id]
 
     override suspend fun buscarAtivoPorNome(
         tabela: TabelaSync,

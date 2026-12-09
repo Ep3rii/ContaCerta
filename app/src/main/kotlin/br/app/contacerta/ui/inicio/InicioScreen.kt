@@ -13,7 +13,6 @@ import androidx.compose.material.icons.filled.SouthWest
 import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -24,6 +23,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import br.app.contacerta.R
 import br.app.contacerta.domain.model.TipoLancamento
 import br.app.contacerta.ui.components.AcaoRapida
+import br.app.contacerta.ui.components.AvisoDiscreto
 import br.app.contacerta.ui.components.CabecalhoInicio
 import br.app.contacerta.ui.components.CartaoResumoRegra
 import br.app.contacerta.ui.components.CartaoSaldo
@@ -36,7 +36,6 @@ fun InicioScreen(
     viewModel: InicioViewModel = hiltViewModel(),
 ) {
     val estado by viewModel.estado.collectAsStateWithLifecycle()
-    LaunchedEffect(Unit) { viewModel.conferirNuvem() }
     InicioConteudo(estado, acoes, viewModel::tentarNovamente)
 }
 
@@ -56,6 +55,9 @@ fun InicioConteudo(
             estado.carregando -> Unit
             estado.erro -> EstadoErro(stringResource(R.string.erro_carregar), onTentarNovamente = onTentarNovamente)
             else -> {
+                if (estado.avisoNuvem) {
+                    AvisoDiscreto(stringResource(R.string.inicio_aviso_nuvem), acoes.onNuvem, Modifier.testTag(TagsInicio.AVISO_NUVEM))
+                }
                 CartaoSaldo(estado, acoes)
                 AcoesRapidas(acoes.onNovo)
                 CartaoResumoRegra(estado.regra, acoes.onRegra)

@@ -77,7 +77,7 @@ fun CartaoSincronizacaoConteudo(
             }
             if (vinculo != null) {
                 DivisorCartao()
-                UltimaSincronizacao(vinculo, estado.ocupado, onAtualizar)
+                UltimaSincronizacao(vinculo, estado.ocupado || estado.emAndamento, onAtualizar)
             }
             estado.erro?.let {
                 Text(
@@ -97,7 +97,7 @@ private fun SincronizacaoUiState.resumo(): String {
     return when {
         carregando -> ""
         v == null -> stringResource(R.string.sync_cartao_desligada)
-        v.servico.isEmpty() -> stringResource(R.string.sync_cartao_ligada)
-        else -> stringResource(R.string.sync_cartao_ligada_em, v.servico)
+        v.servico.isEmpty() -> stringResource(situacao.texto)
+        else -> stringResource(R.string.sync_cartao_ligada_em, v.servico, stringResource(situacao.texto))
     }
 }
