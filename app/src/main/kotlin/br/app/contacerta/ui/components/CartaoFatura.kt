@@ -17,6 +17,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import br.app.contacerta.R
@@ -53,7 +54,11 @@ fun CartaoFatura(
             acao()
             if (fatura.compras.isNotEmpty()) {
                 BotaoTexto(
-                    stringResource(if (aberta) R.string.fatura_esconder else R.string.fatura_ver_compras, fatura.compras.size),
+                    pluralStringResource(
+                        if (aberta) R.plurals.fatura_esconder else R.plurals.fatura_ver_compras,
+                        fatura.compras.size,
+                        fatura.compras.size,
+                    ),
                     { aberta = !aberta },
                 )
             }
