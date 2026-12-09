@@ -1,46 +1,66 @@
-# Gradle / Android Studio
+# Gradle, Android e Kotlin
 .gradle/
+.kotlin/
 build/
-*/build/
-local.properties
-.idea/
-*.iml
 captures/
 .externalNativeBuild/
 .cxx/
-.kotlin/
 
-# Saídas e assinatura
+# Editores
+.idea/
+.vscode/
+*.iml
+bin/
+
+# Pacotes gerados
 *.apk
 *.aab
-*.jks
-*.keystore
-keystore.properties
+*.apks
+*.idsig
 
-# Segredos e ambiente
+# Segredos: chaves, senhas e configuração de cada computador
+local.properties
+keystore.properties
+secrets.properties
+google-services.json
 .env
 .env.*
-google-services.json
-secrets.properties
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+
+# Dados da pessoa: planilhas, backups e bancos nunca vão para o repositório
+*.xlsx
+*.xls
+*.csv
+*.contacerta
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+# Exceção: planilhas de teste, sem dados pessoais
+!**/src/test/resources/**/*.xlsx
+!**/src/test/resources/**/*.xls
+!**/src/test/resources/**/*.csv
+!app/src/androidTest/assets/*.xlsx
+!app/src/androidTest/assets/*.csv
+
+# Registros e despejos de memória
+*.log
+*.hprof
+
+# Claude Code: configuração local
+.claude/settings.local.json
+.claude/worktrees/
+
+# Restos locais de partes já removidas do projeto
+supabase/
+prototipo-nuvem/
 
 # Sistema
 .DS_Store
 Thumbs.db
-
-# Dados reais do usuário (planilhas pessoais nunca vão para o repositório)
-*.xlsx
-*.xls
-!**/src/test/resources/**/*.xlsx
-!**/src/test/resources/**/*.xls
-# Cópias das fixtures (sem dados pessoais) usadas pelos testes instrumentados
-!app/src/androidTest/assets/*.xlsx
-
-# Configurações locais do agente
-.claude/settings.local.json
-
-# Saída de compilação de IDEs/editores (ex.: extensão Kotlin do VS Code)
-bin/
-
-# Supabase CLI: estado local e segredos gerados pelo `supabase start`
-supabase/.temp/
-supabase/.branches/
+desktop.ini
