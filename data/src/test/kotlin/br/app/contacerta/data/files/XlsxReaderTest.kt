@@ -2,6 +2,7 @@ package br.app.contacerta.data.files
 
 import br.app.contacerta.data.files.Planilhas.esperadosCarteira
 import br.app.contacerta.data.files.Planilhas.esperadosLancamentos
+import br.app.contacerta.data.files.Planilhas.esperadosResumo
 import br.app.contacerta.data.files.Planilhas.fixture
 import br.app.contacerta.data.files.Planilhas.plano
 import br.app.contacerta.data.files.Planilhas.vistos
@@ -39,13 +40,13 @@ class XlsxReaderTest {
 
     private fun conferirPlanilhaDeTeste(nome: String) {
         val p = plano(fixture(nome))
-        assertEquals(listOf("Lançamentos", "Carteira"), p.resumo.abasLidas)
-        assertEquals(listOf("Resumo", "Vazia"), p.resumo.abasIgnoradas)
+        assertEquals(listOf("Lançamentos", "Carteira", "Resumo"), p.resumo.abasLidas)
+        assertEquals(listOf("Vazia"), p.resumo.abasIgnoradas)
         assertEquals(2, p.resumo.semData)
         assertEquals(1, p.resumo.semValor)
         assertEquals(1, p.resumo.invalidas)
         assertEquals(1, p.resumo.duplicados)
-        assertEquals(esperadosLancamentos + esperadosCarteira, vistos(p))
+        assertEquals(esperadosLancamentos + esperadosCarteira + esperadosResumo, vistos(p))
     }
 
     @Test

@@ -256,7 +256,7 @@
 
     <!-- Importação (US4) -->
     <string name="importar_titulo">Importar planilha</string>
-    <string name="importar_texto">Escolha um arquivo .xlsx, .xls ou .csv. São lidas as abas cuja primeira linha tem as colunas \"Data\" e \"Descrição\". Nada é gravado antes de você conferir o resumo.</string>
+    <string name="importar_texto">Escolha um arquivo .xlsx, .xls ou .csv, do app, de um banco ou de outro app, em português ou inglês. O ContaCerta acha sozinho o cabeçalho e as colunas de data, descrição e valor. Nada é gravado antes de você conferir o resumo.</string>
     <string name="importar_escolher">Escolher arquivo</string>
     <string name="importar_lendo">Lendo o arquivo…</string>
     <plurals name="importar_linhas_lidas">
@@ -276,7 +276,7 @@
     <string name="importar_sem_valor">Linhas sem valor</string>
     <string name="importar_invalidas">Linhas com valor inválido</string>
     <string name="importar_abas_lidas">Abas lidas: %1$s</string>
-    <string name="importar_abas_ignoradas">Abas ignoradas (sem as colunas Data e Descrição): %1$s</string>
+    <string name="importar_abas_ignoradas">Abas ignoradas (sem colunas de data e de descrição ou valor): %1$s</string>
     <string name="importar_contas_criadas">Contas que serão criadas: %1$s</string>
     <string name="importar_categorias_criadas">Categorias que serão criadas: %1$s</string>
     <string name="importar_subcategorias_criadas">Subcategorias que serão criadas: %1$s</string>
@@ -297,7 +297,7 @@
     </plurals>
     <string name="importar_outra">Importar outro arquivo</string>
     <string name="importar_erro_formato_titulo">Não foi possível ler este arquivo</string>
-    <string name="importar_erro_formato_texto">Use uma planilha .xlsx, .xls ou .csv. A primeira linha de cada aba deve ter as colunas \"Data\" e \"Descrição\"; as demais (Conta, Categoria, Subcategoria, Entrada, Saída, Transf Entrada, Transf Saída, Conta Vinculada, Grupo) são opcionais. Nada foi alterado.</string>
+    <string name="importar_erro_formato_texto">Use uma planilha .xlsx, .xls ou .csv com um cabeçalho nas 20 primeiras linhas: uma coluna de data (Data, Date…) e uma de descrição (Descrição, Histórico, Description…) ou de valor (Valor, Entrada, Saída, Débito, Crédito, Amount…). Nada foi alterado.</string>
     <string name="importar_erro_sem_abas_titulo">Nenhuma aba compatível</string>
     <string name="importar_erro_gravacao">Não foi possível gravar no aparelho. Libere espaço e tente de novo. Nada foi alterado.</string>
     <string name="importar_ultima">Última importação: \"%1$s\" em %2$s</string>

@@ -29,7 +29,7 @@ class MapeamentoColunasTest {
                     ),
                 ),
             )
-        assertEquals(CampoPlanilha.entries.toSet(), m.campos)
+        assertEquals(CampoPlanilha.entries.toSet() - CampoPlanilha.VALOR - CampoPlanilha.TIPO, m.campos)
         assertEquals(0, m.indice(CampoPlanilha.DATA))
         assertEquals(2, m.indice(CampoPlanilha.DESCRICAO))
         assertEquals(7, m.indice(CampoPlanilha.TRANSF_ENTRADA))
@@ -53,9 +53,11 @@ class MapeamentoColunasTest {
     }
 
     @Test
-    fun `aba sem data ou sem descricao e invalida`() {
-        assertNull(MapeamentoColunas.deCabecalho(cab("Data", "Conta", "Entrada")))
+    fun `aba sem data ou sem descricao nem valor e invalida`() {
+        assertNull(MapeamentoColunas.deCabecalho(cab("Data", "Conta", "Categoria")))
+        // Sem data pelo nome: só o detector, olhando o conteúdo, pode achá-la.
         assertNull(MapeamentoColunas.deCabecalho(cab("Descrição", "Valor")))
+        assertNotNull(MapeamentoColunas.deCabecalho(cab("Data", "Conta", "Entrada")))
         assertNull(MapeamentoColunas.deCabecalho(emptyList()))
         // Aba de resumo: o cabeçalho real está em outra linha.
         assertNull(MapeamentoColunas.deCabecalho(cab("Resumo de março", "")))

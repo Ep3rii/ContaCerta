@@ -26,11 +26,28 @@ Abra **Mais → Importar planilha** e toque em **Escolher arquivo**. O seletor d
 
 ### Quais abas e colunas são lidas
 
-- Uma aba é lida se a **primeira linha** tem as colunas **Data** e **Descrição** (sem diferenciar acentos e
-  maiúsculas). Abas de resumo, gráficos ou com o cabeçalho em outra linha são ignoradas e listadas no
-  resumo.
-- Colunas reconhecidas: Data, Conta, Descrição, Categoria, Subcategoria, Entrada, Saída, Transf. Entrada,
-  Transf. Saída, Conta Vinculada e Grupo (ou "Grupo 50/30/20"). Outras colunas são ignoradas.
+O app entende planilhas do próprio ContaCerta, de bancos e de outros apps, em **português e inglês** (spec 009):
+
+- **Cabeçalho**: é procurado nas **20 primeiras linhas**, então extratos com título, logo ou período em cima são
+  lidos. Uma aba é lida se tiver uma coluna de **data** e uma de **descrição** ou de **valor**. As outras abas são
+  ignoradas e listadas no resumo.
+- **Nomes de coluna** (sem diferenciar acentos, maiúsculas e pontuação):
+
+| Campo | Português | Inglês |
+| --- | --- | --- |
+| Data | Data, Data Lançamento, Dt. Movimento, Data da Compra | Date, Transaction Date, Posted Date |
+| Descrição | Descrição, Histórico, Lançamento, Estabelecimento, Detalhes | Description, Details, Payee, Merchant, Memo, Title |
+| Entrada | Entrada, Crédito, Receita | Credit, Income, Deposit, Money In |
+| Saída | Saída, Débito, Despesa | Debit, Expense, Withdrawal, Money Out |
+| Valor único | Valor, Valor (R$), Montante | Amount, Value |
+| Sentido do valor | Tipo, Natureza, D/C | Type, DR/CR |
+| Conta | Conta, Banco | Account, Bank |
+| Categoria, Subcategoria, Grupo | Categoria, Subcategoria, Grupo | Category, Subcategory, Group |
+
+- **Data sem nome conhecido**: se nenhuma coluna se chama "Data", o app procura a coluna em que as primeiras linhas
+  são todas datas.
+- **Coluna de valor única**: valor negativo é saída e positivo é entrada. Uma coluna de tipo (D/C, Débito/Crédito,
+  Debit/Credit) ou um sufixo no valor (`12,90 D`) tem prioridade sobre o sinal.
 - Colunas que faltam recebem um padrão: conta = nome da aba, categoria = "Não Classificado", grupo = "A
   classificar". Descrição vazia vira "(sem descrição)".
 
@@ -38,13 +55,19 @@ Abra **Mais → Importar planilha** e toque em **Escolher arquivo**. O seletor d
 
 | Aceito | Exemplos |
 | --- | --- |
-| Datas | `10/03/2026`, `10-03-26`, `2026-03-10`, células de data do Excel, número serial (`46091`) |
-| Valores | `R$ 1.234,56`, `1.234,56`, `1234,56`, `1234.56`, `-487,30`, `(487,30)`, números das células |
+| Datas | `10/03/2026`, `10-03-26`, `10.03.2026`, `2026-03-10`, com hora no fim, `10/mar/2026`, `10 de março de 2026`, `Mar 10, 2026`, células de data do Excel, número serial (`46091`) |
+| Valores | `R$ 1.234,56`, `1.234,56`, `1234,56`, `1,234.56`, `1234.56`, `-487,30`, `(487,30)`, `45,00-`, `45,00 D`, `-$45.00`, `USD 10.00`, `€10`, números das células |
 
-Valores negativos viram positivos (a coluna já diz se é entrada ou saída). Mais de duas casas decimais são
-arredondadas para centavos. São ignoradas e contadas no resumo: linhas sem data válida (ex.: `31/02/2026`),
-linhas sem nenhum valor e linhas com valor ilegível ou acima de R$ 999.999.999,99. Linhas totalmente vazias
-são puladas.
+- **Dia ou mês primeiro**: em `03/10/2026`, o app olha as outras datas da aba: um número acima de 12 diz qual é o dia.
+  Sem essa pista, cabeçalho em inglês lê mês primeiro, e em português, dia primeiro.
+- **Números ambíguos**: `1,234` é R$ 1,23 numa planilha em português e 1.234 numa em inglês.
+- Fatura de cartão em que a compra vem positiva e sem coluna de tipo é lida como entrada. Nesse caso, edite a
+  planilha (sinal negativo ou coluna Tipo) antes de importar.
+
+Valores negativos nas colunas de entrada e saída viram positivos (a coluna já diz o sentido). Mais de duas casas
+decimais são arredondadas para centavos. São ignoradas e contadas no resumo: linhas sem data válida (ex.:
+`31/02/2026`), linhas sem nenhum valor e linhas com valor ilegível ou acima de R$ 999.999.999,99. Linhas totalmente
+vazias são puladas.
 
 ### Cadastros novos
 

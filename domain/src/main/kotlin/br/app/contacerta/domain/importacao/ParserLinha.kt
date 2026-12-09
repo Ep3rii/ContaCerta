@@ -1,6 +1,5 @@
 package br.app.contacerta.domain.importacao
 
-import br.app.contacerta.domain.format.DataBr
 import br.app.contacerta.domain.format.MoedaBr
 import br.app.contacerta.domain.model.Categoria
 import br.app.contacerta.domain.model.Conta
@@ -12,20 +11,24 @@ import kotlinx.datetime.LocalDate
 
 /**
  * Regra I2: interpreta uma linha da aba com o [mapeamento] da regra I1.
- * - Datas: `dd/mm/aaaa`, `dd-mm-aa`, `aaaa-mm-dd`, serial do Excel ou célula de data.
- * - Valores: `R$ 1.234,56`, `1234,56`, `1234.56`, `(487,30)`, números da célula; negativos viram absolutos;
- *   vazio = 0.
+ * - Datas: as de [DataFlexivel], na [ordem] de dia e mês da aba.
+ * - Valores: os de [ValorFlexivel]; nas colunas de entrada e saída, negativos viram absolutos; vazio = 0.
+ * - Coluna de valor única (spec 009): o tipo (D/C, Débito, Debit…), um sufixo D/C ou o sinal dizem se é saída.
  * - Padrões: conta = nome da aba, categoria = "Não Classificado", grupo = "A classificar",
  *   descrição vazia = "(sem descrição)" (como no protótipo).
  */
 class ParserLinha(
     private val mapeamento: MapeamentoColunas,
     private val nomeAba: String,
+    private val ordem: OrdemData = OrdemData.DIA_MES,
 ) {
+    private val valorUnico =
+        CampoPlanilha.VALOR in mapeamento.campos && CampoPlanilha.ENTRADA !in mapeamento.campos && CampoPlanilha.SAIDA !in mapeamento.campos
+
     /** Interpreta as [celulas] de uma linha de dados (sem o cabeçalho). */
     fun interpretar(celulas: List<Celula>): ResultadoLinha {
-        val data = data(celula(celulas, CampoPlanilha.DATA))
-        val valores = CAMPOS_VALOR.map { valor(celula(celulas, it)) }
+        val data = DataFlexivel.deCelula(celula(celulas, CampoPlanilha.DATA), ordem)
+        val valores = valores(celulas)
         return when {
             celulas.all { it.estaVazia() } -> ResultadoLinha.Vazia
             data == null -> ResultadoLinha.SemData
@@ -53,6 +56,18 @@ class ParserLinha(
         grupo = texto(celulas, CampoPlanilha.GRUPO).ifEmpty { GRUPO_PADRAO }.take(Grupo.NOME_MAX),
     )
 
+    /** Entrada, saída, transferência recebida e enviada; `null` no lugar de um valor ilegível. */
+    private fun valores(celulas: List<Celula>): List<Money?> {
+        val comuns = CAMPOS_VALOR.map { valorAbsoluto(celula(celulas, it), mapeamento.ingles) }
+        if (!valorUnico) return comuns
+        val unico = valorComSinal(celula(celulas, CampoPlanilha.VALOR), mapeamento.ingles) ?: return listOf(null) + comuns.drop(1)
+        val sentido =
+            SentidoDoValor.de(texto(celulas, CampoPlanilha.TIPO))
+                ?: if (unico.isNegative) SentidoDoValor.SAIDA else SentidoDoValor.ENTRADA
+        val (entrada, saida) = if (sentido == SentidoDoValor.SAIDA) Money.ZERO to unico.abs() else unico.abs() to Money.ZERO
+        return listOf(entrada, saida) + comuns.drop(2)
+    }
+
     private fun celula(
         celulas: List<Celula>,
         campo: CampoPlanilha,
@@ -77,26 +92,26 @@ class ParserLinha(
         private val CAMPOS_VALOR =
             listOf(CampoPlanilha.ENTRADA, CampoPlanilha.SAIDA, CampoPlanilha.TRANSF_ENTRADA, CampoPlanilha.TRANSF_SAIDA)
         private const val INDICE_TRANSF_SAIDA = 3
-        private val serial = Regex("""\d{1,6}(\.\d+)?""")
 
-        /** Data da célula, ou `null` se ausente ou inválida. */
-        fun data(celula: Celula): LocalDate? =
-            when (celula) {
-                Celula.Vazia -> null
-                is Celula.Data -> celula.valor
-                is Celula.Numero -> DataBr.deSerialExcel(celula.valor)
-                is Celula.Texto -> {
-                    val t = celula.valor.trim()
-                    DataBr.interpretar(t) ?: t.takeIf { serial.matches(it) }?.let { DataBr.deSerialExcel(it.toDouble()) }
-                }
-            }
+        /** Data da célula no padrão brasileiro, ou `null` se ausente ou inválida. */
+        fun data(celula: Celula): LocalDate? = DataFlexivel.deCelula(celula, OrdemData.DIA_MES)
 
-        /** Valor absoluto da célula; vazio = zero; `null` se o texto não for um valor. */
-        fun valor(celula: Celula): Money? =
+        /** Valor absoluto da célula no padrão brasileiro; vazio = zero; `null` se o texto não for um valor. */
+        fun valor(celula: Celula): Money? = valorAbsoluto(celula, ingles = false)
+
+        private fun valorAbsoluto(
+            celula: Celula,
+            ingles: Boolean,
+        ): Money? = valorComSinal(celula, ingles)?.abs()
+
+        private fun valorComSinal(
+            celula: Celula,
+            ingles: Boolean,
+        ): Money? =
             when (celula) {
                 Celula.Vazia -> Money.ZERO
-                is Celula.Numero -> MoedaBr.deNumeroExcel(celula.valor)?.abs()
-                is Celula.Texto -> if (celula.valor.isBlank()) Money.ZERO else MoedaBr.interpretar(celula.valor)?.abs()
+                is Celula.Numero -> MoedaBr.deNumeroExcel(celula.valor)
+                is Celula.Texto -> if (celula.valor.isBlank()) Money.ZERO else ValorFlexivel.interpretar(celula.valor, ingles)
                 is Celula.Data -> null
             }
     }

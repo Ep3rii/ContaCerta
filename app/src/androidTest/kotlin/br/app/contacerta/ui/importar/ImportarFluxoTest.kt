@@ -136,7 +136,8 @@ class ImportarFluxoTest {
         compose.onNodeWithTag(TagsImportar.ESCOLHER).performClick()
         compose.waitUntil(espera) { compose.onAllNodesWithTag(TagsImportar.CONFIRMAR).fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag(TagsImportar.CONFIRMAR).performScrollTo().performClick()
-        esperarTexto("11 lançamentos importados")
+        // A aba "Resumo" tem o cabeçalho na linha 3 e, desde a spec 009, também é lida.
+        esperarTexto("12 lançamentos importados")
         compose.onNodeWithText("Importar outro arquivo").performClick()
         compose.onNodeWithTag(TagsImportar.ESCOLHER).performClick()
         compose.waitUntil(espera) { compose.onAllNodesWithTag(TagsImportar.SUBSTITUIR).fetchSemanticsNodes().isNotEmpty() }
@@ -145,7 +146,7 @@ class ImportarFluxoTest {
         compose.onNodeWithTag(TagsImportar.CONFIRMAR).performScrollTo().performClick()
         compose.onNodeWithText("Substituir tudo?").assertIsDisplayed()
         compose.onNode(hasText("Substituir tudo") and hasAnyAncestor(isDialog())).performClick()
-        esperarTexto("12 lançamentos importados")
+        esperarTexto("13 lançamentos importados")
         // "Substituir tudo" não pode ser desfeita (FR-023a).
         assertTrue(compose.onAllNodesWithTag(TagsImportar.DESFAZER).fetchSemanticsNodes().isEmpty())
     }
