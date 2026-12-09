@@ -66,7 +66,7 @@ private fun Secao(
     onAbrir: (Categoria) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        secao.titulo?.let { TituloSecao(stringResource(it), marca = secao.faixa?.cor()) }
+        (secao.faixa?.nome() ?: secao.titulo?.let { stringResource(it) })?.let { TituloSecao(it, marca = secao.faixa?.cor()) }
         Cartao(Modifier.fillMaxWidth()) {
             secao.categorias.forEachIndexed { i, c ->
                 if (i > 0) DivisorCartao()

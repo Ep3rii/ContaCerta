@@ -15,7 +15,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -24,12 +23,12 @@ import br.app.contacerta.domain.model.FaixaRegra
 import br.app.contacerta.ui.cadastros.rotulo
 import br.app.contacerta.ui.components.BotaoPrincipal
 import br.app.contacerta.ui.components.BotaoTexto
-import br.app.contacerta.ui.components.CampoTexto
+import br.app.contacerta.ui.components.CampoFaixaRegra
 import br.app.contacerta.ui.components.TelaComTitulo
 import br.app.contacerta.ui.components.TextoCorpo
 import br.app.contacerta.ui.components.TextoErro
 
-/** Tela de metas: três percentuais que precisam somar 100%. */
+/** Tela de metas: o nome de cada faixa e três percentuais que precisam somar 100%. */
 @Composable
 fun MetasScreen(
     onConcluir: () -> Unit,
@@ -45,6 +44,7 @@ fun MetasScreen(
                 viewModel::salvar,
                 viewModel::restaurarPadrao,
                 Modifier,
+                viewModel::renomear,
             )
         }
     }
@@ -58,6 +58,7 @@ fun MetasConteudo(
     onSalvar: () -> Unit,
     onPadrao: () -> Unit,
     modifier: Modifier = Modifier,
+    onNome: (FaixaRegra, String) -> Unit = { _, _ -> },
 ) {
     Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         TextoCorpo(stringResource(R.string.metas_texto))
@@ -66,13 +67,13 @@ fun MetasConteudo(
             FaixaRegra.DESEJOS to estado.desejos,
             FaixaRegra.FUTURO to estado.futuro,
         ).forEach { (faixa, texto) ->
-            CampoTexto(
-                texto,
-                { onAlterar(faixa, it) },
-                stringResource(faixa.rotulo()),
-                Modifier.testTag(TagsMetas.campo(faixa)),
-                sufixo = "%",
-                teclado = KeyboardType.Number,
+            CampoFaixaRegra(
+                nome = estado.nomes[faixa] ?: stringResource(faixa.rotulo()),
+                onNome = { onNome(faixa, it) },
+                percentual = texto,
+                onPercentual = { onAlterar(faixa, it) },
+                tagNome = TagsMetas.nome(faixa),
+                tagPercentual = TagsMetas.campo(faixa),
             )
         }
         val soma = Modifier.testTag(TagsMetas.SOMA).semantics { liveRegion = LiveRegionMode.Polite }

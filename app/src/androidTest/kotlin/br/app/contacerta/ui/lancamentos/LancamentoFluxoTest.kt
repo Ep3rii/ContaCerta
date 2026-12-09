@@ -124,7 +124,7 @@ class LancamentoFluxoTest {
     fun duplicarAbreComOsMesmosDados() {
         abrirFormulario()
         compose.onNodeWithTag(TagsFormulario.DESCRICAO).performTextInput("Academia")
-        escolher(TagsFormulario.CATEGORIA, "Saúde")
+        escolher(TagsFormulario.CATEGORIA, "Transporte")
         compose.onNodeWithTag(TagsFormulario.VALOR).performTextInput("120")
         salvarEVoltarParaLista()
         compose.onNodeWithContentDescription("Editar, Duplicar, Excluir").performClick()

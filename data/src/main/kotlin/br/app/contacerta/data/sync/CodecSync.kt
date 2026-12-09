@@ -270,6 +270,10 @@ internal object CodecSync {
             put("meta_necessidades_pct", e.metaNecessidadesPct)
             put("meta_desejos_pct", e.metaDesejosPct)
             put("meta_futuro_pct", e.metaFuturoPct)
+            // Nomes das faixas (spec 008): só vão quando a pessoa escolheu um.
+            e.nomeNecessidades?.let { put("nome_necessidades", it) }
+            e.nomeDesejos?.let { put("nome_desejos", it) }
+            e.nomeFuturo?.let { put("nome_futuro", it) }
             comum(e.updatedAt, e.createdAt, e.deletedAt, e.deviceId).forEach { (k, v) -> put(k, v) }
         }
 
@@ -278,6 +282,9 @@ internal object CodecSync {
             metaNecessidadesPct = j.inteiro("meta_necessidades_pct"),
             metaDesejosPct = j.inteiro("meta_desejos_pct"),
             metaFuturoPct = j.inteiro("meta_futuro_pct"),
+            nomeNecessidades = j.textoOuNulo("nome_necessidades"),
+            nomeDesejos = j.textoOuNulo("nome_desejos"),
+            nomeFuturo = j.textoOuNulo("nome_futuro"),
             createdAt = ms(j.texto("created_at")),
             updatedAt = ms(j.texto("updated_at")),
             deletedAt = j.deletedAt(),

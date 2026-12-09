@@ -44,14 +44,14 @@ class CadastroRepositoryTest {
     fun tearDown() = db.close()
 
     @Test
-    fun `lista sugerida grava 10 contas, 9 grupos e 22 categorias e e idempotente`() =
+    fun `lista sugerida grava 10 contas, 5 grupos e 12 categorias e e idempotente`() =
         runTest {
             repo.carregarListaSugerida()
             repo.carregarListaSugerida()
             assertEquals(10, repo.observarContas().first().size)
-            assertEquals(9, repo.observarGrupos().first().size)
+            assertEquals(5, repo.observarGrupos().first().size)
             val categorias = repo.observarCategorias().first()
-            assertEquals(22, categorias.size)
+            assertEquals(12, categorias.size)
             val grupos = repo.observarGrupos().first().map { it.id }.toSet()
             assertTrue(categorias.all { it.grupoPadraoId == null || it.grupoPadraoId in grupos })
         }

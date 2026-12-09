@@ -20,10 +20,19 @@ class ConfigRepositoryImpl(
 ) : ConfigRepository {
     override fun observar(): Flow<ConfigUsuario> =
         db.configUsuarioDao().observar().map { e ->
-            e?.let { ConfigUsuario(it.metaNecessidadesPct, it.metaDesejosPct, it.metaFuturoPct) } ?: ConfigUsuario()
+            e?.let {
+                ConfigUsuario(
+                    it.metaNecessidadesPct,
+                    it.metaDesejosPct,
+                    it.metaFuturoPct,
+                    it.nomeNecessidades,
+                    it.nomeDesejos,
+                    it.nomeFuturo,
+                )
+            } ?: ConfigUsuario()
         }
 
-    /** @throws IllegalArgumentException se as metas não somarem 100% (US6-5). */
+    /** @throws IllegalArgumentException se as metas não somarem 100% (US6-5) ou um nome for inválido. */
     override suspend fun salvar(config: ConfigUsuario) {
         require(config.valida) { "Metas inválidas: $config; esperado soma de 100" }
         try {
@@ -34,6 +43,9 @@ class ConfigRepositoryImpl(
                     metaNecessidadesPct = config.metaNecessidadesPct,
                     metaDesejosPct = config.metaDesejosPct,
                     metaFuturoPct = config.metaFuturoPct,
+                    nomeNecessidades = config.nomeNecessidades,
+                    nomeDesejos = config.nomeDesejos,
+                    nomeFuturo = config.nomeFuturo,
                     createdAt = atual?.createdAt ?: agora,
                     updatedAt = agora,
                     deviceId = meta.deviceId(),

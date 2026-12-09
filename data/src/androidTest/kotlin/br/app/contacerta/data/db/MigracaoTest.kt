@@ -97,7 +97,25 @@ class MigracaoTest {
         }
     }
 
+    @Test
+    fun migra_de_5_para_6_mantendo_as_metas_sem_nomes() {
+        helper.createDatabase(NOME_6, 5).use { v5 ->
+            v5.execSQL(
+                "INSERT INTO config_usuario (id, meta_necessidades_pct, meta_desejos_pct, meta_futuro_pct, created_at, updated_at, " +
+                    "device_id, dirty) VALUES (1, 60, 20, 20, 1, 1, 'd', 1)",
+            )
+        }
+        helper.runMigrationsAndValidate(NOME_6, 6, true).use { v6 ->
+            v6.query("SELECT meta_necessidades_pct, nome_necessidades, nome_desejos, nome_futuro FROM config_usuario").use { c ->
+                c.moveToFirst()
+                assertEquals(60, c.getInt(0))
+                assertEquals(true, c.isNull(1) && c.isNull(2) && c.isNull(3))
+            }
+        }
+    }
+
     private companion object {
+        const val NOME_6 = "migracao-teste-6.db"
         const val NOME_4 = "migracao-teste-4.db"
         const val NOME_5 = "migracao-teste-5.db"
         const val NOME = "migracao-teste.db"

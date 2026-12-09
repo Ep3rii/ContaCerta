@@ -6,6 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import br.app.contacerta.R
 import br.app.contacerta.domain.format.MoedaBr
@@ -36,6 +37,7 @@ internal fun ParcelasDoFormulario(
             onTextoChange = { t -> onParcelas(t.filter(Char::isDigit).take(2)) },
             erro = estado.erro(CampoLancamento.PARCELAS),
             modifier = Modifier.testTag(TagsFormulario.PARCELAS),
+            teclado = KeyboardType.Number,
         )
     }
     val quantidade = Parcelamento.quantidade(f.parcelasTexto) ?: return

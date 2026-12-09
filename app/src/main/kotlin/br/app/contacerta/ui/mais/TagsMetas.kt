@@ -9,4 +9,6 @@ object TagsMetas {
     const val PADRAO = "metas_padrao"
 
     fun campo(f: FaixaRegra): String = "metas_${f.name}"
+
+    fun nome(f: FaixaRegra): String = "metas_nome_${f.name}"
 }

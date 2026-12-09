@@ -28,6 +28,7 @@ import br.app.contacerta.seguranca.Autenticador
 import br.app.contacerta.seguranca.BloqueioApp
 import br.app.contacerta.seguranca.EstadoBloqueio
 import br.app.contacerta.seguranca.TelaBloqueio
+import br.app.contacerta.ui.cadastros.LocalConfigRegra
 import br.app.contacerta.ui.components.Abertura
 import br.app.contacerta.ui.components.Fundo
 import br.app.contacerta.ui.components.LocalOcultarValores
@@ -57,6 +58,7 @@ class MainActivity : FragmentActivity() {
         lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.STARTED) { sincronizacao.emPrimeiroPlano() } }
         setContent {
             val prefs by viewModel.preferencias.collectAsStateWithLifecycle()
+            val config by viewModel.config.collectAsStateWithLifecycle()
             // A abertura só aparece quando o app é aberto do zero, e não ao girar a tela ou voltar para ele.
             var abrindo by rememberSaveable { mutableStateOf(savedInstanceState == null) }
             val estadoBloqueio by bloqueio.estado.collectAsStateWithLifecycle()
@@ -67,7 +69,7 @@ class MainActivity : FragmentActivity() {
                     else -> isSystemInDarkTheme()
                 }
             ContaCertaTheme(escuro = escuro) {
-                CompositionLocalProvider(LocalOcultarValores provides (prefs?.ocultarValores == true)) {
+                CompositionLocalProvider(LocalOcultarValores provides (prefs?.ocultarValores == true), LocalConfigRegra provides config) {
                     Fundo {
                         val bloqueado = estadoBloqueio != EstadoBloqueio.LIVRE
                         // O app continua composto por baixo (a navegação não se perde ao desbloquear), mas sem

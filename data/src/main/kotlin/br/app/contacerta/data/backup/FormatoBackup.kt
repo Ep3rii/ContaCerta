@@ -13,9 +13,10 @@ object FormatoBackup {
     /**
      * Versão mais nova que este app lê, e a do arquivo de sincronização. A 2 trouxe dados comprimidos. A 3 impede que
      * versões antigas do app, que deixavam a exclusão sempre vencer, gravem no mesmo arquivo. A 4 traz forma de
-     * transação, parcelas e cartão de crédito, que um app antigo perderia ao regravar.
+     * transação, parcelas e cartão de crédito, que um app antigo perderia ao regravar. A 5 traz os nomes das faixas da
+     * regra 50/30/20 (spec 008), pelo mesmo motivo.
      */
-    const val VERSAO_FORMATO_MAXIMA = 4
+    const val VERSAO_FORMATO_MAXIMA = 5
 
     /** Valor de `compressao` no manifesto. */
     const val GZIP = "gzip"

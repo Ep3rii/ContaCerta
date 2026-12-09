@@ -126,11 +126,11 @@ class NomesRepetidosTest {
     fun `subcategorias novas iguais em categorias que se juntam viram uma so`() =
         runTest {
             ligarOsDois()
-            val saude = b.categoria("Saúde")
+            val saude = b.categoria("Transporte")
             b.cadastros.salvarCategoria(Categoria("pets-b", "Pets", TipoCategoria.DESPESA))
             b.cadastros.salvarSubcategoria(Subcategoria("sub-b", "pets-b", "Ração"))
             b.cadastros.salvarSubcategoria(Subcategoria("sub-s", saude.id, "Ração"))
-            a.cadastros.salvarCategoria(a.categoria("Saúde").copy(nome = "Pets"))
+            a.cadastros.salvarCategoria(a.categoria("Transporte").copy(nome = "Pets"))
             sincronizarTudo()
             listOf(a, b).forEach { x -> assertEquals(1, x.subcategorias("Pets").size) }
             assertEquals(a.subcategorias("Pets"), b.subcategorias("Pets"))

@@ -11,16 +11,17 @@ sem internet: os dados ficam no banco criptografado do aparelho.
 
 Ao abrir o app pela primeira vez, escolha:
 
-- **Usar lista sugerida**: cria as 10 contas e 22 categorias do documento de referência
-  (FR-017). Tudo pode ser renomeado ou arquivado depois.
+- **Usar lista sugerida** (recomendada): cria contas dos 10 bancos mais usados no Brasil (Nubank, Itaú, Bradesco,
+  Banco do Brasil, Caixa, Santander, Inter, C6 Bank, Mercado Pago e PicPay) e 10 categorias, 5 de saída e 5 de entrada
+  (spec 008). O cartão mostra a cor de cada banco e as categorias antes de escolher. Tudo pode ser renomeado ou
+  arquivado depois.
 - **Começar vazio**: você cadastra as próprias contas e categorias.
 
 O app **nunca** cria lançamentos de exemplo (FR-026).
 
-As categorias de despesa da lista sugerida já vêm ligadas à regra 50/30/20: Alimentação, Saúde, Transporte, Contas
-Essenciais, Moradia, Impostos e Taxas, Educação e Dívidas em **Necessidades**; Compras Pessoais e Lazer em **Desejos**;
-Poupança e Investimentos em **Futuro**; Não Classificado **fora da regra**. Nas demais (ex.: Cartão de Crédito, Saques,
-Despesas Gerais), você escolhe em cada lançamento.
+As saídas da lista sugerida já vêm ligadas à regra 50/30/20 e cobrem as três faixas: Moradia, Alimentação e
+Transporte em **Necessidades**, Lazer em **Desejos** e Investimentos em **Futuro**. As entradas são Salário, Renda
+extra, Rendimentos, Vendas e Reembolsos.
 
 ## Novo lançamento
 

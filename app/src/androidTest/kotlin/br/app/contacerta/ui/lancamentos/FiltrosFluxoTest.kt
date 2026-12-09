@@ -46,7 +46,7 @@ class FiltrosFluxoTest {
         compose.waitUntil(espera) { compose.onAllNodesWithText("Nenhum lançamento ainda").fetchSemanticsNodes().isNotEmpty() }
         lancar("Supermercado Pão de Açúcar", "Alimentação", "100")
         lancar("Padaria", "Alimentação", "20")
-        lancar("Cinema", "Lazer e Bem-estar", "50")
+        lancar("Cinema", "Lazer", "50")
         esperarTexto("3 encontrados")
     }
 
@@ -119,7 +119,7 @@ class FiltrosFluxoTest {
     fun filtroPorCategoriaELimparFiltros() {
         compose.onNodeWithTag(TagsLista.FILTROS).performClick()
         compose.onNodeWithTag(TagsFiltros.CATEGORIA).performClick()
-        compose.onNode(hasText("Lazer e Bem-estar") and hasClickAction()).performScrollTo().performClick()
+        compose.onNode(hasText("Lazer") and hasClickAction()).performScrollTo().performClick()
         compose.waitForIdle()
         compose.onNodeWithTag(TagsFiltros.FECHAR).performScrollTo().performClick()
         esperarTexto("1 encontrado")

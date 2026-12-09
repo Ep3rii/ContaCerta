@@ -110,10 +110,10 @@ class CategoriasFluxoTest {
 
     @Test
     fun cenarioDoQuickstartAlertasDetalheEMetas() {
-        lancar("Entrada", "Receitas", "10000")
+        lancar("Entrada", "Salário", "10000")
         lancar(null, "Moradia", "6000")
-        lancar(null, "Lazer e Bem-estar", "2000")
-        lancar(null, "Despesas Gerais", "1000", faixa = FaixaRegra.FUTURO)
+        lancar(null, "Lazer", "2000")
+        lancar(null, "Investimentos", "1000", faixa = FaixaRegra.FUTURO)
         compose.abrirAba(Destino.REGRA)
         // US6-1: percentuais sobre as receitas e sinalização.
         faixa(FaixaRegra.NECESSIDADES, "60%")
@@ -123,8 +123,8 @@ class CategoriasFluxoTest {
         // US6-3: alertas.
         esperarTexto("Sobraram R$ 1.000,00")
         esperarTexto("A maior despesa é Moradia")
-        esperarTexto("Você destinou apenas 10% da renda ao futuro")
-        esperarTexto("Necessidades consomem 60% da renda")
+        esperarTexto("Futuro: só 10% da renda")
+        esperarTexto("Necessidades: 60% da renda")
         // US6-4: detalhe por subcategoria.
         compose.onAllNodes(hasScrollToNodeAction()).onFirst().performScrollToNode(hasText("Moradia"))
         // Ação semântica de clique: o item fica no rodapé, onde a snackbar "Lançamento salvo" ainda pode estar.
@@ -144,6 +144,6 @@ class CategoriasFluxoTest {
         compose.onNodeWithTag(TagsMetas.SOMA).assert(hasText("Soma: 100%"))
         compose.onNodeWithTag(TagsMetas.SALVAR).performClick()
         faixa(FaixaRegra.NECESSIDADES, "Dentro da meta")
-        compose.waitUntil(espera) { compose.onAllNodesWithText("Necessidades consomem", substring = true).fetchSemanticsNodes().isEmpty() }
+        compose.waitUntil(espera) { compose.onAllNodesWithText("Necessidades: ", substring = true).fetchSemanticsNodes().isEmpty() }
     }
 }
