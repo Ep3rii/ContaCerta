@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.29.0](https://github.com/Ep3rii/ContaCerta/compare/v0.28.0...v0.29.0) (2026-12-09)
+
+
+### Novidades
+
+* primeira abertura nova, bancos populares, nomes da regra e parcelas só com números ([#84](https://github.com/Ep3rii/ContaCerta/issues/84)) ([fa8d0ec](https://github.com/Ep3rii/ContaCerta/commit/fa8d0ec0ce18e541b69634c8e37c769ab91c2f4a))
+
 ## [0.28.0](https://github.com/Ep3rii/ContaCerta/compare/v0.27.0...v0.28.0) (2026-12-09)
 
 
