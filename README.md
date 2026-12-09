@@ -25,7 +25,7 @@ App Android gratuito para registrar gastos, acompanhar contas e seguir a regra 5
 
 | Início | Regra 50/30/20 | Relatórios | Contas |
 | :---: | :---: | :---: | :---: |
-| <img src="app/src/test/screenshots/inicio_escuro.png" width="200" alt="Início: saldo total, ações rápidas, regra 50/30/20 e últimas transações"> | <img src="app/src/test/screenshots/regra_503020_escuro.png" width="200" alt="Regra 50/30/20: rosca com a renda em cada faixa e a meta de cada uma"> | <img src="docs/imagens/relatorios.png" width="200" alt="Relatórios: receitas, despesas, gráfico do período e maiores categorias"> | <img src="app/src/test/screenshots/contas_escuro.png" width="200" alt="Contas: saldo de cada conta, transferência e sincronização"> |
+| <img src="app/src/test/screenshots/inicio_escuro.png" width="200" alt="Início: saldo total, ações rápidas, regra 50/30/20 e últimos lançamentos"> | <img src="app/src/test/screenshots/regra_503020_escuro.png" width="200" alt="Regra 50/30/20: rosca com a renda em cada faixa e a meta de cada uma"> | <img src="docs/imagens/relatorios.png" width="200" alt="Relatórios: receitas, despesas, gráfico do período e maiores categorias"> | <img src="app/src/test/screenshots/contas_escuro.png" width="200" alt="Contas: saldo de cada conta, transferência e sincronização"> |
 
 <sub>Imagens geradas pelos testes do próprio app, com dados fictícios. Mais telas nos [guias](docs/guias/README.md).</sub>
 

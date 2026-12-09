@@ -2,7 +2,7 @@
 
 [← Todos os guias](README.md)
 
-<img src="../../app/src/test/screenshots/formulario_carregado.png" width="260" alt="Tela: Nova transação">
+<img src="../../app/src/test/screenshots/formulario_carregado.png" width="260" alt="Tela: Novo lançamento">
 
 Guia da User Story 1 da [spec 001](../../specs/001-controle-financas-pessoais/spec.md). Tudo funciona
 sem internet: os dados ficam no banco criptografado do aparelho.
@@ -20,7 +20,7 @@ O app **nunca** cria lançamentos de exemplo (FR-026).
 As categorias de despesa da lista sugerida já vêm ligadas à regra 50/30/20: Alimentação, Saúde, Transporte, Contas
 Essenciais, Moradia, Impostos e Taxas, Educação e Dívidas em **Necessidades**; Compras Pessoais e Lazer em **Desejos**;
 Poupança e Investimentos em **Futuro**; Não Classificado **fora da regra**. Nas demais (ex.: Cartão de Crédito, Saques,
-Despesas Gerais), você escolhe em cada transação.
+Despesas Gerais), você escolhe em cada lançamento.
 
 ## Novo lançamento
 

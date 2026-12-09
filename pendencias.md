@@ -73,6 +73,7 @@ Continuam valendo. Antes de mudar uma delas, leia o motivo.
 | 2026-12-09 | Arquivo de sincronização no formato 4 | Um app antigo perderia forma, parcela e dias da fatura ao regravar; agora ele pede para atualizar |
 | 2026-12-09 | Faturas calculadas a partir dos lançamentos, sem gravar nada | Não há o que sincronizar nem corrigir: mudar uma compra já muda a fatura |
 | 2026-12-09 | Tempos das animações num só lugar, com até 300 ms | O app fica mais vivo sem ficar lento, e "Remover animações" do Android desliga tudo |
+| 2026-12-09 | Usar só "lançamento", nunca "transação", para entradas, saídas e transferências | Um nome só para a mesma coisa; "forma de transação" continua sendo o meio de pagamento |
 | 2026-12-09 | Fixar as ações do CI em commits exatos e ligar os alertas de dependências vulneráveis | Uma ação invadida não entra no CI, e o GitHub avisa de falhas conhecidas |
 | 2026-12-08 | O build impede elementos visuais fora de `ui/components` | A regra não depende de alguém lembrar dela |
 
