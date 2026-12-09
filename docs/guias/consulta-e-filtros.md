@@ -34,9 +34,10 @@ lançamento só aparece se atender a todos eles (US3-2).
 | --- | --- |
 | Conta | Todas ou uma conta |
 | Categoria | Todas ou uma categoria |
-| Regra 50/30/20 | Todas, Necessidades, Desejos, Futuro ou Fora da regra; mostra só despesas |
-| Mês | Todos ou um mês, de qualquer ano dentro do período global |
-| Data inicial / Data final | Intervalo de datas, inclusive; cada uma pode ser apagada com ✕ |
+| Forma de transação | Todas, Pix, Débito, Crédito, Boleto ou não informada |
+| Regra 50/30/20 | Todas ou uma faixa (com o nome que você deu a ela) ou Fora da regra; mostra só despesas |
+
+O período (semana, mês, ano, tudo ou datas escolhidas) fica só no topo da tela, e não no painel (spec 012).
 
 Contas e categorias **arquivadas** continuam disponíveis no painel, porque lançamentos antigos podem
 usá-las.

@@ -24,8 +24,9 @@ claro, no escuro e com a fonte do sistema em 1,5×.
 Início, Relatórios, 50/30/20, Contas, lista, formulário, Mais, Categorias, Sincronização, Segurança, filtros,
 escolha de período e calendário, nos dois temas e com a fonte ampliada.
 
-## Sugestões, para decisão
+## Sugestões aceitas e feitas
 
-- **Filtros**: o painel ainda tem Mês, Data inicial e Data final, que repetem o período escolhido no topo. Tirar os três
-  deixaria um só lugar para o período.
-- **50/30/20**: a lista "Despesas por categoria" fica solta na tela, enquanto em Relatórios as listas ficam em cartões.
+| # | Onde | Problema | Correção |
+| --- | --- | --- | --- |
+| 10 | Filtros | Mês, Data inicial e Data final repetiam o período escolhido no topo | Saíram do painel: o período se escolhe só no topo |
+| 11 | 50/30/20 | "Despesas por categoria" solta na tela | Num cartão, como as listas de Relatórios |

@@ -111,6 +111,7 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 ## Auditoria visual
 
 - [X] V1 Auditoria completa no emulador, nos dois temas e com fonte ampliada ([spec 012](../specs/012-auditoria-visual/spec.md))
+- [X] V2 Período só no topo (fora do painel de filtros) e despesas da regra num cartão
 
 ## Outras pendências
 

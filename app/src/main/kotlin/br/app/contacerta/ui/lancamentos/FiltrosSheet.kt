@@ -13,7 +13,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import br.app.contacerta.R
-import br.app.contacerta.domain.calc.Periodo
 import br.app.contacerta.domain.filter.FiltroFaixa
 import br.app.contacerta.domain.filter.FiltroLancamentos
 import br.app.contacerta.domain.model.FaixaRegra
@@ -23,7 +22,6 @@ import br.app.contacerta.ui.cadastros.nome
 import br.app.contacerta.ui.cadastros.rotulo
 import br.app.contacerta.ui.components.BotaoContorno
 import br.app.contacerta.ui.components.BotaoPrincipal
-import br.app.contacerta.ui.components.CampoData
 import br.app.contacerta.ui.components.PainelInferior
 import br.app.contacerta.ui.components.SeletorOpcoes
 import br.app.contacerta.ui.components.TituloTela
@@ -34,9 +32,6 @@ object TagsFiltros {
     const val CATEGORIA = "filtro_categoria"
     const val REGRA = "filtro_regra"
     const val FORMA = "filtro_forma"
-    const val MES = "filtro_mes"
-    const val DATA_INICIAL = "filtro_data_inicial"
-    const val DATA_FINAL = "filtro_data_final"
     const val LIMPAR = "filtro_limpar"
     const val FECHAR = "filtro_fechar"
 }
@@ -66,9 +61,6 @@ fun FiltrosConteudo(
 ) {
     val f = estado.filtro
     val todas = stringResource(R.string.filtro_todas)
-    val todos = stringResource(R.string.filtro_todos)
-    val rotuloInicial = stringResource(R.string.filtro_data_inicial)
-    val rotuloFinal = stringResource(R.string.filtro_data_final)
     Column(
         Modifier
             .fillMaxWidth()
@@ -113,30 +105,7 @@ fun FiltrosConteudo(
             tag = TagsFiltros.REGRA,
             modifier = Modifier.fillMaxWidth(),
         )
-        SeletorOpcoes<Int?>(
-            rotulo = stringResource(R.string.filtro_mes),
-            opcoes = listOf<Pair<Int?, String>>(null to todos) + Periodo.MESES.mapIndexed { i, m -> (i + 1) to m },
-            selecionado = f.mes,
-            onSelecionar = { m -> onFiltrar { it.copy(mes = m) } },
-            tag = TagsFiltros.MES,
-            modifier = Modifier.fillMaxWidth(),
-        )
-        CampoData(
-            data = f.dataInicial,
-            onDataChange = { d -> onFiltrar { it.copy(dataInicial = d) } },
-            rotulo = rotuloInicial,
-            erro = null,
-            modifier = Modifier.fillMaxWidth().testTag(TagsFiltros.DATA_INICIAL),
-            onLimpar = { onFiltrar { it.copy(dataInicial = null) } },
-        )
-        CampoData(
-            data = f.dataFinal,
-            onDataChange = { d -> onFiltrar { it.copy(dataFinal = d) } },
-            rotulo = rotuloFinal,
-            erro = null,
-            modifier = Modifier.fillMaxWidth().testTag(TagsFiltros.DATA_FINAL),
-            onLimpar = { onFiltrar { it.copy(dataFinal = null) } },
-        )
+        // O período (mês, datas) se escolhe só no topo da tela, nos modos Semana, Mês, Ano, Tudo e Personalizado.
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             BotaoContorno(
                 stringResource(R.string.limpar_filtros),
