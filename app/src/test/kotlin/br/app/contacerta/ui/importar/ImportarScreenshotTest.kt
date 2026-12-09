@@ -112,4 +112,45 @@ class ImportarScreenshotTest {
         capturar("importar_erro") {
             ImportarConteudo(ImportarUiState(EtapaImportacao.Erro(ErroImportacao.FORMATO)), AcoesImportar())
         }
+
+    private fun celulas(vararg c: String) =
+        c.map {
+            if (it.isEmpty()) br.app.contacerta.domain.importacao.Celula.Vazia else br.app.contacerta.domain.importacao.Celula.Texto(it)
+        }
+
+    private fun ajuste(vararg linhas: List<br.app.contacerta.domain.importacao.Celula>): EtapaImportacao.Mapeando {
+        val aba =
+            br.app.contacerta.domain.importacao.InspecaoDeAba.inspecionar(
+                br.app.contacerta.domain.importacao.AbaPlanilha("fatura", linhas.toList().asSequence()),
+            )!!
+        return EtapaImportacao.Mapeando(EdicaoDoMapa.de(listOf(aba), emptyMap()), listOf("Nubank", "Itaú"))
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h1500dp-xxhdpi")
+    fun ajusteDeFaturaSemSinal() =
+        capturar("importar_ajuste_fatura") {
+            ImportarConteudo(
+                ImportarUiState(
+                    ajuste(
+                        celulas("date", "title", "amount"),
+                        celulas("2026-03-10", "Mercado", "48.73"),
+                        celulas("2026-03-11", "Farmácia", "12.00"),
+                    ),
+                ),
+                AcoesImportar(),
+            )
+        }
+
+    @Test
+    @Config(qualifiers = "w411dp-h1500dp-xxhdpi")
+    fun ajusteSemCabecalhoEscuro() =
+        capturar("importar_ajuste_sem_cabecalho_escuro", escuro = true) {
+            ImportarConteudo(
+                ImportarUiState(
+                    ajuste(celulas("Minha planilha"), celulas("Quando", "O quê", "Quanto"), celulas("10/03/2026", "Pão", "5,00")),
+                ),
+                AcoesImportar(),
+            )
+        }
 }

@@ -13,6 +13,8 @@ import br.app.contacerta.data.repo.CadastroRepositoryImpl
 import br.app.contacerta.data.repo.ConsultaLancamentosRepository
 import br.app.contacerta.data.repo.ConsultaLancamentosRepositoryImpl
 import br.app.contacerta.data.repo.LancamentoRepositoryImpl
+import br.app.contacerta.data.repo.MapeamentosSalvos
+import br.app.contacerta.data.repo.MapeamentosSalvosPrefs
 import br.app.contacerta.data.repo.ResumoRepositoryImpl
 import br.app.contacerta.data.security.CofreDaChaveDoBanco
 import br.app.contacerta.domain.repo.CadastroRepository
@@ -51,6 +53,13 @@ object DataModule {
     fun preferencias(
         @ApplicationContext context: Context,
     ): PreferenciasRepositoryImpl = PreferenciasRepositoryImpl(context.dataStorePreferencias)
+
+    /** Ajustes de colunas da importação, guardados só neste aparelho (spec 010). */
+    @Provides
+    @Singleton
+    fun mapeamentosSalvos(
+        @ApplicationContext context: Context,
+    ): MapeamentosSalvos = MapeamentosSalvosPrefs(context.getSharedPreferences("importacao_mapeamentos", Context.MODE_PRIVATE))
 
     /** Expõe a implementação de preferências pela interface do domínio. */
     @Provides

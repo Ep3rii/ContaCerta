@@ -19,6 +19,7 @@ import br.app.contacerta.domain.seed.ListaSugerida
 import br.app.contacerta.ui.components.AcaoJanela
 import br.app.contacerta.ui.components.BotaoContorno
 import br.app.contacerta.ui.components.BotaoPrincipal
+import br.app.contacerta.ui.components.BotaoTexto
 import br.app.contacerta.ui.components.Cartao
 import br.app.contacerta.ui.components.DivisorCartao
 import br.app.contacerta.ui.components.Janela
@@ -48,6 +49,8 @@ internal fun ResumoDaImportacao(
     }
     ListasDaImportacao(r)
     if (r.importados == 0) TextoCorpo(stringResource(R.string.importar_nada))
+    // Algo saiu errado (coluna trocada, compra como entrada): a pessoa ajusta as colunas (spec 010).
+    BotaoTexto(stringResource(R.string.mapa_ajustar), acoes.ajustarColunas, Modifier.testTag(TagsImportar.AJUSTAR))
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         BotaoContorno(stringResource(R.string.cancelar), acoes.cancelar, Modifier.weight(1f).testTag(TagsImportar.CANCELAR))
         BotaoPrincipal(

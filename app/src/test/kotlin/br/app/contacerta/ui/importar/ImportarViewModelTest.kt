@@ -3,13 +3,22 @@ package br.app.contacerta.ui.importar
 import br.app.contacerta.data.files.LeitorPlanilha
 import br.app.contacerta.data.files.lerPlanilha
 import br.app.contacerta.data.repo.ImportacaoRepository
+import br.app.contacerta.data.repo.MapeamentosSalvos
+import br.app.contacerta.domain.importacao.AbaInspecionada
+import br.app.contacerta.domain.importacao.CampoPlanilha
+import br.app.contacerta.domain.importacao.DuvidaDaAba
 import br.app.contacerta.domain.importacao.EstadoAtual
 import br.app.contacerta.domain.importacao.ImportacaoRegistrada
+import br.app.contacerta.domain.importacao.InspecaoDeAba
+import br.app.contacerta.domain.importacao.MapeamentoManual
 import br.app.contacerta.domain.importacao.ModoImportacao
 import br.app.contacerta.domain.importacao.PlanoImportacao
+import br.app.contacerta.domain.importacao.SentidoDoValor
 import br.app.contacerta.domain.model.Id
+import br.app.contacerta.domain.model.Money
 import br.app.contacerta.domain.repo.FalhaDeGravacaoException
 import br.app.contacerta.testutil.ArquivosFake
+import br.app.contacerta.testutil.CadastroRepositoryFake
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -24,6 +33,7 @@ import org.junit.Before
 import org.junit.Test
 import java.io.File
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
@@ -33,6 +43,7 @@ import kotlin.test.assertTrue
 class ImportarViewModelTest {
     private val arquivos = ArquivosFake()
     private val repo = RepoFake()
+    private val salvos = SalvosFake()
 
     @Before
     fun setUp() = Dispatchers.setMain(UnconfinedTestDispatcher())
@@ -46,7 +57,9 @@ class ImportarViewModelTest {
         arquivos.documentos["content://planilha"] = "planilha.csv" to csv.toByteArray()
         arquivos.documentos["content://ruim"] = "ruim.xlsx" to "não é zip".toByteArray()
         arquivos.documentos["content://sem-abas"] = "nomes.csv" to "Nome;Valor\r\nA;1\r\n".toByteArray()
-        return ImportarViewModel(repo, arquivos)
+        arquivos.documentos["content://sem-cabecalho"] = "caderno.csv" to "Quando;O que;Quanto\r\n10/03/2026;Pão;5,00\r\n".toByteArray()
+        arquivos.documentos["content://fatura"] = "fatura.csv" to "date,title,amount\r\n2026-03-10,Mercado,48.73\r\n".toByteArray()
+        return ImportarViewModel(repo, arquivos, salvos, CadastroRepositoryFake())
     }
 
     private fun kotlinx.coroutines.test.TestScope.coletar(vm: ImportarViewModel) {
@@ -92,8 +105,9 @@ class ImportarViewModelTest {
             val vm = vm().also { coletar(it) }
             vm.escolher("content://ruim")
             assertEquals(EtapaImportacao.Erro(ErroImportacao.FORMATO), vm.estado.value.etapa)
+            // Sem nada reconhecível, o app pergunta em vez de desistir (spec 010).
             vm.escolher("content://sem-abas")
-            assertEquals(EtapaImportacao.Erro(ErroImportacao.SEM_ABAS), vm.estado.value.etapa)
+            assertIs<EtapaImportacao.Mapeando>(vm.estado.value.etapa)
             vm.escolher("content://nao-existe")
             assertEquals(EtapaImportacao.Erro(ErroImportacao.FORMATO), vm.estado.value.etapa)
             vm.escolher("content://planilha")
@@ -101,7 +115,7 @@ class ImportarViewModelTest {
             vm.importar()
             assertEquals(EtapaImportacao.Erro(ErroImportacao.GRAVACAO), vm.estado.value.etapa)
             assertTrue(repo.aplicados.isEmpty())
-            vm.recomecar()
+            vm.cancelar()
             assertEquals(EtapaImportacao.Inicio, vm.estado.value.etapa)
         }
 
@@ -136,6 +150,69 @@ class ImportarViewModelTest {
             assertNull(vm.estado.value.desfazivel, "substituir não pode ser desfeita")
         }
 
+    @Test
+    fun `sem cabecalho a pessoa ajusta, o ajuste fica guardado e vale na proxima vez`() =
+        runTest {
+            val vm = vm().also { coletar(it) }
+            vm.escolher("content://sem-cabecalho")
+            val mapa = assertIs<EtapaImportacao.Mapeando>(vm.estado.value.etapa)
+            assertEquals(DuvidaDaAba.SEM_CABECALHO, mapa.edicao.aba.duvida)
+            assertFalse(mapa.edicao.podeContinuar)
+            vm.confirmarMapa()
+            assertIs<EtapaImportacao.Mapeando>(vm.estado.value.etapa)
+            vm.editarMapa { it.comCampo(1, CampoPlanilha.DESCRICAO).comCampo(2, CampoPlanilha.VALOR).comPositivo(SentidoDoValor.SAIDA) }
+            vm.confirmarMapa()
+            val resumo = assertIs<EtapaImportacao.Resumo>(vm.estado.value.etapa)
+            assertEquals(Money(500), resumo.plano.lancamentos.single().saida)
+            assertEquals(setOf("quando|o que|quanto"), salvos.guardados.keys)
+            vm.cancelar()
+            vm.escolher("content://sem-cabecalho")
+            assertIs<EtapaImportacao.Resumo>(vm.estado.value.etapa)
+        }
+
+    @Test
+    fun `fatura sem sinal pergunta se positivo e saida`() =
+        runTest {
+            val vm = vm().also { coletar(it) }
+            vm.escolher("content://fatura")
+            val mapa = assertIs<EtapaImportacao.Mapeando>(vm.estado.value.etapa)
+            assertEquals(DuvidaDaAba.SENTIDO_DO_VALOR, mapa.edicao.aba.duvida)
+            assertTrue(mapa.edicao.podeContinuar)
+            vm.editarMapa { it.comPositivo(SentidoDoValor.SAIDA).comConta("Nubank") }
+            vm.confirmarMapa()
+            val l = assertIs<EtapaImportacao.Resumo>(vm.estado.value.etapa).plano.lancamentos.single()
+            assertEquals(Money(4_873), l.saida)
+        }
+
+    @Test
+    fun `ajustar colunas no resumo volta ao ajuste e mantem o modo`() =
+        runTest {
+            repo.temLancamentos = true
+            val vm = vm().also { coletar(it) }
+            vm.escolher("content://planilha")
+            vm.escolherModo(ModoImportacao.SUBSTITUIR)
+            vm.ajustarColunas()
+            assertIs<EtapaImportacao.Mapeando>(vm.estado.value.etapa)
+            vm.editarMapa { it.comCampo(0, null) }
+            assertFalse(assertIs<EtapaImportacao.Mapeando>(vm.estado.value.etapa).edicao.podeContinuar)
+            vm.editarMapa { it.comCampo(0, CampoPlanilha.DATA) }
+            vm.confirmarMapa()
+            assertEquals(ModoImportacao.SUBSTITUIR, assertIs<EtapaImportacao.Resumo>(vm.estado.value.etapa).plano.modo)
+        }
+
+    private class SalvosFake : MapeamentosSalvos {
+        val guardados = mutableMapOf<String, MapeamentoManual>()
+
+        override suspend fun obter(assinatura: String) = guardados[assinatura]
+
+        override suspend fun salvar(
+            assinatura: String,
+            mapeamento: MapeamentoManual,
+        ) {
+            guardados[assinatura] = mapeamento
+        }
+    }
+
     /** Repositório em memória que usa os leitores reais (CSV) e o plano do domínio. */
     private class RepoFake : ImportacaoRepository {
         var temLancamentos = false
@@ -151,15 +228,21 @@ class ImportarViewModelTest {
             arquivo: File,
             nomeArquivo: String,
             modo: ModoImportacao,
+            mapeamentos: Map<String, MapeamentoManual>,
             aoProgredir: (Int) -> Unit,
         ): PlanoImportacao {
             pausa?.await()
-            val leitura = LeitorPlanilha.abrir(arquivo, nomeArquivo).use { lerPlanilha(it, aoProgredir) }
+            val leitura = LeitorPlanilha.abrir(arquivo, nomeArquivo).use { lerPlanilha(it, mapeamentos, aoProgredir) }
             var n = 0
             return leitura.montar(nomeArquivo, modo, EstadoAtual(emptyList(), emptyList(), emptyList(), emptyList(), emptySet()), "imp") {
                 "id${n++}"
             }
         }
+
+        override suspend fun inspecionar(
+            arquivo: File,
+            nomeArquivo: String,
+        ): List<AbaInspecionada> = LeitorPlanilha.abrir(arquivo, nomeArquivo).use { p -> p.abas.mapNotNull(InspecaoDeAba::inspecionar) }
 
         override suspend fun aplicar(plano: PlanoImportacao) {
             if (falharAoGravar) throw FalhaDeGravacaoException(RuntimeException("disco cheio"))

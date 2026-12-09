@@ -15,6 +15,7 @@ object DetectorDeCabecalho {
     /** Cabeçalho achado: o mapeamento, a ordem das datas e as linhas de dados, da primeira depois do cabeçalho. */
     class Resultado(
         val mapeamento: MapeamentoColunas,
+        val linhaCabecalho: Int,
         val ordem: OrdemData,
         val linhas: Iterator<List<Celula>>,
     )
@@ -34,7 +35,7 @@ object DetectorDeCabecalho {
         val coluna = mapeamento.indice(CampoPlanilha.DATA)!!
         val textos = amostra(inicio, i).mapNotNull { (it.getOrNull(coluna) as? Celula.Texto)?.valor }
         val resto = inicio.subList(i + 1, inicio.size).asSequence() + generateSequence { if (linhas.hasNext()) linhas.next() else null }
-        return Resultado(mapeamento, OrdemData.detectar(textos, mapeamento.ingles), resto.iterator())
+        return Resultado(mapeamento, i, OrdemData.detectar(textos, mapeamento.ingles), resto.iterator())
     }
 
     private fun amostra(
@@ -50,13 +51,21 @@ object DetectorDeCabecalho {
     ): MapeamentoColunas {
         if (CampoPlanilha.DATA in mapeamento.campos) return mapeamento
         val ocupadas = mapeamento.campos.mapNotNull { mapeamento.indice(it) }.toSet()
-        val largura = maxOf(colunas, amostra.maxOfOrNull { it.size } ?: 0)
-        val coluna =
-            (0 until largura).firstOrNull { j ->
-                val celulas = amostra.mapNotNull { it.getOrNull(j) }.filterNot { it.estaVazia() }
-                j !in ocupadas && celulas.isNotEmpty() && celulas.all { pareceData(it) }
-            }
+        val coluna = colunaDeDatas(amostra, ocupadas, colunas)
         return coluna?.let(mapeamento::comDataNa) ?: mapeamento
+    }
+
+    /** Primeira coluna fora de [ocupadas] em que as células preenchidas da [amostra] são todas datas. */
+    fun colunaDeDatas(
+        amostra: List<List<Celula>>,
+        ocupadas: Set<Int>,
+        colunas: Int = 0,
+    ): Int? {
+        val largura = maxOf(colunas, amostra.maxOfOrNull { it.size } ?: 0)
+        return (0 until largura).firstOrNull { j ->
+            val celulas = amostra.mapNotNull { it.getOrNull(j) }.filterNot { it.estaVazia() }
+            j !in ocupadas && celulas.isNotEmpty() && celulas.all { pareceData(it) }
+        }
     }
 
     /** Data em texto ou célula de data; números puros não contam, para não confundir valores com datas. */

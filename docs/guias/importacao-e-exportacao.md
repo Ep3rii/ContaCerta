@@ -61,8 +61,24 @@ O app entende planilhas do próprio ContaCerta, de bancos e de outros apps, em *
 - **Dia ou mês primeiro**: em `03/10/2026`, o app olha as outras datas da aba: um número acima de 12 diz qual é o dia.
   Sem essa pista, cabeçalho em inglês lê mês primeiro, e em português, dia primeiro.
 - **Números ambíguos**: `1,234` é R$ 1,23 numa planilha em português e 1.234 numa em inglês.
-- Fatura de cartão em que a compra vem positiva e sem coluna de tipo é lida como entrada. Nesse caso, edite a
-  planilha (sinal negativo ou coluna Tipo) antes de importar.
+
+### Ajuste das colunas
+
+Quando o app não tem certeza, ele pergunta antes de ler o arquivo, na tela **Ajuste as colunas** (spec 010):
+
+- **Nenhuma aba com cabeçalho reconhecível**: a tela abre na primeira aba com dados, com o que deu para adivinhar
+  (por exemplo, a coluna de data pelo conteúdo).
+- **Uma só coluna de valor, sem sinal negativo nem coluna de tipo** (fatura de cartão, por exemplo): a tela pergunta
+  se os **valores positivos são entradas ou saídas**.
+
+Na tela, escolha a **linha dos títulos** (ou "A planilha não tem títulos"), o que é **cada coluna** (Data,
+Descrição, Valor com sinal, Entrada, Saída, Tipo D/C, Conta, Categoria, Subcategoria, Grupo, transferências ou
+Ignorar), a ordem das **datas** quando ela pode ser ambígua e a **conta** dos lançamentos quando a planilha não tem
+uma coluna de conta. **Continuar** só fica ativo com uma data e uma descrição ou um valor.
+
+O ajuste fica **guardado neste aparelho** pelos títulos das colunas: a próxima planilha com as mesmas colunas (o
+extrato do mês seguinte, por exemplo) entra direto. No **resumo**, **Ajustar colunas** reabre a tela a qualquer
+momento, se algo saiu diferente do esperado.
 
 Valores negativos nas colunas de entrada e saída viram positivos (a coluna já diz o sentido). Mais de duas casas
 decimais são arredondadas para centavos. São ignoradas e contadas no resumo: linhas sem data válida (ex.:
