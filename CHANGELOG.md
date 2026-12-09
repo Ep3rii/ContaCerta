@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.20.0](https://github.com/Ep3rii/ContaCerta/compare/v0.19.0...v0.20.0) (2026-12-09)
+
+
+### Novidades
+
+* sincronização automática, com avisos e troca de arquivo ou senha ([#63](https://github.com/Ep3rii/ContaCerta/issues/63)) ([0ea5dc9](https://github.com/Ep3rii/ContaCerta/commit/0ea5dc973140c35c2e7e74068158a4c333cb79bc))
+
+
+### Documentação
+
+* apresentação nova, guias, arquitetura e histórico de decisões ([#61](https://github.com/Ep3rii/ContaCerta/issues/61)) ([d1c53dd](https://github.com/Ep3rii/ContaCerta/commit/d1c53dd7733969b9f770592e4c104b7d1f8f5c78))
+
 ## [0.19.0](https://github.com/Ep3rii/ContaCerta/compare/v0.18.0...v0.19.0) (2026-12-09)
 
 
