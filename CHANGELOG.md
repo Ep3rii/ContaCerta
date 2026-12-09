@@ -5,163 +5,163 @@
 
 ### Correções
 
-* lançamentos não somem mais ao sincronizar dois aparelhos ([#64](https://github.com/Ep3rii/ContaCerta/issues/64)) ([e9069a7](https://github.com/Ep3rii/ContaCerta/commit/e9069a70dc2f523b157de62700cb84986f54ad23))
+* lançamentos não somem mais ao sincronizar dois aparelhos ([#64](https://github.com/Ep3rii/ContaCerta/issues/64)) ([79691a3](https://github.com/Ep3rii/ContaCerta/commit/79691a35a46ccb21cc72af4b5c49cad4313cd63d))
 
 ## [0.20.0](https://github.com/Ep3rii/ContaCerta/compare/v0.19.0...v0.20.0) (2026-12-09)
 
 
 ### Novidades
 
-* sincronização automática, com avisos e troca de arquivo ou senha ([#63](https://github.com/Ep3rii/ContaCerta/issues/63)) ([0ea5dc9](https://github.com/Ep3rii/ContaCerta/commit/0ea5dc973140c35c2e7e74068158a4c333cb79bc))
+* sincronização automática, com avisos e troca de arquivo ou senha ([#63](https://github.com/Ep3rii/ContaCerta/issues/63)) ([3e3ceb2](https://github.com/Ep3rii/ContaCerta/commit/3e3ceb2cb3d5c2c85d4b9e5e68c7a0cd71ca9c3c))
 
 
 ### Documentação
 
-* apresentação nova, guias, arquitetura e histórico de decisões ([#61](https://github.com/Ep3rii/ContaCerta/issues/61)) ([d1c53dd](https://github.com/Ep3rii/ContaCerta/commit/d1c53dd7733969b9f770592e4c104b7d1f8f5c78))
+* apresentação nova, guias, arquitetura e histórico de decisões ([#61](https://github.com/Ep3rii/ContaCerta/issues/61)) ([3f3a026](https://github.com/Ep3rii/ContaCerta/commit/3f3a026830a937825c51cb0cd1f556cd1e912069))
 
 ## [0.19.0](https://github.com/Ep3rii/ContaCerta/compare/v0.18.0...v0.19.0) (2026-12-09)
 
 
 ### Novidades
 
-* app sem permissão de internet e todos os elementos visuais em peças ([#59](https://github.com/Ep3rii/ContaCerta/issues/59)) ([ef6346c](https://github.com/Ep3rii/ContaCerta/commit/ef6346c3fdc7c9363a8e3526a98dbf84949da3c3))
+* app sem permissão de internet e todos os elementos visuais em peças ([#59](https://github.com/Ep3rii/ContaCerta/issues/59)) ([a5a5279](https://github.com/Ep3rii/ContaCerta/commit/a5a5279bf1b12beb96713c93de24089c5a7fea06))
 
 ## [0.18.0](https://github.com/Ep3rii/ContaCerta/compare/v0.17.0...v0.18.0) (2026-12-08)
 
 
 ### Novidades
 
-* categorias por faixa, dinheiro guardado como futuro e telas em cartões ([#57](https://github.com/Ep3rii/ContaCerta/issues/57)) ([3d9b210](https://github.com/Ep3rii/ContaCerta/commit/3d9b21057064486e357b5490d9d44fab130f3aa7))
+* categorias por faixa, dinheiro guardado como futuro e telas em cartões ([#57](https://github.com/Ep3rii/ContaCerta/issues/57)) ([20de4f2](https://github.com/Ep3rii/ContaCerta/commit/20de4f2a7d4212228eb295163075915a1951c7cf))
 
 ## [0.17.0](https://github.com/Ep3rii/ContaCerta/compare/v0.16.1...v0.17.0) (2026-12-08)
 
 
 ### Novidades
 
-* regra 50/30/20 na categoria, sem grupos nas telas ([#55](https://github.com/Ep3rii/ContaCerta/issues/55)) ([fadfd45](https://github.com/Ep3rii/ContaCerta/commit/fadfd459efbbcdfe2747b78a861c85fbf1ee4319))
+* regra 50/30/20 na categoria, sem grupos nas telas ([#55](https://github.com/Ep3rii/ContaCerta/issues/55)) ([c47d0d3](https://github.com/Ep3rii/ContaCerta/commit/c47d0d35db78888bb75146638ed191337f0103d2))
 
 ## [0.16.1](https://github.com/Ep3rii/ContaCerta/compare/v0.16.0...v0.16.1) (2026-12-08)
 
 
 ### Documentação
 
-* amend constitution com o princípio de código limpo ([#49](https://github.com/Ep3rii/ContaCerta/issues/49)) ([192bdbc](https://github.com/Ep3rii/ContaCerta/commit/192bdbc2d45fc7a3efa633b957831aaaaf9f237b))
+* amend constitution com o princípio de código limpo ([#49](https://github.com/Ep3rii/ContaCerta/issues/49)) ([76387fe](https://github.com/Ep3rii/ContaCerta/commit/76387fee79b0858ee6fe600d0cd2473566c2dfd3))
 
 ## [0.16.0](https://github.com/Ep3rii/ContaCerta/compare/v0.15.0...v0.16.0) (2026-12-08)
 
 
 ### Novidades
 
-* repetir todo mês ([#47](https://github.com/Ep3rii/ContaCerta/issues/47)) ([43890eb](https://github.com/Ep3rii/ContaCerta/commit/43890eb908cdebbc4dcfabaa9abfed515f648a4f))
+* repetir todo mês ([#47](https://github.com/Ep3rii/ContaCerta/issues/47)) ([02f45b8](https://github.com/Ep3rii/ContaCerta/commit/02f45b8d07c26a5865bdc1dd345bd5e1fbda0261))
 
 ## [0.15.0](https://github.com/Ep3rii/ContaCerta/compare/v0.14.0...v0.15.0) (2026-12-08)
 
 
 ### Novidades
 
-* período personalizado ([#45](https://github.com/Ep3rii/ContaCerta/issues/45)) ([03907c2](https://github.com/Ep3rii/ContaCerta/commit/03907c24dfb98b915ce318cd3aca0c6c98f35999))
+* período personalizado ([#45](https://github.com/Ep3rii/ContaCerta/issues/45)) ([9dc2f95](https://github.com/Ep3rii/ContaCerta/commit/9dc2f95a67388f27276cb880215883092412489b))
 
 ## [0.14.0](https://github.com/Ep3rii/ContaCerta/compare/v0.13.0...v0.14.0) (2026-12-08)
 
 
 ### Novidades
 
-* período semana ([#43](https://github.com/Ep3rii/ContaCerta/issues/43)) ([6584a22](https://github.com/Ep3rii/ContaCerta/commit/6584a22dfd8505a3821235cd430e2151a2fdef08))
+* período semana ([#43](https://github.com/Ep3rii/ContaCerta/issues/43)) ([40082c0](https://github.com/Ep3rii/ContaCerta/commit/40082c00616e26a8f2ded29890a6c5d09f06dcff))
 
 ## [0.13.0](https://github.com/Ep3rii/ContaCerta/compare/v0.12.0...v0.13.0) (2026-12-08)
 
 
 ### Novidades
 
-* tela contas redesenhada, com a sincronização ([#41](https://github.com/Ep3rii/ContaCerta/issues/41)) ([98cdbf9](https://github.com/Ep3rii/ContaCerta/commit/98cdbf97bcb69161830c5945ba70edff696d1bce))
+* tela contas redesenhada, com a sincronização ([#41](https://github.com/Ep3rii/ContaCerta/issues/41)) ([c9b0886](https://github.com/Ep3rii/ContaCerta/commit/c9b08867c5fbf59e09d8055418282da233aff206))
 
 ## [0.12.0](https://github.com/Ep3rii/ContaCerta/compare/v0.11.0...v0.12.0) (2026-12-08)
 
 
 ### Novidades
 
-* tela 50/30/20 redesenhada ([#39](https://github.com/Ep3rii/ContaCerta/issues/39)) ([59d951f](https://github.com/Ep3rii/ContaCerta/commit/59d951f368f5a4e5c38824a51e9817502d4d5d6b))
+* tela 50/30/20 redesenhada ([#39](https://github.com/Ep3rii/ContaCerta/issues/39)) ([d174dbc](https://github.com/Ep3rii/ContaCerta/commit/d174dbcc2a480d2dfe3227a11abcc52b14854b6f))
 
 ## [0.11.0](https://github.com/Ep3rii/ContaCerta/compare/v0.10.0...v0.11.0) (2026-12-08)
 
 
 ### Novidades
 
-* relatórios redesenhados ([#37](https://github.com/Ep3rii/ContaCerta/issues/37)) ([d85bd2f](https://github.com/Ep3rii/ContaCerta/commit/d85bd2f0e439105f7a4d742d0d62e1d414a2d651))
+* relatórios redesenhados ([#37](https://github.com/Ep3rii/ContaCerta/issues/37)) ([e169bf4](https://github.com/Ep3rii/ContaCerta/commit/e169bf4a275e935e40c5fdfa0b7bfb33554a7413))
 
 ## [0.10.0](https://github.com/Ep3rii/ContaCerta/compare/v0.9.0...v0.10.0) (2026-12-08)
 
 
 ### Novidades
 
-* tela nova transação redesenhada ([#35](https://github.com/Ep3rii/ContaCerta/issues/35)) ([b13f7da](https://github.com/Ep3rii/ContaCerta/commit/b13f7da10d1c9dd6900a23aa8bcc410a3f3b4911))
+* tela nova transação redesenhada ([#35](https://github.com/Ep3rii/ContaCerta/issues/35)) ([e4adf30](https://github.com/Ep3rii/ContaCerta/commit/e4adf30a9860ed37d4ab5aa631d2419801291fba))
 
 ## [0.9.0](https://github.com/Ep3rii/ContaCerta/compare/v0.8.0...v0.9.0) (2026-12-08)
 
 
 ### Novidades
 
-* tela Início e barra inferior novas ([#33](https://github.com/Ep3rii/ContaCerta/issues/33)) ([25919f7](https://github.com/Ep3rii/ContaCerta/commit/25919f769dc5ac8c9d1f2695f12ef5dec212fc85))
+* tela Início e barra inferior novas ([#33](https://github.com/Ep3rii/ContaCerta/issues/33)) ([8f85eec](https://github.com/Ep3rii/ContaCerta/commit/8f85eecee5a4e6123c21116a6a22d7810dd03b7f))
 
 ## [0.8.0](https://github.com/Ep3rii/ContaCerta/compare/v0.7.0...v0.8.0) (2026-12-08)
 
 
 ### Novidades
 
-* identidade visual nova ([#31](https://github.com/Ep3rii/ContaCerta/issues/31)) ([18ce67c](https://github.com/Ep3rii/ContaCerta/commit/18ce67cf378fd66bd213b234e2fd25db19c5253c))
+* identidade visual nova ([#31](https://github.com/Ep3rii/ContaCerta/issues/31)) ([d89f5ab](https://github.com/Ep3rii/ContaCerta/commit/d89f5ab9558782998d96065eaab0ac6894af602c))
 
 ## [0.7.0](https://github.com/Ep3rii/ContaCerta/compare/v0.6.0...v0.7.0) (2026-12-08)
 
 
 ### Novidades
 
-* ligar outro aparelho ao arquivo de sincronização ([#29](https://github.com/Ep3rii/ContaCerta/issues/29)) ([27bf94c](https://github.com/Ep3rii/ContaCerta/commit/27bf94c3a49523c9a25bd6d8e3c7b5fec7022ab9))
+* ligar outro aparelho ao arquivo de sincronização ([#29](https://github.com/Ep3rii/ContaCerta/issues/29)) ([0155308](https://github.com/Ep3rii/ContaCerta/commit/0155308b87600065e6ad7be94c1d12925a7a4a18))
 
 ## [0.6.0](https://github.com/Ep3rii/ContaCerta/compare/v0.5.0...v0.6.0) (2026-12-08)
 
 
 ### Novidades
 
-* criar arquivo sync ([#28](https://github.com/Ep3rii/ContaCerta/issues/28)) ([26c6f0a](https://github.com/Ep3rii/ContaCerta/commit/26c6f0aca3d8e457c145e2d7e998da9be2854d23))
+* criar arquivo sync ([#28](https://github.com/Ep3rii/ContaCerta/issues/28)) ([18e332d](https://github.com/Ep3rii/ContaCerta/commit/18e332d1bd6a39647fb2a67dfdcb4ac47d3e9188))
 
 
 ### Correções
 
-* backup senha ao girar ([#26](https://github.com/Ep3rii/ContaCerta/issues/26)) ([e3eb088](https://github.com/Ep3rii/ContaCerta/commit/e3eb0881a5fddd4e0921f0ea0b9e4db8aa948b86))
+* backup senha ao girar ([#26](https://github.com/Ep3rii/ContaCerta/issues/26)) ([853193f](https://github.com/Ep3rii/ContaCerta/commit/853193f974d60cf6428f81e8e5df443af8fa30d5))
 
 
 ### Documentação
 
-* constituicao arquivo nuvem ([#27](https://github.com/Ep3rii/ContaCerta/issues/27)) ([37ccf52](https://github.com/Ep3rii/ContaCerta/commit/37ccf525cf91d0d3fe2568662d2d9591bb4888f9))
-* especificar a sincronização por arquivo na nuvem da pessoa ([#24](https://github.com/Ep3rii/ContaCerta/issues/24)) ([7a492f3](https://github.com/Ep3rii/ContaCerta/commit/7a492f33e196635192bb0af2415c598fa933669c))
+* constituicao arquivo nuvem ([#27](https://github.com/Ep3rii/ContaCerta/issues/27)) ([9bf7509](https://github.com/Ep3rii/ContaCerta/commit/9bf750908042be50b5b9e3058729d0fca5df5134))
+* especificar a sincronização por arquivo na nuvem da pessoa ([#24](https://github.com/Ep3rii/ContaCerta/issues/24)) ([58f22f4](https://github.com/Ep3rii/ContaCerta/commit/58f22f47d424202df962745cf2167d400f464aa8))
 
 ## [0.5.0](https://github.com/Ep3rii/ContaCerta/compare/v0.4.0...v0.5.0) (2026-12-08)
 
 
 ### Novidades
 
-* reordenar contas ([#21](https://github.com/Ep3rii/ContaCerta/issues/21)) ([ada4d50](https://github.com/Ep3rii/ContaCerta/commit/ada4d50b0ae033acd9b30fc20ab93099e50365ba))
+* reordenar contas ([#21](https://github.com/Ep3rii/ContaCerta/issues/21)) ([1e64836](https://github.com/Ep3rii/ContaCerta/commit/1e64836dae167b13478720d487c0c0d6eed1801b))
 
 ## [0.4.0](https://github.com/Ep3rii/ContaCerta/compare/v0.3.0...v0.4.0) (2026-12-06)
 
 
 ### Novidades
 
-* acabamento ([#10](https://github.com/Ep3rii/ContaCerta/issues/10)) ([efb57eb](https://github.com/Ep3rii/ContaCerta/commit/efb57eb0106f65c74fc804391d1eae663868caf7))
+* acabamento ([#10](https://github.com/Ep3rii/ContaCerta/issues/10)) ([f9ecb90](https://github.com/Ep3rii/ContaCerta/commit/f9ecb903a414c6dd82c07887a9e1899215764951))
 
 ## [0.3.0](https://github.com/Ep3rii/ContaCerta/compare/v0.2.0...v0.3.0) (2026-12-06)
 
 
 ### Novidades
 
-* controle financas pessoais ([#8](https://github.com/Ep3rii/ContaCerta/issues/8)) ([96df19c](https://github.com/Ep3rii/ContaCerta/commit/96df19ce8928db6c6245055bd45a92dc4f82a777))
+* controle financas pessoais ([#8](https://github.com/Ep3rii/ContaCerta/issues/8)) ([703a37a](https://github.com/Ep3rii/ContaCerta/commit/703a37a3e0786aa2fca17082669e0cce8122c29d))
 
 ## [0.2.0](https://github.com/Ep3rii/ContaCerta/compare/v0.1.0...v0.2.0) (2026-12-05)
 
 
 ### Novidades
 
-* controle financas pessoais ([#6](https://github.com/Ep3rii/ContaCerta/issues/6)) ([859bf01](https://github.com/Ep3rii/ContaCerta/commit/859bf014e9673b6ed3d183284dc9e1a0af2bd22b))
+* controle financas pessoais ([#6](https://github.com/Ep3rii/ContaCerta/issues/6)) ([a76ced2](https://github.com/Ep3rii/ContaCerta/commit/a76ced226349d3a2636c0aa80b4e5bac0ac0ea2d))
 
 
 ### Documentação
