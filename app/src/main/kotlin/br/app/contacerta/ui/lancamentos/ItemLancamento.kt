@@ -14,4 +14,6 @@ data class ItemLancamento(
     val tipo: TipoItem,
     val futuro: Boolean,
     val transferenciaDePara: Pair<String, String>? = null,
+    /** "2/10" numa parcela. */
+    val parcela: String? = null,
 )

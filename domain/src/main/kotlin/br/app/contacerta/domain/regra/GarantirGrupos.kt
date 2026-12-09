@@ -6,14 +6,24 @@ import br.app.contacerta.domain.repo.CadastroRepository
 import br.app.contacerta.domain.repo.NomeDuplicadoException
 import kotlinx.coroutines.flow.first
 
-/** Cria os [GrupoInterno] que faltam: quem começou com o app vazio não tem nenhum. */
+/**
+ * Cria os [GrupoInterno] e as [CategoriasDeTransferencia] que faltam: quem começou com o app vazio não tem nenhum.
+ */
 class GarantirGrupos(
     private val cadastros: CadastroRepository,
 ) {
     /** Devolve todos os grupos, já com os criados agora. */
     suspend operator fun invoke(): List<Grupo> {
         GrupoInterno.faltantes(cadastros.observarGrupos().first(), ::novoIdAleatorio).forEach { salvar(it) }
-        return cadastros.observarGrupos().first()
+        val grupos = cadastros.observarGrupos().first()
+        CategoriasDeTransferencia.faltantes(cadastros.observarCategorias().first(), grupos, ::novoIdAleatorio).forEach { c ->
+            try {
+                cadastros.salvarCategoria(c)
+            } catch (_: NomeDuplicadoException) {
+                // Criada agora por outra tela ou pela sincronização: serve a que já existe.
+            }
+        }
+        return grupos
     }
 
     private suspend fun salvar(grupo: Grupo) {

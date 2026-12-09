@@ -22,6 +22,7 @@ import androidx.test.espresso.intent.Intents.intending
 import androidx.test.espresso.intent.matcher.IntentMatchers.hasAction
 import androidx.test.platform.app.InstrumentationRegistry
 import br.app.contacerta.MainActivity
+import br.app.contacerta.domain.exportacao.LinhaExportacao
 import br.app.contacerta.ui.abrirLancamentos
 import br.app.contacerta.ui.abrirMais
 import br.app.contacerta.ui.esperarInicio
@@ -179,7 +180,7 @@ class ImportarFluxoTest {
         esperarTexto("lançamentos exportados")
         val linhas = destino.readText(Charsets.UTF_8).removePrefix("\uFEFF").trimEnd().split("\r\n")
         assertEquals(
-            "Data;Conta;Descrição;Categoria;Subcategoria;Entrada;Saída;Transf Entrada;Transf Saída;Conta Vinculada;Grupo 50/30/20",
+            LinhaExportacao.CABECALHO.joinToString(";"),
             linhas.first(),
         )
         // 9 lançamentos; as duas linhas de transferência importadas não formam par do app, então saem como estão.

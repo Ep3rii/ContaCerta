@@ -21,6 +21,7 @@ import br.app.contacerta.ui.cadastros.AcoesListaCategorias
 import br.app.contacerta.ui.cadastros.CadastrosUiState
 import br.app.contacerta.ui.cadastros.ContaEditConteudo
 import br.app.contacerta.ui.cadastros.ContaEditUiState
+import br.app.contacerta.ui.cadastros.ErroConta
 import br.app.contacerta.ui.cadastros.FormCategoria
 import br.app.contacerta.ui.cadastros.ListaCategorias
 import br.app.contacerta.ui.cadastros.PaginaCategoria
@@ -120,6 +121,25 @@ class ContasScreenshotTest {
 
     @Test
     fun contasVazia() = capturar("contas_vazia") { ContasConteudo(ContasUiState(carregando = false)) }
+
+    @Test
+    fun editarCartao() =
+        capturar("conta_cartao") {
+            ContaEditConteudo(
+                ContaEditUiState(
+                    carregando = false,
+                    novo = false,
+                    nome = "Cartão Nubank",
+                    tipo = TipoConta.CARTAO_CREDITO,
+                    cor = carteira.cor,
+                    icone = "cartao",
+                    fechamentoTexto = "5",
+                    vencimentoTexto = "",
+                    erros = setOf(ErroConta.DIA_VENCIMENTO),
+                ),
+                AcoesContaEdit(),
+            )
+        }
 
     @Test
     fun editarConta() =

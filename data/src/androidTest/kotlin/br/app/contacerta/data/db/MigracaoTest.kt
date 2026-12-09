@@ -77,8 +77,29 @@ class MigracaoTest {
         }
     }
 
+    @Test
+    fun migra_de_4_para_5_sem_forma_nem_parcela() {
+        helper.createDatabase(NOME_5, 4).use { v4 ->
+            v4.execSQL(
+                "INSERT INTO lancamentos (id, data, tipo, conta_id, descricao, descricao_norm, categoria_id, grupo_id, entrada, saida, " +
+                    "transf_entrada, transf_saida, origem, eh_transferencia, dedupe_key, created_at, updated_at, device_id, dirty, " +
+                    "repetir_dia) " +
+                    "VALUES ('l', 20522, 'SAIDA', 'c', 'Mercado', 'mercado', 'cat', 'g', 0, 4873, 0, 0, 'MANUAL', 0, 'k', 1, 1, 'd', 1, 10)",
+            )
+        }
+        helper.runMigrationsAndValidate(NOME_5, 5, true).use { v5 ->
+            v5.query("SELECT saida, repetir_dia, forma, parcela FROM lancamentos WHERE id = 'l'").use { c ->
+                c.moveToFirst()
+                assertEquals(4873L, c.getLong(0))
+                assertEquals(10, c.getInt(1))
+                assertEquals(true, c.isNull(2) && c.isNull(3))
+            }
+        }
+    }
+
     private companion object {
         const val NOME_4 = "migracao-teste-4.db"
+        const val NOME_5 = "migracao-teste-5.db"
         const val NOME = "migracao-teste.db"
         const val NOME_3 = "migracao-teste-3.db"
     }

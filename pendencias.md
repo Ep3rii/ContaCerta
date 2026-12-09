@@ -18,7 +18,8 @@ O app está em **pré-alfa** e já serve para o uso diário. A versão mais rece
 | Planilhas, backup e bloqueio por biometria | ✅ Pronto |
 | Visual novo e elementos visuais em peças | ✅ Pronto |
 | Relatórios por período, listas e calendário próprios, tela de abertura | ✅ Pronto (Entrega 4) |
-| Formas de transação, parcelas, cartão de crédito e animações | 🔴 Entregas 5 e 6 da spec 006 |
+| Formas de transação, parcelas, transferência sem categoria e cartão de crédito | ✅ Pronto (Entrega 5) |
+| Faturas do cartão e animações | 🔴 Entrega 6 da spec 006 |
 | Sincronização automática por arquivo | 🟡 Corrigida em 2026-12-08, depois que lançamentos sumiram entre dois aparelhos; falta confirmar nos celulares |
 | Desempenho com 10.000 lançamentos | 🔴 Ainda não medido |
 | Google Play | ⚪ Não planejado por enquanto |
@@ -31,6 +32,7 @@ O app está em **pré-alfa** e já serve para o uso diário. A versão mais rece
 
 | O quê | Por que importa |
 | --- | --- |
+| Depois da Entrega 5, usar a mesma versão nos dois aparelhos | O arquivo de sincronização mudou de formato, e a versão antiga pede atualização |
 | Atualizar os dois aparelhos, recuperar os lançamentos que sumiram e sincronizar de novo | Confirma a correção no uso real; a causa exata do caso não foi provada |
 | Confirmar no celular que o Google Drive grava o arquivo com o aparelho parado por 20 minutos | Sem isso, não dá para confiar na sincronização em segundo plano |
 | Testar a sincronização com OneDrive e Dropbox | Só o Google Drive foi testado |
@@ -43,7 +45,7 @@ O app está em **pré-alfa** e já serve para o uso diário. A versão mais rece
 
 | O quê | Prioridade |
 | --- | --- |
-| [Spec 006](specs/006-transacoes-e-visual/spec.md), entregas 5 e 6: forma de transação, parcelas, cartão com fatura, transferência sem categoria e animações | Alta |
+| [Spec 006](specs/006-transacoes-e-visual/spec.md), entrega 6: faturas do cartão, pagar fatura, filtro por forma e animações | Alta |
 | Trocar APIs depreciadas do Compose e dos testes | Média |
 | Kotlin 2.5 ([#18](https://github.com/Ep3rii/ContaCerta/pull/18)): PR fechado em 2026-12-09; esperar uma versão compatível do Hilt | Baixa |
 | Apache POI 6 ([#19](https://github.com/Ep3rii/ContaCerta/pull/19)): PR fechado em 2026-12-09; falha nos testes instrumentados, e falta testar `.xls` no Android 8 | Baixa |
@@ -66,6 +68,9 @@ Continuam valendo. Antes de mudar uma delas, leia o motivo.
 | 2026-12-08 | Só gravar o arquivo de sincronização quando há novidade | Dois aparelhos abertos não ficam regravando o arquivo um para o outro |
 | 2026-12-09 | O tamanho das barras do gráfico segue a duração do período, com uma regra só | Semana, mês, ano, tudo e datas escolhidas funcionam do mesmo jeito, sem caso especial |
 | 2026-12-09 | Listas e calendário próprios, com o mesmo painel em todo o app | Os seletores do Material não seguiam o visual, e as listas longas ganharam busca |
+| 2026-12-09 | Cartão de crédito é uma conta, e pagar a fatura é uma transferência para ela | A compra conta como despesa uma vez só, sem tabela nova nem regra especial |
+| 2026-12-09 | Parcelas são lançamentos comuns ligados entre si | Relatórios, regra 50/30/20 e sincronização funcionam sem mudança |
+| 2026-12-09 | Arquivo de sincronização no formato 4 | Um app antigo perderia forma, parcela e dias da fatura ao regravar; agora ele pede para atualizar |
 | 2026-12-09 | Fixar as ações do CI em commits exatos e ligar os alertas de dependências vulneráveis | Uma ação invadida não entra no CI, e o GitHub avisa de falhas conhecidas |
 | 2026-12-08 | O build impede elementos visuais fora de `ui/components` | A regra não depende de alguém lembrar dela |
 

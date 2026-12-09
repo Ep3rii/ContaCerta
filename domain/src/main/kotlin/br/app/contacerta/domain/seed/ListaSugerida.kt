@@ -146,6 +146,6 @@ object ListaSugerida {
             TipoConta.POUPANCA -> "poupanca"
             TipoConta.INVESTIMENTO -> "investimento"
             TipoConta.CARTEIRA -> "carteira"
-            TipoConta.CARTAO_OUTROS -> "cartao"
+            TipoConta.CARTAO_OUTROS, TipoConta.CARTAO_CREDITO -> "cartao"
         }
 }

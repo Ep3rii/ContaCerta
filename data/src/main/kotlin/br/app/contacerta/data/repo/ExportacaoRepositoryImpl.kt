@@ -8,6 +8,7 @@ import br.app.contacerta.domain.calc.Periodo
 import br.app.contacerta.domain.exportacao.LinhaExportacao
 import br.app.contacerta.domain.filter.FiltroLancamentos
 import br.app.contacerta.domain.filter.Ordenacao
+import br.app.contacerta.domain.model.FormaTransacao
 import br.app.contacerta.domain.model.Lancamento
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -64,11 +65,21 @@ class ExportacaoRepositoryImpl(
                 transfSaida = l.transfSaida,
                 contaVinculada = l.contaVinculadaId?.let { contas[it] }.orEmpty(),
                 grupo = grupos[l.grupoId].orEmpty(),
+                forma = l.forma?.let { NOMES_FORMA.getValue(it) }.orEmpty(),
+                parcela = l.parcela?.let { "$it/${l.parcelas}" }.orEmpty(),
             )
         }
     }
 
     private companion object {
+        val NOMES_FORMA: Map<FormaTransacao, String> =
+            mapOf(
+                FormaTransacao.PIX to "Pix",
+                FormaTransacao.DEBITO to "Débito",
+                FormaTransacao.CREDITO to "Crédito",
+                FormaTransacao.BOLETO to "Boleto",
+            )
+
         /** O SQLite aceita até 999 parâmetros por consulta nas versões antigas do Android. */
         const val LIMITE_PARAMETROS = 900
     }

@@ -58,6 +58,8 @@ class ContaEditViewModel
                             cor = conta.cor,
                             icone = conta.icone,
                             arquivada = conta.arquivada,
+                            fechamentoTexto = conta.diaFechamento?.toString().orEmpty(),
+                            vencimentoTexto = conta.diaVencimento?.toString().orEmpty(),
                         )
                     }
             }
@@ -88,6 +90,11 @@ class ContaEditViewModel
             ) {
                 erros += ErroConta.SALDO_INVALIDO
             }
+            val cartao = e.tipo == TipoConta.CARTAO_CREDITO
+            val fechamento = e.fechamentoTexto.toIntOrNull()?.takeIf { it in Conta.DIAS_DA_FATURA }
+            val vencimento = e.vencimentoTexto.toIntOrNull()?.takeIf { it in Conta.DIAS_DA_FATURA }
+            if (cartao && fechamento == null) erros += ErroConta.DIA_FECHAMENTO
+            if (cartao && vencimento == null) erros += ErroConta.DIA_VENCIMENTO
             if (erros.isNotEmpty()) {
                 _estado.update { it.copy(erros = erros) }
                 return
@@ -104,6 +111,8 @@ class ContaEditViewModel
                         icone = e.icone,
                         arquivada = e.arquivada,
                         ordem = ordem,
+                        diaFechamento = fechamento.takeIf { cartao },
+                        diaVencimento = vencimento.takeIf { cartao },
                     )
                 gravar { cadastros.salvarConta(conta) }
             }

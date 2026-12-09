@@ -29,6 +29,9 @@ object ValidacaoLancamento {
         validarCategoria(form, categorias)?.let { erros[CampoLancamento.CATEGORIA] = it }
         validarSubcategoria(form, subcategorias)?.let { erros[CampoLancamento.SUBCATEGORIA] = it }
         if (form.grupoId == null) erros[CampoLancamento.GRUPO] = ErroCampo.OBRIGATORIO
+        if (form.criaParcelas && Parcelamento.quantidade(form.parcelasTexto) == null) {
+            erros[CampoLancamento.PARCELAS] = ErroCampo.PARCELAS_INVALIDAS
+        }
         if (form.observacao.trim().length > Lancamento.OBSERVACAO_MAX) {
             erros[CampoLancamento.OBSERVACAO] = ErroCampo.TEXTO_LONGO
         }

@@ -6,6 +6,7 @@ import br.app.contacerta.domain.model.TipoCategoria
 import br.app.contacerta.testutil.Dados
 import org.junit.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 /** Spec 005, US3: como a lista de categorias é dividida. */
 class SecaoCategoriasTest {
@@ -33,8 +34,8 @@ class SecaoCategoriasTest {
     }
 
     @Test
-    fun `receitas e transferencias ficam numa secao so`() {
+    fun `entradas ficam numa secao so, e as de transferencia nao aparecem`() {
         assertEquals(listOf(null to listOf(ambos, Dados.receitas)), secoes(AbaCategorias.RECEITAS))
-        assertEquals(listOf(null to listOf(Dados.transfSaida)), secoes(AbaCategorias.TRANSFERENCIAS))
+        assertTrue(AbaCategorias.entries.none { secoes(it).flatMap { s -> s.second }.contains(Dados.transfSaida) })
     }
 }

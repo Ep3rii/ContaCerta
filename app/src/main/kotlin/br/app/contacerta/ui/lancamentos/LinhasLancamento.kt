@@ -13,6 +13,7 @@ import br.app.contacerta.R
 import br.app.contacerta.domain.lancamento.CampoLancamento
 import br.app.contacerta.domain.lancamento.ErroCampo
 import br.app.contacerta.domain.model.Lancamento
+import br.app.contacerta.domain.model.Modalidade
 import br.app.contacerta.domain.model.TipoLancamento
 import br.app.contacerta.ui.cadastros.rotulo
 import br.app.contacerta.ui.components.DivisorCartao
@@ -59,7 +60,6 @@ internal fun LinhasLancamento(
             TagsFormulario.CONTA_DESTINO,
         )
         DivisorCartao()
-        LinhasCategoria(estado, acoes)
     } else {
         LinhasCategoria(estado, acoes)
         LinhaSelecao(
@@ -74,14 +74,17 @@ internal fun LinhasLancamento(
     }
     LinhaData(stringResource(R.string.campo_data), f.data, estado.erro(CampoLancamento.DATA), acoes.onData)
     DivisorCartao()
-    LinhaInterruptor(
-        stringResource(R.string.form_repetir),
-        stringResource(R.string.form_repetir_ajuda).takeIf { f.repetir },
-        f.repetir,
-        acoes.onRepetir,
-        Modifier.testTag(TagsFormulario.REPETIR),
-    )
-    DivisorCartao()
+    // Compra parcelada e repetição mensal não se combinam.
+    if (f.modalidade != Modalidade.PARCELADO) {
+        LinhaInterruptor(
+            stringResource(R.string.form_repetir),
+            stringResource(R.string.form_repetir_ajuda).takeIf { f.repetir },
+            f.repetir,
+            acoes.onRepetir,
+            Modifier.testTag(TagsFormulario.REPETIR),
+        )
+        DivisorCartao()
+    }
     LinhaTexto(
         rotulo = stringResource(R.string.campo_observacao),
         texto = f.observacao,
@@ -137,4 +140,5 @@ private fun mensagemErro(e: ErroCampo): Int =
         ErroCampo.SUBCATEGORIA_INVALIDA -> R.string.erro_subcategoria
         ErroCampo.CATEGORIA_INCOMPATIVEL -> R.string.erro_categoria_incompativel
         ErroCampo.REPETICAO_ANTIGA -> R.string.erro_repeticao_antiga
+        ErroCampo.PARCELAS_INVALIDAS -> R.string.erro_parcelas
     }

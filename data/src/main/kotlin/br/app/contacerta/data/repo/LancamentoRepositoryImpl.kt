@@ -8,6 +8,7 @@ import br.app.contacerta.data.db.paraDominio
 import br.app.contacerta.data.escrita.MetadadosEscrita
 import br.app.contacerta.domain.calc.TransferenciaRule
 import br.app.contacerta.domain.importacao.DedupeKey
+import br.app.contacerta.domain.model.FormaTransacao
 import br.app.contacerta.domain.model.Id
 import br.app.contacerta.domain.model.Lancamento
 import br.app.contacerta.domain.model.novoIdAleatorio
@@ -135,6 +136,14 @@ class LancamentoRepositoryImpl(
             }
         }
 
+    override suspend fun obterParcelamento(parcelamentoId: Id): List<Lancamento> =
+        dao.obterParcelamento(parcelamentoId).map { it.paraDominio() }
+
+    override suspend fun ultimaForma(): FormaTransacao? =
+        dao.ultimaForma()?.let { f ->
+            FormaTransacao.entries.firstOrNull { it.name == f }
+        }
+
     private suspend fun paraEntidade(
         l: Lancamento,
         novo: Boolean = false,
@@ -181,6 +190,11 @@ class LancamentoRepositoryImpl(
             dirty = true,
             serverRevision = atual?.serverRevision,
             repetirDia = l.repetirDia,
+            forma = l.forma?.name,
+            modalidade = l.modalidade?.name,
+            parcelamentoId = l.parcelamentoId,
+            parcela = l.parcela,
+            parcelas = l.parcelas,
         )
     }
 

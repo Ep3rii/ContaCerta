@@ -3,6 +3,7 @@ package br.app.contacerta.domain.lancamento
 import br.app.contacerta.domain.format.MoedaBr
 import br.app.contacerta.domain.model.Id
 import br.app.contacerta.domain.model.Lancamento
+import br.app.contacerta.domain.model.Modalidade
 import br.app.contacerta.domain.model.Money
 import br.app.contacerta.domain.model.TipoLancamento
 import br.app.contacerta.domain.repo.LancamentoRepository
@@ -28,7 +29,13 @@ class CarregarFormulario(
         val data = duplicarCom ?: l.data
         val form = if (l.transferenciaId != null) deTransferenciaEmPar(l, l.transferenciaId, data) else deLinhaUnica(l, data)
         // A cópia de um lançamento que repete não começa outra repetição.
-        return form?.copy(repetir = duplicarCom == null && l.repetirDia != null)
+        val copia = form?.copy(repetir = duplicarCom == null && l.repetirDia != null)
+        // A cópia de uma parcela é um gasto à vista; editar mostra qual parcela é.
+        return when {
+            l.parcelamentoId == null -> copia
+            duplicarCom != null -> copia?.copy(modalidade = Modalidade.NA_HORA)
+            else -> copia?.copy(parcela = l.parcela, parcelas = l.parcelas)
+        }
     }
 
     private suspend fun deTransferenciaEmPar(
@@ -49,6 +56,8 @@ class CarregarFormulario(
             grupoId = saida.grupoId,
             valorTexto = MoedaBr.formatarSemSimbolo(saida.transfSaida),
             observacao = saida.observacao.orEmpty(),
+            forma = saida.forma,
+            modalidade = saida.modalidade,
         )
     }
 
@@ -73,6 +82,8 @@ class CarregarFormulario(
             grupoId = l.grupoId,
             valorTexto = MoedaBr.formatarSemSimbolo(valor),
             observacao = l.observacao.orEmpty(),
+            forma = l.forma,
+            modalidade = l.modalidade,
         )
     }
 }

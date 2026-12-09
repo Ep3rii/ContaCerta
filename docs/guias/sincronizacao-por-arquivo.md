@@ -78,7 +78,7 @@ comum não serve aqui: abra-o em **Restaurar backup**.
 ## Para desenvolvedores
 
 - `data/.../arquivonuvem/`: `SincronizacaoArquivo`, `ArquivoSaf` (Storage Access Framework) e `VinculoCifrado`.
-- O arquivo é um backup `.contacerta` no formato 3: dados comprimidos (gzip) e depois cifrados, sem contagens no
+- O arquivo é um backup `.contacerta` no formato 4: dados comprimidos (gzip) e depois cifrados, sem contagens no
   manifesto. A chave derivada da senha fica no aparelho, cifrada pelo Keystore; a senha não é guardada.
 - Para juntar os dados, o conteúdo do arquivo é carregado em `RemotoEmMemoria` e passa pelo `SyncEngine`, numa
   transação só. Depois o banco é gravado no arquivo. Arquivo ilegível nunca é sobrescrito.

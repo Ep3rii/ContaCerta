@@ -27,6 +27,7 @@ class SalvarLancamento(
         form: FormularioLancamento,
         contexto: ContextoCadastros,
         idEditado: Id? = null,
+        escopo: EscopoParcela = EscopoParcela.SO_ESTA,
     ): ResultadoSalvar {
         val erros = ValidacaoLancamento.validar(form, contexto.contas, contexto.categorias, contexto.subcategorias)
         if (erros.isNotEmpty()) return ResultadoSalvar.Invalido(erros)
@@ -34,10 +35,11 @@ class SalvarLancamento(
         val original = idEditado?.let { repo.obter(it) }
         val originais = original?.transferenciaId?.let { repo.obterTransferencia(it) } ?: listOfNotNull(original)
         return try {
-            if (form.tipo == TipoLancamento.TRANSFERENCIA) {
-                salvarTransferencia(form, valor, contexto, originais)
-            } else {
-                salvarSimples(form, valor, original, originais)
+            when {
+                form.tipo == TipoLancamento.TRANSFERENCIA -> salvarTransferencia(form, valor, contexto, originais)
+                form.criaParcelas -> criarParcelas(form, valor, originais)
+                original?.parcelamentoId != null && form.tipo == TipoLancamento.SAIDA -> salvarParcelas(form, valor, original, escopo)
+                else -> salvarSimples(form, valor, original, originais)
             }
             ResultadoSalvar.Sucesso
         } catch (e: FalhaDeGravacaoException) {
@@ -52,25 +54,92 @@ class SalvarLancamento(
         originais: List<Lancamento>,
     ) {
         val eraTransferencia = original?.transferenciaId != null
-        val base = if (eraTransferencia) null else original
-        val novo =
-            Lancamento(
-                id = base?.id ?: novoId(),
-                data = validado(form.data, CampoLancamento.DATA),
-                tipo = form.tipo,
-                contaId = validado(form.contaId, CampoLancamento.CONTA),
-                descricao = form.descricao.trim(),
-                categoriaId = validado(form.categoriaId, CampoLancamento.CATEGORIA),
-                subcategoriaId = form.subcategoriaId,
-                grupoId = validado(form.grupoId, CampoLancamento.GRUPO),
-                entrada = if (form.tipo == TipoLancamento.ENTRADA) valor else Money.ZERO,
-                saida = if (form.tipo == TipoLancamento.SAIDA) valor else Money.ZERO,
-                observacao = form.observacao.trim().ifEmpty { null },
-                repetirDia = repetirDia(form, originais.firstOrNull()),
-                origem = originais.firstOrNull()?.origem ?: OrigemLancamento.MANUAL,
-                importacaoId = originais.firstOrNull()?.importacaoId,
-            )
+        val novo = simples(form, valor, original, originais)
         if (eraTransferencia) repo.substituir(originais.map { it.id }, listOf(novo)) else repo.salvar(novo)
+    }
+
+    /** O lançamento simples descrito pelo formulário, sem parcela. */
+    private fun simples(
+        form: FormularioLancamento,
+        valor: Money,
+        original: Lancamento?,
+        originais: List<Lancamento>,
+    ): Lancamento {
+        val base = if (original?.transferenciaId != null) null else original
+        return Lancamento(
+            id = base?.id ?: novoId(),
+            data = validado(form.data, CampoLancamento.DATA),
+            tipo = form.tipo,
+            contaId = validado(form.contaId, CampoLancamento.CONTA),
+            descricao = form.descricao.trim(),
+            categoriaId = validado(form.categoriaId, CampoLancamento.CATEGORIA),
+            subcategoriaId = form.subcategoriaId,
+            grupoId = validado(form.grupoId, CampoLancamento.GRUPO),
+            entrada = if (form.tipo == TipoLancamento.ENTRADA) valor else Money.ZERO,
+            saida = if (form.tipo == TipoLancamento.SAIDA) valor else Money.ZERO,
+            observacao = form.observacao.trim().ifEmpty { null },
+            repetirDia = repetirDia(form, originais.firstOrNull()),
+            origem = originais.firstOrNull()?.origem ?: OrigemLancamento.MANUAL,
+            importacaoId = originais.firstOrNull()?.importacaoId,
+            forma = form.forma,
+            modalidade = form.modalidade,
+        )
+    }
+
+    /** Compra parcelada nova: [valor] é o total, dividido em parcelas mensais a partir da data escolhida. */
+    private suspend fun criarParcelas(
+        form: FormularioLancamento,
+        valor: Money,
+        originais: List<Lancamento>,
+    ) {
+        val quantidade = validado(Parcelamento.quantidade(form.parcelasTexto), CampoLancamento.PARCELAS)
+        val primeira = simples(form, valor, null, originais).copy(repetirDia = null)
+        val parcelamentoId = novoId()
+        val valores = Parcelamento.dividir(valor, quantidade)
+        val parcelas =
+            Parcelamento.datas(primeira.data, quantidade).mapIndexed { i, data ->
+                primeira.copy(
+                    id = if (i == 0) originais.singleOrNull()?.takeIf { it.transferenciaId == null }?.id ?: novoId() else novoId(),
+                    data = data,
+                    saida = valores[i],
+                    parcelamentoId = parcelamentoId,
+                    parcela = i + 1,
+                    parcelas = quantidade,
+                )
+            }
+        repo.substituir(originais.map { it.id } - parcelas.map { it.id }.toSet(), parcelas)
+    }
+
+    /** Edição de uma parcela: as do [escopo] recebem os mesmos dados e valor; cada uma mantém a própria data. */
+    private suspend fun salvarParcelas(
+        form: FormularioLancamento,
+        valor: Money,
+        original: Lancamento,
+        escopo: EscopoParcela,
+    ) {
+        val editada = simples(form, valor, original, listOf(original)).copy(repetirDia = null)
+        val alvos =
+            Parcelamento.alvos(
+                repo.obterParcelamento(validado(original.parcelamentoId, CampoLancamento.PARCELAS)),
+                original,
+                escopo,
+            )
+        val gravar =
+            alvos.map { p ->
+                if (p.id == original.id) {
+                    editada.copy(parcelamentoId = p.parcelamentoId, parcela = p.parcela, parcelas = p.parcelas, modalidade = p.modalidade)
+                } else {
+                    editada.copy(
+                        id = p.id,
+                        data = p.data,
+                        parcelamentoId = p.parcelamentoId,
+                        parcela = p.parcela,
+                        parcelas = p.parcelas,
+                        modalidade = p.modalidade,
+                    )
+                }
+            }
+        repo.substituir(emptyList(), gravar)
     }
 
     private suspend fun salvarTransferencia(
@@ -108,6 +177,8 @@ class SalvarLancamento(
                 repetirDia = repetirDia(form, originais.firstOrNull()),
                 origem = originais.firstOrNull()?.origem ?: OrigemLancamento.MANUAL,
                 importacaoId = originais.firstOrNull()?.importacaoId,
+                forma = form.forma,
+                modalidade = form.modalidade,
             )
         val saida =
             comum.copy(
@@ -160,6 +231,8 @@ class SalvarLancamento(
                 saida = if (o.saida.isPositive) valor else Money.ZERO,
                 transfEntrada = if (o.transfEntrada.isPositive) valor else Money.ZERO,
                 transfSaida = if (o.transfSaida.isPositive) valor else Money.ZERO,
+                forma = form.forma,
+                modalidade = form.modalidade,
             ),
         )
     }

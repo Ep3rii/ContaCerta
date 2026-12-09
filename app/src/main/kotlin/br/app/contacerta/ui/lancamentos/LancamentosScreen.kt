@@ -135,6 +135,10 @@ fun LancamentosScreen(
         )
     }
     estado.confirmandoExclusao?.let { item ->
-        ExcluirLancamentoDialog(item, onConfirmar = viewModel::confirmarExclusao, onCancelar = viewModel::cancelarExclusao)
+        if (item.parcela != null) {
+            EscopoParcelaDialog(R.string.parcela_excluir_titulo, viewModel::confirmarExclusao, viewModel::cancelarExclusao, perigo = true)
+        } else {
+            ExcluirLancamentoDialog(item, onConfirmar = { viewModel.confirmarExclusao() }, onCancelar = viewModel::cancelarExclusao)
+        }
     }
 }

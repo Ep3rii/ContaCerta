@@ -1,0 +1,35 @@
+package br.app.contacerta.ui.lancamentos
+
+import androidx.annotation.StringRes
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import br.app.contacerta.R
+import br.app.contacerta.domain.lancamento.EscopoParcela
+import br.app.contacerta.ui.components.Janela
+import br.app.contacerta.ui.components.OpcaoDescrita
+
+/** Pergunta se a mudança vale só para esta parcela, para ela e as próximas ou para todas. */
+@Composable
+fun EscopoParcelaDialog(
+    @StringRes titulo: Int,
+    onEscolher: (EscopoParcela) -> Unit,
+    onCancelar: () -> Unit,
+    perigo: Boolean = false,
+) {
+    Janela(stringResource(titulo), onCancelar) {
+        ROTULOS.forEach { (escopo, rotulo) ->
+            OpcaoDescrita(stringResource(rotulo), "", {
+                onEscolher(escopo)
+            }, Modifier.testTag(TagsFormulario.escopo(escopo)), perigo = perigo)
+        }
+    }
+}
+
+private val ROTULOS: List<Pair<EscopoParcela, Int>> =
+    listOf(
+        EscopoParcela.SO_ESTA to R.string.parcela_so_esta,
+        EscopoParcela.PROXIMAS to R.string.parcela_proximas,
+        EscopoParcela.TODAS to R.string.parcela_todas,
+    )

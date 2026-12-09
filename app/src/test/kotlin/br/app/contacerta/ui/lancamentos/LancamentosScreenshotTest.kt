@@ -13,6 +13,7 @@ import androidx.paging.compose.collectAsLazyPagingItems
 import br.app.contacerta.domain.lancamento.CampoLancamento
 import br.app.contacerta.domain.lancamento.ErroCampo
 import br.app.contacerta.domain.lancamento.FormularioLancamento
+import br.app.contacerta.domain.model.FormaTransacao
 import br.app.contacerta.domain.model.Money
 import br.app.contacerta.domain.model.TipoLancamento
 import br.app.contacerta.testutil.Dados
@@ -143,7 +144,7 @@ class LancamentosScreenshotTest {
                     subcategoriaId = Dados.mercado.id,
                     grupoId = Dados.necessidades.id,
                     valorTexto = "487,30",
-                ),
+                ).comForma(FormaTransacao.CREDITO),
             contas = listOf(Dados.nubank, Dados.inter),
             categorias = listOf(Dados.alimentacao, Dados.lazer),
             subcategorias = listOf(Dados.mercado),

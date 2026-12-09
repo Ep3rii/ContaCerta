@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -34,6 +35,7 @@ import br.app.contacerta.ui.components.LinhaInterruptor
 import br.app.contacerta.ui.components.OpcaoDeIcone
 import br.app.contacerta.ui.components.SeletorOpcoes
 import br.app.contacerta.ui.components.TelaComTitulo
+import br.app.contacerta.ui.components.TextoApoio
 import br.app.contacerta.ui.components.TextoErro
 import br.app.contacerta.ui.components.TituloSecao
 import br.app.contacerta.ui.contas.ICONES_CONTA
@@ -119,6 +121,7 @@ fun ContaEditConteudo(
             modifier = Modifier.testTag(TagsContaEdit.SALDO),
             permiteNegativo = true,
         )
+        if (estado.tipo == TipoConta.CARTAO_CREDITO) DiasDaFatura(estado, acoes)
         TituloSecao(stringResource(R.string.conta_cor))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             PALETA_CONTAS.forEachIndexed { i, cor ->
@@ -148,4 +151,30 @@ fun ContaEditConteudo(
         if (ErroConta.GRAVACAO in estado.erros) TextoErro(stringResource(R.string.cadastro_erro_gravacao))
         BotaoPrincipal(stringResource(R.string.salvar), acoes.salvar, Modifier.testTag(TagsContaEdit.SALVAR))
     }
+}
+
+/** Dias de fechamento e vencimento da fatura do cartão de crédito (spec 006, US3). */
+@Composable
+private fun DiasDaFatura(
+    estado: ContaEditUiState,
+    acoes: AcoesContaEdit,
+) {
+    val erroDia = stringResource(R.string.erro_dia_fatura)
+    CampoTexto(
+        estado.fechamentoTexto,
+        { t -> acoes.alterar { it.copy(fechamentoTexto = t.filter(Char::isDigit).take(2)) } },
+        stringResource(R.string.conta_dia_fechamento),
+        Modifier.testTag(TagsContaEdit.FECHAMENTO),
+        erroDia.takeIf { ErroConta.DIA_FECHAMENTO in estado.erros },
+        teclado = KeyboardType.Number,
+    )
+    CampoTexto(
+        estado.vencimentoTexto,
+        { t -> acoes.alterar { it.copy(vencimentoTexto = t.filter(Char::isDigit).take(2)) } },
+        stringResource(R.string.conta_dia_vencimento),
+        Modifier.testTag(TagsContaEdit.VENCIMENTO),
+        erroDia.takeIf { ErroConta.DIA_VENCIMENTO in estado.erros },
+        teclado = KeyboardType.Number,
+    )
+    TextoApoio(stringResource(R.string.conta_cartao_ajuda))
 }

@@ -99,9 +99,9 @@ class ExportacaoRepositoryTest {
         runTest {
             assertEquals(
                 listOf(
-                    "12/03/2026;Nubank;Supermercado;Alimentação;Mercado;;487,30;;;;Necessidades",
-                    "11/03/2026;Inter;Reserva;TRANSF SAIDA;;;;;500,00;Nubank;Transferência",
-                    "11/03/2026;Nubank;Reserva;TRANSF ENTRADA;;;;500,00;;Inter;Transferência",
+                    "12/03/2026;Nubank;Supermercado;Alimentação;Mercado;;487,30;;;;Necessidades;;",
+                    "11/03/2026;Inter;Reserva;TRANSF SAIDA;;;;;500,00;Nubank;Transferência;;",
+                    "11/03/2026;Nubank;Reserva;TRANSF ENTRADA;;;;500,00;;Inter;Transferência;;",
                 ),
                 csv(),
             )
@@ -112,9 +112,9 @@ class ExportacaoRepositoryTest {
         runTest {
             val linhas = csv(FiltroLancamentos(contaId = "nubank"))
             assertEquals(3, linhas.size)
-            assertEquals("11/03/2026;Nubank;Reserva;TRANSF ENTRADA;;;;500,00;;Inter;Transferência", linhas[1])
+            assertEquals("11/03/2026;Nubank;Reserva;TRANSF ENTRADA;;;;500,00;;Inter;Transferência;;", linhas[1])
             assertEquals(
-                listOf("12/03/2026;Nubank;Supermercado;Alimentação;Mercado;;487,30;;;;Necessidades"),
+                listOf("12/03/2026;Nubank;Supermercado;Alimentação;Mercado;;487,30;;;;Necessidades;;"),
                 csv(FiltroLancamentos(texto = "super")),
             )
         }

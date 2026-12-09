@@ -69,7 +69,7 @@ object XlsxWriter {
             listOf(l.conta, l.descricao, l.categoria, l.subcategoria).forEachIndexed { i, t -> texto(w, ref(i + 1, numero), t) }
             l.valores.forEachIndexed { i, v -> valor(w, ref(i + COLUNA_ENTRADA, numero), v) }
             texto(w, ref(COLUNA_VINCULADA, numero), l.contaVinculada)
-            texto(w, ref(COLUNA_VINCULADA + 1, numero), l.grupo)
+            listOf(l.grupo, l.forma, l.parcela).forEachIndexed { i, t -> texto(w, ref(COLUNA_VINCULADA + 1 + i, numero), t) }
             w.write("</row>")
             numero++
         }

@@ -70,12 +70,13 @@ class ExportacaoTest {
         val texto = bytes.drop(3).toByteArray().toString(Charsets.UTF_8)
         val linhas = texto.split("\r\n")
         assertEquals(
-            "Data;Conta;Descrição;Categoria;Subcategoria;Entrada;Saída;Transf Entrada;Transf Saída;Conta Vinculada;Grupo 50/30/20",
+            "Data;Conta;Descrição;Categoria;Subcategoria;Entrada;Saída;Transf Entrada;Transf Saída;Conta Vinculada;" +
+                "Grupo 50/30/20;Forma de transação;Parcela",
             linhas[0],
         )
-        assertEquals("10/03/2026;Nubank;\"Supermercado; \"\"Pão\"\"\";Alimentação;Mercado;;1234,56;;;;Necessidades", linhas[1])
-        assertEquals("11/03/2026;Inter;Reserva;TRANSF SAIDA;;;;;500,00;Nubank;Transferência", linhas[2])
-        assertEquals("11/03/2026;Nubank;Reserva;TRANSF ENTRADA;;;;500,00;;Inter;Transferência", linhas[3])
+        assertEquals("10/03/2026;Nubank;\"Supermercado; \"\"Pão\"\"\";Alimentação;Mercado;;1234,56;;;;Necessidades;;", linhas[1])
+        assertEquals("11/03/2026;Inter;Reserva;TRANSF SAIDA;;;;;500,00;Nubank;Transferência;;", linhas[2])
+        assertEquals("11/03/2026;Nubank;Reserva;TRANSF ENTRADA;;;;500,00;;Inter;Transferência;;", linhas[3])
         assertEquals("", linhas.last(), "termina com CRLF")
         assertTrue(!texto.replace("\r\n", "").contains('\n'), "só CRLF")
     }

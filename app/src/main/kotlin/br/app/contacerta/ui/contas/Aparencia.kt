@@ -49,4 +49,5 @@ fun TipoConta.rotulo(): Int =
         TipoConta.INVESTIMENTO -> R.string.tipo_conta_investimento
         TipoConta.CARTEIRA -> R.string.tipo_conta_carteira
         TipoConta.CARTAO_OUTROS -> R.string.tipo_conta_cartao
+        TipoConta.CARTAO_CREDITO -> R.string.tipo_conta_cartao_credito
     }

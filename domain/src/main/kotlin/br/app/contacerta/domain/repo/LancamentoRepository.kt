@@ -1,5 +1,6 @@
 package br.app.contacerta.domain.repo
 
+import br.app.contacerta.domain.model.FormaTransacao
 import br.app.contacerta.domain.model.Id
 import br.app.contacerta.domain.model.Lancamento
 import kotlinx.coroutines.flow.Flow
@@ -56,4 +57,10 @@ interface LancamentoRepository {
      * é recriado com novo id (contracts/sync-protocol.md).
      */
     suspend fun desfazerExclusao(excluidos: List<Lancamento>)
+
+    /** Forma de transação do lançamento criado por último, para preencher o próximo (spec 006, FR-002). */
+    suspend fun ultimaForma(): FormaTransacao? = null
+
+    /** Parcelas da compra [parcelamentoId] que não foram excluídas. */
+    suspend fun obterParcelamento(parcelamentoId: Id): List<Lancamento>
 }

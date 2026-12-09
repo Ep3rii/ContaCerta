@@ -18,6 +18,9 @@ data class LinhaExportacao(
     val transfSaida: Money,
     val contaVinculada: String,
     val grupo: String,
+    /** Forma de transação e parcela ("2/10"); vazias nos lançamentos antigos (spec 006). */
+    val forma: String = "",
+    val parcela: String = "",
 ) {
     /** Valores na ordem das colunas de valor do [CABECALHO]. */
     val valores: List<Money> get() = listOf(entrada, saida, transfEntrada, transfSaida)
@@ -26,7 +29,7 @@ data class LinhaExportacao(
     fun comoTexto(): List<String> =
         listOf(DataBr.formatar(data), conta, descricao, categoria, subcategoria) +
             valores.map { valorCsv(it) } +
-            listOf(contaVinculada, grupo)
+            listOf(contaVinculada, grupo, forma, parcela)
 
     companion object {
         /** Cabeçalho exato do CSV e do XLSX (US4-7). */
@@ -43,6 +46,8 @@ data class LinhaExportacao(
                 "Transf Saída",
                 "Conta Vinculada",
                 "Grupo 50/30/20",
+                "Forma de transação",
+                "Parcela",
             )
 
         /** Valor para CSV: vírgula decimal, sem símbolo nem separador de milhar; zero vira vazio. */
