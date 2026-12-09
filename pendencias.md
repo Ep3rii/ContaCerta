@@ -1,0 +1,86 @@
+# Pendências, decisões e estado do ContaCerta
+
+**Atualizado em 2026-12-08.** Este arquivo responde a três perguntas: como o app está, o que falta e o que já foi
+decidido. A ordem das próximas implementações fica no [roadmap](docs/roadmap.md).
+
+[Estado atual](#estado-atual) · [O que falta](#o-que-falta) · [Decisões certas](#decisões-certas) ·
+[Decisões erradas](#decisões-erradas) · [Como atualizar](#como-atualizar)
+
+## Estado atual
+
+O app está em **pré-alfa** e já serve para o uso diário. A versão mais recente está em
+[Releases](https://github.com/Ep3rii/ContaCerta/releases).
+
+| Área | Situação |
+| --- | --- |
+| Lançamentos, contas, categorias e relatórios | ✅ Pronto |
+| Regra 50/30/20 por categoria | ✅ Pronto |
+| Planilhas, backup e bloqueio por biometria | ✅ Pronto |
+| Visual novo e elementos visuais em peças | ✅ Pronto |
+| Sincronização por arquivo | 🟡 Funciona ao tocar em "Atualizar"; falta sincronizar sozinha |
+| Desempenho com 10.000 lançamentos | 🔴 Ainda não medido |
+| Google Play | ⚪ Não planejado por enquanto |
+
+✅ pronto · 🟡 em parte · 🔴 falta · ⚪ fora do plano
+
+## O que falta
+
+### Depende do mantenedor
+
+| O quê | Por que importa |
+| --- | --- |
+| Confirmar no celular que o Google Drive grava o arquivo com o aparelho parado por 20 minutos (F6) | Sem isso, não dá para confiar na sincronização automática |
+| Conectar um celular por USB para medir o desempenho (T165) | O emulador não dá números confiáveis |
+| Escolher uma licença | Sem ela, ninguém pode reutilizar o código |
+| Decidir o que fazer com lançamentos importados que têm entrada e saída juntas | Hoje só podem ser excluídos, não editados |
+| Testar com pessoas: registrar um gasto em até 15 segundos e importar uma planilha sem ajuda | São metas da [spec 001](specs/001-controle-financas-pessoais/spec.md) (SC-001 e SC-008) |
+
+### Desenvolvimento
+
+| O quê | Prioridade |
+| --- | --- |
+| Entrega 3: sincronização automática (F5 a F8) | Alta |
+| Trocar APIs depreciadas do Compose e dos testes | Média |
+| Kotlin 2.5 ([#18](https://github.com/Ep3rii/ContaCerta/pull/18)): esperar uma versão compatível do Hilt | Baixa |
+| Apache POI 6 ([#19](https://github.com/Ep3rii/ContaCerta/pull/19)): testar `.xls` no Android 8 antes | Baixa |
+| Trocar os recursos incompatíveis com o Gradle 10 | Baixa |
+
+## Decisões certas
+
+Continuam valendo. Antes de mudar uma delas, leia o motivo.
+
+| Data | Decisão | Por que deu certo |
+| --- | --- | --- |
+| 2026-12-04 | Guardar tudo no aparelho, com o banco criptografado | O app funciona sem internet e sem cadastro |
+| 2026-12-04 | Dinheiro em centavos inteiros | Os totais batem ao centavo com a planilha original |
+| 2026-12-04 | Não criar dados de exemplo | Ninguém precisa limpar lançamentos falsos |
+| 2026-12-07 | Sincronizar por um arquivo cifrado na nuvem de cada pessoa | Não há servidor para pagar, manter ou proteger |
+| 2026-12-07 | Mesma assinatura e migração testada em toda versão | Atualizar por cima mantém os dados |
+| 2026-12-08 | Ligar a regra 50/30/20 direto à categoria | Uma escolha a menos em cada lançamento |
+| 2026-12-08 | Guardar na poupança conta como Futuro | O dinheiro guardado deixou de parecer gasto |
+| 2026-12-08 | Retirar a permissão de internet | A promessa de privacidade passou a ser garantida pelo Android |
+| 2026-12-08 | O build impede elementos visuais fora de `ui/components` | A regra não depende de alguém lembrar dela |
+
+## Decisões erradas
+
+Ficam registradas para não serem repetidas.
+
+| O que foi decidido | O que deu errado | Como ficou | O que aprendemos |
+| --- | --- | --- | --- |
+| Nuvem própria com Supabase e login | Muito código, testes e segurança para um serviço que nunca entrou no ar | Removida em 2026-12-08 | Validar como o serviço será mantido antes de construir |
+| Mostrar "Grupos" além de categorias | 8 dos 9 grupos repetiam algo que já existia, e a regra podia ficar errada ao trocar de categoria | Os grupos saíram das telas em 2026-12-08 | Não levar para o app a estrutura da planilha sem questionar |
+| Pedir que o dinheiro guardado fosse lançado como saída | Guardar aparecia como gasto | Transferir para Poupança ou Investimento conta como Futuro | Seguir como a pessoa pensa, e não como a conta é feita |
+| Auto-merge do GitHub | Todo PR esperava o CI completo, e o trabalho atrasava | Desativado em 2026-12-06; o merge é feito depois do CI verde | Automatizar só o que poupa tempo |
+| Esperar aprovação a cada fatia e repetir todos os testes | Ritmo lento e testes sem relação com a mudança | Entregas de 5 implementações, testando só a área alterada | Testar tudo uma vez por entrega |
+| Modularizar só os elementos visuais repetidos | Parte das telas continuaria fora do padrão | Todos viraram peças em 2026-12-08 | Confirmar o alcance de um pedido antes de planejar |
+| Deixar este arquivo e o README sem atualização | Citavam versões e problemas antigos | Reescritos em 2026-12-08 | Atualizar junto com a mudança, e não depois |
+
+## Como atualizar
+
+Atualize este arquivo **a cada implementação**, no mesmo PR:
+
+1. Mude a data no topo e a tabela **Estado atual**.
+2. Tire de **O que falta** o que foi concluído e acrescente o que surgiu.
+3. Registre as decisões novas. Se uma decisão certa for revertida, mova-a para **Decisões erradas** com o aprendizado.
+
+Escreva para quem não conhece o código: frases curtas, sem nomes de classes.

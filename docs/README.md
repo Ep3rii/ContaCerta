@@ -10,6 +10,7 @@ Escolha por onde começar:
 | Entender o código | [Arquitetura](arquitetura.md) |
 | Contribuir | [Como contribuir](../CONTRIBUTING.md) |
 | Saber o que vem a seguir | [Roadmap](roadmap.md) |
+| Ver o estado atual e o histórico de decisões | [Pendências e decisões](../pendencias.md) |
 
 ## Guias de uso
 

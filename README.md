@@ -18,6 +18,7 @@ App Android gratuito para registrar gastos, acompanhar contas e seguir a regra 5
 [Guias de uso](docs/guias/README.md) ·
 [Perguntas frequentes](docs/perguntas-frequentes.md) ·
 [Roadmap](docs/roadmap.md) ·
+[Pendências e decisões](pendencias.md) ·
 [Documentação](docs/README.md)
 
 </div>
@@ -30,7 +31,8 @@ App Android gratuito para registrar gastos, acompanhar contas e seguir a regra 5
 
 > [!WARNING]
 > O ContaCerta está em **pré-alfa**. Atualizar mantém seus dados, mas faça um
-> [backup](docs/guias/seguranca-e-backup.md) de vez em quando.
+> [backup](docs/guias/seguranca-e-backup.md) de vez em quando. O que está pronto, o que falta e as decisões tomadas:
+> [estado do projeto](pendencias.md).
 
 ## Por que usar
 
@@ -94,6 +96,7 @@ cp local.properties.example local.properties   # ajuste o sdk.dir
 | Propor ou fazer uma mudança | [Como contribuir](CONTRIBUTING.md) |
 | Ver o que mudou em cada versão | [Changelog](CHANGELOG.md) |
 | Ver o que vem a seguir | [Roadmap](docs/roadmap.md) |
+| Saber o estado atual e o que já deu certo ou errado | [Pendências e decisões](pendencias.md) |
 
 ## Participe
 
