@@ -59,7 +59,7 @@ Continuam valendo. Antes de mudar uma delas, leia o motivo.
 | --- | --- | --- |
 | 2026-12-04 | Guardar tudo no aparelho, com o banco criptografado | O app funciona sem internet e sem cadastro |
 | 2026-12-09 | Conteúdo com largura máxima de 720 dp e topo da lista rolando junto em telas baixas | Tablet e celular deitado ficam legíveis sem uma segunda versão de cada tela |
-| 2026-12-09 | Faixa segmentada que mede os rótulos e só rola quando nada cabe | Os cinco períodos cabem em 360 dp sem cortar "Personalizado" |
+| 2026-12-09 | Faixa segmentada que mede os rótulos e só rola quando nada cabe | Os cinco períodos cabem em 360 dp sem cortar "Personalizado"; a mesma faixa serve ao tipo do lançamento, às formas e às categorias |
 | 2026-12-04 | Dinheiro em centavos inteiros | Os totais batem ao centavo com a planilha original |
 | 2026-12-04 | Não criar dados de exemplo | Ninguém precisa limpar lançamentos falsos |
 | 2026-12-07 | Sincronizar por um arquivo cifrado na nuvem de cada pessoa | Não há servidor para pagar, manter ou proteger |

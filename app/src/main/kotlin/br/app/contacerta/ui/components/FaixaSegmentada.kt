@@ -31,18 +31,19 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.rememberTextMeasurer
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import br.app.contacerta.ui.theme.Movimento
 
 private val TRILHO = 4.dp
 private val ALTURA = 40.dp
+private const val MAX_PARA_ENCOLHER = 4
 
 /**
  * Faixa segmentada para escolher uma entre poucas [opcoes] (valor, rótulo): o indicador desliza até a escolhida. Se
  * os rótulos couberem, a faixa ocupa a largura toda (com partes iguais quando dá); em telas estreitas, aperta as margens
- * e a fonte; se ainda assim não couber (fonte ampliada), rola até a opção escolhida.
+ * e a fonte; se ainda assim não couber (fonte ampliada), até quatro opções dividem a faixa com o texto encolhido e,
+ * com mais, a faixa rola até a escolhida.
  */
 @Composable
 fun <T> FaixaSegmentada(
@@ -73,8 +74,11 @@ fun <T> FaixaSegmentada(
                 // Cabem todas com a mesma largura: faixa segmentada clássica.
                 maior * opcoes.size <= disponivel -> proprias.map { disponivel / opcoes.size }
                 soma <= disponivel -> proprias.map { it + (disponivel - soma) / opcoes.size }
+                // Poucas opções: partes iguais e o texto encolhe, em vez de esconder uma delas atrás da rolagem.
+                opcoes.size <= MAX_PARA_ENCOLHER -> proprias.map { disponivel / opcoes.size }
                 else -> proprias
             }
+        val rola = larguras === proprias && soma > disponivel
         val inicios = larguras.runningFold(0.dp) { a, b -> a + b }
         val i = opcoes.indexOfFirst { it.first == selecionada }.coerceAtLeast(0)
         val x by animateDpAsState(inicios[i], Movimento.medio(), label = "faixa_x")
@@ -88,7 +92,7 @@ fun <T> FaixaSegmentada(
                 Box(Modifier.offset(x = x).width(largura).height(ALTURA).background(c.secondary, CircleShape))
                 Row(Modifier.selectableGroup()) {
                     opcoes.forEachIndexed { k, (valor, rotulo) ->
-                        Segmento(rotulo, estilo, k == i, larguras[k], { onSelecionar(valor) }, Modifier.testTag(tag(valor)))
+                        Segmento(rotulo, estilo, rola, k == i, larguras[k], { onSelecionar(valor) }, Modifier.testTag(tag(valor)))
                     }
                 }
             }
@@ -100,6 +104,7 @@ fun <T> FaixaSegmentada(
 private fun Segmento(
     rotulo: String,
     estilo: TextStyle,
+    rola: Boolean,
     ativo: Boolean,
     largura: Dp,
     onClick: () -> Unit,
@@ -115,6 +120,11 @@ private fun Segmento(
             .selectable(ativo, role = Role.RadioButton, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Text(rotulo, style = estilo, color = cor, maxLines = 1, softWrap = false, overflow = TextOverflow.Clip)
+        // Na faixa que rola, o texto tem o tamanho medido; nas outras, encolhe se faltar espaço.
+        if (rola) {
+            Text(rotulo, style = estilo, color = cor, maxLines = 1, softWrap = false)
+        } else {
+            LinhaUnica(rotulo, estilo.copy(color = cor), Modifier.padding(horizontal = 4.dp))
+        }
     }
 }
