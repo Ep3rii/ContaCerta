@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.23.0](https://github.com/Ep3rii/ContaCerta/compare/v0.22.0...v0.23.0) (2026-12-09)
+
+
+### Novidades
+
+* faturas do cartão, pagar fatura, filtro por forma e animações ([#72](https://github.com/Ep3rii/ContaCerta/issues/72)) ([60ce659](https://github.com/Ep3rii/ContaCerta/commit/60ce659dfed3cbe3dfee2ea8348c9ab4ad7e7a35))
+
 ## [0.22.0](https://github.com/Ep3rii/ContaCerta/compare/v0.21.0...v0.22.0) (2026-12-09)
 
 
