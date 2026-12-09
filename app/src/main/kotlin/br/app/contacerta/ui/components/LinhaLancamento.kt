@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material3.AssistChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -62,7 +61,7 @@ internal fun LinhaLancamento(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
-            if (item.futuro) AssistChip(onClick = {}, label = { Text(stringResource(R.string.futuro)) })
+            if (item.futuro) Selo(stringResource(R.string.futuro), aviso = false, Modifier.padding(top = 4.dp))
         }
         val (estilo, prefixo) =
             when (item.tipo) {

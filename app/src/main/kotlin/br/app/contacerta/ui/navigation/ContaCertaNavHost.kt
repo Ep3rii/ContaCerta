@@ -1,8 +1,5 @@
 package br.app.contacerta.ui.navigation
 
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
@@ -22,7 +19,6 @@ import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
@@ -53,7 +49,6 @@ import br.app.contacerta.ui.mais.MetasScreen
 import br.app.contacerta.ui.mais.SobreScreen
 import br.app.contacerta.ui.seguranca.SegurancaScreen
 import br.app.contacerta.ui.sincronizacao.SincronizacaoScreen
-import br.app.contacerta.ui.theme.Movimento
 import br.app.contacerta.ui.visaogeral.VisaoGeralScreen
 import kotlinx.coroutines.launch
 
@@ -103,13 +98,12 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
             startDestination = Destino.INICIO.rota,
             // Espaço das barras do sistema já aplicado: as telas internas não o somam de novo.
             modifier = Modifier.padding(padding).consumeWindowInsets(padding),
-            // A tela nova desliza um pouco e aparece; a anterior só some. Voltar desliza para o outro lado.
-            enterTransition = { fadeIn(Movimento.medio()) + slideInHorizontally(Movimento.medio()) { it / DESLIZE } },
-            exitTransition = { fadeOut(Movimento.curto()) },
-            popEnterTransition = { fadeIn(Movimento.medio()) + slideInHorizontally(Movimento.medio()) { -it / DESLIZE } },
-            popExitTransition = { fadeOut(Movimento.curto()) },
+            enterTransition = TransicoesDeTela.entrar,
+            exitTransition = TransicoesDeTela.sair,
+            popEnterTransition = TransicoesDeTela.voltarEntrar,
+            popExitTransition = TransicoesDeTela.voltarSair,
         ) {
-            composable(Destino.INICIO.rota) {
+            tela(Destino.INICIO.rota) {
                 InicioScreen(
                     AcoesInicio(
                         onNovo = { navController.abrir(RotaFormulario.novo(it)) },
@@ -123,10 +117,10 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
                     ),
                 )
             }
-            composable(Destino.RELATORIOS.rota) {
+            tela(Destino.RELATORIOS.rota) {
                 VisaoGeralScreen(onAbrirCategoria = { navController.abrir(RotaRegra.detalhe(it)) })
             }
-            composable(ROTA_LANCAMENTOS) {
+            tela(ROTA_LANCAMENTOS) {
                 LancamentosScreen(
                     onVoltar = { navController.popBackStack() },
                     onExcluido = { excluidos ->
@@ -158,7 +152,7 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
                     },
                 )
             }
-            composable(Destino.CONTAS.rota) {
+            tela(Destino.CONTAS.rota) {
                 ContasScreen(
                     AcoesContas(
                         onAbrirLancamentos = { navController.abrir(ROTA_LANCAMENTOS) },
@@ -170,16 +164,16 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
                     ),
                 )
             }
-            composable(RotaFaturas.ROTA, arguments = listOf(navArgument(RotaFaturas.ARG_ID) { type = NavType.StringType })) {
+            tela(RotaFaturas.ROTA, arguments = listOf(navArgument(RotaFaturas.ARG_ID) { type = NavType.StringType })) {
                 FaturasScreen(onVoltar = { navController.popBackStack() })
             }
-            composable(ROTA_MOVIMENTO) {
+            tela(ROTA_MOVIMENTO) {
                 MovimentoContasScreen(
                     onVoltar = { navController.popBackStack() },
                     onAbrirLancamentos = { navController.abrir(ROTA_LANCAMENTOS) },
                 )
             }
-            composable(
+            tela(
                 route = RotaCadastros.CONTA,
                 arguments =
                     listOf(
@@ -189,20 +183,20 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
                         },
                     ),
             ) { ContaEditScreen(onConcluir = { navController.popBackStack() }) }
-            composable(RotaCadastros.CATEGORIAS) { CategoriasEditScreen(onVoltar = { navController.popBackStack() }) }
-            composable(Destino.REGRA.rota) {
+            tela(RotaCadastros.CATEGORIAS) { CategoriasEditScreen(onVoltar = { navController.popBackStack() }) }
+            tela(Destino.REGRA.rota) {
                 CategoriasScreen(
                     onAbrirCategoria = { navController.navigate(RotaRegra.detalhe(it)) },
                     onAjustarMetas = { navController.navigate(RotaRegra.METAS) },
                     onGuardar = { navController.abrir(RotaFormulario.novo(TipoLancamento.TRANSFERENCIA)) },
                 )
             }
-            composable(
+            tela(
                 route = RotaRegra.DETALHE,
                 arguments = listOf(navArgument(DetalheCategoriaViewModel.ARG_ID) { type = NavType.StringType }),
             ) { DetalheCategoriaScreen(onVoltar = { navController.popBackStack() }) }
-            composable(RotaRegra.METAS) { MetasScreen(onConcluir = { navController.popBackStack() }) }
-            composable(ROTA_MAIS) {
+            tela(RotaRegra.METAS) { MetasScreen(onConcluir = { navController.popBackStack() }) }
+            tela(ROTA_MAIS) {
                 val mais: MaisViewModel = hiltViewModel()
                 MaisScreen(
                     AcoesMais(
@@ -220,11 +214,11 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
                     onVoltar = { navController.popBackStack() },
                 )
             }
-            composable(ROTA_SEGURANCA) { SegurancaScreen(onVoltar = { navController.popBackStack() }) }
-            composable(ROTA_SINCRONIZACAO) { SincronizacaoScreen(onVoltar = { navController.popBackStack() }) }
-            composable(ROTA_SOBRE) { SobreScreen(BuildConfig.VERSION_NAME, onVoltar = { navController.popBackStack() }) }
-            composable(ROTA_IMPORTAR) { ImportarScreen(onVoltar = { navController.popBackStack() }) }
-            composable(
+            tela(ROTA_SEGURANCA) { SegurancaScreen(onVoltar = { navController.popBackStack() }) }
+            tela(ROTA_SINCRONIZACAO) { SincronizacaoScreen(onVoltar = { navController.popBackStack() }) }
+            tela(ROTA_SOBRE) { SobreScreen(BuildConfig.VERSION_NAME, onVoltar = { navController.popBackStack() }) }
+            tela(ROTA_IMPORTAR) { ImportarScreen(onVoltar = { navController.popBackStack() }) }
+            tela(
                 route = RotaFormulario.PADRAO,
                 arguments =
                     listOf(
@@ -277,6 +271,3 @@ private fun irPara(
         restoreState = true
     }
 }
-
-/** Fração da largura que a tela desliza ao entrar. */
-private const val DESLIZE = 12

@@ -83,13 +83,8 @@ class ContaEditViewModel
             val nome = e.nome.trim()
             if (nome.isEmpty()) erros += ErroConta.NOME_OBRIGATORIO
             if (nome.length > Conta.NOME_MAX) erros += ErroConta.NOME_LONGO
-            val saldo = if (e.saldoTexto.isBlank()) Money.ZERO else MoedaBr.interpretar(e.saldoTexto)
-            if (saldo == null ||
-                saldo.cents > Money.MAX_LANCAMENTO_CENTS ||
-                -saldo.cents > Money.MAX_LANCAMENTO_CENTS
-            ) {
-                erros += ErroConta.SALDO_INVALIDO
-            }
+            val saldo = saldoInformado(e)
+            if (saldo == null) erros += ErroConta.SALDO_INVALIDO
             val cartao = e.tipo == TipoConta.CARTAO_CREDITO
             val fechamento = e.fechamentoTexto.toIntOrNull()?.takeIf { it in Conta.DIAS_DA_FATURA }
             val vencimento = e.vencimentoTexto.toIntOrNull()?.takeIf { it in Conta.DIAS_DA_FATURA }
@@ -116,6 +111,12 @@ class ContaEditViewModel
                     )
                 gravar { cadastros.salvarConta(conta) }
             }
+        }
+
+        /** Saldo inicial digitado, ou `null` se inválido; o cartão de crédito não tem saldo inicial. */
+        private fun saldoInformado(e: ContaEditUiState): Money? {
+            if (e.saldoTexto.isBlank() || e.tipo == TipoConta.CARTAO_CREDITO) return Money.ZERO
+            return MoedaBr.interpretar(e.saldoTexto)?.takeIf { kotlin.math.abs(it.cents) <= Money.MAX_LANCAMENTO_CENTS }
         }
 
         /** Pede a exclusão: conta os lançamentos e oferece as outras contas como destino. */

@@ -21,6 +21,7 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 | [004 Código limpo](../specs/004-codigo-limpo/tasks.md) | Concluída |
 | [005 Categorias e regra 50/30/20](../specs/005-categorias-e-regra/tasks.md) | Concluída |
 | [006 Formas de transação e visual próprio](../specs/006-transacoes-e-visual/tasks.md) | Concluída |
+| [007 Polimento visual](../specs/007-polimento-visual/spec.md) | Concluída |
 
 ## Entrega 1: categorias e telas
 
@@ -77,6 +78,14 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 - [X] D13 Filtro e total por forma de transação
 - [X] D14 Animações entre telas e nas listas (US6)
 - [X] D15 Animações nas peças: botões, cartões, gráficos e valores (US6)
+
+## Entrega 7: polimento visual
+
+- [X] P1 Transições sem sobreposição e abas com esmaecer
+- [X] P2 Cartão em Contas e na edição de conta
+- [X] P3 Resumo, botões e confirmação nas faturas
+- [X] P4 Relatórios: formas com o visual das categorias
+- [X] P5 Lista, valor digitado e escopo das parcelas
 
 ## Outras pendências
 

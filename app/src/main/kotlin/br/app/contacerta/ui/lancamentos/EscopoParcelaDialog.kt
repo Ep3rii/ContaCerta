@@ -19,17 +19,22 @@ fun EscopoParcelaDialog(
     perigo: Boolean = false,
 ) {
     Janela(stringResource(titulo), onCancelar) {
-        ROTULOS.forEach { (escopo, rotulo) ->
-            OpcaoDescrita(stringResource(rotulo), "", {
-                onEscolher(escopo)
-            }, Modifier.testTag(TagsFormulario.escopo(escopo)), perigo = perigo)
+        ROTULOS.forEach { (escopo, textos) ->
+            OpcaoDescrita(
+                stringResource(textos.first),
+                stringResource(textos.second),
+                { onEscolher(escopo) },
+                Modifier.testTag(TagsFormulario.escopo(escopo)),
+                // Ao excluir, só a opção que apaga tudo fica em vermelho.
+                perigo = perigo && escopo == EscopoParcela.TODAS,
+            )
         }
     }
 }
 
-private val ROTULOS: List<Pair<EscopoParcela, Int>> =
+private val ROTULOS: List<Pair<EscopoParcela, Pair<Int, Int>>> =
     listOf(
-        EscopoParcela.SO_ESTA to R.string.parcela_so_esta,
-        EscopoParcela.PROXIMAS to R.string.parcela_proximas,
-        EscopoParcela.TODAS to R.string.parcela_todas,
+        EscopoParcela.SO_ESTA to (R.string.parcela_so_esta to R.string.parcela_so_esta_desc),
+        EscopoParcela.PROXIMAS to (R.string.parcela_proximas to R.string.parcela_proximas_desc),
+        EscopoParcela.TODAS to (R.string.parcela_todas to R.string.parcela_todas_desc),
     )

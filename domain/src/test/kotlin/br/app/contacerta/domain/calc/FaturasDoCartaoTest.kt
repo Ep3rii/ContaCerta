@@ -51,6 +51,7 @@ class FaturasDoCartaoTest {
         assertEquals(SituacaoFatura.FECHADA, marco.situacao)
         assertEquals(SituacaoFatura.ABERTA, f[0].situacao)
         assertEquals(Money(50_00), f[0].falta)
+        assertEquals(listOf(SituacaoFatura.FECHADA, SituacaoFatura.ABERTA), FaturasDoCartao.emOrdemDeAtencao(f).map { it.situacao })
     }
 
     @Test
