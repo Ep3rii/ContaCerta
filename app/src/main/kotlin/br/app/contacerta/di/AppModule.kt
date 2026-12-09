@@ -4,6 +4,7 @@ import br.app.contacerta.domain.lancamento.CarregarFormulario
 import br.app.contacerta.domain.lancamento.DesfazerExclusao
 import br.app.contacerta.domain.lancamento.ExcluirLancamento
 import br.app.contacerta.domain.lancamento.GerarRepeticoes
+import br.app.contacerta.domain.lancamento.PagarFatura
 import br.app.contacerta.domain.lancamento.SalvarLancamento
 import br.app.contacerta.domain.regra.GarantirGrupos
 import br.app.contacerta.domain.repo.CadastroRepository
@@ -29,6 +30,9 @@ object AppModule {
 
     @Provides
     fun salvarLancamento(repo: LancamentoRepository): SalvarLancamento = SalvarLancamento(repo)
+
+    @Provides
+    fun pagarFatura(repo: LancamentoRepository): PagarFatura = PagarFatura(SalvarLancamento(repo))
 
     @Provides
     fun garantirGrupos(cadastros: CadastroRepository): GarantirGrupos = GarantirGrupos(cadastros)

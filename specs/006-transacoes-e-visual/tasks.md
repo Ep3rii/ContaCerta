@@ -21,7 +21,7 @@ Ordem e entregas: [roadmap](../../docs/roadmap.md).
 ## Entrega 6
 
 - [X] D11 Faturas na tela Contas (US3)
-- [ ] D12 Pagar fatura, inclusive em parte, e aviso de despesa em dobro (US3)
+- [X] D12 Pagar fatura, inclusive em parte, e aviso de despesa em dobro (US3)
 - [ ] D13 Filtro e total por forma de transação
 - [ ] D14 Animações entre telas e nas listas (US6)
 - [ ] D15 Animações nas peças: botões, cartões, gráficos e valores (US6)

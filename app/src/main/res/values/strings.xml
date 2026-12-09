@@ -188,6 +188,11 @@
     <string name="fatura_fechada">A pagar</string>
     <string name="fatura_paga">Paga</string>
     <string name="contas_fatura_atual">Fatura %1$s · vence %2$s</string>
+    <string name="fatura_pagar">Pagar fatura</string>
+    <string name="fatura_pagar_de">Pagar com</string>
+    <string name="fatura_confirmar_pagamento">Pagar</string>
+    <string name="fatura_pagar_ajuda">O valor sai da conta escolhida e vai para o cartão. Pode ser só uma parte: o resto continua a pagar.</string>
+    <string name="aviso_despesa_em_dobro">Você já tem um cartão de crédito cadastrado. Lançar a fatura como saída conta as compras duas vezes: use "Pagar fatura" no cartão, em Contas.</string>
     <string name="buscar_opcao">Buscar</string>
     <string name="buscar">Buscar na descrição</string>
     <string name="limpar_busca">Limpar busca</string>
