@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.21.0](https://github.com/Ep3rii/ContaCerta/compare/v0.20.1...v0.21.0) (2026-12-09)
+
+
+### Novidades
+
+* relatórios por período, seletores e calendário próprios, abertura e categorias de entrada e saída ([#68](https://github.com/Ep3rii/ContaCerta/issues/68)) ([965b2df](https://github.com/Ep3rii/ContaCerta/commit/965b2dfcd666d2e21b621660a28b623e5ff797a2))
+
 ## [0.20.1](https://github.com/Ep3rii/ContaCerta/compare/v0.20.0...v0.20.1) (2026-12-09)
 
 
