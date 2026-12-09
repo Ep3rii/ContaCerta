@@ -73,7 +73,8 @@ class InicioViewModel
                 consulta.observarRecentes(hoje, ULTIMAS),
                 cadastros.observarCategorias(),
             ) { (resumo, resultado), contas, saldos, recentes, categorias ->
-                val ativas = contas.filter { !it.arquivada }
+                // O cartão de crédito fica fora do saldo total: a compra só pesa quando a fatura é paga.
+                val ativas = contas.filter { !it.arquivada && it.tipo.entraNoSaldoTotal }
                 val nomesContas = contas.associate { it.id to it.nome }
                 val nomesCategorias = categorias.associate { it.id to it.nome }
                 InicioUiState(

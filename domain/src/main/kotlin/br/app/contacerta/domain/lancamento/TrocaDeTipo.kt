@@ -13,7 +13,8 @@ object TrocaDeTipo {
 
     /**
      * Formulário no novo [tipo]: limpa a categoria incompatível, escolhe a categoria padrão de uma transferência e
-     * refaz o grupo, para a regra de uma saída não ficar numa entrada (nem o contrário).
+     * refaz o grupo, para a regra de uma saída não ficar numa entrada (nem o contrário). A modalidade que o novo tipo não
+     * aceita, como o parcelado numa entrada, volta para "na hora".
      */
     fun aplicar(
         form: FormularioLancamento,
@@ -31,7 +32,7 @@ object TrocaDeTipo {
             categoriaId = categoria?.id,
             subcategoriaId = form.subcategoriaId.takeIf { mantida != null },
             grupoId = grupo(tipo, categoria, grupos),
-        )
+        ).let { novo -> novo.forma?.let(novo::comForma) ?: novo }
     }
 
     /** Grupo padrão da [categoria]; sem ele, uma saída fica sem grupo, para a pessoa escolher a faixa da regra. */

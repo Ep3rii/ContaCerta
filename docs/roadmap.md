@@ -68,7 +68,7 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 - [X] D7 Forma de transação e suas opções no formulário (US2)
 - [X] D8 Parcelas: criar, editar e excluir; saldo só até hoje (US2, FR-004)
 - [X] D9 Transferência sem categoria, com forma (US5)
-- [ ] D10 Cadastro do cartão de crédito e compra no crédito (US3)
+- [X] D10 Cadastro do cartão de crédito e compra no crédito (US3)
 
 ## Entrega 6: faturas e animações
 

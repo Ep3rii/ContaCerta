@@ -169,6 +169,10 @@
     <string name="parcela_proximas">Esta e as próximas</string>
     <string name="parcela_todas">Todas as parcelas</string>
     <string name="parcela_excluir_titulo">Excluir quais parcelas?</string>
+    <string name="conta_dia_fechamento">Fatura fecha no dia</string>
+    <string name="conta_dia_vencimento">Fatura vence no dia</string>
+    <string name="erro_dia_fatura">Um dia de 1 a 31</string>
+    <string name="conta_cartao_ajuda">As compras no crédito ficam na fatura e só mudam o saldo total quando ela é paga. Compras no dia do fechamento já vão para a fatura seguinte.</string>
     <string name="buscar_opcao">Buscar</string>
     <string name="buscar">Buscar na descrição</string>
     <string name="limpar_busca">Limpar busca</string>

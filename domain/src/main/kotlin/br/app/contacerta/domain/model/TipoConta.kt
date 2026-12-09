@@ -14,4 +14,7 @@ enum class TipoConta {
 
     /** Transferir para uma conta destas conta como Futuro na regra 50/30/20 (spec 005). */
     val guardaDinheiro: Boolean get() = this == POUPANCA || this == INVESTIMENTO
+
+    /** O cartão de crédito fica fora do saldo total: as compras só pesam quando a fatura é paga (spec 006, FR-005). */
+    val entraNoSaldoTotal: Boolean get() = this != CARTAO_CREDITO
 }

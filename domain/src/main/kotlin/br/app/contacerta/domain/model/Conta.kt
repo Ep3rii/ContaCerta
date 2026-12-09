@@ -23,5 +23,8 @@ data class Conta(
 
     companion object {
         const val NOME_MAX = 60
+
+        /** Dias aceitos para o fechamento e o vencimento da fatura. */
+        val DIAS_DA_FATURA = 1..31
     }
 }

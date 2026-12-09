@@ -15,6 +15,9 @@ data class ContaEditUiState(
     val cor: Int = PALETA_CONTAS.first(),
     val icone: String = ListaSugerida.iconePara(TipoConta.CORRENTE),
     val arquivada: Boolean = false,
+    /** Só no cartão de crédito: dias em que a fatura fecha e vence. */
+    val fechamentoTexto: String = "",
+    val vencimentoTexto: String = "",
     val erros: Set<ErroConta> = emptySet(),
     val excluindo: PedidoExclusao? = null,
 )

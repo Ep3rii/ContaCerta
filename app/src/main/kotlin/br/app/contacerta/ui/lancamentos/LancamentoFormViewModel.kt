@@ -8,6 +8,7 @@ import br.app.contacerta.di.Hoje
 import br.app.contacerta.domain.lancamento.CampoLancamento
 import br.app.contacerta.domain.lancamento.CarregarFormulario
 import br.app.contacerta.domain.lancamento.CategoriasCompativeis
+import br.app.contacerta.domain.lancamento.ContaDaForma
 import br.app.contacerta.domain.lancamento.ContextoCadastros
 import br.app.contacerta.domain.lancamento.ErroCampo
 import br.app.contacerta.domain.lancamento.EscopoParcela
@@ -143,9 +144,10 @@ class LancamentoFormViewModel
 
         private fun recalcularListas() {
             _estado.update { s ->
-                val f = s.form
+                val f = ContaDaForma.ajustar(s.form, todasContas)
                 s.copy(
-                    contas = todasContas.filter { !it.arquivada || it.id == f.contaId || it.id == f.contaDestinoId },
+                    form = f,
+                    contas = ContaDaForma.opcoes(f, todasContas),
                     categorias = CategoriasCompativeis.filtrar(f.tipo, todasCategorias),
                     subcategorias = todasSubcategorias.filter { it.categoriaId == f.categoriaId && !it.arquivada },
                 )
@@ -164,12 +166,7 @@ class LancamentoFormViewModel
 
         fun onTipo(tipo: TipoLancamento) {
             if (tipo != _estado.value.form.tipo) regraEscolhidaPeloUsuario = false
-            editar(CampoLancamento.GRUPO) { f ->
-                TrocaDeTipo.aplicar(f, tipo, todasCategorias, _estado.value.grupos).let { n ->
-                    n.forma?.let(n::comForma)
-                        ?: n
-                }
-            }
+            editar(CampoLancamento.GRUPO) { f -> TrocaDeTipo.aplicar(f, tipo, todasCategorias, _estado.value.grupos) }
             _estado.update { it.copy(erros = it.erros - CampoLancamento.CATEGORIA - CampoLancamento.CONTA_DESTINO) }
             recalcularListas()
         }
@@ -186,7 +183,10 @@ class LancamentoFormViewModel
 
         fun onRepetir(repetir: Boolean): Unit = editar(CampoLancamento.DATA) { it.copy(repetir = repetir) }
 
-        fun onForma(forma: FormaTransacao): Unit = editar(null) { it.comForma(forma) }
+        fun onForma(forma: FormaTransacao) {
+            editar(CampoLancamento.CONTA) { it.comForma(forma) }
+            recalcularListas()
+        }
 
         fun onModalidade(modalidade: Modalidade): Unit = editar(null) { it.comModalidade(modalidade).copy(repetir = false) }
 
@@ -285,10 +285,7 @@ class LancamentoFormViewModel
                         _eventos.send(EventoForm.Salvo)
                     }
                     is ResultadoSalvar.Invalido -> _estado.update { it.copy(salvando = false, erros = r.erros) }
-                    is ResultadoSalvar.FalhaGravacao ->
-                        _estado.update {
-                            it.copy(salvando = false, falhaGravacao = true)
-                        }
+                    is ResultadoSalvar.FalhaGravacao -> _estado.update { it.copy(salvando = false, falhaGravacao = true) }
                 }
             }
         }
