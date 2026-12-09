@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.20.1](https://github.com/Ep3rii/ContaCerta/compare/v0.20.0...v0.20.1) (2026-12-09)
+
+
+### Correções
+
+* lançamentos não somem mais ao sincronizar dois aparelhos ([#64](https://github.com/Ep3rii/ContaCerta/issues/64)) ([e9069a7](https://github.com/Ep3rii/ContaCerta/commit/e9069a70dc2f523b157de62700cb84986f54ad23))
+
 ## [0.20.0](https://github.com/Ep3rii/ContaCerta/compare/v0.19.0...v0.20.0) (2026-12-09)
 
 
