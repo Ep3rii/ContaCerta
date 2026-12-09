@@ -36,9 +36,12 @@ internal fun TotaisDoPeriodo(r: Resumo) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { cartoes.forEach { it(Modifier.weight(1f)) } }
         }
         val estilo = MaterialTheme.typography.bodySmall
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(stringResource(R.string.vg_transferido), style = estilo)
-            ValorMonetario(r.transferido, estilo = EstiloValor.TRANSFERENCIA, textStyle = estilo)
+        // Sem transferências no período, a linha some em vez de mostrar R$ 0,00.
+        if (!r.transferido.isZero) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(stringResource(R.string.vg_transferido), style = estilo)
+                ValorMonetario(r.transferido, estilo = EstiloValor.TRANSFERENCIA, textStyle = estilo)
+            }
         }
         Text(pluralStringResource(R.plurals.contas_lancamentos, r.quantidade, r.quantidade), style = estilo)
     }

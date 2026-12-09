@@ -88,7 +88,8 @@ class LancamentoFluxoTest {
         salvarEVoltarParaLista()
         // A lista pode ainda estar entrando na tela depois de salvar.
         compose.waitUntil(espera) {
-            runCatching { compose.onNodeWithText("−R$ 487,30").assertIsDisplayed() }.isSuccess
+            // O saldo do rodapé também mostra −R$ 487,30: basta uma das ocorrências estar à vista.
+            runCatching { compose.onAllNodesWithText("−R$ 487,30")[0].assertIsDisplayed() }.isSuccess
         }
 
         compose.onNodeWithContentDescription("Editar, Duplicar, Excluir").performClick()

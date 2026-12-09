@@ -8,7 +8,7 @@ decidido. A ordem das próximas implementações fica no [roadmap](docs/roadmap.
 
 ## Estado atual
 
-O app está em **pré-alfa** e já serve para o uso diário. A versão mais recente está em
+O app está na **versão 1.0**, o primeiro lançamento oficial, depois da auditoria visual completa (spec 012). A versão mais recente está em
 [Releases](https://github.com/Ep3rii/ContaCerta/releases).
 
 | Área | Situação |
@@ -60,6 +60,8 @@ Continuam valendo. Antes de mudar uma delas, leia o motivo.
 | Data | Decisão | Por que deu certo |
 | --- | --- | --- |
 | 2026-12-04 | Guardar tudo no aparelho, com o banco criptografado | O app funciona sem internet e sem cadastro |
+| 2026-12-09 | Versão 1.0.0 como lançamento oficial, sem a marca de pré-lançamento e com deployment registrado no ambiente de produção | Pedido do mantenedor depois da auditoria visual; o código e a assinatura não mudam, então quem já usa só atualiza |
+| 2026-12-09 | Um só jeito de mostrar sinais ("+R$" e "−R$") e formulários sempre em linhas dentro de cartões | A auditoria achou três sinais diferentes e dois estilos de formulário |
 | 2026-12-09 | Revisão antes de importar refaz a leitura do arquivo a cada correção, em vez de guardar o estado da leitura | Sem estado escondido entre telas; o arquivo já está no aparelho e a leitura é rápida |
 | 2026-12-09 | Tela de ajuste das colunas só quando o app não tem certeza, com o ajuste guardado pelos títulos | Planilhas conhecidas seguem direto; fatura de cartão e planilhas sem título deixam de entrar erradas |
 | 2026-12-09 | Importação reconhece sozinha cabeçalho, sinônimos em português e inglês, valor único e data pelo conteúdo | Extratos de banco entram sem a pessoa montar a planilha no modelo do app |

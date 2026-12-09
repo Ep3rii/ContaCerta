@@ -34,6 +34,8 @@ fun BarraConsulta(
     acoes: @Composable () -> Unit = {},
 ) {
     val f = estado.filtro
+    // No extrato de um banco, o banco é o assunto da tela, não um filtro: não conta nem pede "Limpar filtros".
+    val criterios = f.criterios - if (f.contaId != null) 1 else 0
     Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         CampoBusca(f.texto, onTexto, Modifier.testTag(TagsLista.BUSCA))
         // Com a fonte ampliada, as fichas rolam para o lado em vez de quebrar o texto.
@@ -59,11 +61,11 @@ fun BarraConsulta(
         Row(verticalAlignment = Alignment.CenterVertically) {
             BotaoTextoIcone(
                 Icons.Filled.FilterList,
-                if (f.ativo) stringResource(R.string.filtros_ativos, f.criterios) else stringResource(R.string.filtros),
+                if (criterios > 0) stringResource(R.string.filtros_ativos, criterios) else stringResource(R.string.filtros),
                 onAbrirFiltros,
                 Modifier.testTag(TagsLista.FILTROS),
             )
-            if (f.ativo) BotaoTexto(stringResource(R.string.limpar_filtros), onLimpar, Modifier.testTag(TagsLista.LIMPAR))
+            if (criterios > 0) BotaoTexto(stringResource(R.string.limpar_filtros), onLimpar, Modifier.testTag(TagsLista.LIMPAR))
             Spacer(Modifier.weight(1f))
             acoes()
         }

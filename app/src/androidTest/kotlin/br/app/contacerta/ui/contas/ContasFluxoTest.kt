@@ -135,7 +135,9 @@ class ContasFluxoTest {
         // US5-6: a lista abre filtrada pela conta.
         // Spec 007: a lista vira o extrato do banco, com os totais do período no topo.
         esperarTexto("1 lançamento no período")
-        compose.onNodeWithText("Filtros (1)").assertIsDisplayed()
+        // O banco é o assunto do extrato, não um filtro: nada de "Filtros (1)" nem "Limpar filtros".
+        compose.onNodeWithText("Filtros").assertIsDisplayed()
+        check(compose.onAllNodesWithText("Limpar filtros").fetchSemanticsNodes().isEmpty()) { "Limpar filtros no extrato" }
     }
 
     @Test

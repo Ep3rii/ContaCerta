@@ -419,7 +419,7 @@
     <string name="conta_editar_titulo">Editar conta</string>
     <string name="conta_nome">Nome</string>
     <string name="conta_tipo">Tipo</string>
-    <string name="conta_saldo_inicial">Saldo inicial</string>
+    <string name="conta_saldo_inicial">Saldo inicial (R$)</string>
     <string name="conta_cor">Cor</string>
     <string name="conta_icone">Ícone</string>
     <string name="conta_arquivada">Arquivada (some dos formulários, mantém o histórico)</string>
@@ -475,7 +475,7 @@
     <string name="faixa_desejos">Desejos</string>
     <string name="faixa_futuro">Futuro</string>
     <string name="metas_nome">Nome</string>
-    <string name="metas_meta">Meta</string>
+    <string name="metas_meta">Meta (%)</string>
     <string name="faixa_nenhuma">Fora da regra</string>
     <string name="editar_item">Editar %1$s</string>
 
@@ -518,7 +518,7 @@
     <string name="metas_texto">Dê a cada faixa o nome que fizer sentido para você. As duas primeiras atingem a meta quando ficam até o percentual; a terceira, quando chega a pelo menos o percentual. As três metas precisam somar 100%.</string>
     <string name="metas_soma">Soma: %1$d%%</string>
     <string name="metas_erro_soma">As metas precisam somar 100%% (agora somam %1$d%%).</string>
-    <string name="metas_padrao">Voltar para 50/30/20</string>
+    <string name="metas_padrao">Voltar ao padrão (50/30/20)</string>
     <string name="metas_salvas">Metas salvas</string>
     <!-- Conta e sincronização (US7) -->
     <string name="mais_conta">Sincronização</string>
@@ -685,7 +685,7 @@
     <string name="mais_sobre_desc">Versão, privacidade e bibliotecas usadas</string>
     <string name="sobre_titulo">Sobre</string>
     <string name="sobre_versao">Versão %1$s</string>
-    <string name="sobre_descricao">Controle de finanças pessoais que funciona sem internet. Os dados ficam criptografados no aparelho e, se você entrar com uma conta, são sincronizados com segurança entre os seus aparelhos Android.</string>
+    <string name="sobre_descricao">Controle de finanças pessoais que funciona sem internet. Os dados ficam criptografados no aparelho; com a sincronização ligada, um arquivo cifrado com a sua senha mantém seus aparelhos iguais pela nuvem que você escolher.</string>
     <string name="sobre_privacidade_titulo">Privacidade</string>
     <string name="sobre_privacidade">O ContaCerta não tem anúncios nem rastreamento, e o app nem sequer tem permissão para acessar a internet. Descrições, valores e nomes de contas ficam neste aparelho. Se você ligar a sincronização, eles vão cifrados com a sua senha para o serviço que você escolher.</string>
     <string name="sobre_bibliotecas_titulo">Bibliotecas de código aberto</string>

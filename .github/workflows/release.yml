@@ -58,7 +58,8 @@ jobs:
     timeout-minutes: 45
     environment:
       name: producao
-      deployment: false # usa só os secrets do ambiente; o app ainda é pré-alfa e publica apenas Releases
+      # Desde a 1.0.0 cada versão publicada fica registrada como deployment do ambiente de produção.
+      deployment: true
     permissions:
       contents: write
     env:
