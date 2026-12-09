@@ -162,4 +162,19 @@ class CategoriasViewModelTest {
             vm.restaurarPadrao()
             assertEquals("30", vm.estado.value.desejos)
         }
+
+    @Test
+    fun `nomes das faixas sao salvos e vazio volta ao padrao`() =
+        runTest {
+            config.config.value = ConfigUsuario(nomeDesejos = "Lazer")
+            val vm = MetasViewModel(config)
+            assertEquals("Lazer", vm.estado.value.nomes[FaixaRegra.DESEJOS])
+            vm.renomear(FaixaRegra.NECESSIDADES, "  Essenciais ")
+            vm.renomear(FaixaRegra.DESEJOS, "")
+            vm.salvar()
+            vm.salvo.first()
+            assertEquals(ConfigUsuario(nomeNecessidades = "Essenciais"), config.config.value)
+            vm.restaurarPadrao()
+            assertTrue(vm.estado.value.nomes.isEmpty())
+        }
 }

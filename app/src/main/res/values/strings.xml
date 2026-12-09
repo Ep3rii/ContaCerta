@@ -39,9 +39,17 @@
 
     <!-- Onboarding (FR-017, FR-026) -->
     <string name="onboarding_titulo">Bem-vindo ao ContaCerta</string>
-    <string name="onboarding_texto">Seus dados ficam neste aparelho e funcionam sem internet. Como você quer começar?</string>
+    <string name="onboarding_texto">Organize entradas, saídas e contas e veja se o seu dinheiro cabe na regra 50/30/20.</string>
+    <string name="onboarding_ponto_aparelho">Seus dados ficam neste aparelho, criptografados</string>
+    <string name="onboarding_ponto_internet">Funciona sem internet e sem cadastro</string>
+    <string name="onboarding_ponto_nuvem">Sincronize pela sua própria nuvem, se quiser</string>
+    <string name="onboarding_comecar">Como você quer começar?</string>
+    <string name="onboarding_recomendado">Recomendado</string>
+    <string name="onboarding_saidas">Saídas: %1$s</string>
+    <string name="onboarding_entradas">Entradas: %1$s</string>
+    <string name="onboarding_previa_desc">Bancos: %1$s. Saídas: %2$s. Entradas: %3$s.</string>
     <string name="onboarding_lista_sugerida">Usar lista sugerida</string>
-    <string name="onboarding_lista_sugerida_desc">10 contas e 22 categorias prontas para editar</string>
+    <string name="onboarding_lista_sugerida_desc">10 bancos e 10 categorias prontos para editar</string>
     <string name="onboarding_vazio">Começar vazio</string>
     <string name="onboarding_vazio_desc">Você cria suas contas e categorias</string>
     <string name="onboarding_erro">Não foi possível preparar o app neste aparelho. Libere espaço e tente de novo.</string>
@@ -410,6 +418,8 @@
     <string name="faixa_necessidades">Necessidades</string>
     <string name="faixa_desejos">Desejos</string>
     <string name="faixa_futuro">Futuro</string>
+    <string name="metas_nome">Nome</string>
+    <string name="metas_meta">Meta</string>
     <string name="faixa_nenhuma">Fora da regra</string>
     <string name="editar_item">Editar %1$s</string>
 
@@ -423,7 +433,7 @@
     <string name="regra_acima">%1$s acima</string>
     <string name="regra_faltam">faltam %1$s</string>
     <string name="regra_guardar">Guarde %1$s para o futuro e feche o período dentro da regra.</string>
-    <string name="regra_guardar_como">Transfira para uma conta Poupança ou Investimento, ou registre uma saída em Futuro.</string>
+    <string name="regra_guardar_como">Transfira para uma conta Poupança ou Investimento, ou registre uma saída em %1$s.</string>
     <string name="regra_meta_max">meta até %1$d%%</string>
     <string name="regra_meta_min">meta de pelo menos %1$d%%</string>
     <string name="regra_dentro">Dentro da meta</string>
@@ -434,8 +444,8 @@
     <string name="alerta_gastou_a_mais">Você gastou %1$s a mais do que recebeu neste período.</string>
     <string name="alerta_sobrou">Sobraram %1$s depois de todas as despesas.</string>
     <string name="alerta_maior_categoria">A maior despesa é %1$s, com %2$s do total gasto.</string>
-    <string name="alerta_futuro_abaixo">Você destinou apenas %1$s da renda ao futuro. A meta é %2$d%%.</string>
-    <string name="alerta_necessidades_acima">Necessidades consomem %1$s da renda, acima da meta de %2$d%%.</string>
+    <string name="alerta_futuro_abaixo">%1$s: só %2$s da renda, abaixo da meta de %3$d%%.</string>
+    <string name="alerta_necessidades_acima">%1$s: %2$s da renda, acima da meta de %3$d%%.</string>
     <string name="alerta_neutro">Nenhum alerta para este período. Continue registrando seus lançamentos.</string>
     <string name="categorias_despesas">Despesas por categoria</string>
     <string name="categorias_sem_despesas">Nenhuma despesa registrada neste período.</string>
@@ -447,9 +457,9 @@
 
     <!-- Metas (US6-5) -->
     <string name="mais_metas">Metas da regra 50/30/20</string>
-    <string name="mais_metas_desc">Ajuste os percentuais de Necessidades, Desejos e Futuro</string>
+    <string name="mais_metas_desc">Ajuste os nomes e os percentuais de cada faixa</string>
     <string name="metas_titulo">Metas da regra 50/30/20</string>
-    <string name="metas_texto">Necessidades e Desejos atingem a meta quando ficam até o percentual; Futuro, quando chega a pelo menos o percentual. As três metas precisam somar 100%.</string>
+    <string name="metas_texto">Dê a cada faixa o nome que fizer sentido para você. As duas primeiras atingem a meta quando ficam até o percentual; a terceira, quando chega a pelo menos o percentual. As três metas precisam somar 100%.</string>
     <string name="metas_soma">Soma: %1$d%%</string>
     <string name="metas_erro_soma">As metas precisam somar 100%% (agora somam %1$d%%).</string>
     <string name="metas_padrao">Voltar para 50/30/20</string>

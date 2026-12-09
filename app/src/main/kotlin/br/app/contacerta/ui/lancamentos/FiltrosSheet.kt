@@ -19,6 +19,7 @@ import br.app.contacerta.domain.filter.FiltroLancamentos
 import br.app.contacerta.domain.model.FaixaRegra
 import br.app.contacerta.domain.model.FormaTransacao
 import br.app.contacerta.domain.model.Id
+import br.app.contacerta.ui.cadastros.nome
 import br.app.contacerta.ui.cadastros.rotulo
 import br.app.contacerta.ui.components.BotaoContorno
 import br.app.contacerta.ui.components.BotaoPrincipal
@@ -106,7 +107,7 @@ fun FiltrosConteudo(
         )
         SeletorOpcoes<FaixaRegra?>(
             rotulo = stringResource(R.string.regra_titulo),
-            opcoes = listOf<Pair<FaixaRegra?, String>>(null to todas) + FaixaRegra.entries.map { it to stringResource(it.rotulo()) },
+            opcoes = listOf<Pair<FaixaRegra?, String>>(null to todas) + FaixaRegra.entries.map { it to it.nome() },
             selecionado = f.regra?.faixa,
             onSelecionar = { faixa -> onFiltrar { it.copy(regra = faixa?.let { x -> FiltroFaixa.de(x, estado.grupos) }) } },
             tag = TagsFiltros.REGRA,

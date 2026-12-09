@@ -94,7 +94,7 @@ private fun CamposCategoria(
         DivisorCartao()
         LinhaSelecao(
             stringResource(R.string.regra_titulo),
-            FaixaRegra.entries.map { it.name to stringResource(it.rotulo()) } +
+            FaixaRegra.entries.map { it.name to it.nome() } +
                 (SEM_REGRA to stringResource(R.string.categoria_regra_escolher)),
             estado.faixa(form.grupoPadraoId)?.name ?: SEM_REGRA,
             null,

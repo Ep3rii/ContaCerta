@@ -16,7 +16,7 @@ import br.app.contacerta.R
 import br.app.contacerta.domain.calc.ResultadoFaixa
 import br.app.contacerta.domain.format.PercentualBr
 import br.app.contacerta.domain.model.Money
-import br.app.contacerta.ui.cadastros.rotulo
+import br.app.contacerta.ui.cadastros.nome
 
 /** Faixa da regra com o percentual, a meta e a barra. */
 @Composable
@@ -27,7 +27,7 @@ internal fun LinhaFaixa(
     Column(Modifier.semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         // Com a fonte ampliada, o percentual desce para a linha de baixo em vez de quebrar o nome.
         FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(stringResource(f.faixa.rotulo()), style = MaterialTheme.typography.bodyMedium)
+            Text(f.faixa.nome(), style = MaterialTheme.typography.bodyMedium)
             Text(
                 stringResource(R.string.inicio_faixa, PercentualBr.formatar(f.realizado, receitas), f.meta),
                 style = MaterialTheme.typography.bodyMedium,

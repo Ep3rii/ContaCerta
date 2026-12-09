@@ -14,8 +14,9 @@ import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.KeyboardType
 
-/** Linha com texto digitável; tocar em qualquer ponto dela dá foco ao campo. */
+/** Linha com texto digitável; tocar em qualquer ponto dela dá foco ao campo. [teclado] escolhe letras ou números. */
 @Composable
 fun LinhaTexto(
     rotulo: String,
@@ -24,6 +25,7 @@ fun LinhaTexto(
     erro: String?,
     modifier: Modifier = Modifier,
     umaLinha: Boolean = true,
+    teclado: KeyboardType = KeyboardType.Text,
 ) {
     BasicTextField(
         value = texto,
@@ -33,7 +35,8 @@ fun LinhaTexto(
         cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
         keyboardOptions =
             KeyboardOptions(
-                capitalization = KeyboardCapitalization.Sentences,
+                capitalization = if (teclado == KeyboardType.Text) KeyboardCapitalization.Sentences else KeyboardCapitalization.None,
+                keyboardType = teclado,
                 imeAction = if (umaLinha) ImeAction.Next else ImeAction.Default,
             ),
         modifier = modifier.fillMaxWidth().semantics { erro?.let { error(it) } },

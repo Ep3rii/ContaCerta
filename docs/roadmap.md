@@ -96,6 +96,16 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 - [X] P13 Auditoria visual no emulador em três tamanhos
 - [X] P14 Tipo do lançamento na mesma faixa segmentada
 
+## Entrega 8: primeiro uso e ajustes
+
+[Spec 008](../specs/008-primeiro-uso-e-ajustes/spec.md).
+
+- [X] Q1 Parcelas só com números
+- [X] Q2 Nomes editáveis das faixas da regra, sincronizados
+- [X] Q3 Lista sugerida com bancos populares e 5 + 5 categorias
+- [X] Q4 Primeira abertura no visual do app
+- [ ] Q5 Importar planilhas em outros formatos (aguardando decisão sobre as sugestões)
+
 ## Outras pendências
 
 O que depende do mantenedor, a dívida técnica e o histórico de decisões estão em

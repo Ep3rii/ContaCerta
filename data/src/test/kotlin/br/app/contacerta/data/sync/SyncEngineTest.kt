@@ -105,7 +105,7 @@ class SyncEngineTest {
             assertEquals(setOf("la", "lb"), a.ativos().map { it.id }.toSet())
             assertEquals(setOf("la", "lb"), b.ativos().map { it.id }.toSet())
             assertTrue(b.ativos().all { it.contaId == nubankA }, "lançamento de B reapontado para a conta da nuvem")
-            assertEquals(22, b.cadastros.observarCategorias().first().size)
+            assertEquals(12, b.cadastros.observarCategorias().first().size)
         }
 
     @Test
@@ -260,7 +260,7 @@ class SyncEngineTest {
             a.sync.sincronizar()
             assertEquals(0, a.pendentes())
             a.db.syncDao().marcarTudoParaEnvio()
-            assertTrue(a.pendentes() >= 41)
+            assertTrue(a.pendentes() >= 27)
             repeat(60) { a.sync.sincronizar() }
             assertEquals(50, a.db.syncDao().observarLog().first().size)
         }

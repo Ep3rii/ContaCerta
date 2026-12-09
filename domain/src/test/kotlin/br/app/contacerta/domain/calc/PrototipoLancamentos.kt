@@ -5,7 +5,6 @@ import br.app.contacerta.domain.model.Lancamento
 import br.app.contacerta.domain.model.Money
 import br.app.contacerta.domain.model.TipoCategoria
 import br.app.contacerta.domain.model.TipoLancamento
-import br.app.contacerta.domain.seed.ListaSugerida
 import kotlinx.datetime.LocalDate
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.boolean
@@ -17,9 +16,8 @@ import kotlin.test.assertEquals
 
 /** Lançamentos da planilha de teste lidos pelo protótipo (scripts/gerar-golden.mjs), com ids = nomes. */
 object PrototipoLancamentos {
-    /** Categorias da lista sugerida, com id = nome. */
-    val categorias: Map<String, Categoria> =
-        ListaSugerida.gerar { "id" }.categorias.associate { it.nome to it.copy(id = it.nome) }
+    /** Categorias da planilha de referência, com id = nome. */
+    val categorias: Map<String, Categoria> = CategoriasDaReferencia.porNome
 
     private fun recurso(caminho: String) =
         Json.parseToJsonElement(

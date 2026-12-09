@@ -10,28 +10,31 @@ import br.app.contacerta.domain.model.TipoConta
 import br.app.contacerta.domain.model.novoIdAleatorio
 
 /**
- * Lista sugerida do documento de referência (FR-015, FR-017).
- *
- * Grupo padrão: o protótipo e a spec não definem um grupo por categoria, então só os casos inequívocos
- * recebem grupo padrão (ex.: Receitas → Receita, Moradia → Necessidades, Lazer → Desejos); as demais
- * categorias ficam sem grupo padrão e o usuário escolhe no lançamento.
+ * Lista sugerida da primeira abertura (spec 008): os 10 bancos mais usados no Brasil e 5 categorias de saída e 5 de
+ * entrada. As saídas cobrem as três faixas da regra 50/30/20, para que a regra já funcione sem cadastrar nada.
+ * As categorias internas de transferência entram junto, sem aparecer na lista de categorias.
  */
 object ListaSugerida {
+    /** (nome, cor ARGB): a cor lembra a do banco, para reconhecer a conta de relance. */
     private val contas =
         listOf(
-            "Banco do Brasil" to TipoConta.CORRENTE,
-            "Itaú" to TipoConta.CORRENTE,
-            "CEF 1" to TipoConta.CORRENTE,
-            "CEF 2" to TipoConta.POUPANCA,
-            "Sicredi" to TipoConta.CORRENTE,
-            "Inter" to TipoConta.CORRENTE,
-            "Nubank" to TipoConta.CORRENTE,
-            "Mercado Pago" to TipoConta.CARTEIRA,
-            "Honda" to TipoConta.CARTAO_OUTROS,
-            "C6 Bank" to TipoConta.CORRENTE,
-        )
+            "Nubank" to 0xFF820AD1,
+            "Itaú" to 0xFFEC7000,
+            "Bradesco" to 0xFFCC092F,
+            "Banco do Brasil" to 0xFF465EFF,
+            "Caixa" to 0xFF005CA9,
+            "Santander" to 0xFFEC0000,
+            "Inter" to 0xFFFF7A00,
+            "C6 Bank" to 0xFF242424,
+            "Mercado Pago" to 0xFF00A1E4,
+            "PicPay" to 0xFF11C76F,
+        ).map { (nome, cor) -> nome to cor.toInt() }
 
-    private val grupos =
+    /**
+     * Grupos que o app conhece pelo nome, com a faixa na regra. Servem também à importação (regra I2), que reconhece
+     * os grupos da planilha de referência.
+     */
+    private val gruposConhecidos =
         listOf(
             "Futuro financeiro" to FaixaRegra.FUTURO,
             "Transferência" to FaixaRegra.NENHUMA,
@@ -44,34 +47,27 @@ object ListaSugerida {
             "Reembolso" to FaixaRegra.NENHUMA,
         )
 
-    /** (nome, tipo, grupo padrão ou null). */
+    /** Grupos criados na primeira abertura: só os que as categorias sugeridas usam. */
+    private val gruposCriados = listOf("Necessidades", "Desejos", "Futuro financeiro", "Receita", "Transferência")
+
+    /** (nome, tipo, grupo padrão). */
     private val categorias =
         listOf(
-            Triple("Poupança e Investimentos", TipoCategoria.AMBOS, "Futuro financeiro"),
-            Triple("Receitas", TipoCategoria.RECEITA, "Receita"),
+            Triple("Moradia", TipoCategoria.DESPESA, "Necessidades"),
+            Triple("Alimentação", TipoCategoria.DESPESA, "Necessidades"),
+            Triple("Transporte", TipoCategoria.DESPESA, "Necessidades"),
+            Triple("Lazer", TipoCategoria.DESPESA, "Desejos"),
+            Triple("Investimentos", TipoCategoria.DESPESA, "Futuro financeiro"),
+            Triple("Salário", TipoCategoria.RECEITA, "Receita"),
+            Triple("Renda extra", TipoCategoria.RECEITA, "Receita"),
+            Triple("Rendimentos", TipoCategoria.RECEITA, "Receita"),
+            Triple("Vendas", TipoCategoria.RECEITA, "Receita"),
+            Triple("Reembolsos", TipoCategoria.RECEITA, "Receita"),
             Triple("TRANSF ENTRADA", TipoCategoria.TRANSFERENCIA, "Transferência"),
             Triple("TRANSF SAIDA", TipoCategoria.TRANSFERENCIA, "Transferência"),
-            Triple("Alimentação", TipoCategoria.DESPESA, "Necessidades"),
-            Triple("Dívidas e Ônus Reais", TipoCategoria.DESPESA, "Dívida"),
-            Triple("Não Classificado", TipoCategoria.AMBOS, "A classificar"),
-            Triple("Saúde", TipoCategoria.DESPESA, "Necessidades"),
-            Triple("Transporte", TipoCategoria.DESPESA, "Necessidades"),
-            Triple("Compras Pessoais", TipoCategoria.DESPESA, "Desejos"),
-            Triple("Despesas Gerais", TipoCategoria.DESPESA, null),
-            Triple("Pagamentos a Terceiros", TipoCategoria.AMBOS, null),
-            Triple("Contas Essenciais", TipoCategoria.DESPESA, "Necessidades"),
-            Triple("Cartão de Crédito", TipoCategoria.DESPESA, null),
-            Triple("Despesas Bancárias", TipoCategoria.DESPESA, null),
-            Triple("Lazer e Bem-estar", TipoCategoria.DESPESA, "Desejos"),
-            Triple("Moradia", TipoCategoria.DESPESA, "Necessidades"),
-            Triple("Impostos e Taxas", TipoCategoria.DESPESA, "Necessidades"),
-            Triple("Doações e Ajuda Familiar", TipoCategoria.AMBOS, null),
-            Triple("Educação", TipoCategoria.DESPESA, "Necessidades"),
-            Triple("Reembolsos", TipoCategoria.RECEITA, "Reembolso"),
-            Triple("Saques", TipoCategoria.AMBOS, null),
         )
 
-    /** Paleta acessível usada nas contas sugeridas (ARGB). */
+    /** Paleta acessível para contas novas (ARGB). */
     private val cores =
         listOf(
             0xFF1565C0,
@@ -89,17 +85,17 @@ object ListaSugerida {
     /** Gera os cadastros com IDs novos (cada aparelho gera os seus; a mescla por nome unifica — FR-030a). */
     fun gerar(novoId: () -> String = { novoIdAleatorio() }): CadastrosSugeridos {
         val gruposGerados =
-            grupos.mapIndexed { i, (nome, faixa) -> Grupo(id = novoId(), nome = nome, faixa = faixa, ordem = i) }
+            gruposCriados.mapIndexed { i, nome -> Grupo(id = novoId(), nome = nome, faixa = faixaDoGrupo(nome), ordem = i) }
         val grupoPorNome = gruposGerados.associateBy { it.nome }
         return CadastrosSugeridos(
             contas =
-                contas.mapIndexed { i, (nome, tipo) ->
+                contas.mapIndexed { i, (nome, cor) ->
                     Conta(
                         id = novoId(),
                         nome = nome,
-                        tipo = tipo,
-                        cor = cores[i % cores.size],
-                        icone = iconePara(tipo),
+                        tipo = TipoConta.CORRENTE,
+                        cor = cor,
+                        icone = iconePara(TipoConta.CORRENTE),
                         ordem = i,
                     )
                 },
@@ -110,10 +106,7 @@ object ListaSugerida {
                         id = novoId(),
                         nome = nome,
                         tipo = tipo,
-                        grupoPadraoId =
-                            grupo?.let {
-                                grupoPorNome.getValue(it).id
-                            },
+                        grupoPadraoId = grupoPorNome.getValue(grupo).id,
                         ordem = i,
                     )
                 },
@@ -122,21 +115,21 @@ object ListaSugerida {
 
     /**
      * Faixa da regra 50/30/20 de um grupo pelo nome (ex.: "Dívida" → Necessidades), comparando sem acentos e
-     * maiúsculas. Nomes fora da lista sugerida ficam fora da regra ([FaixaRegra.NENHUMA]). Usado ao criar grupos
+     * maiúsculas. Nomes fora dos grupos conhecidos ficam fora da regra ([FaixaRegra.NENHUMA]). Usado ao criar grupos
      * na importação (regra I2).
      */
     fun faixaDoGrupo(nome: String): FaixaRegra {
         val chave = TextoNormalizado.normalizar(nome)
-        return grupos.firstOrNull { (n, _) -> TextoNormalizado.normalizar(n) == chave }?.second ?: FaixaRegra.NENHUMA
+        return gruposConhecidos.firstOrNull { (n, _) -> TextoNormalizado.normalizar(n) == chave }?.second ?: FaixaRegra.NENHUMA
     }
 
-    /** `true` se [nome] é um dos grupos sugeridos, cuja faixa na regra já é conhecida. */
+    /** `true` se [nome] é um dos grupos conhecidos, cuja faixa na regra já é conhecida. */
     fun conheceGrupo(nome: String): Boolean {
         val chave = TextoNormalizado.normalizar(nome)
-        return grupos.any { (n, _) -> TextoNormalizado.normalizar(n) == chave }
+        return gruposConhecidos.any { (n, _) -> TextoNormalizado.normalizar(n) == chave }
     }
 
-    /** Cor da paleta das contas sugeridas para a conta de posição [indice] (repete após o fim da paleta). */
+    /** Cor da paleta para a conta de posição [indice] (repete após o fim da paleta). */
     fun cor(indice: Int): Int = cores[Math.floorMod(indice, cores.size)]
 
     /** Ícone padrão por tipo de conta. */

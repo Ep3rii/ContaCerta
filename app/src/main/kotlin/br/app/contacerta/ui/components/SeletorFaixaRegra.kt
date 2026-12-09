@@ -19,7 +19,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import br.app.contacerta.R
 import br.app.contacerta.domain.model.FaixaRegra
-import br.app.contacerta.ui.cadastros.rotulo
+import br.app.contacerta.ui.cadastros.nome
 
 private const val OPCOES_POR_LINHA = 2
 
@@ -48,7 +48,7 @@ fun SeletorFaixaRegra(
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 linha.forEach { opcao ->
                     Pilula(
-                        stringResource(opcao.rotulo()),
+                        opcao.nome(),
                         opcao == faixa,
                         { onFaixa(opcao) },
                         Modifier.weight(1f).testTag(tag(opcao)),

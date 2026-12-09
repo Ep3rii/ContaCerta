@@ -1,13 +1,16 @@
 package br.app.contacerta.ui.mais
 
 import br.app.contacerta.domain.model.ConfigUsuario
+import br.app.contacerta.domain.model.FaixaRegra
 
-/** Estado do formulário de metas (texto de cada campo, em pontos percentuais). */
+/** Estado do formulário de metas: nome de cada faixa e texto de cada percentual. */
 data class MetasUiState(
     val carregando: Boolean = true,
     val necessidades: String = "",
     val desejos: String = "",
     val futuro: String = "",
+    /** Nome digitado de cada faixa; ausente = nome padrão, ainda não mexido. */
+    val nomes: Map<FaixaRegra, String> = emptyMap(),
     val erroGravacao: Boolean = false,
 ) {
     /** Metas digitadas, ou `null` se algum campo não for um número inteiro. */
@@ -16,7 +19,14 @@ data class MetasUiState(
             val n = necessidades.toIntOrNull() ?: return null
             val d = desejos.toIntOrNull() ?: return null
             val f = futuro.toIntOrNull() ?: return null
-            return ConfigUsuario(n, d, f)
+            return ConfigUsuario(
+                n,
+                d,
+                f,
+                nomes[FaixaRegra.NECESSIDADES]?.let(ConfigUsuario::limparNome),
+                nomes[FaixaRegra.DESEJOS]?.let(ConfigUsuario::limparNome),
+                nomes[FaixaRegra.FUTURO]?.let(ConfigUsuario::limparNome),
+            )
         }
 
     /** Soma dos campos preenchidos. */

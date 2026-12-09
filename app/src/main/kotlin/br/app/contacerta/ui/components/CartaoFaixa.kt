@@ -19,7 +19,7 @@ import br.app.contacerta.domain.calc.ResultadoFaixa
 import br.app.contacerta.domain.calc.ResultadoRegra
 import br.app.contacerta.domain.format.PercentualBr
 import br.app.contacerta.domain.model.FaixaRegra
-import br.app.contacerta.ui.cadastros.rotulo
+import br.app.contacerta.ui.cadastros.nome
 
 /** Realizado, meta e situação de uma faixa da regra 50/30/20. A [escala] é a fração da renda que enche a barra. */
 @Composable
@@ -29,7 +29,7 @@ fun CartaoFaixa(
     escala: Float,
     modifier: Modifier = Modifier,
 ) {
-    val nome = stringResource(f.faixa.rotulo())
+    val nome = f.faixa.nome()
     val percentual = PercentualBr.formatar(f.realizado, regra.receitas)
     val meta = stringResource(if (f.faixa == FaixaRegra.FUTURO) R.string.regra_meta_min else R.string.regra_meta_max, f.meta)
     val status = stringResource(if (f.dentroDaMeta) R.string.regra_dentro else R.string.regra_fora)

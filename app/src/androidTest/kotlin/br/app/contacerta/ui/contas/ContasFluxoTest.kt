@@ -192,42 +192,42 @@ class ContasFluxoTest {
 
     @Test
     fun excluirCategoriaEmUsoComDestino() {
-        lancarSaida(null, "Saúde", "45")
+        lancarSaida(null, "Transporte", "45")
         compose.abrirMais()
         compose.onNodeWithTag(TagsMais.CATEGORIAS).performScrollTo().performClick()
-        rolarAte("Saúde")
-        compose.onNode(hasText("Saúde", substring = true) and hasClickAction()).performClick()
+        rolarAte("Transporte")
+        compose.onNode(hasText("Transporte", substring = true) and hasClickAction()).performClick()
         esperarTag(TagsCadastros.EXCLUIR)
         compose.onNodeWithTag(TagsCadastros.EXCLUIR).performScrollTo().performClick()
         // US5-3: em uso, pede destino (ou oferece arquivar).
         esperarTexto("1 lançamento usa este cadastro")
         compose.onNodeWithTag(TagsExcluirCadastro.ARQUIVAR).assertIsDisplayed()
-        escolher(TagsExcluirCadastro.DESTINO, "Despesas Gerais", rolar = false)
+        escolher(TagsExcluirCadastro.DESTINO, "Alimentação", rolar = false)
         compose.onNodeWithTag(TagsExcluirCadastro.CONFIRMAR).performClick()
-        compose.waitUntil(espera) { compose.onAllNodesWithText("Saúde").fetchSemanticsNodes().isEmpty() }
+        compose.waitUntil(espera) { compose.onAllNodesWithText("Transporte").fetchSemanticsNodes().isEmpty() }
         compose.onNodeWithContentDescription("Voltar").performClick()
         compose.abrirLancamentos()
-        esperarTexto("Despesas Gerais")
+        esperarTexto("Alimentação")
     }
 
     @Test
     fun regraDaCategoriaJaVemMarcadaNoFormulario() {
         compose.abrirMais()
         compose.onNodeWithTag(TagsMais.CATEGORIAS).performScrollTo().performClick()
-        rolarAte("Saúde")
-        compose.onNode(hasText("Saúde", substring = true) and hasClickAction()).performClick()
+        rolarAte("Transporte")
+        compose.onNode(hasText("Transporte", substring = true) and hasClickAction()).performClick()
         esperarTag(TagsCadastros.REGRA)
         compose.onNodeWithTag(TagsCadastros.REGRA).performClick()
         compose.onNode(hasText("Desejos") and hasClickAction()).performClick()
         compose.onNodeWithTag(TagsCadastros.SALVAR).performClick()
         compose.waitUntil(espera) { compose.onAllNodesWithTag(TagsCadastros.SALVAR).fetchSemanticsNodes().isEmpty() }
         compose.onNodeWithContentDescription("Voltar").performClick()
-        // US5-4: nova saída em "Saúde" já vem em Desejos.
+        // US5-4: nova saída em "Transporte" já vem em Desejos.
         compose.abrirLancamentos()
         esperarTag(TAG_NOVO_LANCAMENTO)
         compose.onNodeWithTag(TAG_NOVO_LANCAMENTO).performClick()
         esperarTag(TagsFormulario.SALVAR)
-        escolher(TagsFormulario.CATEGORIA, "Saúde")
+        escolher(TagsFormulario.CATEGORIA, "Transporte")
         compose.onNodeWithTag(TagsFormulario.faixa(FaixaRegra.DESEJOS)).performScrollTo().assertIsSelected()
     }
 }

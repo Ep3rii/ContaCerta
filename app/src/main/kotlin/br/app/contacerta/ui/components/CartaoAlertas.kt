@@ -22,6 +22,8 @@ import androidx.compose.ui.unit.dp
 import br.app.contacerta.R
 import br.app.contacerta.domain.calc.Alerta
 import br.app.contacerta.domain.format.PercentualBr
+import br.app.contacerta.domain.model.FaixaRegra
+import br.app.contacerta.ui.cadastros.nome
 
 /** Alertas da regra 50/30/20 no período (regra A1). */
 @Composable
@@ -61,10 +63,17 @@ private fun textoAlerta(a: Alerta): String =
         is Alerta.GastouAMais -> stringResource(R.string.alerta_gastou_a_mais, valorTexto(a.diferenca))
         is Alerta.Sobrou -> stringResource(R.string.alerta_sobrou, valorTexto(a.valor))
         is Alerta.MaiorCategoria -> stringResource(R.string.alerta_maior_categoria, a.nome, PercentualBr.formatar(a.valor, a.totalDespesas))
-        is Alerta.FuturoAbaixo -> stringResource(R.string.alerta_futuro_abaixo, PercentualBr.formatar(a.realizado, a.receitas), a.meta)
+        is Alerta.FuturoAbaixo ->
+            stringResource(
+                R.string.alerta_futuro_abaixo,
+                FaixaRegra.FUTURO.nome(),
+                PercentualBr.formatar(a.realizado, a.receitas),
+                a.meta,
+            )
         is Alerta.NecessidadesAcima ->
             stringResource(
                 R.string.alerta_necessidades_acima,
+                FaixaRegra.NECESSIDADES.nome(),
                 PercentualBr.formatar(a.realizado, a.receitas),
                 a.meta,
             )

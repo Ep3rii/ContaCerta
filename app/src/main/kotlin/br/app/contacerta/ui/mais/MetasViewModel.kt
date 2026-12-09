@@ -34,7 +34,18 @@ class MetasViewModel
         }
 
         private fun preencher(c: ConfigUsuario) {
-            _estado.value = MetasUiState(false, c.metaNecessidadesPct.toString(), c.metaDesejosPct.toString(), c.metaFuturoPct.toString())
+            val nomes =
+                listOf(FaixaRegra.NECESSIDADES, FaixaRegra.DESEJOS, FaixaRegra.FUTURO).mapNotNull { f ->
+                    c.nome(f)?.let { f to it }
+                }
+            _estado.value =
+                MetasUiState(
+                    false,
+                    c.metaNecessidadesPct.toString(),
+                    c.metaDesejosPct.toString(),
+                    c.metaFuturoPct.toString(),
+                    nomes.toMap(),
+                )
         }
 
         fun alterar(
@@ -52,7 +63,16 @@ class MetasViewModel
             }
         }
 
-        /** Volta os campos para 50/30/20 (sem salvar). */
+        /** Troca o nome da [faixa]; vazio volta ao padrão ao salvar (spec 008). */
+        fun renomear(
+            faixa: FaixaRegra,
+            texto: String,
+        ) {
+            if (faixa == FaixaRegra.NENHUMA) return
+            _estado.update { it.copy(nomes = it.nomes + (faixa to texto.take(ConfigUsuario.NOME_MAX)), erroGravacao = false) }
+        }
+
+        /** Volta os campos para 50/30/20 e os nomes padrão (sem salvar). */
         fun restaurarPadrao(): Unit = preencher(ConfigUsuario())
 
         fun salvar() {

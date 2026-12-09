@@ -47,7 +47,7 @@ App Android gratuito para registrar gastos, acompanhar contas e seguir a regra 5
 | :---: | --- | --- |
 | 💸 | Entradas, saídas e transferências, com forma de transação, parcelas, cartão de crédito, repetição mensal e desfazer | [Lançamentos](docs/guias/lancamentos.md) |
 | 📊 | Receitas e despesas por semana, mês, ano ou datas escolhidas, com gráfico que acompanha o período | [Relatórios](docs/guias/visao-geral.md) |
-| 🎯 | Regra 50/30/20 por categoria, com metas ajustáveis e alertas; guardar na poupança conta como Futuro | [Regra 50/30/20](docs/guias/regra-50-30-20.md) |
+| 🎯 | Regra 50/30/20 por categoria, com nomes e metas ajustáveis e alertas; guardar na poupança conta como Futuro | [Regra 50/30/20](docs/guias/regra-50-30-20.md) |
 | 💳 | Cartão de crédito com faturas, pagamento total ou parcial e compras parceladas | [Contas e categorias](docs/guias/contas-e-cadastros.md) |
 | 🏦 | Saldo de cada conta, extrato por banco com o saldo atual, categorias de entrada e de saída e subcategorias do seu jeito | [Contas e categorias](docs/guias/contas-e-cadastros.md) |
 | 🔎 | Busca sem acentos, filtros combinados e totais do que foi encontrado | [Busca e filtros](docs/guias/consulta-e-filtros.md) |
@@ -61,7 +61,7 @@ App Android gratuito para registrar gastos, acompanhar contas e seguir a regra 5
 1. No celular (Android 8.0 ou mais novo), abra [Releases](https://github.com/Ep3rii/ContaCerta/releases) e baixe o
    arquivo `ContaCerta-vX.Y.Z.apk` mais recente.
 2. Abra o arquivo e, quando o Android pedir, permita instalar apps desta origem.
-3. Escolha **Usar lista sugerida**, com contas e categorias prontas para editar, ou **Começar vazio**.
+3. Escolha **Usar lista sugerida**, com os 10 bancos mais usados e 10 categorias prontas para editar, ou **Começar vazio**.
 
 Para atualizar, instale a versão nova por cima, **sem desinstalar**. Dúvidas? Veja as
 [perguntas frequentes](docs/perguntas-frequentes.md).

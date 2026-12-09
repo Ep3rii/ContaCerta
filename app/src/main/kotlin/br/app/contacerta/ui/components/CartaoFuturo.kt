@@ -19,7 +19,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.dp
 import br.app.contacerta.R
+import br.app.contacerta.domain.model.FaixaRegra
 import br.app.contacerta.domain.model.Money
+import br.app.contacerta.ui.cadastros.nome
 import br.app.contacerta.ui.theme.CoresEscuras
 import br.app.contacerta.ui.theme.LocalCoresMarca
 
@@ -51,7 +53,7 @@ fun CartaoFuturo(
             Column {
                 Text(stringResource(R.string.regra_guardar, valorTexto(falta)), style = MaterialTheme.typography.titleSmall)
                 Text(
-                    stringResource(R.string.regra_guardar_como),
+                    stringResource(R.string.regra_guardar_como, FaixaRegra.FUTURO.nome()),
                     style = MaterialTheme.typography.bodySmall,
                     color = marca.sobreDestaqueSuave,
                 )
