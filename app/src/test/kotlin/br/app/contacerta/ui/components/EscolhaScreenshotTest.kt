@@ -11,9 +11,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.dp
+import br.app.contacerta.domain.calc.SelecaoDeDatas
 import br.app.contacerta.ui.lancamentos.OPCOES
 import br.app.contacerta.ui.theme.ContaCertaTheme
 import com.github.takahirom.roborazzi.captureRoboImage
+import kotlinx.datetime.LocalDate
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -21,7 +23,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** Seletores próprios do app (spec 006, US6). */
+/** Seletores e calendário próprios do app (spec 006, US6). */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
@@ -61,6 +63,20 @@ class EscolhaScreenshotTest {
 
     @Test
     fun listaComBusca() = capturar("escolha_busca", escuro = true) { ListaEscolha("Categoria", categorias, "Moradia", {}, "t") }
+
+    @Test
+    fun calendarioData() =
+        capturar("calendario_data") {
+            val dia = LocalDate(2026, 3, 18)
+            Calendario(SelecaoDeDatas(dia, dia, intervalo = false), LocalDate(2026, 3, 10), {}, Modifier.padding(16.dp))
+        }
+
+    @Test
+    fun calendarioIntervalo() =
+        capturar("calendario_intervalo", escuro = true) {
+            Calendario(SelecaoDeDatas(LocalDate(2026, 3, 9), LocalDate(2026, 3, 20), intervalo = true), LocalDate(2026, 3, 10), {
+            }, Modifier.padding(16.dp))
+        }
 
     @Test
     fun campos() =

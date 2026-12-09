@@ -142,6 +142,11 @@
     <string name="vg_sem_despesas">Nenhuma despesa registrada neste período.</string>
 
     <!-- Consulta e filtros (US3) -->
+    <string name="calendario_ano">Escolher o ano</string>
+    <string name="calendario_mes_anterior">Mês anterior</string>
+    <string name="calendario_mes_seguinte">Mês seguinte</string>
+    <string name="calendario_periodo">Escolher as datas</string>
+    <string name="calendario_toque_inicio">Toque no primeiro e no último dia.</string>
     <string name="buscar_opcao">Buscar</string>
     <string name="buscar">Buscar na descrição</string>
     <string name="limpar_busca">Limpar busca</string>
