@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.19.0](https://github.com/Ep3rii/ContaCerta/compare/v0.18.0...v0.19.0) (2026-12-09)
+
+
+### Novidades
+
+* app sem permissão de internet e todos os elementos visuais em peças ([#59](https://github.com/Ep3rii/ContaCerta/issues/59)) ([ef6346c](https://github.com/Ep3rii/ContaCerta/commit/ef6346c3fdc7c9363a8e3526a98dbf84949da3c3))
+
 ## [0.18.0](https://github.com/Ep3rii/ContaCerta/compare/v0.17.0...v0.18.0) (2026-12-08)
 
 
