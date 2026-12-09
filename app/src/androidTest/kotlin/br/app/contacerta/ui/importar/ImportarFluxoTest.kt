@@ -179,7 +179,7 @@ class ImportarFluxoTest {
         esperarTexto("lançamentos exportados")
         val linhas = destino.readText(Charsets.UTF_8).removePrefix("\uFEFF").trimEnd().split("\r\n")
         assertEquals(
-            "Data;Conta;Descrição;Categoria;Subcategoria;Entrada;Saída;Transf Entrada;Transf Saída;Conta Vinculada;Grupo 50/30/20",
+            LinhaExportacao.CABECALHO.joinToString(";"),
             linhas.first(),
         )
         // 9 lançamentos; as duas linhas de transferência importadas não formam par do app, então saem como estão.
