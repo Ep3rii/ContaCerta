@@ -29,9 +29,9 @@ animações em todas as telas e elementos. A proteção da sincronização, do m
 
 ### US1 - Relatórios seguem o período (P1)
 
-1. **Given** Semana, **Then** o gráfico tem uma barra por dia; Mês, por semana; Ano, por mês; Todo o período, por ano.
-2. **Given** um intervalo personalizado, **Then** o app escolhe: até 14 dias, por dia; até 3 meses, por semana; até 2 anos,
-   por mês; acima disso, por ano.
+1. **Given** qualquer período, **Then** as barras dependem da duração: até 14 dias, por dia; até 3 meses, por semana; até 2
+   anos, por mês; acima disso, por ano. Assim Semana sai por dia, Mês por semana e Ano por mês.
+2. **Given** Todo o período, **Then** a duração vai do primeiro ao último lançamento, e o gráfico mostra essas datas.
 3. **Given** qualquer período, **Then** totais, ranking e gráfico mostram os mesmos lançamentos.
 
 ### US2 - Forma de transação e parcelas (P1)

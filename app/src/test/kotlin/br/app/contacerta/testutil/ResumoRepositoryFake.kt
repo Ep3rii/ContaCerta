@@ -1,8 +1,8 @@
 package br.app.contacerta.testutil
 
 import br.app.contacerta.domain.calc.DinheiroGuardado
-import br.app.contacerta.domain.calc.GraficoAno
-import br.app.contacerta.domain.calc.GraficoMensal
+import br.app.contacerta.domain.calc.GraficoDoPeriodo
+import br.app.contacerta.domain.calc.GraficoPeriodo
 import br.app.contacerta.domain.calc.Periodo
 import br.app.contacerta.domain.calc.RankingCategorias
 import br.app.contacerta.domain.calc.Resumo
@@ -26,8 +26,8 @@ class ResumoRepositoryFake(
             ResumoPeriodo.calcular(it, periodo)
         }
 
-    override fun observarGraficoMensal(periodo: Periodo): Flow<GraficoAno?> =
-        lancamentos.observarTodos().map { GraficoMensal.calcular(it, periodo) }
+    override fun observarGrafico(periodo: Periodo): Flow<GraficoPeriodo?> =
+        lancamentos.observarTodos().map { GraficoDoPeriodo.deLancamentos(it, periodo) }
 
     override fun observarDespesasPorCategoria(periodo: Periodo): Flow<List<TotalCategoria>> =
         combine(lancamentos.observarTodos(), cadastros.categorias) { l, c -> RankingCategorias.despesasPorCategoria(l, periodo, c) }

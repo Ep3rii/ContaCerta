@@ -26,58 +26,64 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import br.app.contacerta.R
-import br.app.contacerta.domain.calc.GraficoAno
-import br.app.contacerta.domain.calc.Periodo
+import br.app.contacerta.domain.calc.GraficoPeriodo
 import br.app.contacerta.domain.format.MoedaBr
 import br.app.contacerta.ui.theme.LocalCoresMarca
 
-private val MESES_CURTOS = listOf("Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez")
+/** Com mais barras que isto, só parte delas tem texto embaixo, para os textos não se sobreporem. */
+private const val ROTULOS_VISIVEIS = 12
 
 /**
- * Barras de receitas × despesas de janeiro a dezembro (FR-009, regra R2), desenhadas com Canvas
- * (research R10). Leitores de tela recebem a lista de meses com os dois valores.
+ * Barras de receitas × despesas do período (spec 006, regra R2), desenhadas com Canvas. Leitores de tela recebem cada
+ * barra com as datas e os dois valores.
  */
 @Composable
-fun GraficoBarrasMensal(
-    grafico: GraficoAno,
+fun GraficoBarras(
+    grafico: GraficoPeriodo,
     modifier: Modifier = Modifier,
 ) {
-    if (grafico.meses.all { it.receitas.isZero && it.despesas.isZero }) {
-        // US2-5: nada de gráfico em branco — explica que o ano não tem receitas nem despesas.
-        Text(stringResource(R.string.vg_grafico_sem_valores, grafico.ano), modifier = modifier)
+    if (grafico.semValores) {
+        Text(stringResource(R.string.vg_grafico_sem_valores), modifier = modifier)
         return
     }
     val cores = LocalCoresMarca.current
     val receitasRotulo = stringResource(R.string.vg_receitas)
     val despesasRotulo = stringResource(R.string.vg_despesas)
+    val barras = grafico.barras
     val descricao =
-        stringResource(R.string.vg_grafico_mensal_desc, grafico.ano) + " " +
-            grafico.meses.joinToString("; ") { m ->
-                "${Periodo.MESES[m.mes - 1]}: $receitasRotulo ${MoedaBr.formatar(m.receitas)}, " +
-                    "$despesasRotulo ${MoedaBr.formatar(m.despesas)}"
+        stringResource(R.string.vg_grafico_desc) + " " +
+            barras.joinToString("; ") { b ->
+                "${b.descricao}: $receitasRotulo ${MoedaBr.formatar(b.receitas)}, $despesasRotulo ${MoedaBr.formatar(b.despesas)}"
             }
-    val maximo = grafico.meses.maxOf { maxOf(it.receitas.cents, it.despesas.cents) }.coerceAtLeast(1)
-    // Com a fonte ampliada (FR-037), só a inicial do mês cabe embaixo de cada barra.
+    val maximo = barras.maxOf { maxOf(it.receitas.cents, it.despesas.cents) }.coerceAtLeast(1)
+    // Com a fonte ampliada, só a primeira letra cabe embaixo de cada barra.
     val soInicial = LocalDensity.current.fontScale > 1.3f
+    val salto = (barras.size + ROTULOS_VISIVEIS - 1) / ROTULOS_VISIVEIS
     val linha = MaterialTheme.colorScheme.outlineVariant
     Column(modifier.semantics(mergeDescendants = true) { contentDescription = descricao }) {
         Canvas(Modifier.fillMaxWidth().height(160.dp)) {
-            val grupo = size.width / grafico.meses.size
+            val grupo = size.width / barras.size
             val barra = grupo * 0.32f
             val canto = CornerRadius(3.dp.toPx())
-            grafico.meses.forEachIndexed { i, m ->
+            barras.forEachIndexed { i, b ->
                 val x = i * grupo + grupo * 0.15f
-                val hR = size.height * (m.receitas.cents.toFloat() / maximo)
-                val hD = size.height * (m.despesas.cents.toFloat() / maximo)
+                val hR = size.height * (b.receitas.cents.toFloat() / maximo)
+                val hD = size.height * (b.despesas.cents.toFloat() / maximo)
                 drawRoundRect(cores.barraReceitas, Offset(x, size.height - hR), Size(barra, hR), canto)
                 drawRoundRect(cores.barraDespesas, Offset(x + barra + grupo * 0.04f, size.height - hD), Size(barra, hD), canto)
             }
             drawLine(linha, Offset(0f, size.height), Offset(size.width, size.height), strokeWidth = 1f)
         }
         Row(Modifier.fillMaxWidth()) {
-            MESES_CURTOS.forEach {
+            barras.forEachIndexed { i, b ->
                 Text(
-                    if (soInicial) it.take(1) else it,
+                    if (i % salto != 0) {
+                        ""
+                    } else if (soInicial) {
+                        b.rotulo.take(1)
+                    } else {
+                        b.rotulo
+                    },
                     style = MaterialTheme.typography.labelSmall,
                     textAlign = TextAlign.Center,
                     maxLines = 1,

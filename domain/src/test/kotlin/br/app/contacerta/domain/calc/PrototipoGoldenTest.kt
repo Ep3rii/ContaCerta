@@ -59,16 +59,17 @@ class PrototipoGoldenTest {
                 }
             assertEquals(catsEsperadas, cats.map { it.nome to it.valor }, "categorias $rotulo")
 
-            val grafico = GraficoMensal.calcular(lancamentos, periodo)!!
+            // O protótipo mostra sempre os meses de um ano; no app, é o gráfico do ano inteiro.
             val gEsperado = esperado["graficoMensal"]!!.jsonObject
-            assertEquals(gEsperado["ano"]!!.jsonPrimitive.int, grafico.ano, "ano do gráfico $rotulo")
+            val ano = gEsperado["ano"]!!.jsonPrimitive.int
+            val grafico = GraficoDoPeriodo.deLancamentos(lancamentos, Periodo(0, ano))!!
             val mesesEsperados =
                 gEsperado["meses"]!!.jsonArray.map {
                     val o = it.jsonObject
                     val receitas = Money(o["receitas"]!!.jsonPrimitive.long)
                     Triple(o["mes"]!!.jsonPrimitive.int, receitas, Money(o["despesas"]!!.jsonPrimitive.long))
                 }
-            assertEquals(mesesEsperados, grafico.meses.map { Triple(it.mes, it.receitas, it.despesas) }, "gráfico $rotulo")
+            assertEquals(mesesEsperados, grafico.barras.mapIndexed { i, b -> Triple(i + 1, b.receitas, b.despesas) }, "gráfico $rotulo")
         }
     }
 

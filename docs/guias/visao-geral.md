@@ -40,14 +40,15 @@ recebida (divergência D1).
 
 ## Gráficos
 
-- **Receitas × despesas por mês**: barras de janeiro a dezembro do ano escolhido; com "Todos os anos",
-  usa o ano mais recente com lançamentos. Transferências não entram (FR-009).
+- **Receitas × despesas**: segue o período escolhido. Até 14 dias, uma barra por dia; até 3 meses, por semana; até 2
+  anos, por mês; acima disso, por ano. Assim a semana sai por dia, o mês por semana e o ano por mês. Em "Todo o período",
+  o gráfico vai do primeiro ao último lançamento. Transferências não entram (spec 006).
 - **Para onde vai seu dinheiro**: as 7 maiores categorias e o restante somado em "Outras", com percentual (até
   uma casa decimal), valor e barra proporcional à maior. Tocar numa categoria abre o detalhe dela.
 
 Sem lançamentos no período, a tela explica que não há nada para mostrar; sem despesas, os gráficos de
 categoria mostram "Nenhuma despesa registrada neste período" (US2-5). Leitores de tela (TalkBack) leem os
-gráficos como texto: cada mês com receitas e despesas, cada categoria com percentual e valor.
+gráficos como texto: cada barra com as datas, as receitas e as despesas, cada categoria com percentual e valor.
 
 ## Conferência com a planilha
 

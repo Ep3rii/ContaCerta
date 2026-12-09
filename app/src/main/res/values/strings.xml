@@ -111,7 +111,7 @@
     <string name="erro_exclusao">Não foi possível excluir no aparelho. Libere espaço e tente de novo.</string>
     <string name="erro_desfazer">Não foi possível desfazer a exclusão. Libere espaço e tente de novo.</string>
     <string name="erro_carregar">Não foi possível ler os dados do aparelho.</string>
-    <string name="vg_grafico_sem_valores">Nenhuma receita ou despesa em %1$d.</string>
+    <string name="vg_grafico_sem_valores">Nenhuma receita ou despesa neste período.</string>
     <string name="erro_nao_encontrado">Lançamento não encontrado.</string>
 
     <!-- Período global (FR-006) -->
@@ -132,9 +132,11 @@
     <string name="vg_faltou">Faltou</string>
     <string name="vg_transferido">Transferido entre contas:</string>
     <string name="vg_categorias">Para onde vai seu dinheiro</string>
-    <string name="vg_grafico_mensal">Receitas × despesas por mês</string>
-    <string name="vg_grafico_mensal_ano">Meses de %1$d</string>
-    <string name="vg_grafico_mensal_desc">Gráfico de barras de receitas e despesas por mês de %1$d.</string>
+    <string name="vg_grafico_dia">Receitas × despesas por dia</string>
+    <string name="vg_grafico_semana">Receitas × despesas por semana</string>
+    <string name="vg_grafico_mes">Receitas × despesas por mês</string>
+    <string name="vg_grafico_ano">Receitas × despesas por ano</string>
+    <string name="vg_grafico_desc">Gráfico de barras de receitas e despesas do período.</string>
     <string name="vg_sem_dados_titulo">Nada para mostrar neste período</string>
     <string name="vg_sem_dados_texto">Registre lançamentos ou escolha outro período.</string>
     <string name="vg_sem_despesas">Nenhuma despesa registrada neste período.</string>

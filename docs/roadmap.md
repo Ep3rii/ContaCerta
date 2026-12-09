@@ -20,7 +20,7 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 | [003 Visual novo](../specs/003-visual-novo/tasks.md) | Concluída |
 | [004 Código limpo](../specs/004-codigo-limpo/tasks.md) | Concluída |
 | [005 Categorias e regra 50/30/20](../specs/005-categorias-e-regra/tasks.md) | Concluída |
-| [006 Formas de transação e visual próprio](../specs/006-transacoes-e-visual/tasks.md) | Em implementação |
+| [006 Formas de transação e visual próprio](../specs/006-transacoes-e-visual/tasks.md) | Em implementação (Entrega 4) |
 
 ## Entrega 1: categorias e telas
 
@@ -56,7 +56,7 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 
 ## Entrega 4: relatórios, seletores e abertura
 
-- [ ] D1 Relatórios e gráfico seguem o período (US1)
+- [X] D1 Relatórios e gráfico seguem o período (US1)
 - [ ] D2 Seletor de lista próprio (US6)
 - [ ] D3 Calendário próprio para data e intervalo (US6)
 - [ ] D4 Tela de abertura (US6)

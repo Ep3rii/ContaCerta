@@ -1,6 +1,6 @@
 package br.app.contacerta.domain.repo
 
-import br.app.contacerta.domain.calc.GraficoAno
+import br.app.contacerta.domain.calc.GraficoPeriodo
 import br.app.contacerta.domain.calc.Periodo
 import br.app.contacerta.domain.calc.Resumo
 import br.app.contacerta.domain.calc.TotalCategoria
@@ -9,15 +9,15 @@ import br.app.contacerta.domain.model.Money
 import kotlinx.coroutines.flow.Flow
 
 /**
- * Indicadores agregados no banco (research R11): mesmas regras de `ResumoPeriodo`, `GraficoMensal` e
+ * Indicadores agregados no banco (research R11): mesmas regras de `ResumoPeriodo`, `GraficoDoPeriodo` e
  * `RankingCategorias`, calculadas em SQL sobre `eh_transferencia` materializado.
  */
 interface ResumoRepository {
     /** Receitas, despesas, resultado e total transferido do [periodo] (valores em centavos); transferências não entram no resultado. */
     fun observarResumo(periodo: Periodo): Flow<Resumo>
 
-    /** Gráfico do ano do período (ou do ano mais recente com dados); `null` sem lançamentos. */
-    fun observarGraficoMensal(periodo: Periodo): Flow<GraficoAno?>
+    /** Gráfico do [periodo], com barras por dia, semana, mês ou ano; `null` em "Todo o período" sem lançamentos. */
+    fun observarGrafico(periodo: Periodo): Flow<GraficoPeriodo?>
 
     /** Total de despesas (centavos) por categoria no [periodo], sem contar transferências. */
     fun observarDespesasPorCategoria(periodo: Periodo): Flow<List<TotalCategoria>>

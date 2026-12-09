@@ -22,7 +22,7 @@ import kotlinx.datetime.LocalDate
 import javax.inject.Inject
 
 /**
- * Indicadores, gráfico mensal e maiores categorias do período global (FR-006–FR-009), recalculados quando o
+ * Indicadores, gráfico e maiores categorias do período global (FR-006–FR-009), recalculados quando o
  * período ou os lançamentos mudam.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -45,7 +45,7 @@ class VisaoGeralViewModel
                 .flatMapLatest { ep ->
                     combine(
                         resumos.observarResumo(ep.periodo),
-                        resumos.observarGraficoMensal(ep.periodo),
+                        resumos.observarGrafico(ep.periodo),
                         resumos.observarDespesasPorCategoria(ep.periodo),
                     ) { resumo, grafico, categorias ->
                         VisaoGeralUiState(

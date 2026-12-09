@@ -1,6 +1,7 @@
 package br.app.contacerta.ui.visaogeral
 
 import br.app.contacerta.di.Hoje
+import br.app.contacerta.domain.calc.Agrupamento
 import br.app.contacerta.domain.calc.ModoPeriodo
 import br.app.contacerta.domain.calc.Periodo
 import br.app.contacerta.domain.model.Lancamento
@@ -91,7 +92,7 @@ class VisaoGeralViewModelTest {
             assertEquals(Money(9_512_70), s.resumo.resultado)
             assertEquals(2, s.resumo.quantidade)
             assertEquals(listOf("Alimentação"), s.categorias.map { it.nome })
-            assertEquals(2026, s.grafico!!.ano)
+            assertEquals(Agrupamento.SEMANA, s.grafico!!.agrupamento)
             assertEquals(3, prefs.estado.value.periodoMes)
             assertEquals(2026, prefs.estado.value.periodoAno)
             assertFalse(s.vazio)
@@ -107,7 +108,7 @@ class VisaoGeralViewModelTest {
             backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.estado.collect {} }
             prefs.atualizar { it.copy(periodoInicio = LocalDate(2026, 3, 1)) }
             assertEquals(Money(70_00), vm.estado.value.resumo.resultado)
-            assertEquals(2026, vm.estado.value.grafico!!.ano)
+            assertEquals(Agrupamento.DIA, vm.estado.value.grafico!!.agrupamento)
             vm.mover(1)
             assertEquals(LocalDate(2026, 3, 8), prefs.estado.value.periodoInicio)
             assertEquals(Money(5_00), vm.estado.value.resumo.despesas)
@@ -148,7 +149,7 @@ class VisaoGeralViewModelTest {
         }
 
     @Test
-    fun `mes sem lancamentos com dados em outros meses mostra indicadores zerados e grafico (R5)`() =
+    fun `mes sem lancamentos com dados em outros meses mostra indicadores zerados e grafico vazio (R5)`() =
         runTest {
             lancar("sal", LocalDate(2026, 3, 5), entrada = 100_00)
             val vm = vm()
@@ -157,7 +158,7 @@ class VisaoGeralViewModelTest {
             val s = vm.estado.value
             assertFalse(s.vazio)
             assertEquals(0, s.resumo.quantidade)
-            assertEquals(Money(100_00), s.grafico!!.meses[2].receitas)
+            assertTrue(s.grafico!!.semValores, "abril sem lançamentos: gráfico vazio")
         }
 
     @Test
