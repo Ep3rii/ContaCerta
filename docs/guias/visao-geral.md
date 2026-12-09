@@ -12,7 +12,7 @@ Guia da User Story 2 da [spec 001](../../specs/001-controle-financas-pessoais/sp
 ## Período global
 
 Em **Relatórios**, escolha **Semana** (domingo a sábado), **Mês**, **Ano**, **Tudo** ou **Personalizado** (duas
-datas no calendário) e use as setas para avançar ou voltar. Tocar no nome do
+datas no calendário do app: toque no primeiro e no último dia; tocar no nome do mês troca o ano) e use as setas para avançar ou voltar. Tocar no nome do
 período abre os dois seletores que também aparecem em outras telas: **Mês** (Todos, Janeiro…Dezembro) e
 **Ano** (Todos e os anos que têm lançamentos). O período escolhido vale para todas as telas e é lembrado
 na próxima abertura do app (FR-006).
@@ -40,14 +40,15 @@ recebida (divergência D1).
 
 ## Gráficos
 
-- **Receitas × despesas por mês**: barras de janeiro a dezembro do ano escolhido; com "Todos os anos",
-  usa o ano mais recente com lançamentos. Transferências não entram (FR-009).
+- **Receitas × despesas**: segue o período escolhido. Até 14 dias, uma barra por dia; até 3 meses, por semana; até 2
+  anos, por mês; acima disso, por ano. Assim a semana sai por dia, o mês por semana e o ano por mês. Em "Todo o período",
+  o gráfico vai do primeiro ao último lançamento. Transferências não entram (spec 006).
 - **Para onde vai seu dinheiro**: as 7 maiores categorias e o restante somado em "Outras", com percentual (até
   uma casa decimal), valor e barra proporcional à maior. Tocar numa categoria abre o detalhe dela.
 
 Sem lançamentos no período, a tela explica que não há nada para mostrar; sem despesas, os gráficos de
 categoria mostram "Nenhuma despesa registrada neste período" (US2-5). Leitores de tela (TalkBack) leem os
-gráficos como texto: cada mês com receitas e despesas, cada categoria com percentual e valor.
+gráficos como texto: cada barra com as datas, as receitas e as despesas, cada categoria com percentual e valor.
 
 ## Conferência com a planilha
 

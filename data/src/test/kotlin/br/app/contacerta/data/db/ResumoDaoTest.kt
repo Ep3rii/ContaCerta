@@ -8,7 +8,7 @@ import br.app.contacerta.data.repo.ResumoRepositoryImpl
 import br.app.contacerta.data.testutil.MetadadosFake
 import br.app.contacerta.domain.calc.DetalheCategoria
 import br.app.contacerta.domain.calc.DinheiroGuardado
-import br.app.contacerta.domain.calc.GraficoMensal
+import br.app.contacerta.domain.calc.GraficoDoPeriodo
 import br.app.contacerta.domain.calc.Periodo
 import br.app.contacerta.domain.calc.RankingCategorias
 import br.app.contacerta.domain.calc.Regra503020
@@ -120,7 +120,7 @@ class ResumoDaoTest {
             val periodos = listOf(Periodo.TODOS, Periodo(0, 2026), Periodo(3, 2026), Periodo(2, 2028), Periodo(12, 2025), Periodo(6, 2030))
             periodos.forEach { p ->
                 assertEquals(ResumoPeriodo.calcular(ativos, p), resumos.observarResumo(p).first(), "resumo ${p.rotulo()}")
-                assertEquals(GraficoMensal.calcular(ativos, p), resumos.observarGraficoMensal(p).first(), "gráfico ${p.rotulo()}")
+                assertEquals(GraficoDoPeriodo.deLancamentos(ativos, p), resumos.observarGrafico(p).first(), "gráfico ${p.rotulo()}")
                 assertEquals(
                     RankingCategorias.despesasPorCategoria(ativos, p, categorias),
                     resumos.observarDespesasPorCategoria(p).first(),
@@ -178,7 +178,7 @@ class ResumoDaoTest {
     fun `sem lancamentos o resumo e zero e nao ha grafico`() =
         runTest {
             assertEquals(0, resumos.observarResumo(Periodo.TODOS).first().quantidade)
-            assertNull(resumos.observarGraficoMensal(Periodo.TODOS).first())
+            assertNull(resumos.observarGrafico(Periodo.TODOS).first())
             assertEquals(emptyList(), resumos.observarAnosComDados().first())
         }
 }

@@ -14,13 +14,15 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import br.app.contacerta.R
+import br.app.contacerta.domain.calc.Agrupamento
+import br.app.contacerta.domain.calc.Periodo
 import br.app.contacerta.domain.model.Id
 import br.app.contacerta.ui.components.AcoesPeriodo
 import br.app.contacerta.ui.components.CabecalhoPeriodo
 import br.app.contacerta.ui.components.CartaoSecao
 import br.app.contacerta.ui.components.EstadoErro
 import br.app.contacerta.ui.components.EstadoVazio
-import br.app.contacerta.ui.components.GraficoBarrasMensal
+import br.app.contacerta.ui.components.GraficoBarras
 import br.app.contacerta.ui.components.RankingDespesas
 import br.app.contacerta.ui.components.TextoCorpo
 import br.app.contacerta.ui.components.TotaisDoPeriodo
@@ -74,9 +76,16 @@ private fun Indicadores(
     ) {
         TotaisDoPeriodo(estado.resumo)
         estado.grafico?.let { g ->
-            CartaoSecao(stringResource(R.string.vg_grafico_mensal), stringResource(R.string.vg_grafico_mensal_ano, g.ano)) {
-                GraficoBarrasMensal(g)
-            }
+            // Em "Todo o período", o subtítulo diz de quando a quando vão os lançamentos.
+            val subtitulo =
+                if (estado.periodo.intervalo() ==
+                    null
+                ) {
+                    Periodo.entre(g.intervalo.start, g.intervalo.endInclusive).rotulo()
+                } else {
+                    null
+                }
+            CartaoSecao(stringResource(TITULOS.getValue(g.agrupamento)), subtitulo) { GraficoBarras(g) }
         }
         CartaoSecao(stringResource(R.string.vg_categorias)) {
             if (estado.semDespesas) {
@@ -89,3 +98,11 @@ private fun Indicadores(
         }
     }
 }
+
+private val TITULOS: Map<Agrupamento, Int> =
+    mapOf(
+        Agrupamento.DIA to R.string.vg_grafico_dia,
+        Agrupamento.SEMANA to R.string.vg_grafico_semana,
+        Agrupamento.MES to R.string.vg_grafico_mes,
+        Agrupamento.ANO to R.string.vg_grafico_ano,
+    )

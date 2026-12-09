@@ -8,11 +8,11 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.Density
-import br.app.contacerta.domain.calc.GraficoAno
+import br.app.contacerta.domain.calc.GraficoDoPeriodo
 import br.app.contacerta.domain.calc.Periodo
 import br.app.contacerta.domain.calc.Resumo
 import br.app.contacerta.domain.calc.TotalCategoria
-import br.app.contacerta.domain.calc.TotalMes
+import br.app.contacerta.domain.calc.TotalDia
 import br.app.contacerta.domain.model.Money
 import br.app.contacerta.ui.components.BarraNavegacao
 import br.app.contacerta.ui.lancamentos.OPCOES
@@ -47,24 +47,29 @@ class VisaoGeralScreenshotTest {
             TotalCategoria("9", "Saques", Money(30_000)),
         )
 
+    private val dias =
+        listOf(
+            TotalDia(LocalDate(2026, 1, 15), Money(850_000), Money(556_953)),
+            TotalDia(LocalDate(2026, 2, 14), Money(892_000), Money(467_449)),
+            TotalDia(LocalDate(2026, 3, 2), Money(850_000), Money(120_000)),
+            TotalDia(LocalDate(2026, 3, 9), Money(165_000), Money(310_000)),
+            TotalDia(LocalDate(2026, 3, 10), Money.ZERO, Money(96_400)),
+            TotalDia(LocalDate(2026, 3, 12), Money.ZERO, Money(41_250)),
+            TotalDia(LocalDate(2026, 3, 18), Money.ZERO, Money(139_257)),
+            TotalDia(LocalDate(2026, 3, 27), Money.ZERO, Money(84_000)),
+        )
+
+    private fun grafico(periodo: Periodo) = GraficoDoPeriodo.calcular(dias, periodo)
+
+    private fun com(periodo: Periodo) = carregado.copy(periodo = periodo, grafico = grafico(periodo))
+
     private val carregado =
         VisaoGeralUiState(
             carregando = false,
             periodo = Periodo(3, 2026),
             anos = listOf(2026, 2025),
             resumo = Resumo(Money(1_015_000), Money(790_907), Money(224_093), Money(75_000), 21),
-            grafico =
-                GraficoAno(
-                    2026,
-                    (1..12).map { m ->
-                        when (m) {
-                            1 -> TotalMes(m, Money(850_000), Money(556_953))
-                            2 -> TotalMes(m, Money(892_000), Money(467_449))
-                            3 -> TotalMes(m, Money(1_015_000), Money(790_907))
-                            else -> TotalMes(m, Money.ZERO, Money.ZERO)
-                        }
-                    },
-                ),
+            grafico = grafico(Periodo(3, 2026)),
             categorias = categorias.take(7) + TotalCategoria(null, "Outras", Money(61_240)),
         )
 
@@ -87,13 +92,19 @@ class VisaoGeralScreenshotTest {
     fun carregadoEscuro() = capturar("visao_geral_carregada_escuro", escuro = true) { VisaoGeralConteudo(carregado) }
 
     @Test
-    fun semana() = capturar("visao_geral_semana") { VisaoGeralConteudo(carregado.copy(periodo = Periodo.semana(LocalDate(2026, 3, 10)))) }
+    fun semana() = capturar("visao_geral_semana") { VisaoGeralConteudo(com(Periodo.semana(LocalDate(2026, 3, 10)))) }
 
     @Test
     fun personalizado() =
         capturar("visao_geral_personalizado") {
-            VisaoGeralConteudo(carregado.copy(periodo = Periodo.entre(LocalDate(2026, 2, 20), LocalDate(2026, 3, 10))))
+            VisaoGeralConteudo(com(Periodo.entre(LocalDate(2026, 2, 20), LocalDate(2026, 3, 10))))
         }
+
+    @Test
+    fun ano() = capturar("visao_geral_ano") { VisaoGeralConteudo(com(Periodo(0, 2026))) }
+
+    @Test
+    fun todoOPeriodo() = capturar("visao_geral_tudo") { VisaoGeralConteudo(com(Periodo.TODOS)) }
 
     @Test
     fun resultadoNegativoSemDespesasPorCategoria() =
@@ -114,7 +125,7 @@ class VisaoGeralScreenshotTest {
         capturar("visao_geral_ano_sem_valores") {
             VisaoGeralConteudo(
                 carregado.copy(
-                    grafico = GraficoAno(2026, (1..12).map { TotalMes(it, Money.ZERO, Money.ZERO) }),
+                    grafico = grafico(Periodo(6, 2026)),
                     categorias = emptyList(),
                 ),
             )

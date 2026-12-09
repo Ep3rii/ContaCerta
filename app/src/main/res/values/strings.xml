@@ -111,7 +111,7 @@
     <string name="erro_exclusao">Não foi possível excluir no aparelho. Libere espaço e tente de novo.</string>
     <string name="erro_desfazer">Não foi possível desfazer a exclusão. Libere espaço e tente de novo.</string>
     <string name="erro_carregar">Não foi possível ler os dados do aparelho.</string>
-    <string name="vg_grafico_sem_valores">Nenhuma receita ou despesa em %1$d.</string>
+    <string name="vg_grafico_sem_valores">Nenhuma receita ou despesa neste período.</string>
     <string name="erro_nao_encontrado">Lançamento não encontrado.</string>
 
     <!-- Período global (FR-006) -->
@@ -132,14 +132,22 @@
     <string name="vg_faltou">Faltou</string>
     <string name="vg_transferido">Transferido entre contas:</string>
     <string name="vg_categorias">Para onde vai seu dinheiro</string>
-    <string name="vg_grafico_mensal">Receitas × despesas por mês</string>
-    <string name="vg_grafico_mensal_ano">Meses de %1$d</string>
-    <string name="vg_grafico_mensal_desc">Gráfico de barras de receitas e despesas por mês de %1$d.</string>
+    <string name="vg_grafico_dia">Receitas × despesas por dia</string>
+    <string name="vg_grafico_semana">Receitas × despesas por semana</string>
+    <string name="vg_grafico_mes">Receitas × despesas por mês</string>
+    <string name="vg_grafico_ano">Receitas × despesas por ano</string>
+    <string name="vg_grafico_desc">Gráfico de barras de receitas e despesas do período.</string>
     <string name="vg_sem_dados_titulo">Nada para mostrar neste período</string>
     <string name="vg_sem_dados_texto">Registre lançamentos ou escolha outro período.</string>
     <string name="vg_sem_despesas">Nenhuma despesa registrada neste período.</string>
 
     <!-- Consulta e filtros (US3) -->
+    <string name="calendario_ano">Escolher o ano</string>
+    <string name="calendario_mes_anterior">Mês anterior</string>
+    <string name="calendario_mes_seguinte">Mês seguinte</string>
+    <string name="calendario_periodo">Escolher as datas</string>
+    <string name="calendario_toque_inicio">Toque no primeiro e no último dia.</string>
+    <string name="buscar_opcao">Buscar</string>
     <string name="buscar">Buscar na descrição</string>
     <string name="limpar_busca">Limpar busca</string>
     <string name="filtros">Filtros</string>
@@ -316,8 +324,8 @@
     <string name="mais_categorias_desc">Subcategorias e faixa da regra 50/30/20</string>
     <string name="categorias_titulo">Categorias</string>
     <string name="categorias_nova">Nova</string>
-    <string name="categorias_aba_despesas">Despesas</string>
-    <string name="categorias_aba_receitas">Receitas</string>
+    <string name="categorias_aba_despesas">Saídas</string>
+    <string name="categorias_aba_receitas">Entradas</string>
     <string name="categorias_aba_transferencias">Transferências</string>
     <string name="categorias_arquivadas">Arquivadas</string>
     <string name="categoria_excluir">Excluir categoria</string>
@@ -326,10 +334,10 @@
     <string name="categoria_tipo">Tipo</string>
     <string name="categoria_regra_escolher">Escolher em cada transação</string>
     <string name="categoria_arquivada">Arquivada</string>
-    <string name="tipo_categoria_receita">Receita</string>
-    <string name="tipo_categoria_despesa">Despesa</string>
+    <string name="tipo_categoria_receita">Entrada</string>
+    <string name="tipo_categoria_despesa">Saída</string>
     <string name="tipo_categoria_transferencia">Transferência</string>
-    <string name="tipo_categoria_ambos">Receita e despesa</string>
+    <string name="tipo_categoria_ambos">Entrada e saída</string>
     <string name="subcategorias">Subcategorias</string>
     <string name="subcategoria_nova">Nova subcategoria</string>
     <string name="subcategoria_editar_titulo">Subcategoria</string>

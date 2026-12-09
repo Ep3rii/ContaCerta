@@ -31,24 +31,19 @@ interface ResumoDao {
         fim: Int,
     ): Flow<ResumoLinha>
 
-    /**
-     * Observa receitas e despesas (centavos) agrupadas por mês (1–12) entre [inicio] e [fim] (epochDay), sem transferências.
-     * Regra R2. Meses sem lançamentos não aparecem na lista.
-     */
+    /** Observa receitas e despesas (centavos) de cada dia com lançamentos entre [inicio] e [fim] (epochDay), sem transferências. */
     @Query(
         """
-        SELECT CAST(strftime('%m', data * 86400, 'unixepoch') AS INTEGER) AS mes,
-            COALESCE(SUM(entrada), 0) AS receitas,
-            COALESCE(SUM(saida), 0) AS despesas
+        SELECT data, COALESCE(SUM(entrada), 0) AS receitas, COALESCE(SUM(saida), 0) AS despesas
         FROM lancamentos
         WHERE deleted_at IS NULL AND eh_transferencia = 0 AND data BETWEEN :inicio AND :fim
-        GROUP BY mes
+        GROUP BY data
         """,
     )
-    fun observarMeses(
+    fun observarDias(
         inicio: Int,
         fim: Int,
-    ): Flow<List<MesLinha>>
+    ): Flow<List<DiaLinha>>
 
     /**
      * Observa o total de despesas (centavos) por categoria entre [inicio] e [fim] (epochDay), sem transferências.

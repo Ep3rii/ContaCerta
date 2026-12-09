@@ -4,7 +4,7 @@ import androidx.annotation.StringRes
 import br.app.contacerta.R
 import br.app.contacerta.domain.model.TipoCategoria
 
-/** Abas da tela Categorias. Uma categoria "Receita e despesa" aparece nas duas primeiras. */
+/** Abas da tela Categorias: saídas e entradas (spec 006). Uma categoria antiga de "Entrada e saída" aparece nas duas. */
 enum class AbaCategorias(
     @StringRes val rotulo: Int,
     val tipoNovo: TipoCategoria,
