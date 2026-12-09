@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.32.0](https://github.com/Ep3rii/ContaCerta/compare/v0.31.0...v0.32.0) (2026-12-09)
+
+
+### Novidades
+
+* revisar a importação antes de gravar ([#90](https://github.com/Ep3rii/ContaCerta/issues/90)) ([5b3e3ad](https://github.com/Ep3rii/ContaCerta/commit/5b3e3add800313a54a28e15733030a20ffbb3ff2))
+
 ## [0.31.0](https://github.com/Ep3rii/ContaCerta/compare/v0.30.0...v0.31.0) (2026-12-09)
 
 
