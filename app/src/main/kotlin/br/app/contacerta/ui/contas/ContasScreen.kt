@@ -33,7 +33,10 @@ import br.app.contacerta.ui.components.EstadoErro
 import br.app.contacerta.ui.components.EstadoVazio
 import br.app.contacerta.ui.sincronizacao.CartaoSincronizacao
 
-/** Aba Contas (spec 003): saldo de cada conta, transferência e sincronização. Tocar numa conta abre a lista filtrada (US5-6). */
+/**
+ * Aba Contas (spec 003): saldo de cada conta, transferência e sincronização. Tocar numa conta abre a lista filtrada (US5-6);
+ * num cartão de crédito, as faturas (spec 006).
+ */
 @Composable
 fun ContasScreen(
     acoes: AcoesContas,
@@ -44,8 +47,13 @@ fun ContasScreen(
         estado = estado,
         acoes = acoes,
         onAbrirConta = { id ->
-            viewModel.abrirLancamentosDa(id)
-            acoes.onAbrirLancamentos()
+            // O cartão de crédito abre as faturas; as outras contas, os lançamentos delas.
+            if (estado.ativas.any { it.conta.id == id && it.faturaAtual != null }) {
+                acoes.onFaturas(id)
+            } else {
+                viewModel.abrirLancamentosDa(id)
+                acoes.onAbrirLancamentos()
+            }
         },
         onTentarNovamente = viewModel::tentarNovamente,
         onReordenar = viewModel::reordenar,

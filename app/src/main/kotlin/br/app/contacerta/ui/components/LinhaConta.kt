@@ -29,6 +29,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import br.app.contacerta.R
+import br.app.contacerta.domain.format.DataBr
+import br.app.contacerta.domain.format.MoedaBr
 import br.app.contacerta.domain.model.Id
 import br.app.contacerta.domain.model.Money
 import br.app.contacerta.ui.contas.ItemConta
@@ -60,8 +62,13 @@ internal fun LinhaConta(
         }
         Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
             Text(conta.nome, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            val fatura = item.faturaAtual
             Text(
-                stringResource(conta.tipo.rotulo()),
+                if (fatura == null) {
+                    stringResource(conta.tipo.rotulo())
+                } else {
+                    stringResource(R.string.contas_fatura_atual, MoedaBr.formatar(fatura.falta), DataBr.formatar(fatura.vencimento).take(5))
+                },
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

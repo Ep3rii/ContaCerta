@@ -37,6 +37,7 @@ import br.app.contacerta.ui.components.BarraNavegacao
 import br.app.contacerta.ui.contas.AcoesContas
 import br.app.contacerta.ui.contas.ContasScreen
 import br.app.contacerta.ui.contas.MovimentoContasScreen
+import br.app.contacerta.ui.faturas.FaturasScreen
 import br.app.contacerta.ui.importar.ImportarScreen
 import br.app.contacerta.ui.inicio.AcoesInicio
 import br.app.contacerta.ui.inicio.InicioScreen
@@ -156,8 +157,12 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
                         onMovimento = { navController.abrir(ROTA_MOVIMENTO) },
                         onTransferir = { navController.abrir(RotaFormulario.novo(TipoLancamento.TRANSFERENCIA)) },
                         onSincronizacao = { navController.abrir(ROTA_SINCRONIZACAO) },
+                        onFaturas = { navController.abrir(RotaFaturas.de(it)) },
                     ),
                 )
+            }
+            composable(RotaFaturas.ROTA, arguments = listOf(navArgument(RotaFaturas.ARG_ID) { type = NavType.StringType })) {
+                FaturasScreen(onVoltar = { navController.popBackStack() })
             }
             composable(ROTA_MOVIMENTO) {
                 MovimentoContasScreen(

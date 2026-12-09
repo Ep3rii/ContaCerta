@@ -77,7 +77,8 @@ class ContasViewModelTest {
 
     private fun TestScope.contasVm(): ContasViewModel {
         val periodo = ControlePeriodo(PreferenciasRepositoryFake(), ResumoRepositoryFake(lancamentos, cadastros), Hoje { hoje })
-        val vm = ContasViewModel(cadastros, ResumoContasRepositoryFake(lancamentos, cadastros), periodo, Hoje { hoje }, navegacao)
+        val vm =
+            ContasViewModel(cadastros, ResumoContasRepositoryFake(lancamentos, cadastros), periodo, Hoje { hoje }, navegacao, lancamentos)
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.estado.collect {} }
         return vm
     }
