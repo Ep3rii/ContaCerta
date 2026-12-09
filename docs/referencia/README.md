@@ -1,5 +1,7 @@
 # Referência: protótipo "Finanças Pessoal"
 
+[← Documentação](../README.md)
+
 `financas-pessoal.html` é o protótipo web original (HTML único) usado como referência de cálculo da
 spec 001 (SC-002). Os números "golden" dos testes de domínio são gerados a partir dele, aplicando as
 divergências decididas abaixo.

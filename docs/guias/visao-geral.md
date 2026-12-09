@@ -1,4 +1,8 @@
-# Visão geral do período
+# Início e relatórios
+
+[← Todos os guias](README.md)
+
+<img src="../imagens/relatorios.png" width="260" alt="Tela: Relatórios">
 
 > Fica na aba **Relatórios**. O **Início** mostra o saldo total das contas ativas, o mês atual, a regra 50/30/20 e as
 > três últimas transações. **Ver todas** abre a lista completa, e o menu no topo abre a tela **Mais**.
@@ -14,7 +18,7 @@ período abre os dois seletores que também aparecem em outras telas: **Mês** (
 na próxima abertura do app (FR-006).
 
 - Combinações possíveis: mês + ano ("Março de 2026"), todos os meses de um ano ("Todos os meses de
-  2026") e tudo ("Todos os meses de todos os anos").
+  2026") e tudo ("Todo o período").
 - Não existe "Março de todos os anos": se você escolher um mês com o ano em "Todos", o app seleciona o ano
   mais recente que tem lançamentos (ou o ano atual, se ainda não houver nenhum). Mudar o ano para "Todos"
   volta o mês para "Todos". Isso difere do protótipo de propósito (divergência D4 em

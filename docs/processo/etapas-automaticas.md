@@ -1,5 +1,7 @@
 # Etapas automáticas do Spec Kit (hooks)
 
+[← Documentação](../README.md)
+
 Os comandos do Spec Kit leem [`.specify/extensions.yml`](../../.specify/extensions.yml) e executam
 etapas antes e depois de rodar. As etapas do ContaCerta são comandos locais em `.claude/skills/`.
 

@@ -1,5 +1,7 @@
 # Releases e entrega do app
 
+[← Documentação](../README.md)
+
 Este documento explica como uma versão do ContaCerta nasce, como é numerada e como o APK chega a
 quem vai instalar. Tudo é automático a partir da `main`; o único passo manual é configurar, uma vez,
 os secrets descritos abaixo.
@@ -114,8 +116,8 @@ $env:CONTACERTA_KEY_PASSWORD = "<senha>"
 ./gradlew assembleRelease     # app/build/outputs/apk/release/app-release.apk
 ```
 
-Sem essas variáveis, `assembleRelease` gera um APK **não assinado**, que não instala. É o que o CI
-faz para validar o build de release.
+Sem essas variáveis, `assembleRelease` assina com a chave de debug. Esse APK serve para testes e não instala por cima da
+versão publicada.
 
 ## Instalar uma versão
 

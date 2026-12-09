@@ -1,5 +1,7 @@
 # Roadmap
 
+[← Documentação](README.md)
+
 O que falta em todas as specs, na ordem em que será feito. Atualizado a cada implementação.
 
 ## Como funciona
@@ -43,7 +45,7 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 - [ ] F8 Trocar de arquivo ou de senha e apagar o arquivo
 - [ ] T165 Medir o desempenho com 10.000 lançamentos
 
-## Depende do mantenedor
+## Outras pendências
 
-- **F6**: confirmar no celular que o Google Drive grava o arquivo com o aparelho parado por 20 minutos.
-- **T165**: um celular livre para a medição; o emulador não dá números confiáveis.
+O que depende do mantenedor, a dívida técnica e o histórico de decisões estão em
+[pendências, decisões e estado atual](../pendencias.md).

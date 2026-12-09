@@ -1,118 +1,86 @@
-# Pendências do ContaCerta
+# Pendências, decisões e estado do ContaCerta
 
-Atualizado em 2026-12-07. Quem resolve: 🤖 o agente · 👤 o usuário · 🤝 os dois.
+**Atualizado em 2026-12-08.** Este arquivo responde a três perguntas: como o app está, o que falta e o que já foi
+decidido. A ordem das próximas implementações fica no [roadmap](docs/roadmap.md).
 
-**Situação:**
-- Última release: **v0.4.0**. Feature 001: 169 de 170 tarefas concluídas; falta a **T165**.
-- As entregas agora saem em fatias pequenas: uma mudança visível por PR, testada no celular antes da próxima.
+[Estado atual](#estado-atual) · [O que falta](#o-que-falta) · [Decisões certas](#decisões-certas) ·
+[Decisões erradas](#decisões-erradas) · [Como atualizar](#como-atualizar)
 
-## 1. Dependabot
+## Estado atual
 
-- **#18 (Kotlin 2.5):** não compila com o Hilt 2.61, o mais novo. Esperar o Hilt.
-- **#19 (POI 6.0):** não integrar sem testar a importação de .xls no Android 8 (ver ADR 0003).
+O app está em **pré-alfa** e já serve para o uso diário. A versão mais recente está em
+[Releases](https://github.com/Ep3rii/ContaCerta/releases).
 
-## 2. Sincronização por arquivo na nuvem da pessoa (spec 002) 🤝 · alta
+| Área | Situação |
+| --- | --- |
+| Lançamentos, contas, categorias e relatórios | ✅ Pronto |
+| Regra 50/30/20 por categoria | ✅ Pronto |
+| Planilhas, backup e bloqueio por biometria | ✅ Pronto |
+| Visual novo e elementos visuais em peças | ✅ Pronto |
+| Sincronização por arquivo | 🟡 Funciona ao tocar em "Atualizar"; falta sincronizar sozinha |
+| Desempenho com 10.000 lançamentos | 🔴 Ainda não medido |
+| Google Play | ⚪ Não planejado por enquanto |
 
-Decisão de 2026-12-07: não haverá Supabase de produção. Cada pessoa guarda um arquivo cifrado no serviço que
-já usa (Drive, OneDrive, Dropbox ou outro). Até lá, o app publicado funciona só no aparelho.
+✅ pronto · 🟡 em parte · 🔴 falta · ⚪ fora do plano
 
-Fatias: teste dos serviços → criar o arquivo → ligar outro aparelho → juntar alterações → automático → avisos de
-problema → trocar ou desligar → remover o Supabase.
+## O que falta
 
----
+### Depende do mantenedor
 
-## 3. Tarefas abertas da feature 001
+| O quê | Por que importa |
+| --- | --- |
+| Confirmar no celular que o Google Drive grava o arquivo com o aparelho parado por 20 minutos (F6) | Sem isso, não dá para confiar na sincronização automática |
+| Conectar um celular por USB para medir o desempenho (T165) | O emulador não dá números confiáveis |
+| Escolher uma licença | Sem ela, ninguém pode reutilizar o código |
+| Decidir o que fazer com lançamentos importados que têm entrada e saída juntas | Hoje só podem ser excluídos, não editados |
+| Testar com pessoas: registrar um gasto em até 15 segundos e importar uma planilha sem ajuda | São metas da [spec 001](specs/001-controle-financas-pessoais/spec.md) (SC-001 e SC-008) |
 
-### 3.1 T165: benchmark e Baseline Profile (SC-005) 🤝 · alta
-- **Situação:** o módulo `:benchmark` existe (`AberturaBenchmark`, `ListaBenchmark` e
-  `BaselineProfileGenerator`), mas **nunca rodou**.
-  - Não há números do SC-005: abertura a frio < 2 s, filtro < 300 ms e rolagem sem travamentos com
-    10.000 lançamentos.
-  - Não há `baseline-prof.txt` versionado. O APK já leva o perfil das bibliotecas AndroidX, mas não o do
-    app.
-  - Evidência: `tasks.md:357` desmarcada; `checklists/validacao.md:51-53` com ⏳.
-- **Bloqueio:** o emulador local está em uso por outro projeto. É preciso um
-  emulador dedicado ou um **celular intermediário (~4 GB de RAM)** no USB.
-- **Próximo passo:** rodar `./gradlew :benchmark:connectedBenchmarkReleaseAndroidTest` e
-  `./gradlew :app:generateBaselineProfile`. Depois:
-  - registrar a mediana e o P90 em `validacao.md`, seção 4;
-  - commitar o profile gerado;
-  - marcar a T165, ajustando o texto, que ainda diz "Criar módulo".
+### Desenvolvimento
 
-### 3.2 T170: concluída
-Encerrada pelo mantenedor em 2026-12-07, com base nos testes de cada build no próprio aparelho.
+| O quê | Prioridade |
+| --- | --- |
+| Entrega 3: sincronização automática (F5 a F8) | Alta |
+| Trocar APIs depreciadas do Compose e dos testes | Média |
+| Kotlin 2.5 ([#18](https://github.com/Ep3rii/ContaCerta/pull/18)): esperar uma versão compatível do Hilt | Baixa |
+| Apache POI 6 ([#19](https://github.com/Ep3rii/ContaCerta/pull/19)): testar `.xls` no Android 8 antes | Baixa |
+| Trocar os recursos incompatíveis com o Gradle 10 | Baixa |
 
-### 3.3 Testes com usuários (SC-001 e SC-008) 👤 · média
-- **Critérios:**
-  - SC-001: registrar um lançamento em até 15 s, testado com 5 pessoas.
-  - SC-008: 90% dos usuários importam a planilha e acham a maior categoria sem ajuda.
-- **Situação:** dependem de teste de usabilidade com pessoas e não aparecem no `validacao.md` nem no
-  quickstart (`spec.md:575` e `:592`).
-- **Próximo passo:** fazer uma sessão curta com 5 pessoas usando o APK de release e registrar o resultado
-  numa seção nova do `validacao.md`.
+## Decisões certas
 
----
+Continuam valendo. Antes de mudar uma delas, leia o motivo.
 
-## 4. Funcionalidades incompletas
+| Data | Decisão | Por que deu certo |
+| --- | --- | --- |
+| 2026-12-04 | Guardar tudo no aparelho, com o banco criptografado | O app funciona sem internet e sem cadastro |
+| 2026-12-04 | Dinheiro em centavos inteiros | Os totais batem ao centavo com a planilha original |
+| 2026-12-04 | Não criar dados de exemplo | Ninguém precisa limpar lançamentos falsos |
+| 2026-12-07 | Sincronizar por um arquivo cifrado na nuvem de cada pessoa | Não há servidor para pagar, manter ou proteger |
+| 2026-12-07 | Mesma assinatura e migração testada em toda versão | Atualizar por cima mantém os dados |
+| 2026-12-08 | Ligar a regra 50/30/20 direto à categoria | Uma escolha a menos em cada lançamento |
+| 2026-12-08 | Guardar na poupança conta como Futuro | O dinheiro guardado deixou de parecer gasto |
+| 2026-12-08 | Retirar a permissão de internet | A promessa de privacidade passou a ser garantida pelo Android |
+| 2026-12-08 | O build impede elementos visuais fora de `ui/components` | A regra não depende de alguém lembrar dela |
 
-### 4.2 Lançamento MISTO não abre no formulário (FR-003 parcial) 🤝 · baixa
-- **Situação:** lançamentos importados com entrada **e** saída no mesmo registro não podem ser editados
-  nem duplicados, só excluídos (`CasosDeUsoLancamento.kt:242`). A decisão está no R15
-  (`research.md:227`), mas a spec não prevê essa exceção.
-- **Próximo passo:** 👤 decidir entre registrar a exceção no `spec.md` (FR-003 e casos de borda) ou
-  🤖 oferecer na lista a ação "Separar em dois lançamentos".
+## Decisões erradas
 
----
+Ficam registradas para não serem repetidas.
 
-## 5. Repositório e CI
-
-### 5.2 Testes instrumentados instáveis e lentos no CI 🤖 · média
-- **Situação:** o job "connectedDebugAndroidTest no emulador (API 34)" é o que mais falha e leva de 17 a
-  23 min (timeout de 60).
-  - Já falhou nos runs `47605912001` e `47608198366` do PR #10.
-  - Já exigiu correções de robustez no `ContasFluxoTest`.
-  - Numa execução, o runner perdeu a conexão.
-- **Próximo passo:** se falhar de novo, baixar o artefato `relatorios-instrumentados` e estabilizar o
-  teste. Avaliar o Test Orchestrator (`clearPackageData`) e o cache do AVD para encurtar o job.
-
-### 5.3 `supabase/setup-cli` com `version: latest` 🤖 · baixa
-- **Problema:** o job "Nuvem" do `ci.yml` sempre instala a CLI mais nova, que pode quebrar o job da nuvem sem
-  nenhuma mudança no repositório.
-- **Próximo passo:** fixar a versão que funciona hoje.
-
-### 5.4 Ambiente `producao` sem aprovação manual 👤 · baixa
-- **Situação:** só há regra de branch. Qualquer merge de PR de release publica o APK assinado
-  (`docs/processo/releases-e-deploy.md:61-62`).
-- **Próximo passo:** decidir se quer aprovar cada publicação. Se quiser, ativar Required reviewers em
-  Settings → Environments → `producao`.
-
-> Lembrete do processo: o auto-merge do GitHub está **desativado** (constituição 1.1.0). O agente faz o
-> push e o merge sozinho depois de cada implementação bem-sucedida, com o `ci-ok` verde, e nunca usa
-> `gh pr merge --auto`.
-
----
-
-## 6. Dívida técnica
-
-| Item | Evidência | Próximo passo | Quem |
+| O que foi decidido | O que deu errado | Como ficou | O que aprendemos |
 | --- | --- | --- | --- |
-| APIs depreciadas do Compose: `ListItem` antigo, `rememberModalBottomSheetState`, `PasswordVisualTransformation` | `MaisScreen.kt:94`; `SegurancaScreen.kt:180, 208, 268`; `FiltrosSheet.kt:56`; `BackupDialogs.kt:227` | Migrar numa branch própria; refazer screenshots e testes de UI e acessibilidade; conferir o campo de senha com o TalkBack | 🤖 média |
-| `createAndroidComposeRule` (junit4 v1) depreciado em 9 testes instrumentados | `AcessibilidadeTest.kt:35`, `CategoriasFluxoTest.kt:41`, `ContaFluxoTest.kt:37`, `ContasFluxoTest.kt:48`, `ImportarFluxoTest.kt:45`, `FiltrosFluxoTest.kt:32`, `LancamentoFluxoTest.kt:35`, `SegurancaFluxoTest.kt:58`, `VisaoGeralFluxoTest.kt:32` | Migrar para `junit4.v2.createAndroidComposeRule`, que usa `StandardTestDispatcher` e pode exigir `waitUntil` | 🤖 baixa |
-| Avisos do compilador no módulo data | `CsvReader.kt:47` (expressão `Unit` sem uso); `XlsxWriter.kt:115` (`.toLong()` redundante) | Corrigir e rodar `ExportacaoTest` e `XlsCsvReaderTest` | 🤖 baixa |
-| Recursos do Gradle incompatíveis com o Gradle 10; `android.overridePathCheck=true` experimental | saída do build; `gradle.properties:9` (necessário porque o caminho local tem "é") | Rodar com `--warning-mode all`, corrigir o que for do projeto e considerar um caminho só com caracteres ASCII | 🤖 baixa |
-| Kotlin preso na 2.4.21 | `research.md:220`; `libs.versions.toml:3` e `:15` (Hilt 2.61 não lê os metadados do Kotlin 2.5) | Subir Kotlin e Hilt juntos quando o Hilt suportar a 2.5 | 🤖 baixa |
+| Nuvem própria com Supabase e login | Muito código, testes e segurança para um serviço que nunca entrou no ar | Removida em 2026-12-08 | Validar como o serviço será mantido antes de construir |
+| Mostrar "Grupos" além de categorias | 8 dos 9 grupos repetiam algo que já existia, e a regra podia ficar errada ao trocar de categoria | Os grupos saíram das telas em 2026-12-08 | Não levar para o app a estrutura da planilha sem questionar |
+| Pedir que o dinheiro guardado fosse lançado como saída | Guardar aparecia como gasto | Transferir para Poupança ou Investimento conta como Futuro | Seguir como a pessoa pensa, e não como a conta é feita |
+| Auto-merge do GitHub | Todo PR esperava o CI completo, e o trabalho atrasava | Desativado em 2026-12-06; o merge é feito depois do CI verde | Automatizar só o que poupa tempo |
+| Esperar aprovação a cada fatia e repetir todos os testes | Ritmo lento e testes sem relação com a mudança | Entregas de 5 implementações, testando só a área alterada | Testar tudo uma vez por entrega |
+| Modularizar só os elementos visuais repetidos | Parte das telas continuaria fora do padrão | Todos viraram peças em 2026-12-08 | Confirmar o alcance de um pedido antes de planejar |
+| Deixar este arquivo e o README sem atualização | Citavam versões e problemas antigos | Reescritos em 2026-12-08 | Atualizar junto com a mudança, e não depois |
 
----
+## Como atualizar
 
-## 7. Ambiente local (observações)
+Atualize este arquivo **a cada implementação**, no mesmo PR:
 
-- **Emulador ocupado:** o emulador local é usado por outro projeto, que toma a tela durante os testes. Os
-  testes instrumentados valem pelo CI.
-- **Cache do KSP:** se o build falhar com "Number of loaded files in snapshots differs", rode
-  `./gradlew --stop` e apague `app/build/kspCaches` e `data/build/kspCaches`.
+1. Mude a data no topo e a tabela **Estado atual**.
+2. Tire de **O que falta** o que foi concluído e acrescente o que surgiu.
+3. Registre as decisões novas. Se uma decisão certa for revertida, mova-a para **Decisões erradas** com o aprendizado.
 
-## Ordem sugerida
-
-1. Spec 002, em fatias (2).
-2. T165 (benchmark), assim que houver um aparelho livre.
-3. Dívida técnica e itens de baixa prioridade.
+Escreva para quem não conhece o código: frases curtas, sem nomes de classes.

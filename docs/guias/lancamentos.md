@@ -1,5 +1,9 @@
 # Primeira abertura e lançamentos
 
+[← Todos os guias](README.md)
+
+<img src="../../app/src/test/screenshots/formulario_carregado.png" width="260" alt="Tela: Nova transação">
+
 Guia da User Story 1 da [spec 001](../../specs/001-controle-financas-pessoais/spec.md). Tudo funciona
 sem internet: os dados ficam no banco criptografado do aparelho.
 

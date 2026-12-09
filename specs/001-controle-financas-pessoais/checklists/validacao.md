@@ -106,4 +106,4 @@ Não há registro item a item: os ⏳ acima mostram o que nenhum teste automáti
 
 1. Rodar `:benchmark:connectedBenchmarkReleaseAndroidTest` e `:app:generateBaselineProfile` num aparelho
    ou emulador dedicado, registrar os números aqui e versionar o Baseline Profile (T165).
-2. Sincronização entre dois aparelhos com a nuvem de produção, que ainda não existe (`pendencias.md`, 2.1).
+2. Sincronização entre dois aparelhos com a nuvem de produção, que ainda não existe.
