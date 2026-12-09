@@ -13,4 +13,10 @@ enum class CampoPlanilha {
     TRANSF_SAIDA,
     CONTA_VINCULADA,
     GRUPO,
+
+    /** Valor único com sinal (negativo = saída), quando a planilha não separa entrada e saída (spec 009). */
+    VALOR,
+
+    /** Sentido do [VALOR]: D/C, Débito/Crédito, Debit/Credit (spec 009). */
+    TIPO,
 }

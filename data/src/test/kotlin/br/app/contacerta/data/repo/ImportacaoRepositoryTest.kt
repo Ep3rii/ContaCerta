@@ -76,16 +76,16 @@ class ImportacaoRepositoryTest {
         runTest {
             assertFalse(repo.temLancamentos())
             val plano = importar()
-            assertEquals(11, plano.resumo.importados)
+            assertEquals(12, plano.resumo.importados)
             assertTrue("Nubank" !in plano.resumo.contasCriadas)
             assertTrue("Banco do Brasil" in plano.resumo.contasCriadas)
-            assertEquals(11, ativos().size)
+            assertEquals(12, ativos().size)
             assertTrue(repo.temLancamentos())
             val nubank = ativos().filter { it.contaId == "nubank" }
             assertTrue(nubank.isNotEmpty())
             val ultima = repo.observarUltima().first()!!
             assertEquals("planilha.xlsx", ultima.nomeArquivo)
-            assertEquals(11, ultima.importados)
+            assertEquals(12, ultima.importados)
             assertTrue(ultima.podeDesfazer)
             assertTrue(ativos().single { it.descricao == "Transferência para Nubank" }.ehTransferencia)
         }
@@ -96,7 +96,7 @@ class ImportacaoRepositoryTest {
             importar()
             val segunda = repo.analisar(planilha, "planilha.xlsx", ModoImportacao.ACRESCENTAR)
             assertEquals(0, segunda.resumo.importados)
-            assertEquals(12, segunda.resumo.duplicados)
+            assertEquals(13, segunda.resumo.duplicados)
             assertTrue(segunda.novasContas.isEmpty())
         }
 
@@ -119,7 +119,7 @@ class ImportacaoRepositoryTest {
             )
             val plano = repo.analisar(planilha, "planilha.xlsx", ModoImportacao.ACRESCENTAR)
             assertEquals(2, plano.resumo.duplicados)
-            assertEquals(10, plano.resumo.importados)
+            assertEquals(11, plano.resumo.importados)
         }
 
     @Test
@@ -127,12 +127,12 @@ class ImportacaoRepositoryTest {
         runTest {
             importar()
             val plano = importar(ModoImportacao.SUBSTITUIR)
-            assertEquals(12, plano.resumo.importados)
-            assertEquals(12, ativos().size)
+            assertEquals(13, plano.resumo.importados)
+            assertEquals(13, ativos().size)
             val ultima = repo.observarUltima().first()!!
             assertFalse(ultima.podeDesfazer)
             assertFalse(repo.desfazer(ultima.id))
-            assertEquals(12, ativos().size)
+            assertEquals(13, ativos().size)
         }
 
     @Test

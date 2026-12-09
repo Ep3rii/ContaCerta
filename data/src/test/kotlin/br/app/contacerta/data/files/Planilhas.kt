@@ -127,6 +127,13 @@ object Planilhas {
             Visto(LocalDate(2026, 2, 4), "Carteira", "(sem descrição)", "Alimentação", "", "A classificar", 0, 300, 0, 0, ""),
         )
 
+    /**
+     * Linha da aba "Resumo": título na linha 1 e cabeçalho na linha 3. Até a spec 009 ela era ignorada; agora o
+     * cabeçalho é procurado nas 20 primeiras linhas e a linha é lida (conta = nome da aba).
+     */
+    val esperadosResumo =
+        listOf(Visto(LocalDate(2026, 1, 1), "Resumo", "Não deve ser lido", "Não Classificado", "", "A classificar", 0, 100, 0, 0, ""))
+
     /** [quantidade] linhas de exportação variadas, para os testes de volume e de ida e volta. */
     fun linhasGeradas(quantidade: Int): Sequence<LinhaExportacao> =
         (0 until quantidade).asSequence().map { i ->

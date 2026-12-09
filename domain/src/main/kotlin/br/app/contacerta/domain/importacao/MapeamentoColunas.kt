@@ -3,12 +3,13 @@ package br.app.contacerta.domain.importacao
 import br.app.contacerta.domain.filter.TextoNormalizado
 
 /**
- * Regra I1 (FR-022): uma aba é válida se a **primeira linha** tem colunas chamadas "Data" e "Descrição";
- * as demais colunas são reconhecidas pelo nome normalizado (minúsculas, sem acentos, sem pontuação,
- * espaços colapsados). Colunas desconhecidas são ignoradas.
+ * Regra I1 (FR-022, spec 009): as colunas são reconhecidas pelo nome normalizado (minúsculas, sem acentos, sem
+ * pontuação, espaços colapsados), com os sinônimos em português e inglês de [SinonimosColunas]. Colunas desconhecidas
+ * são ignoradas. [ingles] diz se o cabeçalho é em inglês, o que decide números e datas ambíguos.
  */
 class MapeamentoColunas private constructor(
     private val indices: Map<CampoPlanilha, Int>,
+    val ingles: Boolean,
 ) {
     /** Índice da coluna do [campo] na linha, ou `null` se a planilha não tem essa coluna. */
     fun indice(campo: CampoPlanilha): Int? = indices[campo]
@@ -16,42 +17,40 @@ class MapeamentoColunas private constructor(
     /** Campos presentes na aba. */
     val campos: Set<CampoPlanilha> get() = indices.keys
 
+    /** `true` se a aba pode ser lida: tem a data e uma descrição ou uma coluna de valor. */
+    val utilizavel: Boolean
+        get() = CampoPlanilha.DATA in indices && (CampoPlanilha.DESCRICAO in indices || campos.any { it in CAMPOS_VALOR })
+
+    /** Mesmo mapeamento, com a data na [coluna] (achada pelo conteúdo). */
+    fun comDataNa(coluna: Int): MapeamentoColunas = MapeamentoColunas(indices + (CampoPlanilha.DATA to coluna), ingles)
+
     companion object {
         private val pontuacao = Regex("""[^\p{L}\p{N}]+""")
+        private const val MINIMO_RECONHECIDAS = 2
 
-        private val nomes: Map<String, CampoPlanilha> =
-            mapOf(
-                "data" to CampoPlanilha.DATA,
-                "descricao" to CampoPlanilha.DESCRICAO,
-                "conta" to CampoPlanilha.CONTA,
-                "categoria" to CampoPlanilha.CATEGORIA,
-                "subcategoria" to CampoPlanilha.SUBCATEGORIA,
-                "entrada" to CampoPlanilha.ENTRADA,
-                "saida" to CampoPlanilha.SAIDA,
-                "transf entrada" to CampoPlanilha.TRANSF_ENTRADA,
-                "transferencia entrada" to CampoPlanilha.TRANSF_ENTRADA,
-                "transf saida" to CampoPlanilha.TRANSF_SAIDA,
-                "transferencia saida" to CampoPlanilha.TRANSF_SAIDA,
-                "conta vinculada" to CampoPlanilha.CONTA_VINCULADA,
-                "grupo" to CampoPlanilha.GRUPO,
-                "grupo 50 30 20" to CampoPlanilha.GRUPO,
-            )
+        /** Campos que trazem valor. */
+        val CAMPOS_VALOR =
+            setOf(CampoPlanilha.ENTRADA, CampoPlanilha.SAIDA, CampoPlanilha.TRANSF_ENTRADA, CampoPlanilha.TRANSF_SAIDA, CampoPlanilha.VALOR)
 
         /** Nome de coluna normalizado: "Transf. Saída" → "transf saida"; "Grupo 50/30/20" → "grupo 50 30 20". */
         fun normalizarCabecalho(texto: String): String = TextoNormalizado.normalizar(texto).replace(pontuacao, " ").trim()
 
         /**
-         * Mapeia o [cabecalho] (primeira linha da aba). Retorna `null` se faltar "Data" ou "Descrição" — a aba é
-         * ignorada e listada no resumo. Se um nome se repetir, vale a primeira coluna.
+         * Lê a linha como um possível cabeçalho: precisa reconhecer pelo menos duas colunas. Se um campo se repete,
+         * vale a primeira coluna. Não exige a data, que pode ser achada depois pelo conteúdo.
          */
-        fun deCabecalho(cabecalho: List<Celula>): MapeamentoColunas? {
+        fun reconhecer(cabecalho: List<Celula>): MapeamentoColunas? {
             val indices = mutableMapOf<CampoPlanilha, Int>()
+            var emIngles = 0
             cabecalho.forEachIndexed { i, celula ->
-                val campo = nomes[normalizarCabecalho(celula.comoTexto())] ?: return@forEachIndexed
-                indices.putIfAbsent(campo, i)
+                val (campo, ingles) = SinonimosColunas.campo(normalizarCabecalho(celula.comoTexto())) ?: return@forEachIndexed
+                if (indices.putIfAbsent(campo, i) == null && ingles) emIngles++
             }
-            val valido = CampoPlanilha.DATA in indices && CampoPlanilha.DESCRICAO in indices
-            return if (valido) MapeamentoColunas(indices) else null
+            if (indices.size < MINIMO_RECONHECIDAS) return null
+            return MapeamentoColunas(indices, ingles = emIngles * 2 > indices.size)
         }
+
+        /** Mapeia o [cabecalho] e devolve `null` se a aba não puder ser lida só com ele (ver [utilizavel]). */
+        fun deCabecalho(cabecalho: List<Celula>): MapeamentoColunas? = reconhecer(cabecalho)?.takeIf { it.utilizavel }
     }
 }

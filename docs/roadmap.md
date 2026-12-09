@@ -104,7 +104,7 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 - [X] Q2 Nomes editáveis das faixas da regra, sincronizados
 - [X] Q3 Lista sugerida com bancos populares e 5 + 5 categorias
 - [X] Q4 Primeira abertura no visual do app
-- [ ] Q5 Importar planilhas em outros formatos (aguardando decisão sobre as sugestões)
+- [X] Q5 Importar planilhas em outros formatos: nível 1, reconhecimento automático em português e inglês ([spec 009](../specs/009-importar-planilhas-flexivel/spec.md))
 
 ## Outras pendências
 

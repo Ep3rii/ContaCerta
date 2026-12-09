@@ -1,8 +1,8 @@
 package br.app.contacerta.data.files
 
 import br.app.contacerta.domain.importacao.AbaPlanilha
+import br.app.contacerta.domain.importacao.DetectorDeCabecalho
 import br.app.contacerta.domain.importacao.LeituraPlanilha
-import br.app.contacerta.domain.importacao.MapeamentoColunas
 import br.app.contacerta.domain.importacao.ParserLinha
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -32,14 +32,15 @@ private suspend fun lerAba(
     leitura: LeituraPlanilha,
     aoLerLinha: () -> Unit,
 ) {
-    val linhas = aba.linhas.iterator()
-    val mapeamento = if (linhas.hasNext()) MapeamentoColunas.deCabecalho(linhas.next()) else null
-    if (mapeamento == null) {
+    // O cabeçalho pode estar nas primeiras linhas, em português ou inglês (spec 009).
+    val detectado = DetectorDeCabecalho.detectar(aba.linhas.iterator())
+    if (detectado == null) {
         leitura.ignorarAba(aba.nome)
         return
     }
     leitura.lerAba(aba.nome)
-    val parser = ParserLinha(mapeamento, aba.nome)
+    val linhas = detectado.linhas
+    val parser = ParserLinha(detectado.mapeamento, aba.nome, detectado.ordem)
     while (linhas.hasNext()) {
         currentCoroutineContext().ensureActive()
         leitura.registrar(parser.interpretar(linhas.next()))
