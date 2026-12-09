@@ -18,6 +18,7 @@ import br.app.contacerta.testutil.PreferenciasRepositoryFake
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
@@ -59,6 +60,8 @@ class SegurancaViewModelTest {
         }
     private val vinculos =
         object : VinculoRepository {
+            override fun observar() = flowOf<VinculoNuvem?>(null)
+
             override suspend fun obter(): VinculoNuvem? = null
 
             override suspend fun salvar(vinculo: VinculoNuvem) = Unit

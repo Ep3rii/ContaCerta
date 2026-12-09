@@ -1,7 +1,6 @@
 package br.app.contacerta.ui.sincronizacao
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -18,12 +17,11 @@ fun CartaoSincronizacao(
 ) {
     val estado by viewModel.estado.collectAsStateWithLifecycle()
     var confirmarDesligar by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(Unit) { viewModel.recarregar() }
     CartaoSincronizacaoConteudo(
         estado,
         onAbrir = onAbrir,
         onAlternar = { ligar -> if (ligar) onAbrir() else confirmarDesligar = true },
         onAtualizar = viewModel::atualizar,
     )
-    if (confirmarDesligar) DesligarDialog(viewModel::desligar) { confirmarDesligar = false }
+    if (confirmarDesligar) DesligarDialog(viewModel::desligar, viewModel::apagarArquivo) { confirmarDesligar = false }
 }

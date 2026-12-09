@@ -44,6 +44,14 @@ class RemotoFalso : RemotoSync {
         return nuvem.receber(tabela, depoisDe, limite).also { recebidos += tabela to it.size }
     }
 
+    override suspend fun obter(
+        tabela: TabelaSync,
+        id: String,
+    ): JsonObject? {
+        verificarAcesso()
+        return nuvem.obter(tabela, id)
+    }
+
     override suspend fun buscarAtivoPorNome(
         tabela: TabelaSync,
         nomeNorm: String,

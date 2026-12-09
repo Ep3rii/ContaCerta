@@ -16,7 +16,7 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 | Spec | Situação |
 | --- | --- |
 | [001 Controle de finanças pessoais](../specs/001-controle-financas-pessoais/tasks.md) | Pronta; falta medir o desempenho (T165) |
-| [002 Sincronização por arquivo](../specs/002-sync-arquivo-nuvem/tasks.md) | F2 a F4 e F9 prontas; faltam F5 a F8 |
+| [002 Sincronização por arquivo](../specs/002-sync-arquivo-nuvem/tasks.md) | Pronta; falta confirmar no celular (Drive em segundo plano) e testar OneDrive e Dropbox |
 | [003 Visual novo](../specs/003-visual-novo/tasks.md) | Concluída |
 | [004 Código limpo](../specs/004-codigo-limpo/tasks.md) | Concluída |
 | [005 Categorias e regra 50/30/20](../specs/005-categorias-e-regra/tasks.md) | Concluída |
@@ -39,11 +39,11 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 
 ## Entrega 3: sincronização automática
 
-- [ ] F5 Casos raros ao juntar os dois lados
-- [ ] F6 Sincronizar sozinho
-- [ ] F7 Avisos de problema
-- [ ] F8 Trocar de arquivo ou de senha e apagar o arquivo
-- [ ] T165 Medir o desempenho com 10.000 lançamentos
+- [X] F5 Casos raros ao juntar os dois lados
+- [X] F6 Sincronizar sozinho
+- [X] F7 Avisos de problema
+- [X] F8 Trocar de arquivo ou de senha e apagar o arquivo
+- [ ] T165 Medir o desempenho com 10.000 lançamentos (espera um celular conectado por USB)
 
 ## Outras pendências
 

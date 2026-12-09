@@ -8,11 +8,12 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-/** Cria, liga, atualiza e desliga o arquivo de sincronização na nuvem da própria pessoa. */
+/** Cria, liga, atualiza, troca e desliga o arquivo de sincronização na nuvem da própria pessoa. */
 @HiltViewModel
 class SincronizacaoViewModel
     @Inject
@@ -26,18 +27,18 @@ class SincronizacaoViewModel
         private var senhaPendente: String? = null
 
         init {
-            recarregar()
-        }
-
-        /** Confere o vínculo de novo: ele pode ter mudado em outra tela. Um erro antigo só vale para o mesmo vínculo. */
-        fun recarregar() {
             viewModelScope.launch {
-                val vinculo = sincronizacao.vinculo()
-                _estado.update {
-                    when {
-                        it.ocupado -> it.copy(carregando = false)
-                        it.vinculo == vinculo -> it.copy(carregando = false)
-                        else -> it.copy(carregando = false, vinculo = vinculo, erro = null)
+                combine(sincronizacao.vinculoAtual, sincronizacao.emAndamento, sincronizacao.temAlteracoes, ::Triple).collect { (v, a, t) ->
+                    _estado.update {
+                        // Uma sincronização que deu certo, mesmo automática, encerra a falha que estava na tela.
+                        val resolvido = v?.ultimaGravacao != it.vinculo?.ultimaGravacao
+                        it.copy(
+                            carregando = false,
+                            vinculo = v,
+                            emAndamento = a,
+                            temAlteracoes = t,
+                            falha = it.falha.takeUnless { resolvido },
+                        )
                     }
                 }
             }
@@ -46,7 +47,7 @@ class SincronizacaoViewModel
         /** Guarda a senha antes de abrir o seletor de arquivos. */
         fun prepararCriacao(senha: String) {
             senhaPendente = senha
-            _estado.update { it.copy(erro = null) }
+            _estado.update { it.copy(falha = null) }
         }
 
         /** Recebe o documento criado no seletor. */
@@ -55,14 +56,14 @@ class SincronizacaoViewModel
             senhaPendente = null
             // O sistema encerrou o app com o seletor aberto: a senha se perdeu e precisa ser digitada de novo.
             if (senha == null) {
-                _estado.update { it.copy(erro = ErroSincronizacao.SENHA_PERDIDA) }
+                _estado.update { it.copy(falha = ErroSincronizacao.SENHA_PERDIDA) }
             } else {
                 executar { sincronizacao.criar(uri, senha) }
             }
         }
 
         /** Recebe o arquivo existente escolhido no seletor; a tela passa a pedir a senha dele. */
-        fun escolherArquivo(uri: String): Unit = _estado.update { it.copy(arquivoEscolhido = uri, senhaIncorreta = false, erro = null) }
+        fun escolherArquivo(uri: String): Unit = _estado.update { it.copy(arquivoEscolhido = uri, senhaIncorreta = false, falha = null) }
 
         /** Desiste de ligar ao arquivo escolhido. */
         fun cancelarArquivo(): Unit = _estado.update { if (it.ocupado) it else it.copy(arquivoEscolhido = null, senhaIncorreta = false) }
@@ -76,17 +77,33 @@ class SincronizacaoViewModel
         /** Junta as novidades do arquivo e grava os dados atuais nele. */
         fun atualizar(): Unit = executar { sincronizacao.atualizar() }
 
+        /** A senha foi trocada em outro aparelho: pede a nova para o mesmo arquivo. */
+        fun digitarSenhaNova() {
+            _estado.value.vinculo?.let { escolherArquivo(it.uri) }
+        }
+
+        /** Protege o arquivo com outra senha. */
+        fun trocarSenha(nova: String): Unit = executar { sincronizacao.trocarSenha(nova) }
+
         /** Desliga neste aparelho, mantendo os dados e o arquivo. */
         fun desligar() {
             viewModelScope.launch {
                 sincronizacao.desligar()
-                _estado.update { it.copy(vinculo = null, erro = null) }
+                _estado.update { it.copy(falha = null) }
+            }
+        }
+
+        /** Apaga o arquivo do serviço e desliga; os dados do aparelho ficam. */
+        fun apagarArquivo() {
+            viewModelScope.launch {
+                val apagado = sincronizacao.apagarArquivo()
+                _estado.update { it.copy(falha = ErroSincronizacao.NAO_APAGADO.takeUnless { apagado }) }
             }
         }
 
         private fun executar(acao: suspend () -> ResultadoArquivo) {
             if (_estado.value.ocupado) return
-            _estado.update { it.copy(ocupado = true, erro = null, senhaIncorreta = false) }
+            _estado.update { it.copy(ocupado = true, falha = null, senhaIncorreta = false) }
             viewModelScope.launch {
                 val r = acao()
                 _estado.update { it.com(r) }
@@ -96,13 +113,16 @@ class SincronizacaoViewModel
         private fun SincronizacaoUiState.com(r: ResultadoArquivo): SincronizacaoUiState {
             // Com a senha errada, o diálogo continua aberto para tentar de novo.
             if (r == ResultadoArquivo.SenhaIncorreta && arquivoEscolhido != null) return copy(ocupado = false, senhaIncorreta = true)
-            val livre = copy(ocupado = false, arquivoEscolhido = null)
-            return when (r) {
-                is ResultadoArquivo.Ok -> livre.copy(vinculo = r.vinculo)
-                is ResultadoArquivo.GravacaoPendente -> livre.copy(vinculo = r.vinculo, erro = ErroSincronizacao.GRAVACAO_PENDENTE)
-                ResultadoArquivo.AcessoNaoMantido -> livre.copy(erro = ErroSincronizacao.ACESSO_NAO_MANTIDO)
-                ResultadoArquivo.SenhaIncorreta, ResultadoArquivo.NaoReconhecido -> livre.copy(erro = ErroSincronizacao.NAO_RECONHECIDO)
-                ResultadoArquivo.Falha -> livre.copy(erro = ErroSincronizacao.GRAVACAO)
-            }
+            val falha =
+                when (r) {
+                    is ResultadoArquivo.Ok -> null
+                    is ResultadoArquivo.GravacaoPendente -> ErroSincronizacao.GRAVACAO_PENDENTE
+                    ResultadoArquivo.AcessoNaoMantido -> ErroSincronizacao.ACESSO_NAO_MANTIDO
+                    ResultadoArquivo.SenhaIncorreta -> ErroSincronizacao.SENHA_TROCADA
+                    ResultadoArquivo.NaoReconhecido -> ErroSincronizacao.NAO_RECONHECIDO
+                    ResultadoArquivo.SemAcesso -> ErroSincronizacao.SEM_ACESSO
+                    ResultadoArquivo.Falha -> ErroSincronizacao.GRAVACAO
+                }
+            return copy(ocupado = false, arquivoEscolhido = null, falha = falha)
         }
     }

@@ -24,9 +24,10 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.TimeZone
 import kotlinx.datetime.number
+import kotlinx.datetime.toInstant
 import javax.inject.Inject
 
 /** Reúne saldo, mês atual, regra 50/30/20 e últimas transações para o Início. */
@@ -44,10 +45,12 @@ class InicioViewModel
         private val agora: Agora,
     ) : ViewModel() {
         private val tentativa = MutableStateFlow(0)
-        private val nuvemLigada = MutableStateFlow(false)
 
         val estado: StateFlow<InicioUiState> =
-            combine(tentativa.flatMapLatest { dados(agora.dataHora()) }, nuvemLigada) { e, nuvem -> e.copy(nuvemLigada = nuvem) }
+            combine(tentativa.flatMapLatest { dados(agora.dataHora()) }, vinculos.observar()) { e, v ->
+                val instante = agora.dataHora().toInstant(TimeZone.currentSystemDefault()).toEpochMilliseconds()
+                e.copy(nuvemLigada = v != null, avisoNuvem = v?.precisaDeAtencao(instante) == true)
+            }
                 .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), InicioUiState())
 
         private fun dados(momento: LocalDateTime): Flow<InicioUiState> {
@@ -92,11 +95,6 @@ class InicioViewModel
 
         fun tentarNovamente() {
             tentativa.value++
-        }
-
-        /** Confere o vínculo com a nuvem sempre que o Início aparece: ele pode ter mudado em outra tela. */
-        fun conferirNuvem() {
-            viewModelScope.launch { nuvemLigada.value = vinculos.obter() != null }
         }
 
         private companion object {

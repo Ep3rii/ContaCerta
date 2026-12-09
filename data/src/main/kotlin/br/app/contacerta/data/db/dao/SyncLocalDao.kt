@@ -82,7 +82,7 @@ interface SyncLocalDao {
     @Query("UPDATE config_usuario SET dirty = 0 WHERE updated_at = :updatedAt")
     suspend fun configEnviada(updatedAt: Long)
 
-    // Mescla por nome: o cadastro local nunca existiu na nuvem e é apagado fisicamente.
+    // Mescla por nome: o cadastro que o outro lado nunca conheceu é apagado fisicamente.
 
     /** Apaga fisicamente o cadastro local substituído pelo da nuvem na mescla por nome. */
     @Query("DELETE FROM grupos WHERE id = :id")
@@ -99,6 +99,38 @@ interface SyncLocalDao {
     /** Apaga fisicamente o cadastro local substituído pelo da nuvem na mescla por nome. */
     @Query("DELETE FROM subcategorias WHERE id = :id")
     suspend fun apagarSubcategoria(id: String)
+
+    /** Marca como excluído o cadastro unido a outro de mesmo nome, quando os outros aparelhos já o conhecem. */
+    @Query("UPDATE grupos SET deleted_at = :agora, updated_at = :agora, device_id = :aparelho, dirty = 1 WHERE id = :id")
+    suspend fun excluirGrupo(
+        id: String,
+        agora: Long,
+        aparelho: String,
+    )
+
+    /** Marca como excluído o cadastro unido a outro de mesmo nome, quando os outros aparelhos já o conhecem. */
+    @Query("UPDATE contas SET deleted_at = :agora, updated_at = :agora, device_id = :aparelho, dirty = 1 WHERE id = :id")
+    suspend fun excluirConta(
+        id: String,
+        agora: Long,
+        aparelho: String,
+    )
+
+    /** Marca como excluído o cadastro unido a outro de mesmo nome, quando os outros aparelhos já o conhecem. */
+    @Query("UPDATE categorias SET deleted_at = :agora, updated_at = :agora, device_id = :aparelho, dirty = 1 WHERE id = :id")
+    suspend fun excluirCategoria(
+        id: String,
+        agora: Long,
+        aparelho: String,
+    )
+
+    /** Marca como excluído o cadastro unido a outro de mesmo nome, quando os outros aparelhos já o conhecem. */
+    @Query("UPDATE subcategorias SET deleted_at = :agora, updated_at = :agora, device_id = :aparelho, dirty = 1 WHERE id = :id")
+    suspend fun excluirSubcategoria(
+        id: String,
+        agora: Long,
+        aparelho: String,
+    )
 
     // Reapontamento das referências de um cadastro mesclado (marcadas para reenvio com novo updated_at).
 

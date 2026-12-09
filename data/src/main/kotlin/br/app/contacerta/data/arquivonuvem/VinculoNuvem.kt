@@ -15,6 +15,17 @@ data class VinculoNuvem(
     val chaveB64: String,
     val saltB64: String,
     val iteracoes: Int,
-    /** Última gravação confirmada (epoch ms). */
+    /** Última sincronização confirmada (epoch ms). */
     val ultimaGravacao: Long,
-)
+    /** Alteração do arquivo na última vez em que foi lido ou gravado, segundo o serviço. */
+    val versaoConferida: Long? = null,
+    /** Os dados do arquivo já estão aqui, mas os deste aparelho ainda não foram gravados nele. */
+    val gravacaoPendente: Boolean = false,
+    val erro: ErroVinculo? = null,
+) {
+    /** `true` se a pessoa precisa agir ou se faz mais de 7 dias que a sincronização não dá certo (FR-016). */
+    fun precisaDeAtencao(agora: Long): Boolean =
+        (erro != null && erro != ErroVinculo.FALHA) || (ultimaGravacao > 0 && agora - ultimaGravacao > LIMITE_SEM_SINCRONIZAR_MS)
+}
+
+private const val LIMITE_SEM_SINCRONIZAR_MS = 7 * 24 * 60 * 60 * 1_000L

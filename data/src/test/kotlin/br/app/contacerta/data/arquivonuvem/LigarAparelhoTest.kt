@@ -8,8 +8,10 @@ import br.app.contacerta.data.db.DatabaseFactory
 import br.app.contacerta.data.repo.CadastroRepositoryImpl
 import br.app.contacerta.data.repo.LancamentoRepositoryImpl
 import br.app.contacerta.data.testutil.MetadadosFake
+import br.app.contacerta.domain.model.Categoria
 import br.app.contacerta.domain.model.Lancamento
 import br.app.contacerta.domain.model.Money
+import br.app.contacerta.domain.model.TipoCategoria
 import br.app.contacerta.domain.model.TipoLancamento
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
@@ -189,12 +191,28 @@ class LigarAparelhoTest {
         runTest {
             a.cadastros.carregarListaSugerida()
             a.criar()
+            b.cadastros.salvarCategoria(Categoria("pets", "Pets", TipoCategoria.DESPESA))
             arquivo.falhaAoGravar = true
             assertIs<ResultadoArquivo.GravacaoPendente>(b.ligar())
             assertEquals(10, b.contas().size)
             assertEquals(0, b.vinculos.obter()?.ultimaGravacao)
             arquivo.falhaAoGravar = false
             assertIs<ResultadoArquivo.Ok>(b.sync.atualizar())
+        }
+
+    @Test
+    fun `senha trocada em um aparelho e pedida no outro, sem perder o que ele tinha`() =
+        runTest {
+            a.cadastros.carregarListaSugerida()
+            a.criar()
+            b.ligar()
+            assertIs<ResultadoArquivo.Ok>(a.sync.trocarSenha("senha-nova"))
+            b.saida("l1", "Padaria")
+            assertEquals(ResultadoArquivo.SenhaIncorreta, b.sync.atualizar())
+            assertEquals(ErroVinculo.SENHA, b.vinculos.obter()?.erro)
+            assertIs<ResultadoArquivo.Ok>(b.ligar("senha-nova"))
+            assertIs<ResultadoArquivo.Ok>(a.sync.atualizar())
+            assertEquals(setOf("Padaria"), a.descricoes())
         }
 
     @Test

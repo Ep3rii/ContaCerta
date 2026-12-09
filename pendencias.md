@@ -17,7 +17,7 @@ O app está em **pré-alfa** e já serve para o uso diário. A versão mais rece
 | Regra 50/30/20 por categoria | ✅ Pronto |
 | Planilhas, backup e bloqueio por biometria | ✅ Pronto |
 | Visual novo e elementos visuais em peças | ✅ Pronto |
-| Sincronização por arquivo | 🟡 Funciona ao tocar em "Atualizar"; falta sincronizar sozinha |
+| Sincronização automática por arquivo | 🟡 Pronta; falta confirmar no celular com o Google Drive |
 | Desempenho com 10.000 lançamentos | 🔴 Ainda não medido |
 | Google Play | ⚪ Não planejado por enquanto |
 
@@ -29,7 +29,8 @@ O app está em **pré-alfa** e já serve para o uso diário. A versão mais rece
 
 | O quê | Por que importa |
 | --- | --- |
-| Confirmar no celular que o Google Drive grava o arquivo com o aparelho parado por 20 minutos (F6) | Sem isso, não dá para confiar na sincronização automática |
+| Confirmar no celular que o Google Drive grava o arquivo com o aparelho parado por 20 minutos | Sem isso, não dá para confiar na sincronização em segundo plano |
+| Testar a sincronização com OneDrive e Dropbox | Só o Google Drive foi testado |
 | Conectar um celular por USB para medir o desempenho (T165) | O emulador não dá números confiáveis |
 | Escolher uma licença | Sem ela, ninguém pode reutilizar o código |
 | Decidir o que fazer com lançamentos importados que têm entrada e saída juntas | Hoje só podem ser excluídos, não editados |
@@ -39,7 +40,6 @@ O app está em **pré-alfa** e já serve para o uso diário. A versão mais rece
 
 | O quê | Prioridade |
 | --- | --- |
-| Entrega 3: sincronização automática (F5 a F8) | Alta |
 | Trocar APIs depreciadas do Compose e dos testes | Média |
 | Kotlin 2.5 ([#18](https://github.com/Ep3rii/ContaCerta/pull/18)): esperar uma versão compatível do Hilt | Baixa |
 | Apache POI 6 ([#19](https://github.com/Ep3rii/ContaCerta/pull/19)): testar `.xls` no Android 8 antes | Baixa |
@@ -59,6 +59,7 @@ Continuam valendo. Antes de mudar uma delas, leia o motivo.
 | 2026-12-08 | Ligar a regra 50/30/20 direto à categoria | Uma escolha a menos em cada lançamento |
 | 2026-12-08 | Guardar na poupança conta como Futuro | O dinheiro guardado deixou de parecer gasto |
 | 2026-12-08 | Retirar a permissão de internet | A promessa de privacidade passou a ser garantida pelo Android |
+| 2026-12-08 | Só gravar o arquivo de sincronização quando há novidade | Dois aparelhos abertos não ficam regravando o arquivo um para o outro |
 | 2026-12-08 | O build impede elementos visuais fora de `ui/components` | A regra não depende de alguém lembrar dela |
 
 ## Decisões erradas

@@ -98,9 +98,66 @@ class SincronizacaoArquivoTest {
         runTest {
             criar()
             agora = 2_000
+            cadastros.carregarListaSugerida()
             arquivo.falhaAoGravar = true
             assertIs<ResultadoArquivo.GravacaoPendente>(sync.atualizar())
             assertEquals(1_000, vinculos.obter()?.ultimaGravacao)
+            assertEquals(ErroVinculo.FALHA, vinculos.obter()?.erro)
+            assertEquals(true, vinculos.obter()?.gravacaoPendente)
+            arquivo.falhaAoGravar = false
+            assertIs<ResultadoArquivo.Ok>(sync.conferir())
+            assertEquals(null to false, vinculos.obter()?.let { it.erro to it.gravacaoPendente })
+        }
+
+    @Test
+    fun `sem novidade, conferir nao baixa o arquivo e atualizar nao grava`() =
+        runTest {
+            cadastros.carregarListaSugerida()
+            criar()
+            assertIs<ResultadoArquivo.Ok>(sync.conferir()) // a primeira vez ainda lê: nada foi comparado com o arquivo
+            val (leituras, gravacoes) = arquivo.leituras to arquivo.gravacoes
+            assertIs<ResultadoArquivo.Ok>(sync.conferir())
+            assertEquals(leituras, arquivo.leituras)
+            assertIs<ResultadoArquivo.Ok>(sync.atualizar())
+            assertEquals(gravacoes, arquivo.gravacoes)
+        }
+
+    @Test
+    fun `arquivo apagado pede uma acao, e mais de 7 dias sem sincronizar tambem`() =
+        runTest {
+            criar()
+            assertFalse(vinculos.obter()!!.precisaDeAtencao(agora + SETE_DIAS_MS))
+            assertTrue(vinculos.obter()!!.precisaDeAtencao(agora + SETE_DIAS_MS + 1))
+            arquivo.apagado = true
+            assertEquals(ResultadoArquivo.SemAcesso, sync.atualizar())
+            assertEquals(ErroVinculo.SEM_ACESSO, vinculos.obter()?.erro)
+            assertTrue(vinculos.obter()!!.precisaDeAtencao(agora))
+        }
+
+    @Test
+    fun `trocar a senha regrava o arquivo, e so a nova abre`() =
+        runTest {
+            cadastros.carregarListaSugerida()
+            criar()
+            assertIs<ResultadoArquivo.Ok>(sync.trocarSenha("senha-nova"))
+            assertFailsWith<SenhaIncorretaException> { restaurar.ler(arquivo.conteudo.inputStream(), "senha-forte".toCharArray()) }
+            assertEquals(10, restaurar.ler(arquivo.conteudo.inputStream(), "senha-nova".toCharArray()).conteudo.contas.size)
+            assertIs<ResultadoArquivo.Ok>(sync.atualizar())
+        }
+
+    @Test
+    fun `trocar de arquivo solta o anterior, e apagar so desliga se o servico apagar`() =
+        runTest {
+            criar()
+            assertIs<ResultadoArquivo.Ok>(sync.criar("content://drive/2", "senha-forte"))
+            assertEquals(setOf("content://drive/2"), arquivo.acessos)
+            arquivo.falhaAoGravar = true
+            assertFalse(sync.apagarArquivo())
+            assertTrue(vinculos.obter() != null)
+            arquivo.falhaAoGravar = false
+            assertTrue(sync.apagarArquivo())
+            assertNull(vinculos.obter())
+            assertTrue(arquivo.acessos.isEmpty())
         }
 
     @Test
@@ -113,4 +170,8 @@ class SincronizacaoArquivoTest {
             assertTrue(arquivo.conteudo.isNotEmpty())
             assertEquals(ResultadoArquivo.Falha, sync.atualizar())
         }
+
+    private companion object {
+        const val SETE_DIAS_MS = 7 * 24 * 60 * 60 * 1_000L
+    }
 }
