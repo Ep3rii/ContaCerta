@@ -45,6 +45,19 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 - [X] F8 Trocar de arquivo ou de senha e apagar o arquivo
 - [ ] T165 Medir o desempenho com 10.000 lançamentos (espera um celular conectado por USB)
 
+## Correção urgente: lançamentos que sumiam ao sincronizar
+
+- [X] A última ação vale também para exclusões, com um relógio que não volta atrás
+- [X] Aviso antes de apagar muitos lançamentos
+- [X] Recuperar lançamentos excluídos
+- [X] Versão nova do arquivo, que o app antigo não grava
+- [X] Saldo inicial mantido ao juntar contas
+
+## Próxima: spec 006
+
+Pedidos do teste entre dois aparelhos: relatórios e gráfico por período, seletores próprios, categorias de entrada e de
+saída, forma de transação com parcelas e fatura do cartão, transferência sem categoria, tela de abertura e animações.
+
 ## Outras pendências
 
 O que depende do mantenedor, a dívida técnica e o histórico de decisões estão em

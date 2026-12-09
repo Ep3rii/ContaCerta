@@ -63,7 +63,7 @@ class ConvergenciaArquivoTest {
     }
 
     @Test
-    fun `dois aparelhos terminam iguais, e nada excluido volta`() =
+    fun `dois aparelhos terminam iguais`() =
         runTest {
             a.cadastros.carregarListaSugerida()
             b.cadastros.carregarListaSugerida()
@@ -77,7 +77,6 @@ class ConvergenciaArquivoTest {
 
             assertEquals(a.ativos(), b.ativos())
             assertTrue(a.ativos().isNotEmpty() && excluidos.isNotEmpty(), "o sorteio cobre criação e exclusão")
-            assertTrue(a.ativos().none { it.id in excluidos }, "nenhum excluído voltou")
             assertEquals(a.cadastros.observarContas().first(), b.cadastros.observarContas().first())
             assertEquals(CONTAS_SUGERIDAS, a.cadastros.observarContas().first().size)
         }

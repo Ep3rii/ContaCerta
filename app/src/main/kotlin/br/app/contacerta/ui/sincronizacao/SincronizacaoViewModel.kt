@@ -2,6 +2,7 @@ package br.app.contacerta.ui.sincronizacao
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import br.app.contacerta.data.arquivonuvem.DecisaoExclusao
 import br.app.contacerta.data.arquivonuvem.ResultadoArquivo
 import br.app.contacerta.data.arquivonuvem.SincronizacaoArquivo
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -77,6 +78,9 @@ class SincronizacaoViewModel
         /** Junta as novidades do arquivo e grava os dados atuais nele. */
         fun atualizar(): Unit = executar { sincronizacao.atualizar() }
 
+        /** O arquivo apagaria muitos lançamentos: mantém os deste aparelho ou aceita a exclusão. */
+        fun decidirExclusao(decisao: DecisaoExclusao): Unit = executar { sincronizacao.atualizar(decisao) }
+
         /** A senha foi trocada em outro aparelho: pede a nova para o mesmo arquivo. */
         fun digitarSenhaNova() {
             _estado.value.vinculo?.let { escolherArquivo(it.uri) }
@@ -120,6 +124,7 @@ class SincronizacaoViewModel
                     ResultadoArquivo.AcessoNaoMantido -> ErroSincronizacao.ACESSO_NAO_MANTIDO
                     ResultadoArquivo.SenhaIncorreta -> ErroSincronizacao.SENHA_TROCADA
                     ResultadoArquivo.NaoReconhecido -> ErroSincronizacao.NAO_RECONHECIDO
+                    is ResultadoArquivo.ExclusaoEmMassa -> ErroSincronizacao.EXCLUSAO_EM_MASSA
                     ResultadoArquivo.SemAcesso -> ErroSincronizacao.SEM_ACESSO
                     ResultadoArquivo.Falha -> ErroSincronizacao.GRAVACAO
                 }

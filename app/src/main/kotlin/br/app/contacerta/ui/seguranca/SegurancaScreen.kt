@@ -12,6 +12,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DeleteForever
 import androidx.compose.material.icons.filled.Restore
+import androidx.compose.material.icons.filled.RestoreFromTrash
 import androidx.compose.material.icons.filled.SaveAlt
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
@@ -49,6 +50,7 @@ fun SegurancaScreen(
     val aviso by viewModel.aviso.collectAsStateWithLifecycle()
     val contexto = LocalContext.current
     var gerarAberto by remember { mutableStateOf(false) }
+    var recuperarAberto by remember { mutableStateOf(false) }
     var apagarAberto by remember { mutableStateOf(false) }
     val snackbar = remember { SnackbarHostState() }
     val salvar =
@@ -87,6 +89,7 @@ fun SegurancaScreen(
             onGerarBackup = { gerarAberto = true },
             onRestaurar = { abrir.launch(arrayOf("*/*")) },
             onApagar = { apagarAberto = true },
+            onRecuperar = { recuperarAberto = true },
             onVoltar = onVoltar,
         ),
         snackbar,
@@ -101,6 +104,7 @@ fun SegurancaScreen(
             onCancelar = { gerarAberto = false },
         )
     }
+    if (recuperarAberto) RecuperarDialog({ recuperarAberto = false })
     if (apagarAberto) {
         ApagarDadosDialog(
             onConfirmar = {
@@ -151,6 +155,14 @@ fun SegurancaConteudo(
             }
             TextoApoio(stringResource(R.string.seg_aviso_chave))
             Secao(R.string.seg_secao_dados) {
+                LinhaNavegacao(
+                    stringResource(R.string.recuperar_titulo),
+                    acoes.onRecuperar,
+                    Modifier.testTag(TagsSeguranca.RECUPERAR),
+                    stringResource(R.string.recuperar_desc),
+                    Icons.Filled.RestoreFromTrash,
+                )
+                DivisorCartao()
                 LinhaNavegacao(
                     stringResource(R.string.seg_apagar_dados),
                     acoes.onApagar,

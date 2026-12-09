@@ -7,5 +7,6 @@ object TagsSeguranca {
     const val OCULTAR = "seg_ocultar"
     const val GERAR = "seg_gerar_backup"
     const val RESTAURAR = "seg_restaurar_backup"
+    const val RECUPERAR = "seg_recuperar"
     const val APAGAR = "seg_apagar_dados"
 }

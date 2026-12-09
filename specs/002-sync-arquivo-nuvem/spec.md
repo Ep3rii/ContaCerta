@@ -65,8 +65,8 @@ e conferir que ambos terminam iguais.
    arquivo.
 4. **Given** o mesmo lançamento editado em dois aparelhos, **When** ambos sincronizam, **Then** vale a
    edição mais recente nos dois.
-5. **Given** um lançamento excluído num aparelho, **When** ambos sincronizam, **Then** ele some no outro e
-   não reaparece.
+5. **Given** um lançamento excluído num aparelho, **When** ambos sincronizam, **Then** ele some no outro,
+   a menos que tenha sido editado ou restaurado depois da exclusão.
 6. **Given** dois aparelhos que gravam o arquivo quase ao mesmo tempo, **When** uma gravação cobre a outra,
    **Then** as alterações cobertas voltam ao arquivo nas sincronizações seguintes.
 
@@ -156,8 +156,11 @@ Como usuário, quero parar de sincronizar, mudar de serviço ou trocar a senha s
   e metas. Tema, bloqueio, ocultar valores e período continuam sendo de cada aparelho.
 - **FR-009**: O sistema MUST sincronizar ao abrir o app, após alterações, periodicamente em segundo plano e
   quando a pessoa pedir.
-- **FR-010**: Conflitos MUST ser resolvidos por registro, valendo a alteração mais recente; exclusões MUST
-  ser propagadas e nunca desfeitas por outro aparelho.
+- **FR-010**: Conflitos MUST ser resolvidos por registro, valendo a alteração mais recente, inclusive entre excluir,
+  editar e restaurar (mudado em 2026-12-08: antes a exclusão sempre vencia, e isso apagou lançamentos). Se o arquivo
+  for apagar 5 ou mais lançamentos que sejam pelo menos um quarto do total, o app MUST perguntar antes, sem mudar
+  nada; ao ligar um aparelho, MUST mantê-los.
+- **FR-010a**: O sistema MUST permitir recuperar lançamentos excluídos, inclusive por uma sincronização.
 - **FR-011**: Cadastros com o mesmo nome (sem diferenciar maiúsculas, acentos e espaços nas pontas) MUST ser
   unidos, e seus lançamentos reapontados, sem perda nem duplicação.
 - **FR-012**: Nenhuma alteração pode se perder de forma definitiva quando dois aparelhos gravam o arquivo ao

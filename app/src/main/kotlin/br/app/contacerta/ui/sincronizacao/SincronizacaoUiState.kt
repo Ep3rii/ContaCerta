@@ -26,6 +26,7 @@ data class SincronizacaoUiState(
                 ErroVinculo.SEM_ACESSO -> ErroSincronizacao.SEM_ACESSO
                 ErroVinculo.NAO_RECONHECIDO -> ErroSincronizacao.NAO_RECONHECIDO
                 ErroVinculo.SENHA -> ErroSincronizacao.SENHA_TROCADA
+                ErroVinculo.EXCLUSAO_EM_MASSA -> ErroSincronizacao.EXCLUSAO_EM_MASSA
                 ErroVinculo.FALHA, null -> null
             }
 

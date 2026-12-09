@@ -9,5 +9,9 @@ class MetadadosFake(
 ) : MetadadosEscrita {
     override fun agora(): Long = instante++
 
+    override fun avancarPara(instante: Long) {
+        this.instante = maxOf(this.instante, instante + 1)
+    }
+
     override suspend fun deviceId(): String = aparelho
 }

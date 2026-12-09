@@ -41,6 +41,7 @@ internal class MesclaPorNome(
             unir(tabela, sai = idRemoto, fica = pendente.id)
         } else {
             gravarRecebido(tabela, existente)
+            if (tabela == TabelaSync.CONTAS) manterSaldoInicial(pendente.id, idRemoto)
             unir(tabela, sai = pendente.id, fica = idRemoto)
         }
         return true
@@ -70,6 +71,18 @@ internal class MesclaPorNome(
             TabelaSync.SUBCATEGORIAS -> db.subcategoriaDao().upsert(CodecSync.subcategoria(json))
             TabelaSync.LANCAMENTOS, TabelaSync.CONFIG_USUARIO -> Unit
         }
+    }
+
+    /** Conta igual nos dois lados, com saldo inicial só neste aparelho: o saldo não pode sumir ao ligar. */
+    private suspend fun manterSaldoInicial(
+        idLocal: String,
+        idRemoto: String,
+    ) {
+        val daqui = db.contaDao().obter(idLocal) ?: return
+        val recebida = db.contaDao().obter(idRemoto) ?: return
+        if (recebida.saldoInicial != 0L || daqui.saldoInicial == 0L) return
+        val agora = maxOf(meta.agora(), recebida.updatedAt + 1)
+        db.contaDao().upsert(recebida.copy(saldoInicial = daqui.saldoInicial, updatedAt = agora, deviceId = meta.deviceId(), dirty = true))
     }
 
     private suspend fun unir(

@@ -16,7 +16,7 @@ import java.io.IOException
  *    vão no mesmo lote. "Enviado" só é marcado se o `updated_at` não mudou durante o envio.
  * 2. **Conflito de nome** (409) → mescla por nome: o cadastro da nuvem vence, as referências locais são
  *    reapontadas e o cadastro local é apagado (nunca existiu na nuvem); o lote é reenviado.
- * 3. **Pull** por tabela a partir do cursor (`revision`), aplicado em transação com LWW e tombstone definitivo.
+ * 3. **Pull** por tabela a partir do cursor (`revision`), aplicado em transação com LWW, inclusive para exclusões.
  */
 class SyncEngine(
     private val db: ContaCertaDatabase,
@@ -25,21 +25,17 @@ class SyncEngine(
 ) {
     private val mutex = Mutex()
 
-    /** O pull gerou alterações locais que precisam subir ainda neste ciclo (tombstone reemitido). */
-    private var reenviar = false
     private val fila = FilaDeEnvioSync(db.syncLocalDao())
     private val mescla = MesclaPorNome(db, remoto, meta)
-    private val aplicador = AplicadorDeRecebidos(db, meta)
+    private val aplicador = AplicadorDeRecebidos(db)
 
     /** Roda um ciclo completo (ou só o pull) e registra o resultado no `SyncLog`. */
     suspend fun sincronizar(apenasPull: Boolean = false): ResultadoSync =
         mutex.withLock {
             val resultado =
                 try {
-                    reenviar = false
                     if (!apenasPull) TabelaSync.entries.forEach { push(it) }
                     TabelaSync.entries.forEach { pull(it) }
-                    if (reenviar) TabelaSync.entries.forEach { push(it) }
                     ResultadoSync.Sucesso
                 } catch (e: ConflitoUnicidadeException) {
                     RegistroDeEventos.aviso("sincronizacao_conflito_nao_resolvido", e)
@@ -100,7 +96,7 @@ class SyncEngine(
             val recebidos = remoto.receber(tabela, cursor, LOTE_PULL)
             if (recebidos.isEmpty()) return
             db.withTransaction {
-                recebidos.forEach { if (aplicador.aplicar(tabela, it)) reenviar = true }
+                recebidos.forEach { aplicador.aplicar(tabela, it) }
                 cursor = recebidos.maxOf { CodecSync.revision(it) }
                 db.syncDao().gravarCursor(SyncCursorEntity(tabela.nome, cursor))
             }

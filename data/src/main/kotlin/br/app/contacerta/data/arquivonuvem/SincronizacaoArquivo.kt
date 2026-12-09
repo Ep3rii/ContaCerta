@@ -98,7 +98,7 @@ class SincronizacaoArquivo(
                 val (vinculo, faltaGravar) =
                     try {
                         val novo = novoVinculo(uri, chave)
-                        val falta = juncao.juntar(conteudo)
+                        val falta = juncao.juntarAoLigar(conteudo) || conteudoDoArquivo.formatoAntigo(bytes)
                         trocarVinculo(anterior, novo.copy(gravacaoPendente = falta)) to falta
                     } catch (e: IOException) {
                         soltarSeNovo(uri, anterior)
@@ -111,20 +111,23 @@ class SincronizacaoArquivo(
         }
 
     /** Junta o que houver de novo no arquivo e grava o que só este aparelho tem. */
-    suspend fun atualizar(): ResultadoArquivo = exclusivo { atualizarSemEsperar() }
+    suspend fun atualizar(decisao: DecisaoExclusao = DecisaoExclusao.PERGUNTAR): ResultadoArquivo =
+        exclusivo { atualizarSemEsperar(decisao) }
 
     /** Como [atualizar], mas não baixa o arquivo se nada mudou nele nem neste aparelho. */
     suspend fun conferir(): ResultadoArquivo =
         mutex.withLock {
             val atual = vinculos.obter() ?: return@withLock ResultadoArquivo.Falha
             if (nadaMudou(atual)) return@withLock ResultadoArquivo.Ok(registrarConferencia(atual))
-            marcandoAndamento { atualizarSemEsperar() }
+            marcandoAndamento { atualizarSemEsperar(DecisaoExclusao.PERGUNTAR) }
         }
 
     /** Passa a proteger o arquivo com a senha [nova]. Os outros aparelhos pedem essa senha na próxima sincronização. */
     suspend fun trocarSenha(nova: String): ResultadoArquivo =
         exclusivo {
-            atualizarSemEsperar { withContext(Dispatchers.Default) { BackupCripto.novaChave(nova.toCharArray(), iteracoes) } }
+            atualizarSemEsperar(DecisaoExclusao.PERGUNTAR) {
+                withContext(Dispatchers.Default) { BackupCripto.novaChave(nova.toCharArray(), iteracoes) }
+            }
         }
 
     /** Desliga neste aparelho, mantendo os dados e o arquivo. */
@@ -150,7 +153,10 @@ class SincronizacaoArquivo(
         }
 
     /** [novaChave] troca a senha do arquivo e obriga a gravá-lo. */
-    private suspend fun atualizarSemEsperar(novaChave: (suspend () -> ChaveBackup)? = null): ResultadoArquivo {
+    private suspend fun atualizarSemEsperar(
+        decisao: DecisaoExclusao,
+        novaChave: (suspend () -> ChaveBackup)? = null,
+    ): ResultadoArquivo {
         val atual = vinculos.obter() ?: return ResultadoArquivo.Falha
         var juntado: VinculoNuvem? = null
         val resultado =
@@ -158,14 +164,20 @@ class SincronizacaoArquivo(
                 val versaoLida = versaoOuNulo(atual.uri)
                 val bytes = remoto.ler(atual.uri)
                 val faltaGravar =
-                    juncao.juntar(conteudoDoArquivo.abrirComChave(bytes, atual.chave()))
+                    juncao.juntar(conteudoDoArquivo.abrirComChave(bytes, atual.chave()), decisao) || conteudoDoArquivo.formatoAntigo(bytes)
                 juntado = atual
                 val novo = if (novaChave == null) atual else atual.com(novaChave())
                 if (faltaGravar || novaChave != null) {
                     conteudoDoArquivo.gravarEConferir(novo.uri, novo.chave())
                     sincronizado(novo)
                 } else {
-                    novo.copy(ultimaGravacao = agora(), versaoConferida = versaoLida, gravacaoPendente = false, erro = null)
+                    novo.copy(
+                        ultimaGravacao = agora(),
+                        versaoConferida = versaoLida,
+                        lidoEm = agora(),
+                        gravacaoPendente = false,
+                        erro = null,
+                    )
                 }.also { vinculos.salvar(it) }
             }
         return resultado.also { registrarErro(atual, it) }
@@ -175,22 +187,21 @@ class SincronizacaoArquivo(
         atual: VinculoNuvem,
         resultado: ResultadoArquivo,
     ) {
-        val erro =
-            when (resultado) {
-                is ResultadoArquivo.Ok -> return
-                is ResultadoArquivo.GravacaoPendente, ResultadoArquivo.Falha -> ErroVinculo.FALHA
-                ResultadoArquivo.SemAcesso, ResultadoArquivo.AcessoNaoMantido -> ErroVinculo.SEM_ACESSO
-                ResultadoArquivo.SenhaIncorreta -> ErroVinculo.SENHA
-                ResultadoArquivo.NaoReconhecido -> ErroVinculo.NAO_RECONHECIDO
-            }
+        val erro = resultado.erroDoVinculo() ?: return
         vinculos.salvar(
-            atual.copy(erro = erro, gravacaoPendente = atual.gravacaoPendente || resultado is ResultadoArquivo.GravacaoPendente),
+            atual.copy(
+                erro = erro,
+                exclusoes = (resultado as? ResultadoArquivo.ExclusaoEmMassa)?.quantidade ?: 0,
+                gravacaoPendente = atual.gravacaoPendente || resultado is ResultadoArquivo.GravacaoPendente,
+            ),
         )
     }
 
     private suspend fun nadaMudou(atual: VinculoNuvem): Boolean =
         atual.versaoConferida != null &&
             atual.erro == null &&
+            // Alguns serviços informam a data nova antes de baixar o conteúdo: de tempos em tempos, lê assim mesmo.
+            agora() - atual.lidoEm < VALIDADE_DA_VERSAO_MS &&
             !atual.gravacaoPendente &&
             !temAlteracoes.first() &&
             versaoOuNulo(atual.uri) == atual.versaoConferida
@@ -211,7 +222,7 @@ class SincronizacaoArquivo(
         }
 
     private suspend fun sincronizado(v: VinculoNuvem): VinculoNuvem =
-        v.copy(ultimaGravacao = agora(), versaoConferida = versaoOuNulo(v.uri), gravacaoPendente = false, erro = null)
+        v.copy(ultimaGravacao = agora(), versaoConferida = versaoOuNulo(v.uri), lidoEm = agora(), gravacaoPendente = false, erro = null)
 
     private suspend fun trocarVinculo(
         anterior: VinculoNuvem?,
@@ -264,6 +275,9 @@ class SincronizacaoArquivo(
         } catch (e: BackupInvalidoException) {
             RegistroDeEventos.aviso("arquivo_sincronizacao_nao_reconhecido", e)
             ResultadoArquivo.NaoReconhecido
+        } catch (e: ExclusaoEmMassaException) {
+            RegistroDeEventos.aviso("arquivo_sincronizacao_exclusao_em_massa", e)
+            ResultadoArquivo.ExclusaoEmMassa(e.quantidade)
         } catch (e: ArquivoInacessivelException) {
             RegistroDeEventos.aviso("arquivo_sincronizacao_sem_acesso", e)
             aposJuntar()?.let { ResultadoArquivo.GravacaoPendente(it) } ?: ResultadoArquivo.SemAcesso
@@ -276,6 +290,7 @@ class SincronizacaoArquivo(
         }
 
     private companion object {
+        const val VALIDADE_DA_VERSAO_MS = 5 * 60 * 1_000L
         const val INTERVALO_REGISTRO_MS = 60 * 60 * 1_000L
     }
 }

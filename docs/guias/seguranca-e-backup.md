@@ -31,8 +31,8 @@ sincronização**.
 ## Backup completo
 
 **Gerar backup completo** salva um arquivo `.contacerta` com todos os lançamentos, contas, categorias,
-subcategorias, grupos e metas, inclusive os registros excluídos. Esses registros servem para que uma
-restauração não traga de volta o que já tinha sido apagado. Sessão, e-mail, preferências do aparelho e
+subcategorias, grupos e metas, inclusive os registros excluídos. O que
+estava ativo no backup volta ao restaurar, mesmo que tenha sido excluído depois. Sessão, e-mail, preferências do aparelho e
 histórico de importações não entram no arquivo.
 
 | Opção | O que acontece |
@@ -65,6 +65,12 @@ Num aparelho novo (ou depois de apagar os dados), a restauração grava tudo dir
 
 A chave que protege o banco do aparelho fica no próprio aparelho. Se ele for restaurado de fábrica, os
 dados só voltam pelo arquivo de sincronização ou por um backup.
+
+## Recuperar lançamentos excluídos
+
+Em **Dados deste aparelho → Recuperar lançamentos excluídos** aparecem as exclusões mais recentes, com a data, a quantidade
+e um exemplo. Toque numa delas para trazer os lançamentos de volta, com as contas e categorias que usavam. Vale também para
+o que foi apagado por uma sincronização. Não funciona depois de apagar os dados do aparelho ou desinstalar o app.
 
 ## Apagar todos os dados deste aparelho
 

@@ -40,6 +40,15 @@ depende também do serviço escolhido.
 Nenhum problema apaga dados do aparelho. Se precisar de você, ou depois de 7 dias sem sincronizar, o **Início** mostra um
 aviso.
 
+## Proteção dos seus lançamentos
+
+- **Os dados são somados, não substituídos.** Cada aparelho acrescenta o que falta; no mesmo registro vale a última ação,
+  seja editar, excluir ou restaurar.
+- **Muitas exclusões de uma vez.** Se o arquivo fosse apagar 5 ou mais lançamentos que sejam pelo menos um quarto do total,
+  nada é apagado: você escolhe entre **Manter os lançamentos** e **Apagar aqui também**.
+- **Versão do arquivo.** Uma versão antiga do app não lê nem grava um arquivo mais novo. Atualize todos os aparelhos.
+- **Algo sumiu?** Use [Recuperar lançamentos excluídos](seguranca-e-backup.md#recuperar-lançamentos-excluídos).
+
 ## Trocar ou desligar
 
 - **Trocar de arquivo**: cria outro ou usa um que já existe. O anterior continua no serviço.
@@ -69,7 +78,7 @@ comum não serve aqui: abra-o em **Restaurar backup**.
 ## Para desenvolvedores
 
 - `data/.../arquivonuvem/`: `SincronizacaoArquivo`, `ArquivoSaf` (Storage Access Framework) e `VinculoCifrado`.
-- O arquivo é um backup `.contacerta` no formato 2: dados comprimidos (gzip) e depois cifrados, sem contagens no
+- O arquivo é um backup `.contacerta` no formato 3: dados comprimidos (gzip) e depois cifrados, sem contagens no
   manifesto. A chave derivada da senha fica no aparelho, cifrada pelo Keystore; a senha não é guardada.
 - Para juntar os dados, o conteúdo do arquivo é carregado em `RemotoEmMemoria` e passa pelo `SyncEngine`, numa
   transação só. Depois o banco é gravado no arquivo. Arquivo ilegível nunca é sobrescrito.
@@ -78,4 +87,5 @@ comum não serve aqui: abra-o em **Restaurar backup**.
   baixado. Os gatilhos ficam em `SincronizacaoAutomatica` e `SincronizacaoWorker`.
 - Cadastros que passam a ter o mesmo nome em aparelhos diferentes são unidos (`MesclaPorNome`), e quem ainda apontava para
   o que saiu é corrigido (`ReparoDeReferenciasDao`).
-- Testes: `NomesRepetidosTest`, `SincronizacaoArquivoTest`, `LigarAparelhoTest`, `ConvergenciaArquivoTest` (100 ciclos com dois aparelhos) e `SincronizacaoScreenshotTest`.
+- `RelogioDeGravacao` nunca volta atrás: um aparelho com a hora atrasada não perde as próprias edições.
+- Testes: `PerdaDeDadosTest`, `NomesRepetidosTest`, `SincronizacaoArquivoTest`, `LigarAparelhoTest`, `ConvergenciaArquivoTest` (100 ciclos com dois aparelhos) e `SincronizacaoScreenshotTest`.

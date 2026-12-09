@@ -5,6 +5,8 @@ data class AcoesSincronizacao(
     val onCriar: () -> Unit = {},
     val onJaTenho: () -> Unit = {},
     val onAtualizar: () -> Unit = {},
+    val onManter: () -> Unit = {},
+    val onAceitarExclusoes: () -> Unit = {},
     val onDigitarSenha: () -> Unit = {},
     val onTrocarArquivo: () -> Unit = {},
     val onTrocarSenha: () -> Unit = {},
