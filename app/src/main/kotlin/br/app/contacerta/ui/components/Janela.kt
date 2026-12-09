@@ -15,27 +15,29 @@ import androidx.compose.ui.unit.dp
 import br.app.contacerta.R
 
 /**
- * Janela de aviso, confirmação ou formulário curto. A última das [acoes] é a principal. O botão "Cancelar" aparece antes
+ * Janela de aviso, confirmação ou formulário curto. A última das [acoes] é a principal, e as nulas
+ * não aparecem. O botão "Cancelar" aparece antes
  * delas; com [cancelar] falso, não há saída sem escolher uma ação.
  */
 @Composable
 fun Janela(
     titulo: String,
     onFechar: () -> Unit,
-    vararg acoes: AcaoJanela,
+    vararg acoes: AcaoJanela?,
     cancelar: Boolean = true,
     podeCancelar: Boolean = true,
     conteudo: @Composable () -> Unit,
 ) {
+    val botoes = acoes.filterNotNull()
     AlertDialog(
         onDismissRequest = onFechar,
         title = { Text(titulo) },
         text = { Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) { conteudo() } },
-        confirmButton = { acoes.lastOrNull()?.let { Botao(it) } },
+        confirmButton = { botoes.lastOrNull()?.let { Botao(it) } },
         dismissButton = {
             FlowRow {
                 if (cancelar) BotaoTexto(stringResource(R.string.cancelar), onFechar, ativo = podeCancelar)
-                acoes.dropLast(1).forEach { Botao(it) }
+                botoes.dropLast(1).forEach { Botao(it) }
             }
         },
     )

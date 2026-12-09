@@ -28,10 +28,8 @@ fun FormularioDialog(
     Janela(
         titulo,
         onCancelar,
-        *listOfNotNull(
-            onExcluir?.let { AcaoJanela(stringResource(R.string.excluir), it, TagsCadastros.EXCLUIR, perigo = true) },
-            AcaoJanela(stringResource(R.string.salvar), onSalvar, TagsCadastros.SALVAR),
-        ).toTypedArray(),
+        onExcluir?.let { AcaoJanela(stringResource(R.string.excluir), it, TagsCadastros.EXCLUIR, perigo = true) },
+        AcaoJanela(stringResource(R.string.salvar), onSalvar, TagsCadastros.SALVAR),
     ) {
         CampoTexto(
             nome,

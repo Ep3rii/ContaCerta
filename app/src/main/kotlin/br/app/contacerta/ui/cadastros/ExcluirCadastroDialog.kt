@@ -34,10 +34,8 @@ fun ExcluirCadastroDialog(
     Janela(
         stringResource(R.string.cadastro_excluir_titulo, pedido.nome),
         onCancelar,
-        *listOfNotNull(
-            onArquivar?.takeIf { emUso }?.let { AcaoJanela(stringResource(R.string.cadastro_arquivar), it, TagsExcluirCadastro.ARQUIVAR) },
-            AcaoJanela(stringResource(R.string.excluir), { onExcluir(destino) }, TagsExcluirCadastro.CONFIRMAR, podeExcluir, perigo = true),
-        ).toTypedArray(),
+        onArquivar?.takeIf { emUso }?.let { AcaoJanela(stringResource(R.string.cadastro_arquivar), it, TagsExcluirCadastro.ARQUIVAR) },
+        AcaoJanela(stringResource(R.string.excluir), { onExcluir(destino) }, TagsExcluirCadastro.CONFIRMAR, podeExcluir, perigo = true),
     ) {
         TextoCorpo(
             if (emUso) {
