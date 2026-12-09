@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -14 128 128" width="128" height="128" role="img" aria-label="Logo do ContaCerta">
+  <rect x="-14" y="-14" width="128" height="128" rx="28" fill="#0B2545"/>
+  <g fill="none" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M65.43 23.71A31 31 0 1 0 65.43 76.29" stroke="#FFFFFF"/>
+    <path d="M47 50L58 61L84 35" stroke="#2CD57C"/>
+  </g>
+</svg>

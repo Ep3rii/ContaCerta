@@ -1,64 +1,59 @@
-# Como contribuir com o ContaCerta
+# Como contribuir
 
-O ContaCerta é desenvolvido com **Spec-Driven Development** usando o
-[GitHub Spec Kit](https://github.com/github/spec-kit). Nenhum código é escrito antes de existir uma
-especificação aprovada. Este guia descreve o ciclo completo de uma funcionalidade.
+Obrigado pelo interesse no ContaCerta! Relatos de problemas e ideias ajudam tanto quanto código.
 
-## Pré-requisitos
+| Quero… | Faça assim |
+| --- | --- |
+| Relatar um problema | [Abra um relato](https://github.com/Ep3rii/ContaCerta/issues/new?template=bug.yml), sem dados financeiros reais |
+| Sugerir algo | [Abra uma sugestão](https://github.com/Ep3rii/ContaCerta/issues/new?template=feature.yml) contando o problema que ela resolve |
+| Relatar uma falha de segurança | Siga a [política de segurança](SECURITY.md); não abra uma issue pública |
+| Enviar código | Combine antes em uma issue e siga os passos abaixo |
 
-| Ferramenta | Uso |
-|------------|-----|
-| Android Studio (estável) + JDK 21 | Desenvolvimento e execução do app |
-| Git e GitHub CLI (`gh`) | Versionamento, PRs |
-| `specify` CLI (spec-kit) | Estrutura de specs (`uv tool install specify-cli --from git+https://github.com/github/spec-kit.git`) |
-| Claude Code (ou outro agente compatível) | Executa os comandos `/speckit-*` |
+O projeto ainda não tem licença definida. Por isso, combine com o mantenedor antes de enviar código.
 
-## Ciclo de uma funcionalidade
+## Passo a passo
 
-| Etapa | Comando | Artefato gerado | Quem aprova |
-|-------|---------|-----------------|-------------|
-| 1. Princípios (só quando mudar) | `/speckit-constitution` | `.specify/memory/constitution.md` | Mantenedor |
-| 2. Especificar | `/speckit-specify <descrição>` | `specs/NNN-nome/spec.md` + checklist | Mantenedor revisa o **o quê / por quê** |
-| 3. Esclarecer (opcional) | `/speckit-clarify` | Seção *Clarifications* na spec | — |
-| 4. Planejar | `/speckit-plan <stack/restrições>` | `plan.md`, `research.md`, `data-model.md`, `contracts/`, `quickstart.md` | Mantenedor revisa o **como** |
-| 5. Checklist (opcional) | `/speckit-checklist` | `checklists/*.md` | — |
-| 6. Tarefas | `/speckit-tasks` | `tasks.md` (ordenado por User Story, testes primeiro) | — |
-| 7. Análise (recomendado) | `/speckit-analyze` | Relatório de consistência spec × plano × tarefas | — |
-| 8. Implementar | `/speckit-implement` | Código + testes | CI (`ci-ok`) |
+1. [Prepare o ambiente](docs/desenvolvimento.md) e conheça a [arquitetura](docs/arquitetura.md).
+2. Crie uma branch a partir da `main`: `feat/nome`, `fix/nome` ou `docs/nome`.
+3. Escreva primeiro o teste que falha e depois o código.
+4. Atualize a documentação no mesmo PR. Se a mudança for visível, inclua as imagens das telas.
+5. Rode a [verificação completa](docs/desenvolvimento.md#comandos).
+6. Abra o PR com o título no formato abaixo. Ele entra por squash, depois do CI verde.
 
-## Fluxo Git
+### Título do PR e commits
 
-```powershell
-git switch main; git pull
-git switch -c 001-controle-financas-pessoais     # ou a branch criada pelo spec-kit
-# ... commits pequenos, em Conventional Commits ...
-git push -u origin 001-controle-financas-pessoais
-```
-
-O push dispara a automação: o PR é aberto, rotulado, verificado pelo CI e integrado por squash
-automaticamente quando tudo passar. Detalhes em
-[docs/processo/automacao-github.md](docs/processo/automacao-github.md).
-
-### Mensagens de commit
+Usamos [Conventional Commits](https://www.conventionalcommits.org/pt-br/), em português e com letra minúscula. O título
+vira a linha do [changelog](CHANGELOG.md).
 
 ```text
-feat: adicionar filtro por grupo 50/30/20
+feat: adicionar filtro por faixa da regra
 fix: corrigir arredondamento no total de saídas
-docs: documentar formato de importação da planilha
-test: cobrir datas seriais do Excel na importação
+docs: explicar a importação de planilhas
 ```
 
-## Regras de código (resumo da constituição)
+## Regras que não mudam
 
-1. **Dinheiro em centavos (`Long`)** — nunca `Double`/`Float`/`BigDecimal` para valores persistidos.
-2. **Testes primeiro** — o teste falha antes do código existir. Cobertura: domínio ≥ 90%, total ≥ 70%.
-3. **Domínio puro** — regras de cálculo não dependem de Android, Room ou Compose.
-4. **Offline-first** — nenhuma ação do usuário depende de rede.
-5. **Privacidade** — nada de descrições, valores ou nomes de contas em logs/analytics.
-6. **pt-BR e acessibilidade** — textos em `strings.xml`, `contentDescription` em ícones e gráficos.
-7. **Documentação no mesmo PR** — README, `docs/`, KDoc e `tasks.md` atualizados junto com o código.
+O texto completo está na [constituição](.specify/memory/constitution.md).
 
-## Decisões de arquitetura (ADR)
+1. **Dinheiro em centavos** (`Long`), nunca `Double` ou `Float`.
+2. **Testes primeiro**, com pelo menos 90% de cobertura no domínio e 70% no total.
+3. **Domínio puro**: cálculos não dependem de Android, Room ou Compose.
+4. **Tudo funciona sem internet**, e nenhum dado da pessoa vai para logs ou terceiros.
+5. **Português e acessibilidade**: textos em `strings.xml`, TalkBack, contraste e toques de pelo menos 48 dp.
+6. **Código limpo**: até 300 linhas e um tipo por arquivo; telas só montam peças de `ui/components`.
+7. **Atualizar não pode apagar dados**: mudança no banco exige migração testada.
 
-Toda decisão difícil de reverter vira um ADR em [`docs/adr/`](docs/adr/), numerado em sequência
-(`NNNN-titulo.md`), com: Contexto, Decisão, Alternativas, Consequências e Status.
+## Funcionalidades novas
+
+Nenhuma funcionalidade começa pelo código. O projeto usa o [GitHub Spec Kit](https://github.com/github/spec-kit):
+
+| Etapa | Comando | Resultado |
+| --- | --- | --- |
+| Especificar | `/speckit-specify` | `spec.md`: o quê e por quê |
+| Esclarecer (opcional) | `/speckit-clarify` | Dúvidas respondidas na spec |
+| Planejar | `/speckit-plan` | `plan.md`: como |
+| Dividir | `/speckit-tasks` | `tasks.md`: tarefas pequenas |
+| Implementar | `/speckit-implement` | Código e testes |
+
+As specs ficam em [`specs/`](specs), e a ordem de entrega, no [roadmap](docs/roadmap.md). Decisões difíceis de reverter
+viram um registro em [`docs/adr/`](docs/adr), com contexto, decisão, alternativas e consequências.

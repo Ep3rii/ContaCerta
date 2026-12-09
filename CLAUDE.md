@@ -10,6 +10,7 @@ App Android de finanças pessoais (Kotlin, Compose), em português do Brasil. M�
   deixe-o conforme e tire-o da lista.
 - Elementos visuais ficam em `ui/components`, um por arquivo; as telas só montam peças (spec 005). As telas antigas fora
   da regra estão em `config/codigo-limpo/telas-pendentes.txt`, que também só pode diminuir.
-- Siga o [roadmap](docs/roadmap.md) em ordem e atualize-o, junto com o README, a cada implementação. Teste só a área
+- Siga o [roadmap](docs/roadmap.md) em ordem. A cada implementação, atualize-o junto com o README e o
+  [pendencias.md](pendencias.md) (estado atual, o que falta, decisões certas e erradas). Teste só a área
   alterada; a verificação abaixo roda uma vez por entrega (5 implementações).
 - Antes de enviar: `./gradlew ktlintCheck detekt lint testDebugUnitTest :domain:test verifyRoborazziDebug koverVerify assembleRelease`.

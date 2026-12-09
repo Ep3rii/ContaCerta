@@ -1,5 +1,7 @@
 # Automação do repositório GitHub
 
+[← Documentação](../README.md)
+
 Este documento descreve **todas** as regras automáticas do repositório ContaCerta: como um PR nasce,
 quais verificações ele precisa passar e como é integrado à `main` sem intervenção manual.
 As regras derivam da [constituição](../../.specify/memory/constitution.md), seção
@@ -42,14 +44,15 @@ As regras derivam da [constituição](../../.specify/memory/constitution.md), se
 | Job | Quando roda | Falha quando |
 |-----|-------------|--------------|
 | `pr-title` | PRs (exceto do Dependabot) | O título não segue Conventional Commits (`tipo: assunto em minúsculas`). O título vira a mensagem do commit squash e alimenta o CHANGELOG. |
-| `docs-check` | PRs | Código de produção (`app/src/main`, `core/`, `feature/`) mudou sem nenhuma alteração em `docs/`, `specs/` ou arquivos `.md`. Exceção: rótulo `sem-doc` com justificativa. |
+| `docs-check` | PRs | Código de produção (`src/main` de `app`, `data` ou `domain`) mudou sem nenhuma alteração em `docs/`, `specs/` ou arquivos `.md`. Exceção: rótulo `sem-doc` com justificativa. |
 | `android` | Quando existe `gradlew` | ktlint, detekt, Android Lint, testes unitários, cobertura mínima (Kover) ou build debug/release falharem. Publica relatórios e o APK de debug como artefatos. |
+| `android-instrumentado` | Quando existe `gradlew` | Os testes em emulador (telas, banco criptografado e migrações) falharem. |
 | `ci-ok` | Sempre | Qualquer job acima falhar ou for cancelado. Jobs pulados (ex.: `android` antes de existir código) não reprovam. |
 
 ## Configurações do repositório
 
 Aplicadas pelo script [`scripts/setup-github.ps1`](../../scripts/setup-github.ps1) (repositório
-`Ep3rii/ContaCerta`, privado durante o desenvolvimento):
+`Ep3rii/ContaCerta`):
 
 | Configuração | Valor | Motivo |
 |--------------|-------|--------|
@@ -63,9 +66,6 @@ Aplicadas pelo script [`scripts/setup-github.ps1`](../../scripts/setup-github.ps
 | Ambiente `producao` | Usado só pelo job de publicação; guarda os secrets de assinatura | Chave de assinatura isolada do restante dos workflows. |
 | Sobre (*About*) | Descrição, tópicos e link para as Releases; Wiki e Projects desligados | Documentação vive no repositório (`docs/`). |
 | Relato privado de vulnerabilidades | Ligado | Ver [SECURITY.md](../../SECURITY.md). |
-
-> Proteção de branch em repositório **privado** de conta pessoal requer GitHub Pro. Em conta gratuita,
-> use repositório público ou aceite rodar sem proteção (o CI continua rodando, mas não bloqueia).
 
 ## Secret `AUTOMATION_TOKEN`
 

@@ -1,5 +1,9 @@
 # Contas e categorias
 
+[← Todos os guias](README.md)
+
+<img src="../../app/src/test/screenshots/contas.png" width="260" alt="Tela: Aba Contas">
+
 Guia da User Story 5 da [spec 001](../../specs/001-controle-financas-pessoais/spec.md): cadastrar suas
 próprias contas, categorias e subcategorias e acompanhar cada conta no período.
 

@@ -1,5 +1,9 @@
 # Importação e exportação de planilhas
 
+[← Todos os guias](README.md)
+
+<img src="../../app/src/test/screenshots/importar_resumo.png" width="260" alt="Tela: Resumo da importação">
+
 Guia da User Story 4 da [spec 001](../../specs/001-controle-financas-pessoais/spec.md): trazer o histórico
 da planilha "Finanças Pessoal" (ou de qualquer planilha no mesmo formato) e levar a lista filtrada para o
 Excel. O formato exato está em [contracts/file-formats.md](../../specs/001-controle-financas-pessoais/contracts/file-formats.md).
