@@ -15,6 +15,9 @@ data class Conta(
     val icone: String,
     val arquivada: Boolean = false,
     val ordem: Int = 0,
+    /** Só no cartão de crédito: dias (1 a 31) em que a fatura fecha e vence (spec 006, US3). */
+    val diaFechamento: Int? = null,
+    val diaVencimento: Int? = null,
 ) {
     val nomeNorm: String get() = TextoNormalizado.normalizar(nome)
 

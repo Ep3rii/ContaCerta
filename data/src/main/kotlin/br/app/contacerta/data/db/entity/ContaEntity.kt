@@ -30,4 +30,6 @@ data class ContaEntity(
     @ColumnInfo(name = "device_id") val deviceId: String,
     val dirty: Boolean = true,
     @ColumnInfo(name = "server_revision") val serverRevision: Long? = null,
+    @ColumnInfo(name = "dia_fechamento") val diaFechamento: Int? = null,
+    @ColumnInfo(name = "dia_vencimento") val diaVencimento: Int? = null,
 )

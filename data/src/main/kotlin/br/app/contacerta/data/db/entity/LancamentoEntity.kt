@@ -8,7 +8,8 @@ import androidx.room.PrimaryKey
 /**
  * Lançamento (data-model.md › Lançamento). `data` em epochDay; `entrada`, `saida`, `transfEntrada` e `transfSaida`
  * em centavos (≥ 0). `tipo` é derivado na gravação (regra L1); `ehTransferencia` é materializado pela regra T1
- * (FR-008); `descricaoNorm` serve à busca sem acentos (FR-010); `dedupeKey` vem da regra I3.
+ * (FR-008); `descricaoNorm` serve à busca sem acentos (FR-010); `dedupeKey` vem da regra I3. Forma, modalidade e
+ * parcela guardam o nome do enum (spec 006).
  */
 @Entity(
     tableName = "lancamentos",
@@ -19,6 +20,7 @@ import androidx.room.PrimaryKey
         Index("descricao_norm"),
         Index("transferencia_id"),
         Index("dedupe_key"),
+        Index("parcelamento_id"),
     ],
 )
 data class LancamentoEntity(
@@ -49,4 +51,9 @@ data class LancamentoEntity(
     val dirty: Boolean = true,
     @ColumnInfo(name = "server_revision") val serverRevision: Long? = null,
     @ColumnInfo(name = "repetir_dia") val repetirDia: Int? = null,
+    val forma: String? = null,
+    val modalidade: String? = null,
+    @ColumnInfo(name = "parcelamento_id") val parcelamentoId: String? = null,
+    val parcela: Int? = null,
+    val parcelas: Int? = null,
 )

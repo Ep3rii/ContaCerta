@@ -181,6 +181,11 @@ class LancamentoRepositoryImpl(
             dirty = true,
             serverRevision = atual?.serverRevision,
             repetirDia = l.repetirDia,
+            forma = l.forma?.name,
+            modalidade = l.modalidade?.name,
+            parcelamentoId = l.parcelamentoId,
+            parcela = l.parcela,
+            parcelas = l.parcelas,
         )
     }
 

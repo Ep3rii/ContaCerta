@@ -8,8 +8,10 @@ import br.app.contacerta.data.db.entity.SubcategoriaEntity
 import br.app.contacerta.domain.model.Categoria
 import br.app.contacerta.domain.model.Conta
 import br.app.contacerta.domain.model.FaixaRegra
+import br.app.contacerta.domain.model.FormaTransacao
 import br.app.contacerta.domain.model.Grupo
 import br.app.contacerta.domain.model.Lancamento
+import br.app.contacerta.domain.model.Modalidade
 import br.app.contacerta.domain.model.Money
 import br.app.contacerta.domain.model.OrigemLancamento
 import br.app.contacerta.domain.model.Subcategoria
@@ -21,7 +23,8 @@ import kotlinx.datetime.LocalDate
 // Conversões entre entidades Room e modelos de domínio.
 
 /** Converte a entidade em [Conta]; `tipo` volta a enum e o saldo inicial (centavos) vira [Money]. */
-fun ContaEntity.paraDominio(): Conta = Conta(id, nome, TipoConta.valueOf(tipo), Money(saldoInicial), cor, icone, arquivada, ordem)
+fun ContaEntity.paraDominio(): Conta =
+    Conta(id, nome, TipoConta.valueOf(tipo), Money(saldoInicial), cor, icone, arquivada, ordem, diaFechamento, diaVencimento)
 
 /** Converte a entidade em [Grupo], com a faixa da regra 50/30/20 como [FaixaRegra]. */
 fun GrupoEntity.paraDominio(): Grupo = Grupo(id, nome, FaixaRegra.valueOf(faixa), arquivado, ordem)
@@ -57,4 +60,9 @@ fun LancamentoEntity.paraDominio(): Lancamento =
         transferenciaId = transferenciaId,
         ehTransferencia = ehTransferencia,
         repetirDia = repetirDia,
+        forma = forma?.let { f -> FormaTransacao.entries.firstOrNull { it.name == f } },
+        modalidade = modalidade?.let { m -> Modalidade.entries.firstOrNull { it.name == m } },
+        parcelamentoId = parcelamentoId,
+        parcela = parcela,
+        parcelas = parcelas,
     )

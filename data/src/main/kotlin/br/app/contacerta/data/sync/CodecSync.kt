@@ -50,6 +50,8 @@ internal object CodecSync {
             "Campo $campo ausente ou com tipo inesperado"
         }
 
+    private fun JsonObject.inteiroOuNulo(campo: String): Int? = (this[campo] as? JsonPrimitive)?.intOrNull
+
     private fun JsonObject.logico(campo: String): Boolean = this[campo]?.jsonPrimitive?.booleanOrNull ?: false
 
     /** `revision` atribuída pela nuvem. */
@@ -114,6 +116,9 @@ internal object CodecSync {
             put("icone", e.icone)
             put("arquivada", e.arquivada)
             put("ordem", e.ordem)
+            // Só quando existem: arquivos de versões antigas não têm estes campos.
+            e.diaFechamento?.let { put("dia_fechamento", it) }
+            e.diaVencimento?.let { put("dia_vencimento", it) }
             comum(e.updatedAt, e.createdAt, e.deletedAt, e.deviceId).forEach { (k, v) -> put(k, v) }
         }
 
@@ -134,6 +139,8 @@ internal object CodecSync {
             deviceId = j.texto("device_id"),
             dirty = false,
             serverRevision = revision(j),
+            diaFechamento = j.inteiroOuNulo("dia_fechamento"),
+            diaVencimento = j.inteiroOuNulo("dia_vencimento"),
         )
 
     fun json(e: CategoriaEntity): JsonObject =
@@ -214,6 +221,11 @@ internal object CodecSync {
             put("dedupe_key", e.dedupeKey)
             // Só quando existe: arquivos de versões antigas não têm este campo.
             e.repetirDia?.let { put("repetir_dia", it) }
+            e.forma?.let { put("forma", it) }
+            e.modalidade?.let { put("modalidade", it) }
+            e.parcelamentoId?.let { put("parcelamento_id", it) }
+            e.parcela?.let { put("parcela", it) }
+            e.parcelas?.let { put("parcelas", it) }
             comum(e.updatedAt, e.createdAt, e.deletedAt, e.deviceId).forEach { (k, v) -> put(k, v) }
         }
 
@@ -245,7 +257,12 @@ internal object CodecSync {
             deviceId = j.texto("device_id"),
             dirty = false,
             serverRevision = revision(j),
-            repetirDia = (j["repetir_dia"] as? JsonPrimitive)?.intOrNull,
+            repetirDia = j.inteiroOuNulo("repetir_dia"),
+            forma = j.textoOuNulo("forma"),
+            modalidade = j.textoOuNulo("modalidade"),
+            parcelamentoId = j.textoOuNulo("parcelamento_id"),
+            parcela = j.inteiroOuNulo("parcela"),
+            parcelas = j.inteiroOuNulo("parcelas"),
         )
 
     fun json(e: ConfigUsuarioEntity): JsonObject =

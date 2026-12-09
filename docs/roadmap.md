@@ -64,7 +64,7 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 
 ## Entrega 5: formas, parcelas e cartão
 
-- [ ] D6 Banco versão 5, backup, sincronização formato 4 e planilha com os campos novos (FR-006, FR-007)
+- [X] D6 Banco versão 5, backup, sincronização formato 4 e planilha com os campos novos (FR-006, FR-007)
 - [ ] D7 Forma de transação e suas opções no formulário (US2)
 - [ ] D8 Parcelas: criar, editar e excluir; saldo só até hoje (US2, FR-004)
 - [ ] D9 Transferência sem categoria, com forma (US5)

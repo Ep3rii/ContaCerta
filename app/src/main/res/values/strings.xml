@@ -298,6 +298,7 @@
     <string name="tipo_conta_investimento">Investimento</string>
     <string name="tipo_conta_carteira">Carteira</string>
     <string name="tipo_conta_cartao">Cartão / outros</string>
+    <string name="tipo_conta_cartao_credito">Cartão de crédito</string>
     <string name="cor_numero">Cor %1$d</string>
     <string name="icone_banco">Banco</string>
     <string name="icone_poupanca">Poupança</string>

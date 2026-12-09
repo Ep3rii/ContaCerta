@@ -36,7 +36,8 @@ import br.app.contacerta.data.db.entity.SyncLogEntity
 /**
  * Banco local, fonte de verdade do aparelho (Princípio I).
  * Versões: 1 = fundação; 2 = tabela `importacoes` (US4); 3 = `sync_cursor` e `sync_log` (US7);
- * 4 = `lancamentos.repetir_dia` (spec 003). Migrações automáticas.
+ * 4 = `lancamentos.repetir_dia` (spec 003); 5 = forma, modalidade e parcela nos lançamentos e dias da fatura nas contas
+ * (spec 006). Migrações automáticas, só com colunas novas e opcionais.
  */
 @Database(
     entities = [
@@ -50,9 +51,14 @@ import br.app.contacerta.data.db.entity.SyncLogEntity
         SyncCursorEntity::class,
         SyncLogEntity::class,
     ],
-    version = 4,
+    version = 5,
     exportSchema = true,
-    autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3), AutoMigration(from = 3, to = 4)],
+    autoMigrations = [
+        AutoMigration(
+            from = 1,
+            to = 2,
+        ), AutoMigration(from = 2, to = 3), AutoMigration(from = 3, to = 4), AutoMigration(from = 4, to = 5),
+    ],
 )
 @TypeConverters(ConversoresListas::class)
 abstract class ContaCertaDatabase : RoomDatabase() {

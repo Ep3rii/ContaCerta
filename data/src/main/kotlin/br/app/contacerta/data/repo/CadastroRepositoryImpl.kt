@@ -81,6 +81,8 @@ class CadastroRepositoryImpl(
                     icone = conta.icone,
                     arquivada = conta.arquivada,
                     ordem = conta.ordem,
+                    diaFechamento = conta.diaFechamento,
+                    diaVencimento = conta.diaVencimento,
                     createdAt = atual?.createdAt ?: agora,
                     updatedAt = agora,
                     deviceId = meta.deviceId(),
