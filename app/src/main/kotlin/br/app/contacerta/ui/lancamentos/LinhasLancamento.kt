@@ -60,7 +60,6 @@ internal fun LinhasLancamento(
             TagsFormulario.CONTA_DESTINO,
         )
         DivisorCartao()
-        LinhasCategoria(estado, acoes)
     } else {
         LinhasCategoria(estado, acoes)
         LinhaSelecao(

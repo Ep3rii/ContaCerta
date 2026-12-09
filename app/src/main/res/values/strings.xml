@@ -349,7 +349,6 @@
     <string name="categorias_nova">Nova</string>
     <string name="categorias_aba_despesas">Saídas</string>
     <string name="categorias_aba_receitas">Entradas</string>
-    <string name="categorias_aba_transferencias">Transferências</string>
     <string name="categorias_arquivadas">Arquivadas</string>
     <string name="categoria_excluir">Excluir categoria</string>
     <string name="categoria_nova_titulo">Nova categoria</string>
