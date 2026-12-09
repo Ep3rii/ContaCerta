@@ -7,7 +7,7 @@ Ordem e entregas: [roadmap](../../docs/roadmap.md).
 - [X] D1 Relatórios e gráfico seguem o período (US1)
 - [X] D2 Seletor de lista próprio (US6)
 - [X] D3 Calendário próprio para data e intervalo (US6)
-- [ ] D4 Tela de abertura (US6)
+- [X] D4 Tela de abertura (US6)
 - [ ] D5 Categorias separadas em entradas e saídas (US4)
 
 ## Entrega 5

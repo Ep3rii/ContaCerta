@@ -12,6 +12,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.fragment.app.FragmentActivity
@@ -25,6 +28,7 @@ import br.app.contacerta.seguranca.Autenticador
 import br.app.contacerta.seguranca.BloqueioApp
 import br.app.contacerta.seguranca.EstadoBloqueio
 import br.app.contacerta.seguranca.TelaBloqueio
+import br.app.contacerta.ui.components.Abertura
 import br.app.contacerta.ui.components.Fundo
 import br.app.contacerta.ui.components.LocalOcultarValores
 import br.app.contacerta.ui.navigation.ContaCertaNavHost
@@ -53,6 +57,8 @@ class MainActivity : FragmentActivity() {
         lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.STARTED) { sincronizacao.emPrimeiroPlano() } }
         setContent {
             val prefs by viewModel.preferencias.collectAsStateWithLifecycle()
+            // A abertura só aparece quando o app é aberto do zero, e não ao girar a tela ou voltar para ele.
+            var abrindo by rememberSaveable { mutableStateOf(savedInstanceState == null) }
             val estadoBloqueio by bloqueio.estado.collectAsStateWithLifecycle()
             val escuro =
                 when (prefs?.tema) {
@@ -73,6 +79,7 @@ class MainActivity : FragmentActivity() {
                                 else -> ContaCertaNavHost()
                             }
                         }
+                        if (abrindo) Abertura(pronto = prefs != null) { abrindo = false }
                         if (bloqueado) {
                             Fundo(Modifier.fillMaxSize()) {
                                 if (estadoBloqueio == EstadoBloqueio.BLOQUEADO) {
