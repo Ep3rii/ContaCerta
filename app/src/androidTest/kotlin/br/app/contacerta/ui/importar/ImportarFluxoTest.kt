@@ -22,6 +22,7 @@ import androidx.test.espresso.intent.Intents.intending
 import androidx.test.espresso.intent.matcher.IntentMatchers.hasAction
 import androidx.test.platform.app.InstrumentationRegistry
 import br.app.contacerta.MainActivity
+import br.app.contacerta.domain.exportacao.LinhaExportacao
 import br.app.contacerta.ui.abrirLancamentos
 import br.app.contacerta.ui.abrirMais
 import br.app.contacerta.ui.esperarInicio
