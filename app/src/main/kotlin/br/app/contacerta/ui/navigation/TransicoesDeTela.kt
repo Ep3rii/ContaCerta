@@ -46,4 +46,9 @@ internal object TransicoesDeTela {
             slideOutHorizontally(Movimento.medio()) { it }
         }
     }
+
+    /** Gesto de voltar do Android: a tela acompanha o dedo com o mesmo deslize do botão voltar, sem encolher. */
+    val gestoEntrar: AnimatedContentTransitionScope<NavBackStackEntry>.(Int) -> EnterTransition = { voltarEntrar() }
+
+    val gestoSair: AnimatedContentTransitionScope<NavBackStackEntry>.(Int) -> ExitTransition = { voltarSair() }
 }

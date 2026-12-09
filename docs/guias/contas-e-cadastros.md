@@ -18,7 +18,8 @@ No topo, o **saldo total** das contas ativas. Abaixo, uma linha por conta, com o
 inicial + entradas − saídas + transferências recebidas − enviadas de **todo o histórico até hoje** (FR-018).
 Lançamentos com data futura ficam de fora.
 
-- Tocar numa conta abre a lista de **Lançamentos já filtrada por ela** (US5-6); "Limpar filtros" volta à lista
+- Tocar numa conta abre o **extrato dela**: a lista de lançamentos filtrada pela conta, com o nome no título, o período
+  como em Relatórios e as entradas, saídas e o resultado no topo (US5-6, spec 007); "Limpar filtros" volta à lista
   completa. O lápis abre a edição. Contas arquivadas ficam em **Arquivadas (n)**.
 - **Transferir entre contas** abre uma nova transferência.
 - **Entradas e saídas por conta** mostra o período escolhido (US5-5).
