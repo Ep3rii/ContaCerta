@@ -71,6 +71,10 @@ object ConsultaSql {
             c += "categoria_id = ?"
             a += it
         }
+        filtro.forma?.let {
+            c += "forma = ?"
+            a += it.name
+        }
         filtro.regra?.let {
             c += "eh_transferencia = 0 AND saida > 0 AND grupo_id IN (${it.grupoIds.joinToString { "?" }})"
             a.addAll(it.grupoIds)

@@ -4,6 +4,8 @@ import br.app.contacerta.domain.calc.GraficoPeriodo
 import br.app.contacerta.domain.calc.Periodo
 import br.app.contacerta.domain.calc.Resumo
 import br.app.contacerta.domain.calc.TotalCategoria
+import br.app.contacerta.domain.model.FormaTransacao
+import br.app.contacerta.domain.model.Money
 
 /** Estado da visão geral do período (US2). */
 data class VisaoGeralUiState(
@@ -14,6 +16,8 @@ data class VisaoGeralUiState(
     val grafico: GraficoPeriodo? = null,
     /** As 7 maiores categorias de despesa e "Outras" (regra R3). */
     val categorias: List<TotalCategoria> = emptyList(),
+    /** Despesas por forma de transação, da maior para a menor (spec 006). */
+    val formas: List<Pair<FormaTransacao?, Money>> = emptyList(),
     val erro: Boolean = false,
 ) {
     /**

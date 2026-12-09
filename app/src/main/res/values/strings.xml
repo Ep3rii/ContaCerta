@@ -193,6 +193,8 @@
     <string name="fatura_confirmar_pagamento">Pagar</string>
     <string name="fatura_pagar_ajuda">O valor sai da conta escolhida e vai para o cartão. Pode ser só uma parte: o resto continua a pagar.</string>
     <string name="aviso_despesa_em_dobro">Você já tem um cartão de crédito cadastrado. Lançar a fatura como saída conta as compras duas vezes: use "Pagar fatura" no cartão, em Contas.</string>
+    <string name="vg_formas">Despesas por forma de transação</string>
+    <string name="forma_nao_informada">Não informada</string>
     <string name="buscar_opcao">Buscar</string>
     <string name="buscar">Buscar na descrição</string>
     <string name="limpar_busca">Limpar busca</string>

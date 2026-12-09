@@ -47,7 +47,8 @@ class VisaoGeralViewModel
                         resumos.observarResumo(ep.periodo),
                         resumos.observarGrafico(ep.periodo),
                         resumos.observarDespesasPorCategoria(ep.periodo),
-                    ) { resumo, grafico, categorias ->
+                        resumos.observarDespesasPorForma(ep.periodo),
+                    ) { resumo, grafico, categorias, formas ->
                         VisaoGeralUiState(
                             carregando = false,
                             periodo = ep.periodo,
@@ -55,6 +56,7 @@ class VisaoGeralViewModel
                             resumo = resumo,
                             grafico = grafico,
                             categorias = RankingCategorias.rosca(categorias),
+                            formas = formas.toList().sortedByDescending { it.second.cents },
                         )
                     }
                 }.catch { e ->

@@ -13,6 +13,7 @@ import br.app.contacerta.domain.calc.Periodo
 import br.app.contacerta.domain.calc.Resumo
 import br.app.contacerta.domain.calc.TotalCategoria
 import br.app.contacerta.domain.calc.TotalDia
+import br.app.contacerta.domain.model.FormaTransacao
 import br.app.contacerta.domain.model.Money
 import br.app.contacerta.ui.components.BarraNavegacao
 import br.app.contacerta.ui.lancamentos.OPCOES
@@ -71,6 +72,7 @@ class VisaoGeralScreenshotTest {
             resumo = Resumo(Money(1_015_000), Money(790_907), Money(224_093), Money(75_000), 21),
             grafico = grafico(Periodo(3, 2026)),
             categorias = categorias.take(7) + TotalCategoria(null, "Outras", Money(61_240)),
+            formas = listOf(FormaTransacao.CREDITO to Money(420_000), FormaTransacao.PIX to Money(280_907), null to Money(90_000)),
         )
 
     private fun capturar(

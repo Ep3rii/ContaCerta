@@ -114,4 +114,18 @@ interface ResumoDao {
         inicio: Int,
         fim: Int,
     ): Flow<List<TotalPorIdLinha>>
+
+    /** Despesas (centavos) por forma de transação entre [inicio] e [fim] (epochDay), sem transferências. */
+    @Query(
+        """
+        SELECT forma AS id, SUM(saida) AS valor
+        FROM lancamentos
+        WHERE deleted_at IS NULL AND eh_transferencia = 0 AND saida > 0 AND data BETWEEN :inicio AND :fim
+        GROUP BY forma
+        """,
+    )
+    fun observarDespesasPorForma(
+        inicio: Int,
+        fim: Int,
+    ): Flow<List<FormaLinha>>
 }
