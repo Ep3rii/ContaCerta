@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.24.0](https://github.com/Ep3rii/ContaCerta/compare/v0.23.0...v0.24.0) (2026-12-09)
+
+
+### Novidades
+
+* polimento visual de transições, faturas, cartão e textos ([#74](https://github.com/Ep3rii/ContaCerta/issues/74)) ([ebf4ab1](https://github.com/Ep3rii/ContaCerta/commit/ebf4ab1fe0b0ab347df6951d58fc77730e2268ea))
+
 ## [0.23.0](https://github.com/Ep3rii/ContaCerta/compare/v0.22.0...v0.23.0) (2026-12-09)
 
 
