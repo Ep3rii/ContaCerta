@@ -18,12 +18,13 @@ fun CampoBusca(
     texto: String,
     onTexto: (String) -> Unit,
     modifier: Modifier = Modifier,
+    rotulo: String = stringResource(R.string.buscar),
 ) {
     OutlinedTextField(
         value = texto,
         onValueChange = onTexto,
         singleLine = true,
-        label = { Text(stringResource(R.string.buscar)) },
+        label = { Text(rotulo) },
         leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
         trailingIcon = {
             if (texto.isNotEmpty()) BotaoIcone(Icons.Filled.Clear, stringResource(R.string.limpar_busca), { onTexto("") })

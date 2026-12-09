@@ -142,6 +142,7 @@
     <string name="vg_sem_despesas">Nenhuma despesa registrada neste período.</string>
 
     <!-- Consulta e filtros (US3) -->
+    <string name="buscar_opcao">Buscar</string>
     <string name="buscar">Buscar na descrição</string>
     <string name="limpar_busca">Limpar busca</string>
     <string name="filtros">Filtros</string>
