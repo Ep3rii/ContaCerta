@@ -6,6 +6,9 @@ enum class SentidoDoValor {
     SAIDA,
     ;
 
+    /** O outro sentido. */
+    val oposto: SentidoDoValor get() = if (this == ENTRADA) SAIDA else ENTRADA
+
     companion object {
         private val saidas = setOf("d", "deb", "debito", "debit", "dr", "saida", "despesa", "expense", "withdrawal", "out")
         private val entradas = setOf("c", "cred", "credito", "credit", "cr", "entrada", "receita", "income", "deposit", "in")

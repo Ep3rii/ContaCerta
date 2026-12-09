@@ -13,4 +13,7 @@ data class AcoesImportar(
     val pedirDesfazer: () -> Unit = {},
     val confirmarDesfazer: () -> Unit = {},
     val cancelarDesfazer: () -> Unit = {},
+    val editarMapa: ((EdicaoDoMapa) -> EdicaoDoMapa) -> Unit = {},
+    val confirmarMapa: () -> Unit = {},
+    val ajustarColunas: () -> Unit = {},
 )

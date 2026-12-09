@@ -50,6 +50,13 @@ class MapeamentoColunas private constructor(
             return MapeamentoColunas(indices, ingles = emIngles * 2 > indices.size)
         }
 
+        /** Mapeamento escolhido pela pessoa (spec 010): coluna → campo; se um campo se repete, vale a primeira coluna. */
+        fun manual(
+            colunas: Map<Int, CampoPlanilha>,
+            ingles: Boolean,
+        ): MapeamentoColunas =
+            MapeamentoColunas(colunas.entries.sortedBy { it.key }.distinctBy { it.value }.associate { (i, c) -> c to i }, ingles)
+
         /** Mapeia o [cabecalho] e devolve `null` se a aba não puder ser lida só com ele (ver [utilizavel]). */
         fun deCabecalho(cabecalho: List<Celula>): MapeamentoColunas? = reconhecer(cabecalho)?.takeIf { it.utilizavel }
     }

@@ -1,6 +1,8 @@
 package br.app.contacerta.data.repo
 
+import br.app.contacerta.domain.importacao.AbaInspecionada
 import br.app.contacerta.domain.importacao.ImportacaoRegistrada
+import br.app.contacerta.domain.importacao.MapeamentoManual
 import br.app.contacerta.domain.importacao.ModoImportacao
 import br.app.contacerta.domain.importacao.PlanoImportacao
 import br.app.contacerta.domain.model.Id
@@ -13,15 +15,26 @@ interface ImportacaoRepository {
     suspend fun temLancamentos(): Boolean
 
     /**
-     * Lê o [arquivo] e monta o plano (regras I1–I4) sem gravar nada. [aoProgredir] recebe as linhas lidas.
+     * Lê o [arquivo] e monta o plano (regras I1–I4) sem gravar nada, com os ajustes de colunas em [mapeamentos] (por
+     * nome da aba). [aoProgredir] recebe as linhas lidas.
      * Cancelar a corrotina interrompe a leitura. @throws br.app.contacerta.data.files.ArquivoIlegivelException
      */
     suspend fun analisar(
         arquivo: File,
         nomeArquivo: String,
         modo: ModoImportacao,
+        mapeamentos: Map<String, MapeamentoManual> = emptyMap(),
         aoProgredir: (Int) -> Unit = {},
     ): PlanoImportacao
+
+    /**
+     * Lê o começo de cada aba do [arquivo] para a tela "Ajuste as colunas" (spec 010). Abas vazias ficam de fora.
+     * @throws br.app.contacerta.data.files.ArquivoIlegivelException
+     */
+    suspend fun inspecionar(
+        arquivo: File,
+        nomeArquivo: String,
+    ): List<AbaInspecionada>
 
     /** Grava o [plano] em uma única transação (regra I4). @throws FalhaDeGravacaoException se falhar; nada muda. */
     suspend fun aplicar(plano: PlanoImportacao)

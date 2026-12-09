@@ -12,6 +12,8 @@ import br.app.contacerta.data.repo.CadastroRepositoryImpl
 import br.app.contacerta.data.repo.ConsultaLancamentosRepository
 import br.app.contacerta.data.repo.ConsultaLancamentosRepositoryImpl
 import br.app.contacerta.data.repo.LancamentoRepositoryImpl
+import br.app.contacerta.data.repo.MapeamentosSalvos
+import br.app.contacerta.data.repo.MapeamentosSalvosPrefs
 import br.app.contacerta.data.repo.ResumoRepositoryImpl
 import br.app.contacerta.domain.repo.CadastroRepository
 import br.app.contacerta.domain.repo.LancamentoRepository
@@ -46,6 +48,14 @@ object TesteDataModule {
     @Provides
     @Singleton
     fun prefs(impl: PreferenciasRepositoryImpl): PreferenciasRepository = impl
+
+    /** Ajustes de colunas da importação, num arquivo apagado a cada teste (o app começa sem nenhum guardado). */
+    @Provides
+    @Singleton
+    fun mapeamentosSalvos(
+        @ApplicationContext context: Context,
+    ): MapeamentosSalvos =
+        MapeamentosSalvosPrefs(context.getSharedPreferences("teste_mapeamentos", Context.MODE_PRIVATE).also { it.edit().clear().commit() })
 
     @Provides
     @Singleton

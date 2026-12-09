@@ -11,6 +11,12 @@ sealed interface EtapaImportacao {
         val nomeArquivo: String,
     ) : EtapaImportacao
 
+    /** O app não tem certeza das colunas: a pessoa ajusta (spec 010). [contas] são as opções de conta padrão. */
+    data class Mapeando(
+        val edicao: EdicaoDoMapa,
+        val contas: List<String>,
+    ) : EtapaImportacao
+
     /** Lendo o arquivo; pode ser cancelado. */
     data class Lendo(
         val nomeArquivo: String,

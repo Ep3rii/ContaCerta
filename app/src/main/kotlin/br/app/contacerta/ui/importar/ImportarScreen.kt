@@ -80,10 +80,13 @@ fun ImportarScreen(
                     cancelar = viewModel::cancelar,
                     importar = viewModel::importar,
                     voltarDaConfirmacao = viewModel::voltarDaConfirmacao,
-                    recomecar = viewModel::recomecar,
+                    recomecar = viewModel::cancelar,
                     pedirDesfazer = viewModel::pedirDesfazer,
                     confirmarDesfazer = viewModel::confirmarDesfazer,
                     cancelarDesfazer = viewModel::cancelarDesfazer,
+                    editarMapa = viewModel::editarMapa,
+                    confirmarMapa = viewModel::confirmarMapa,
+                    ajustarColunas = viewModel::ajustarColunas,
                 ),
             modifier = Modifier,
         )
@@ -104,6 +107,7 @@ fun ImportarConteudo(
         when (val e = estado.etapa) {
             EtapaImportacao.Inicio -> Inicio(estado.desfazivel, acoes)
             is EtapaImportacao.EscolhendoModo -> EscolhaDeModo(e.nomeArquivo, acoes)
+            is EtapaImportacao.Mapeando -> AjusteDeColunas(e, acoes)
             is EtapaImportacao.Lendo ->
                 Progresso(
                     stringResource(R.string.importar_lendo),

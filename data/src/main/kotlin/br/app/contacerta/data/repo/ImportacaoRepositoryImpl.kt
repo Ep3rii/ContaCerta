@@ -13,9 +13,12 @@ import br.app.contacerta.data.db.paraDominio
 import br.app.contacerta.data.escrita.MetadadosEscrita
 import br.app.contacerta.data.files.LeitorPlanilha
 import br.app.contacerta.data.files.lerPlanilha
+import br.app.contacerta.domain.importacao.AbaInspecionada
 import br.app.contacerta.domain.importacao.DedupeKey
 import br.app.contacerta.domain.importacao.EstadoAtual
 import br.app.contacerta.domain.importacao.ImportacaoRegistrada
+import br.app.contacerta.domain.importacao.InspecaoDeAba
+import br.app.contacerta.domain.importacao.MapeamentoManual
 import br.app.contacerta.domain.importacao.ModoImportacao
 import br.app.contacerta.domain.importacao.PlanoImportacao
 import br.app.contacerta.domain.model.Id
@@ -43,10 +46,11 @@ class ImportacaoRepositoryImpl(
         arquivo: File,
         nomeArquivo: String,
         modo: ModoImportacao,
+        mapeamentos: Map<String, MapeamentoManual>,
         aoProgredir: (Int) -> Unit,
     ): PlanoImportacao =
         withContext(Dispatchers.IO) {
-            val leitura = LeitorPlanilha.abrir(arquivo, nomeArquivo).use { lerPlanilha(it, aoProgredir) }
+            val leitura = LeitorPlanilha.abrir(arquivo, nomeArquivo).use { lerPlanilha(it, mapeamentos, aoProgredir) }
             val atual =
                 EstadoAtual(
                     contas = dao.contas().map { it.paraDominio() },
@@ -56,6 +60,14 @@ class ImportacaoRepositoryImpl(
                     chaves = if (modo == ModoImportacao.ACRESCENTAR) dao.chavesAtivas().toHashSet() else emptySet(),
                 )
             leitura.montar(nomeArquivo, modo, atual, novoId(), novoId)
+        }
+
+    override suspend fun inspecionar(
+        arquivo: File,
+        nomeArquivo: String,
+    ): List<AbaInspecionada> =
+        withContext(Dispatchers.IO) {
+            LeitorPlanilha.abrir(arquivo, nomeArquivo).use { planilha -> planilha.abas.mapNotNull(InspecaoDeAba::inspecionar) }
         }
 
     override suspend fun aplicar(plano: PlanoImportacao): Unit =

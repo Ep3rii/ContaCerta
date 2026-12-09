@@ -13,7 +13,8 @@ import kotlinx.datetime.LocalDate
  * Regra I2: interpreta uma linha da aba com o [mapeamento] da regra I1.
  * - Datas: as de [DataFlexivel], na [ordem] de dia e mês da aba.
  * - Valores: os de [ValorFlexivel]; nas colunas de entrada e saída, negativos viram absolutos; vazio = 0.
- * - Coluna de valor única (spec 009): o tipo (D/C, Débito, Debit…), um sufixo D/C ou o sinal dizem se é saída.
+ * - Coluna de valor única (spec 009): o tipo (D/C, Débito, Debit…), um sufixo D/C ou o sinal dizem se é saída; um
+ *   valor positivo é [positivo] (entrada, salvo o ajuste da pessoa — spec 010).
  * - Padrões: conta = nome da aba, categoria = "Não Classificado", grupo = "A classificar",
  *   descrição vazia = "(sem descrição)" (como no protótipo).
  */
@@ -21,6 +22,7 @@ class ParserLinha(
     private val mapeamento: MapeamentoColunas,
     private val nomeAba: String,
     private val ordem: OrdemData = OrdemData.DIA_MES,
+    private val positivo: SentidoDoValor = SentidoDoValor.ENTRADA,
 ) {
     private val valorUnico =
         CampoPlanilha.VALOR in mapeamento.campos && CampoPlanilha.ENTRADA !in mapeamento.campos && CampoPlanilha.SAIDA !in mapeamento.campos
@@ -63,7 +65,7 @@ class ParserLinha(
         val unico = valorComSinal(celula(celulas, CampoPlanilha.VALOR), mapeamento.ingles) ?: return listOf(null) + comuns.drop(1)
         val sentido =
             SentidoDoValor.de(texto(celulas, CampoPlanilha.TIPO))
-                ?: if (unico.isNegative) SentidoDoValor.SAIDA else SentidoDoValor.ENTRADA
+                ?: if (unico.isNegative) positivo.oposto else positivo
         val (entrada, saida) = if (sentido == SentidoDoValor.SAIDA) Money.ZERO to unico.abs() else unico.abs() to Money.ZERO
         return listOf(entrada, saida) + comuns.drop(2)
     }
