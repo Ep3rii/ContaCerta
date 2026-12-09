@@ -44,7 +44,10 @@ Toque no **+** do topo (ou no lápis de uma conta) para definir:
 - **Nome** (até 60 caracteres, sem repetir: "Itaú" e "ITAU" são o mesmo nome);
 - **Tipo**: conta corrente, poupança, investimento, carteira, cartão/outros ou **cartão de crédito**. O cartão de
   crédito pede os dias em que a fatura fecha e vence; as compras no crédito vão para ele e ficam fora do saldo total,
-  que só muda quando a fatura é paga;
+  que só muda quando a fatura é paga. Tocar no cartão, em **Contas**, abre as **faturas**: cada uma mostra quando fecha e
+  vence, o total, o que foi pago e as compras. Uma compra no dia do fechamento já vai para a fatura seguinte. **Pagar
+  fatura** transfere o valor, inteiro ou só uma parte, da conta escolhida para o cartão; os pagamentos quitam primeiro
+  as faturas mais antigas;
 - **Saldo inicial**, que pode ser negativo (ex.: `-150,00`);
 - **Cor** e **ícone** do card.
 

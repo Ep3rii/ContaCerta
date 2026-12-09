@@ -20,7 +20,7 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 | [003 Visual novo](../specs/003-visual-novo/tasks.md) | Concluída |
 | [004 Código limpo](../specs/004-codigo-limpo/tasks.md) | Concluída |
 | [005 Categorias e regra 50/30/20](../specs/005-categorias-e-regra/tasks.md) | Concluída |
-| [006 Formas de transação e visual próprio](../specs/006-transacoes-e-visual/tasks.md) | Em implementação (Entrega 4) |
+| [006 Formas de transação e visual próprio](../specs/006-transacoes-e-visual/tasks.md) | Concluída |
 
 ## Entrega 1: categorias e telas
 
