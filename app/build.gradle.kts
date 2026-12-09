@@ -10,7 +10,7 @@ plugins {
 }
 
 // Versão do app: o release-please atualiza a linha marcada a cada release (docs/processo/releases-e-deploy.md).
-val versaoApp = "0.23.0" // x-release-please-version
+val versaoApp = "0.24.0" // x-release-please-version
 
 // versionCode derivado da versão semântica: 1.2.3 → 10203 (sempre cresce entre releases).
 val codigoVersao =
