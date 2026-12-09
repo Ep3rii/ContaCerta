@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.26.0](https://github.com/Ep3rii/ContaCerta/compare/v0.25.0...v0.26.0) (2026-12-09)
+
+
+### Novidades
+
+* extrato do banco, gesto de voltar sem encolher e espaço entre seletores ([#78](https://github.com/Ep3rii/ContaCerta/issues/78)) ([1cec110](https://github.com/Ep3rii/ContaCerta/commit/1cec110f0d59a0174e1247b338014f9efa16e823))
+
 ## [0.25.0](https://github.com/Ep3rii/ContaCerta/compare/v0.24.0...v0.25.0) (2026-12-09)
 
 
