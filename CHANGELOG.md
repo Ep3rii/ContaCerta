@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.31.0](https://github.com/Ep3rii/ContaCerta/compare/v0.30.0...v0.31.0) (2026-12-09)
+
+
+### Novidades
+
+* ajuste das colunas ao importar quando o app não tem certeza ([#88](https://github.com/Ep3rii/ContaCerta/issues/88)) ([1e90b70](https://github.com/Ep3rii/ContaCerta/commit/1e90b703b10df4056d4fbc2b23d2904d644873c7))
+
 ## [0.30.0](https://github.com/Ep3rii/ContaCerta/compare/v0.29.0...v0.30.0) (2026-12-09)
 
 
