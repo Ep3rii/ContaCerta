@@ -324,8 +324,8 @@
     <string name="mais_categorias_desc">Subcategorias e faixa da regra 50/30/20</string>
     <string name="categorias_titulo">Categorias</string>
     <string name="categorias_nova">Nova</string>
-    <string name="categorias_aba_despesas">Despesas</string>
-    <string name="categorias_aba_receitas">Receitas</string>
+    <string name="categorias_aba_despesas">Saídas</string>
+    <string name="categorias_aba_receitas">Entradas</string>
     <string name="categorias_aba_transferencias">Transferências</string>
     <string name="categorias_arquivadas">Arquivadas</string>
     <string name="categoria_excluir">Excluir categoria</string>
@@ -334,10 +334,10 @@
     <string name="categoria_tipo">Tipo</string>
     <string name="categoria_regra_escolher">Escolher em cada transação</string>
     <string name="categoria_arquivada">Arquivada</string>
-    <string name="tipo_categoria_receita">Receita</string>
-    <string name="tipo_categoria_despesa">Despesa</string>
+    <string name="tipo_categoria_receita">Entrada</string>
+    <string name="tipo_categoria_despesa">Saída</string>
     <string name="tipo_categoria_transferencia">Transferência</string>
-    <string name="tipo_categoria_ambos">Receita e despesa</string>
+    <string name="tipo_categoria_ambos">Entrada e saída</string>
     <string name="subcategorias">Subcategorias</string>
     <string name="subcategoria_nova">Nova subcategoria</string>
     <string name="subcategoria_editar_titulo">Subcategoria</string>

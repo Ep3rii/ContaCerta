@@ -17,6 +17,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import br.app.contacerta.R
 import br.app.contacerta.domain.model.Categoria
+import br.app.contacerta.domain.model.TipoCategoria
 import br.app.contacerta.ui.components.BarraTitulo
 import br.app.contacerta.ui.components.BotaoAdicionar
 import br.app.contacerta.ui.components.Cartao
@@ -74,7 +75,11 @@ private fun Secao(
                     c.nome,
                     { onAbrir(c) },
                     Modifier.testTag(TagsCadastros.categoria(c.id)),
-                    detalhe = subcategorias.joinToString(", ") { it.nome }.ifEmpty { null },
+                    detalhe =
+                        listOfNotNull(
+                            stringResource(R.string.tipo_categoria_ambos).takeIf { c.tipo == TipoCategoria.AMBOS },
+                            subcategorias.joinToString(", ") { it.nome }.ifEmpty { null },
+                        ).joinToString(" · ").ifEmpty { null },
                 )
             }
         }

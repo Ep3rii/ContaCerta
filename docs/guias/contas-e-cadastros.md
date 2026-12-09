@@ -56,11 +56,12 @@ vale em todas as telas imediatamente, inclusive nos lançamentos antigos.
 
 ## Categorias e subcategorias
 
-Em **Mais → Categorias**, as abas Despesas, Receitas e Transferências. As despesas aparecem separadas pela faixa da
+Em **Mais → Categorias**, as abas Saídas, Entradas e Transferências. As saídas aparecem separadas pela faixa da
 regra 50/30/20, e as arquivadas ficam no fim. Tocar numa categoria abre a página dela:
 
-- **Tipo** da categoria: Receita, Despesa, Transferência ou "Receita e despesa". O formulário de lançamento
-  mostra só as compatíveis com o tipo escolhido (FR-014a). Mudar uma categoria para "Transferência" (ou
+- **Tipo** da categoria: Saída ou Entrada. Categorias antigas de "Entrada e saída" ou de transferência mantêm o tipo
+  até você trocar, e as de "Entrada e saída" aparecem nas duas abas. O formulário de lançamento mostra só as
+  compatíveis com o tipo escolhido (FR-014a). Mudar uma categoria para "Transferência" (ou
   deixar de ser) recalcula na hora quais lançamentos dela contam como transferência.
 - **Regra 50/30/20** (categorias de despesa): Necessidades, Desejos, Futuro, Fora da regra ou **Escolher em cada
   transação**. Novas saídas já vêm com essa opção, que pode ser trocada. Mudar a categoria não altera o que já foi lançado.

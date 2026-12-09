@@ -60,7 +60,7 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 - [X] D2 Seletor de lista próprio (US6)
 - [X] D3 Calendário próprio para data e intervalo (US6)
 - [X] D4 Tela de abertura (US6)
-- [ ] D5 Categorias separadas em entradas e saídas (US4)
+- [X] D5 Categorias separadas em entradas e saídas (US4)
 
 ## Entrega 5: formas, parcelas e cartão
 

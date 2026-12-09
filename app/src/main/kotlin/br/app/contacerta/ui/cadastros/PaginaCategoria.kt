@@ -14,6 +14,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import br.app.contacerta.R
+import br.app.contacerta.domain.lancamento.TiposDeCategoria
 import br.app.contacerta.domain.model.FaixaRegra
 import br.app.contacerta.domain.model.Subcategoria
 import br.app.contacerta.domain.model.TipoCategoria
@@ -83,7 +84,7 @@ private fun CamposCategoria(
     DivisorCartao()
     LinhaSelecao(
         stringResource(R.string.categoria_tipo),
-        TipoCategoria.entries.map { it.name to stringResource(it.rotulo()) },
+        TiposDeCategoria.opcoes(estado.tipoOriginal(form)).map { it.name to stringResource(it.rotulo()) },
         form.tipo.name,
         null,
         { t -> onAlterar { it.copy(tipo = TipoCategoria.valueOf(t)) } },
@@ -145,3 +146,7 @@ private fun FormCategoria.comRegra(
     faixa: FaixaRegra?,
     estado: CadastrosUiState,
 ): FormCategoria = copy(grupoPadraoId = faixa?.let { GrupoInterno.escolher(it, grupoPadraoId, estado.grupos) })
+
+/** Tipo gravado da categoria em edição: trocar para saída ou entrada não some com a opção antiga. */
+private fun CadastrosUiState.tipoOriginal(form: FormCategoria): TipoCategoria =
+    categorias.firstOrNull { it.id == form.id }?.tipo ?: form.tipo
