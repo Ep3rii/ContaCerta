@@ -1,0 +1,41 @@
+package br.app.contacerta.ui.components
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+
+/** Círculo de uma cor que pode ser escolhida; a [descricao] é lida pelo leitor de tela. */
+@Composable
+fun AmostraDeCor(
+    cor: Color,
+    descricao: String,
+    escolhida: Boolean,
+    onClick: () -> Unit,
+) {
+    Box(
+        Modifier
+            .size(48.dp)
+            .clip(CircleShape)
+            .background(cor)
+            .border(if (escolhida) 3.dp else 0.dp, MaterialTheme.colorScheme.onSurface, CircleShape)
+            .selectable(selected = escolhida, role = Role.RadioButton, onClick = onClick)
+            .semantics { contentDescription = descricao },
+        contentAlignment = Alignment.Center,
+    ) { if (escolhida) Icon(Icons.Filled.Check, contentDescription = null, tint = Color.White) }
+}

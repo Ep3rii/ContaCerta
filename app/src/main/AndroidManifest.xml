@@ -2,8 +2,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Sem INTERNET de propósito: o app não acessa a rede. Quem envia o arquivo de sincronização é o app do serviço. -->
+    <uses-permission
+        android:name="android.permission.INTERNET"
+        tools:node="remove" />
 
     <application
         android:name=".ContaCertaApp"
@@ -36,7 +38,7 @@
                 android:resource="@xml/file_paths" />
         </provider>
 
-        <!-- WorkManager inicializado pelo app com a fábrica do Hilt (SyncWorker). -->
+        <!-- WorkManager inicializado pelo app com a fábrica do Hilt. -->
         <provider
             android:name="androidx.startup.InitializationProvider"
             android:authorities="${applicationId}.androidx-startup"

@@ -60,23 +60,17 @@ encerrar o app nesse meio tempo, o backup falha com um aviso; ele nunca é grava
 Num aparelho novo (ou depois de apagar os dados), a restauração grava tudo direto, sem perguntar o modo.
 
 A chave que protege o banco do aparelho fica no próprio aparelho. Se ele for restaurado de fábrica, os
-dados só voltam pela conta na nuvem ou por um backup.
+dados só voltam pelo arquivo de sincronização ou por um backup.
 
 ## Apagar todos os dados deste aparelho
 
-Funciona com ou sem conta, também sem internet. Pede duas confirmações e então:
+Funciona sem internet. Pede duas confirmações e então:
 
 - apaga lançamentos, cadastros, metas, histórico de importações e o estado da sincronização;
 - volta as configurações ao padrão (tema, bloqueio, ocultar valores, período);
-- encerra a sessão da conta **só neste aparelho**.
+- desliga a sincronização **só neste aparelho**.
 
-Os dados na nuvem continuam lá. O app volta à primeira abertura.
-
-## Excluir minha conta
-
-Em **Conta e sincronização → Excluir minha conta**, com duas confirmações. É preciso estar conectado. A
-conta e todos os dados são apagados na nuvem. Os dados deste aparelho só são apagados **depois** que a
-nuvem confirma a exclusão: se der erro, nada é apagado e você pode tentar de novo.
+O arquivo na sua nuvem continua lá. O app volta à primeira abertura.
 
 ## Para desenvolvedores
 
@@ -88,16 +82,11 @@ nuvem confirma a exclusão: se der erro, nada é apagado e você pode tentar de 
   - `MesclaBackup` (modo mesclar, com a regra U1).
 
   Os registros usam o mesmo JSON da sincronização (`CodecSync`).
-- **Dados**: `data/.../repo/ApagarDadosLocais.kt` e `data/.../sync/ExcluirContaRepository.kt`.
-- **Edge Function**: `supabase/functions/delete-account/index.ts` apaga o usuário do Auth; as linhas do
-  app saem em cascata, numa transação.
+- **Dados**: `data/.../repo/ApagarDadosLocais.kt`.
 - **Bloqueio**: `app/.../seguranca/` (`BloqueioPolicy`, `BloqueioApp` com `ProcessLifecycleOwner`,
   `Autenticador` com `BiometricPrompt`, `TelaBloqueio`). A proteção dos recentes fica em `MainActivity`.
-- **Telas**: `app/.../ui/seguranca/` (tela e diálogos de backup e de apagar dados) e
-  `app/.../ui/conta/ContaSincronizacaoScreen.kt` (excluir conta).
+- **Telas**: `app/.../ui/seguranca/` (tela e diálogos de backup e de apagar dados).
 - **Testes**:
   - JVM: `BackupCriptoTest`, `BackupRestauracaoTest`, `ApagarDadosLocaisTest`, `BloqueioPolicyTest` e
     `SegurancaScreenshotTest`;
-  - instrumentado: `SegurancaFluxoTest`, com autenticador e nuvem falsos;
-  - Edge Function: `node --test supabase/functions/delete-account/index.test.ts`, com o Supabase local
-    rodando.
+  - instrumentado: `SegurancaFluxoTest`, com autenticador falso.

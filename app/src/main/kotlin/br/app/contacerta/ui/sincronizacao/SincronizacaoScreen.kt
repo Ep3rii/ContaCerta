@@ -4,47 +4,38 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import br.app.contacerta.R
 import br.app.contacerta.data.arquivonuvem.VinculoNuvem
 import br.app.contacerta.data.backup.BackupCripto
+import br.app.contacerta.ui.components.AcaoJanela
+import br.app.contacerta.ui.components.Andamento
+import br.app.contacerta.ui.components.BotaoContorno
+import br.app.contacerta.ui.components.BotaoPrincipal
+import br.app.contacerta.ui.components.CampoSenha
 import br.app.contacerta.ui.components.Cartao
-import br.app.contacerta.ui.conta.formatarInstante
-import br.app.contacerta.ui.seguranca.CampoSenha
+import br.app.contacerta.ui.components.Janela
+import br.app.contacerta.ui.components.TelaComTitulo
+import br.app.contacerta.ui.components.TextoApoio
+import br.app.contacerta.ui.components.TextoCorpo
+import br.app.contacerta.ui.components.TextoErro
+import br.app.contacerta.ui.components.TituloSecao
+import br.app.contacerta.ui.components.formatarInstante
 
 /** Sincronização por arquivo na nuvem da própria pessoa (spec 002). */
 @Composable
@@ -96,59 +87,32 @@ internal fun DesligarDialog(
     onDesligar: () -> Unit,
     onFechar: () -> Unit,
 ) {
-    AlertDialog(
-        onDismissRequest = onFechar,
-        title = { Text(stringResource(R.string.sync_desligar_titulo)) },
-        text = { Text(stringResource(R.string.sync_desligar_texto)) },
-        confirmButton = {
-            TextButton(onClick = {
-                onFechar()
-                onDesligar()
-            }) { Text(stringResource(R.string.sync_desligar)) }
-        },
-        dismissButton = { TextButton(onClick = onFechar) { Text(stringResource(R.string.cancelar)) } },
-    )
+    Janela(
+        stringResource(R.string.sync_desligar_titulo),
+        onFechar,
+        AcaoJanela(stringResource(R.string.sync_desligar), {
+            onFechar()
+            onDesligar()
+        }),
+    ) { TextoCorpo(stringResource(R.string.sync_desligar_texto)) }
 }
 
 /** Conteúdo sem ViewModel (usado nos screenshots). */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SincronizacaoConteudo(
     estado: SincronizacaoUiState,
     acoes: AcoesSincronizacao,
 ) {
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text(stringResource(R.string.sync_titulo)) },
-                navigationIcon = {
-                    IconButton(onClick = acoes.onVoltar) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.voltar))
-                    }
-                },
-            )
-        },
-    ) { padding ->
+    TelaComTitulo(stringResource(R.string.sync_titulo), acoes.onVoltar) {
         Column(
-            Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             if (estado.carregando) return@Column
             val vinculo = estado.vinculo
             if (vinculo == null) Desligada(estado.ocupado, acoes) else Ligada(vinculo, estado.ocupado, acoes)
-            if (estado.ocupado) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    CircularProgressIndicator()
-                    Text(stringResource(R.string.sync_gravando))
-                }
-            }
-            estado.erro?.let {
-                Text(
-                    stringResource(it.mensagem(ligada = vinculo != null)),
-                    color = MaterialTheme.colorScheme.error,
-                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-                )
-            }
+            if (estado.ocupado) Andamento(stringResource(R.string.sync_gravando))
+            estado.erro?.let { TextoErro(stringResource(it.mensagem(ligada = vinculo != null))) }
         }
     }
 }
@@ -158,14 +122,10 @@ private fun Desligada(
     ocupado: Boolean,
     acoes: AcoesSincronizacao,
 ) {
-    Text(stringResource(R.string.sync_explicacao))
-    Text(stringResource(R.string.sync_etapa), style = MaterialTheme.typography.bodySmall)
-    Button(onClick = acoes.onCriar, enabled = !ocupado, modifier = Modifier.fillMaxWidth().testTag(TagsSincronizacao.CRIAR)) {
-        Text(stringResource(R.string.sync_criar))
-    }
-    OutlinedButton(onClick = acoes.onJaTenho, enabled = !ocupado, modifier = Modifier.fillMaxWidth().testTag(TagsSincronizacao.JA_TENHO)) {
-        Text(stringResource(R.string.sync_ja_tenho))
-    }
+    TextoCorpo(stringResource(R.string.sync_explicacao))
+    TextoApoio(stringResource(R.string.sync_etapa))
+    BotaoPrincipal(stringResource(R.string.sync_criar), acoes.onCriar, Modifier.testTag(TagsSincronizacao.CRIAR), ativo = !ocupado)
+    BotaoContorno(stringResource(R.string.sync_ja_tenho), acoes.onJaTenho, Modifier.testTag(TagsSincronizacao.JA_TENHO), ativo = !ocupado)
 }
 
 @Composable
@@ -176,25 +136,25 @@ private fun Ligada(
 ) {
     Cartao(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(vinculo.servico.ifEmpty { stringResource(R.string.sync_servico_outro) }, style = MaterialTheme.typography.titleMedium)
-            Text(vinculo.nomeArquivo)
-            Text(
+            TituloSecao(vinculo.servico.ifEmpty { stringResource(R.string.sync_servico_outro) })
+            TextoCorpo(vinculo.nomeArquivo)
+            TextoApoio(
                 if (vinculo.ultimaGravacao == 0L) {
                     stringResource(R.string.sync_ultima_nunca)
                 } else {
                     stringResource(R.string.sync_ultima, formatarInstante(vinculo.ultimaGravacao))
                 },
-                style = MaterialTheme.typography.bodySmall,
             )
         }
     }
-    Text(stringResource(R.string.sync_manual), style = MaterialTheme.typography.bodySmall)
-    Button(onClick = acoes.onAtualizar, enabled = !ocupado, modifier = Modifier.fillMaxWidth().testTag(TagsSincronizacao.ATUALIZAR)) {
-        Text(stringResource(R.string.sync_atualizar))
-    }
-    OutlinedButton(onClick = acoes.onDesligar, enabled = !ocupado, modifier = Modifier.fillMaxWidth().testTag(TagsSincronizacao.DESLIGAR)) {
-        Text(stringResource(R.string.sync_desligar))
-    }
+    TextoApoio(stringResource(R.string.sync_manual))
+    BotaoPrincipal(
+        stringResource(R.string.sync_atualizar),
+        acoes.onAtualizar,
+        Modifier.testTag(TagsSincronizacao.ATUALIZAR),
+        ativo = !ocupado,
+    )
+    BotaoContorno(stringResource(R.string.sync_desligar), acoes.onDesligar, Modifier.testTag(TagsSincronizacao.DESLIGAR), ativo = !ocupado)
 }
 
 @Composable
@@ -210,28 +170,22 @@ private fun SenhaDialog(
             senha != confirmacao -> R.string.backup_erro_senha_diferente
             else -> null
         }
-    AlertDialog(
-        onDismissRequest = onCancelar,
-        title = { Text(stringResource(R.string.sync_senha_titulo)) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(stringResource(R.string.sync_senha_aviso))
-                CampoSenha(senha, { senha = it }, R.string.backup_senha, TagsSincronizacao.SENHA)
-                CampoSenha(confirmacao, { confirmacao = it }, R.string.backup_senha_confirmar, TagsSincronizacao.SENHA_CONFIRMAR)
-                if (erro != null && senha.isNotEmpty()) {
-                    Text(stringResource(erro), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
-                }
-            }
-        },
-        confirmButton = {
-            TextButton(
-                onClick = { onConfirmar(senha) },
-                enabled = erro == null,
-                modifier = Modifier.testTag(TagsSincronizacao.ESCOLHER_LOCAL),
-            ) { Text(stringResource(R.string.backup_escolher_local)) }
-        },
-        dismissButton = { TextButton(onClick = onCancelar) { Text(stringResource(R.string.cancelar)) } },
-    )
+    Janela(
+        stringResource(R.string.sync_senha_titulo),
+        onCancelar,
+        AcaoJanela(
+            stringResource(R.string.backup_escolher_local),
+            { onConfirmar(senha) },
+            TagsSincronizacao.ESCOLHER_LOCAL,
+            ativo =
+                erro == null,
+        ),
+    ) {
+        TextoCorpo(stringResource(R.string.sync_senha_aviso))
+        CampoSenha(senha, { senha = it }, R.string.backup_senha, TagsSincronizacao.SENHA)
+        CampoSenha(confirmacao, { confirmacao = it }, R.string.backup_senha_confirmar, TagsSincronizacao.SENHA_CONFIRMAR)
+        if (erro != null && senha.isNotEmpty()) TextoErro(stringResource(erro))
+    }
 }
 
 /** Pede a senha do arquivo existente; continua aberto se ela estiver errada. */
@@ -243,32 +197,23 @@ fun LigarDialog(
     onCancelar: () -> Unit,
 ) {
     var senha by remember { mutableStateOf("") }
-    AlertDialog(
-        onDismissRequest = onCancelar,
-        title = { Text(stringResource(R.string.sync_ligar_titulo)) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(stringResource(R.string.sync_ligar_texto))
-                CampoSenha(senha, { senha = it }, R.string.sync_ligar_senha, TagsSincronizacao.SENHA)
-                if (ocupado) Text(stringResource(R.string.sync_gravando))
-                if (incorreta) {
-                    Text(
-                        stringResource(R.string.restaurar_senha_incorreta),
-                        color = MaterialTheme.colorScheme.error,
-                        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-                    )
-                }
-            }
-        },
-        confirmButton = {
-            TextButton(
-                onClick = { onConfirmar(senha) },
-                enabled = senha.isNotEmpty() && !ocupado,
-                modifier = Modifier.testTag(TagsSincronizacao.LIGAR),
-            ) { Text(stringResource(R.string.sync_ligar)) }
-        },
-        dismissButton = { TextButton(onClick = onCancelar, enabled = !ocupado) { Text(stringResource(R.string.cancelar)) } },
-    )
+    Janela(
+        stringResource(R.string.sync_ligar_titulo),
+        onCancelar,
+        AcaoJanela(
+            stringResource(R.string.sync_ligar),
+            { onConfirmar(senha) },
+            TagsSincronizacao.LIGAR,
+            ativo =
+                senha.isNotEmpty() && !ocupado,
+        ),
+        podeCancelar = !ocupado,
+    ) {
+        TextoCorpo(stringResource(R.string.sync_ligar_texto))
+        CampoSenha(senha, { senha = it }, R.string.sync_ligar_senha, TagsSincronizacao.SENHA)
+        if (ocupado) TextoCorpo(stringResource(R.string.sync_gravando))
+        if (incorreta) TextoErro(stringResource(R.string.restaurar_senha_incorreta))
+    }
 }
 
 private const val NOME_ARQUIVO = "contacerta-sincronizacao.contacerta"

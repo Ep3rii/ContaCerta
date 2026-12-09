@@ -209,7 +209,7 @@ internal object CodecSync {
             put("transferencia_id", e.transferenciaId)
             put("eh_transferencia", e.ehTransferencia)
             put("dedupe_key", e.dedupeKey)
-            // Só quando existe: versões antigas e a tabela do Supabase não têm este campo.
+            // Só quando existe: arquivos de versões antigas não têm este campo.
             e.repetirDia?.let { put("repetir_dia", it) }
             comum(e.updatedAt, e.createdAt, e.deletedAt, e.deviceId).forEach { (k, v) -> put(k, v) }
         }

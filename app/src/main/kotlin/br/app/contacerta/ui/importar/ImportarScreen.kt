@@ -4,45 +4,21 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -50,7 +26,18 @@ import br.app.contacerta.R
 import br.app.contacerta.domain.format.DataBr
 import br.app.contacerta.domain.importacao.ImportacaoRegistrada
 import br.app.contacerta.domain.importacao.ModoImportacao
+import br.app.contacerta.ui.components.AcaoJanela
+import br.app.contacerta.ui.components.BotaoContorno
+import br.app.contacerta.ui.components.BotaoPrincipal
+import br.app.contacerta.ui.components.BotaoTexto
 import br.app.contacerta.ui.components.Cartao
+import br.app.contacerta.ui.components.CartaoOpcao
+import br.app.contacerta.ui.components.EtapaEmAndamento
+import br.app.contacerta.ui.components.Janela
+import br.app.contacerta.ui.components.TelaComTitulo
+import br.app.contacerta.ui.components.TextoApoio
+import br.app.contacerta.ui.components.TextoCorpo
+import br.app.contacerta.ui.components.TituloTela
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Instant
@@ -67,7 +54,6 @@ private val TIPOS_ACEITOS =
     )
 
 /** Importação de planilhas (US4): escolher arquivo, resumo, confirmar e desfazer a última importação. */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ImportarScreen(
     onVoltar: () -> Unit,
@@ -84,19 +70,7 @@ fun ImportarScreen(
         snackbar.showSnackbar(recursos.getString(texto))
         viewModel.avisoMostrado()
     }
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text(stringResource(R.string.importar_titulo)) },
-                navigationIcon = {
-                    IconButton(onClick = onVoltar) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.voltar))
-                    }
-                },
-            )
-        },
-        snackbarHost = { SnackbarHost(snackbar) },
-    ) { padding ->
+    TelaComTitulo(stringResource(R.string.importar_titulo), onVoltar, avisos = snackbar) {
         ImportarConteudo(
             estado = estado,
             acoes =
@@ -111,7 +85,7 @@ fun ImportarScreen(
                     confirmarDesfazer = viewModel::confirmarDesfazer,
                     cancelarDesfazer = viewModel::cancelarDesfazer,
                 ),
-            modifier = Modifier.padding(padding),
+            modifier = Modifier,
         )
     }
 }
@@ -143,15 +117,13 @@ fun ImportarConteudo(
         }
     }
     if (estado.confirmandoDesfazer && estado.desfazivel != null) {
-        AlertDialog(
-            onDismissRequest = acoes.cancelarDesfazer,
-            title = { Text(stringResource(R.string.importar_desfazer_titulo)) },
-            text = {
-                Text(pluralStringResource(R.plurals.importar_desfazer_texto, estado.desfazivel.importados, estado.desfazivel.importados))
-            },
-            confirmButton = { TextButton(onClick = acoes.confirmarDesfazer) { Text(stringResource(R.string.importar_desfazer)) } },
-            dismissButton = { TextButton(onClick = acoes.cancelarDesfazer) { Text(stringResource(R.string.cancelar)) } },
-        )
+        Janela(
+            stringResource(R.string.importar_desfazer_titulo),
+            acoes.cancelarDesfazer,
+            AcaoJanela(stringResource(R.string.importar_desfazer), acoes.confirmarDesfazer),
+        ) {
+            TextoCorpo(pluralStringResource(R.plurals.importar_desfazer_texto, estado.desfazivel.importados, estado.desfazivel.importados))
+        }
     }
 }
 
@@ -160,24 +132,14 @@ private fun Inicio(
     desfazivel: ImportacaoRegistrada?,
     acoes: AcoesImportar,
 ) {
-    Text(stringResource(R.string.importar_texto), style = MaterialTheme.typography.bodyLarge)
-    Button(onClick = acoes.escolherArquivo, modifier = Modifier.fillMaxWidth().testTag(TagsImportar.ESCOLHER)) {
-        Text(stringResource(R.string.importar_escolher))
-    }
+    TextoCorpo(stringResource(R.string.importar_texto))
+    BotaoPrincipal(stringResource(R.string.importar_escolher), acoes.escolherArquivo, Modifier.testTag(TagsImportar.ESCOLHER))
     if (desfazivel != null) {
         Cartao(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(
-                    stringResource(R.string.importar_ultima, desfazivel.nomeArquivo, dataHora(desfazivel.iniciadaEm)),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-                Text(
-                    pluralStringResource(R.plurals.importar_concluida, desfazivel.importados, desfazivel.importados),
-                    style = MaterialTheme.typography.bodySmall,
-                )
-                OutlinedButton(onClick = acoes.pedirDesfazer, modifier = Modifier.testTag(TagsImportar.DESFAZER)) {
-                    Text(stringResource(R.string.importar_desfazer))
-                }
+                TextoCorpo(stringResource(R.string.importar_ultima, desfazivel.nomeArquivo, dataHora(desfazivel.iniciadaEm)))
+                TextoApoio(pluralStringResource(R.plurals.importar_concluida, desfazivel.importados, desfazivel.importados))
+                BotaoContorno(stringResource(R.string.importar_desfazer), acoes.pedirDesfazer, Modifier.testTag(TagsImportar.DESFAZER))
             }
         }
     }
@@ -188,33 +150,21 @@ private fun EscolhaDeModo(
     nomeArquivo: String,
     acoes: AcoesImportar,
 ) {
-    TituloDaImportacao(stringResource(R.string.importar_modo_titulo))
-    Text(stringResource(R.string.importar_modo_texto, nomeArquivo))
-    OpcaoModo(R.string.importar_acrescentar, R.string.importar_acrescentar_desc, TagsImportar.ACRESCENTAR) {
-        acoes.escolherModo(ModoImportacao.ACRESCENTAR)
-    }
-    OpcaoModo(R.string.importar_substituir, R.string.importar_substituir_desc, TagsImportar.SUBSTITUIR) {
-        acoes.escolherModo(ModoImportacao.SUBSTITUIR)
-    }
-    TextButton(onClick = acoes.cancelar, modifier = Modifier.testTag(TagsImportar.CANCELAR)) { Text(stringResource(R.string.cancelar)) }
-}
-
-@Composable
-private fun OpcaoModo(
-    titulo: Int,
-    descricao: Int,
-    tag: String,
-    onEscolher: () -> Unit,
-) {
-    Cartao(Modifier.fillMaxWidth().selectable(selected = false, role = Role.RadioButton, onClick = onEscolher).testTag(tag)) {
-        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            RadioButton(selected = false, onClick = null)
-            Column(Modifier.weight(1f)) {
-                Text(stringResource(titulo), style = MaterialTheme.typography.titleMedium)
-                Text(stringResource(descricao), style = MaterialTheme.typography.bodySmall)
-            }
-        }
-    }
+    TituloTela(stringResource(R.string.importar_modo_titulo))
+    TextoCorpo(stringResource(R.string.importar_modo_texto, nomeArquivo))
+    CartaoOpcao(
+        stringResource(R.string.importar_acrescentar),
+        stringResource(R.string.importar_acrescentar_desc),
+        { acoes.escolherModo(ModoImportacao.ACRESCENTAR) },
+        Modifier.testTag(TagsImportar.ACRESCENTAR),
+    )
+    CartaoOpcao(
+        stringResource(R.string.importar_substituir),
+        stringResource(R.string.importar_substituir_desc),
+        { acoes.escolherModo(ModoImportacao.SUBSTITUIR) },
+        Modifier.testTag(TagsImportar.SUBSTITUIR),
+    )
+    BotaoTexto(stringResource(R.string.cancelar), acoes.cancelar, Modifier.testTag(TagsImportar.CANCELAR))
 }
 
 @Composable
@@ -223,23 +173,9 @@ private fun Progresso(
     detalhe: String?,
     onCancelar: (() -> Unit)?,
 ) {
-    Column(
-        Modifier.fillMaxWidth().padding(top = 48.dp).semantics { liveRegion = LiveRegionMode.Polite },
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        CircularProgressIndicator()
-        Text(titulo, style = MaterialTheme.typography.titleMedium)
-        detalhe?.let { Text(it) }
-        onCancelar?.let {
-            TextButton(onClick = it, modifier = Modifier.testTag(TagsImportar.CANCELAR)) { Text(stringResource(R.string.cancelar)) }
-        }
+    EtapaEmAndamento(titulo, detalhe, Modifier.padding(top = 48.dp)) {
+        onCancelar?.let { BotaoTexto(stringResource(R.string.cancelar), it, Modifier.testTag(TagsImportar.CANCELAR)) }
     }
-}
-
-@Composable
-internal fun TituloDaImportacao(texto: String) {
-    Text(texto, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
 }
 
 /** Data e hora locais no formato `dd/mm/aaaa hh:mm`. */

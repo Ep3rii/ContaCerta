@@ -3,23 +3,9 @@ package br.app.contacerta.ui.mais
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Button
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -36,9 +22,14 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import br.app.contacerta.R
 import br.app.contacerta.domain.model.FaixaRegra
 import br.app.contacerta.ui.cadastros.rotulo
+import br.app.contacerta.ui.components.BotaoPrincipal
+import br.app.contacerta.ui.components.BotaoTexto
+import br.app.contacerta.ui.components.CampoTexto
+import br.app.contacerta.ui.components.TelaComTitulo
+import br.app.contacerta.ui.components.TextoCorpo
+import br.app.contacerta.ui.components.TextoErro
 
 /** Tela de metas: três percentuais que precisam somar 100%. */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MetasScreen(
     onConcluir: () -> Unit,
@@ -46,25 +37,14 @@ fun MetasScreen(
 ) {
     val estado by viewModel.estado.collectAsStateWithLifecycle()
     LaunchedEffect(viewModel) { viewModel.salvo.collect { onConcluir() } }
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text(stringResource(R.string.metas_titulo)) },
-                navigationIcon = {
-                    IconButton(onClick = onConcluir) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.voltar))
-                    }
-                },
-            )
-        },
-    ) { padding ->
+    TelaComTitulo(stringResource(R.string.metas_titulo), onConcluir) {
         if (!estado.carregando) {
             MetasConteudo(
                 estado,
                 viewModel::alterar,
                 viewModel::salvar,
                 viewModel::restaurarPadrao,
-                Modifier.padding(padding),
+                Modifier,
             )
         }
     }
@@ -80,33 +60,29 @@ fun MetasConteudo(
     modifier: Modifier = Modifier,
 ) {
     Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Text(stringResource(R.string.metas_texto), style = MaterialTheme.typography.bodyMedium)
+        TextoCorpo(stringResource(R.string.metas_texto))
         listOf(
             FaixaRegra.NECESSIDADES to estado.necessidades,
             FaixaRegra.DESEJOS to estado.desejos,
             FaixaRegra.FUTURO to estado.futuro,
         ).forEach { (faixa, texto) ->
-            OutlinedTextField(
-                value = texto,
-                onValueChange = { onAlterar(faixa, it) },
-                label = { Text(stringResource(faixa.rotulo())) },
-                suffix = { Text("%") },
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                modifier = Modifier.fillMaxWidth().testTag(TagsMetas.campo(faixa)),
+            CampoTexto(
+                texto,
+                { onAlterar(faixa, it) },
+                stringResource(faixa.rotulo()),
+                Modifier.testTag(TagsMetas.campo(faixa)),
+                sufixo = "%",
+                teclado = KeyboardType.Number,
             )
         }
-        val textoSoma =
-            if (estado.valido) stringResource(R.string.metas_soma, estado.soma) else stringResource(R.string.metas_erro_soma, estado.soma)
-        Text(
-            textoSoma,
-            color = if (estado.valido) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.error,
-            modifier = Modifier.testTag(TagsMetas.SOMA).semantics { liveRegion = LiveRegionMode.Polite },
-        )
-        if (estado.erroGravacao) Text(stringResource(R.string.cadastro_erro_gravacao), color = MaterialTheme.colorScheme.error)
-        Button(onClick = onSalvar, enabled = estado.valido, modifier = Modifier.fillMaxWidth().testTag(TagsMetas.SALVAR)) {
-            Text(stringResource(R.string.salvar))
+        val soma = Modifier.testTag(TagsMetas.SOMA).semantics { liveRegion = LiveRegionMode.Polite }
+        if (estado.valido) {
+            TextoCorpo(stringResource(R.string.metas_soma, estado.soma), soma)
+        } else {
+            TextoErro(stringResource(R.string.metas_erro_soma, estado.soma), soma)
         }
-        TextButton(onClick = onPadrao, modifier = Modifier.testTag(TagsMetas.PADRAO)) { Text(stringResource(R.string.metas_padrao)) }
+        if (estado.erroGravacao) TextoErro(stringResource(R.string.cadastro_erro_gravacao))
+        BotaoPrincipal(stringResource(R.string.salvar), onSalvar, Modifier.testTag(TagsMetas.SALVAR), ativo = estado.valido)
+        BotaoTexto(stringResource(R.string.metas_padrao), onPadrao, Modifier.testTag(TagsMetas.PADRAO))
     }
 }

@@ -150,7 +150,7 @@ class ContasFluxoTest {
         compose.onNodeWithContentDescription("Voltar").performClick()
         // Ligar exige escolher o arquivo e a senha: o interruptor abre a tela da sincronização.
         tocarEmContas(TagsSincronizacao.INTERRUPTOR)
-        esperarTexto("Conta e sincronização")
+        esperarTag(TagsSincronizacao.CRIAR)
         compose.onNodeWithContentDescription("Voltar").performClick()
         esperarTag(TagsSincronizacao.INTERRUPTOR)
     }

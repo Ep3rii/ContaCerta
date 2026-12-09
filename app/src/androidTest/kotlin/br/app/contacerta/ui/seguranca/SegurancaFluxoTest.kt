@@ -30,12 +30,9 @@ import androidx.work.testing.WorkManagerTestInitHelper
 import br.app.contacerta.MainActivity
 import br.app.contacerta.data.backup.BackupWriter
 import br.app.contacerta.di.AutenticadorFalso
-import br.app.contacerta.di.TesteNuvemModule
 import br.app.contacerta.seguranca.TAG_DESBLOQUEAR
 import br.app.contacerta.ui.abrirAba
 import br.app.contacerta.ui.abrirMais
-import br.app.contacerta.ui.conta.TagsConta
-import br.app.contacerta.ui.conta.TagsEntrar
 import br.app.contacerta.ui.esperarInicio
 import br.app.contacerta.ui.fecharTeclado
 import br.app.contacerta.ui.mais.TagsMais
@@ -151,29 +148,6 @@ class SegurancaFluxoTest {
         abrirMais(TagsMais.SEGURANCA)
         esperarTag(TagsSeguranca.APAGAR)
         compose.onNodeWithTag(TagsSeguranca.APAGAR).performScrollTo().performClick()
-        esperarTag(TagsApagar.CONTINUAR)
-        compose.onNodeWithTag(TagsApagar.CONTINUAR).performClick()
-        esperarTag(TagsApagar.CONFIRMAR)
-        compose.onNodeWithTag(TagsApagar.CONFIRMAR).performClick()
-        esperarTexto("Usar lista sugerida")
-    }
-
-    @Test
-    fun excluirContaComDuplaConfirmacaoVoltaParaAPrimeiraAbertura() {
-        abrirMais(TagsMais.CONTA)
-        esperarTag(TagsConta.ENTRAR)
-        compose.onNodeWithTag(TagsConta.ENTRAR).performClick()
-        esperarTag(TagsEntrar.EMAIL)
-        compose.onNodeWithTag(TagsEntrar.EMAIL).performTextInput("pessoa@example.com")
-        compose.fecharTeclado()
-        compose.onNodeWithTag(TagsEntrar.ENVIAR).performClick()
-        esperarTag(TagsEntrar.CODIGO)
-        compose.onNodeWithTag(TagsEntrar.CODIGO).performTextInput(TesteNuvemModule.CODIGO_TESTE)
-        compose.fecharTeclado()
-        compose.onNodeWithTag(TagsEntrar.CONFIRMAR).performClick()
-
-        esperarTag(TagsConta.EXCLUIR)
-        compose.onNodeWithTag(TagsConta.EXCLUIR).performScrollTo().performClick()
         esperarTag(TagsApagar.CONTINUAR)
         compose.onNodeWithTag(TagsApagar.CONTINUAR).performClick()
         esperarTag(TagsApagar.CONFIRMAR)

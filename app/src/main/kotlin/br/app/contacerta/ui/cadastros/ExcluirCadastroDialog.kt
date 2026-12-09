@@ -1,24 +1,18 @@
 package br.app.contacerta.ui.cadastros
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import br.app.contacerta.R
 import br.app.contacerta.domain.model.Id
+import br.app.contacerta.ui.components.AcaoJanela
+import br.app.contacerta.ui.components.Janela
 import br.app.contacerta.ui.components.SeletorOpcoes
+import br.app.contacerta.ui.components.TextoCorpo
 
 /**
  * Exclusão de um cadastro (FR-016): sem uso, só confirma; em uso, exige escolher para onde vão os lançamentos,
@@ -37,46 +31,27 @@ fun ExcluirCadastroDialog(
     var destino by rememberSaveable { mutableStateOf(if (pedido.destinoOpcional) null else pedido.destinos.firstOrNull()?.first) }
     val emUso = pedido.usos > 0
     val podeExcluir = !emUso || pedido.destinoOpcional || destino != null
-    AlertDialog(
-        onDismissRequest = onCancelar,
-        title = { Text(stringResource(R.string.cadastro_excluir_titulo, pedido.nome)) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(
-                    if (emUso) {
-                        pluralStringResource(R.plurals.cadastro_excluir_em_uso, pedido.usos, pedido.usos)
-                    } else {
-                        stringResource(R.string.cadastro_excluir_sem_uso)
-                    },
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-                if (emUso && opcoes.isNotEmpty()) {
-                    SeletorOpcoes(
-                        rotulo = stringResource(R.string.cadastro_destino),
-                        opcoes = opcoes,
-                        selecionado = destino,
-                        onSelecionar = { destino = it },
-                        tag = TagsExcluirCadastro.DESTINO,
-                    )
-                }
-            }
-        },
-        confirmButton = {
-            TextButton(onClick = {
-                onExcluir(destino)
-            }, enabled = podeExcluir, modifier = Modifier.testTag(TagsExcluirCadastro.CONFIRMAR)) {
-                Text(stringResource(R.string.excluir))
-            }
-        },
-        dismissButton = {
-            Column {
-                if (emUso && onArquivar != null) {
-                    TextButton(onClick = onArquivar, modifier = Modifier.testTag(TagsExcluirCadastro.ARQUIVAR)) {
-                        Text(stringResource(R.string.cadastro_arquivar))
-                    }
-                }
-                TextButton(onClick = onCancelar) { Text(stringResource(R.string.cancelar)) }
-            }
-        },
-    )
+    Janela(
+        stringResource(R.string.cadastro_excluir_titulo, pedido.nome),
+        onCancelar,
+        onArquivar?.takeIf { emUso }?.let { AcaoJanela(stringResource(R.string.cadastro_arquivar), it, TagsExcluirCadastro.ARQUIVAR) },
+        AcaoJanela(stringResource(R.string.excluir), { onExcluir(destino) }, TagsExcluirCadastro.CONFIRMAR, podeExcluir, perigo = true),
+    ) {
+        TextoCorpo(
+            if (emUso) {
+                pluralStringResource(R.plurals.cadastro_excluir_em_uso, pedido.usos, pedido.usos)
+            } else {
+                stringResource(R.string.cadastro_excluir_sem_uso)
+            },
+        )
+        if (emUso && opcoes.isNotEmpty()) {
+            SeletorOpcoes(
+                rotulo = stringResource(R.string.cadastro_destino),
+                opcoes = opcoes,
+                selecionado = destino,
+                onSelecionar = { destino = it },
+                tag = TagsExcluirCadastro.DESTINO,
+            )
+        }
+    }
 }

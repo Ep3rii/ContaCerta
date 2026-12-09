@@ -420,59 +420,7 @@
     <string name="sync_erro_acesso">Este serviço não deixa o app atualizar o arquivo depois. Escolha outro lugar.</string>
     <string name="sync_erro_gravacao">Não foi possível ler ou gravar o arquivo. Seus dados no aparelho não mudaram. Confira a internet e o espaço livre no serviço e tente de novo.</string>
     <string name="sync_erro_senha_perdida">O app foi reiniciado pelo sistema. Crie o arquivo de novo e apague o que ficou vazio.</string>
-    <string name="conta_titulo">Conta e sincronização</string>
-    <string name="conta_indisponivel">Esta versão do app não tem a sincronização na nuvem configurada. Seus dados ficam só neste aparelho.</string>
-    <string name="conta_desconectado">Sem conta, tudo funciona normalmente e fica guardado só neste aparelho. Entrando, seus lançamentos, contas, categorias e metas são copiados para a nuvem e sincronizados entre seus aparelhos Android.</string>
-    <string name="conta_entrar">Entrar</string>
-    <string name="conta_conectado_como">Conectado como %1$s</string>
-    <string name="conta_conectado">Conectado</string>
-    <string name="conta_carregando">Verificando a conta…</string>
-    <string name="conta_estado_sincronizado">Sincronizado</string>
-    <string name="conta_estado_sincronizando">Sincronizando…</string>
-    <string name="conta_estado_pendente">Pendente</string>
-    <plurals name="conta_estado_pendente_n">
-        <item quantity="one">Pendente (%1$d alteração a enviar)</item>
-        <item quantity="other">Pendente (%1$d alterações a enviar)</item>
-    </plurals>
-    <string name="conta_estado_erro">Erro</string>
-    <string name="conta_estado_sessao">Erro: entre novamente</string>
-    <string name="conta_ultima_sync">Última sincronização: %1$s</string>
-    <string name="conta_nunca_sincronizado">Ainda não sincronizado</string>
-    <string name="conta_sincronizar_agora">Sincronizar agora</string>
-    <string name="conta_sair">Sair da conta</string>
-    <string name="conta_sair_titulo">Sair da conta?</string>
-    <string name="conta_sair_texto">Você pode manter os dados neste aparelho (continuam disponíveis sem conta) ou apagá-los daqui. Os dados na nuvem não são apagados.</string>
-    <string name="conta_sair_manter">Sair e manter os dados</string>
-    <string name="conta_sair_apagar">Sair e apagar os dados deste aparelho</string>
-    <string name="conta_apagar_confirmar_titulo">Apagar os dados deste aparelho?</string>
-    <string name="conta_apagar_confirmar_texto">Lançamentos, contas e categorias deste aparelho serão apagados. Alterações que ainda não foram enviadas (%1$d) serão perdidas.</string>
-    <string name="conta_apagar_confirmar">Apagar e sair</string>
-    <string name="conta_ultimos_erros">Últimos erros</string>
-    <string name="conta_erro_sessao">Sessão expirada: entre novamente</string>
-    <string name="conta_erro_sem_rede">Sem conexão</string>
-    <string name="conta_erro_conflito">Conflito de nomes não resolvido</string>
-    <string name="conta_erro_servidor">Erro no servidor (%1$s)</string>
 
-    <string name="entrar_titulo">Entrar</string>
-    <string name="entrar_email">E-mail</string>
-    <string name="entrar_enviar_codigo">Enviar código</string>
-    <string name="entrar_codigo_enviado">Enviamos um código de 6 dígitos para %1$s. Digite-o abaixo.</string>
-    <string name="entrar_codigo">Código de 6 dígitos</string>
-    <string name="entrar_confirmar">Confirmar</string>
-    <string name="entrar_reenviar">Reenviar código</string>
-    <string name="entrar_reenviar_em">Reenviar em %1$d s</string>
-    <string name="entrar_trocar_email">Usar outro e-mail</string>
-    <string name="entrar_ou">ou</string>
-    <string name="entrar_google">Entrar com Google</string>
-    <string name="entrar_google_indisponivel">Entrar com Google ainda não está disponível nesta versão.</string>
-    <string name="entrar_erro_email">Digite um e-mail válido.</string>
-    <string name="entrar_erro_codigo_formato">O código tem 6 dígitos.</string>
-    <string name="entrar_erro_codigo">Código errado ou expirado. Confira ou peça um novo.</string>
-    <string name="entrar_erro_aguarde">Aguarde para pedir um novo código.</string>
-    <string name="entrar_erro_limite">Muitos pedidos de código. Tente de novo em alguns minutos.</string>
-    <string name="entrar_erro_rede">Sem conexão. Você pode continuar usando o app e entrar depois.</string>
-    <string name="entrar_erro_indisponivel">Não foi possível entrar agora. Tente mais tarde.</string>
-    <string name="entrar_aviso_local">Você pode continuar usando o app sem conta.</string>
     <!-- Segurança, backup e controle dos dados (US8) -->
     <string name="mais_seguranca">Segurança e backup</string>
     <string name="mais_seguranca_desc">Bloqueio, ocultar valores, backup completo e apagar dados</string>
@@ -494,10 +442,10 @@
     <string name="seg_gerar_backup_desc">Todos os lançamentos, contas, categorias e metas em um arquivo .contacerta</string>
     <string name="seg_restaurar_backup">Restaurar backup</string>
     <string name="seg_restaurar_backup_desc">Abre um arquivo .contacerta gerado pelo app</string>
-    <string name="seg_aviso_chave">Os dados deste aparelho são criptografados com uma chave guardada no próprio aparelho. Se ele for restaurado de fábrica, os dados só voltam pela conta na nuvem ou por um backup.</string>
+    <string name="seg_aviso_chave">Os dados deste aparelho são criptografados com uma chave guardada no próprio aparelho. Se ele for restaurado de fábrica, os dados só voltam pelo arquivo de sincronização ou por um backup.</string>
     <string name="seg_secao_dados">Dados deste aparelho</string>
     <string name="seg_apagar_dados">Apagar todos os dados deste aparelho</string>
-    <string name="seg_apagar_dados_desc">Lançamentos, cadastros, configurações e histórico de importações. Os dados na nuvem não são apagados.</string>
+    <string name="seg_apagar_dados_desc">Lançamentos, cadastros, configurações e histórico de importações. O arquivo de sincronização não é apagado.</string>
 
     <string name="backup_titulo">Gerar backup</string>
     <string name="backup_com_senha">Proteger com senha</string>
@@ -526,7 +474,7 @@
     <string name="restaurar_substituir">Substituir tudo</string>
     <string name="restaurar_substituir_desc">Os dados deste aparelho passam a ser iguais aos do backup</string>
     <string name="restaurar_substituir_confirmar_titulo">Substituir tudo?</string>
-    <string name="restaurar_substituir_confirmar_texto">Tudo o que não estiver no backup será excluído deste aparelho e, com conta ativa, dos outros aparelhos. Isso não pode ser desfeito.</string>
+    <string name="restaurar_substituir_confirmar_texto">Tudo o que não estiver no backup será excluído deste aparelho e, com a sincronização ligada, dos outros aparelhos. Isso não pode ser desfeito.</string>
     <string name="restaurar_substituir_confirmar">Substituir</string>
     <string name="restaurar_concluido">Backup restaurado: %1$d lançamentos gravados, %2$d já existiam.</string>
     <string name="restaurar_erro_nao_backup">Este arquivo não é um backup do ContaCerta. Nada foi alterado.</string>
@@ -535,22 +483,13 @@
     <string name="restaurar_erro_leitura">Não foi possível ler o arquivo. Nada foi alterado.</string>
 
     <string name="apagar_titulo">Apagar todos os dados deste aparelho?</string>
-    <string name="apagar_texto">Lançamentos, contas, categorias, metas, configurações e histórico de importações serão apagados deste aparelho e a sessão da conta será encerrada. Os dados na nuvem continuam lá.</string>
+    <string name="apagar_texto">Lançamentos, contas, categorias, metas, configurações e histórico de importações serão apagados deste aparelho, e a sincronização será desligada. O arquivo na sua nuvem continua lá.</string>
     <string name="apagar_continuar">Continuar</string>
     <string name="apagar_confirmar_titulo">Tem certeza?</string>
     <string name="apagar_confirmar_texto">Isso não pode ser desfeito. Faça um backup antes, se quiser guardar os dados.</string>
     <string name="apagar_confirmar">Apagar tudo</string>
 
     <string name="conta_excluir">Excluir minha conta</string>
-    <string name="conta_excluir_titulo">Excluir sua conta?</string>
-    <string name="conta_excluir_texto">Sua conta e todos os dados na nuvem e neste aparelho serão apagados. Outros aparelhos conectados perderão a sincronização.</string>
-    <string name="conta_excluir_confirmar_titulo">Excluir definitivamente?</string>
-    <string name="conta_excluir_confirmar_texto">Isso não pode ser desfeito.</string>
-    <string name="conta_excluir_confirmar">Excluir definitivamente</string>
-    <string name="conta_excluir_sem_rede">É preciso estar conectado para excluir a conta.</string>
-    <string name="conta_excluir_sessao">Entre novamente para excluir a conta.</string>
-    <string name="conta_excluir_falha">Não foi possível excluir a conta agora. Nada foi apagado; tente de novo.</string>
-    <string name="conta_excluindo">Excluindo a conta…</string>
 
     <string name="bloqueio_titulo">ContaCerta bloqueado</string>
     <string name="bloqueio_texto">Desbloqueie para ver seus dados.</string>
@@ -569,7 +508,7 @@
     <string name="sobre_versao">Versão %1$s</string>
     <string name="sobre_descricao">Controle de finanças pessoais que funciona sem internet. Os dados ficam criptografados no aparelho e, se você entrar com uma conta, são sincronizados com segurança entre os seus aparelhos Android.</string>
     <string name="sobre_privacidade_titulo">Privacidade</string>
-    <string name="sobre_privacidade">O ContaCerta não tem anúncios nem rastreamento. Descrições, valores e nomes de contas nunca são enviados a terceiros: com conta ativa, vão apenas para a sua área privada na nuvem do app, protegida por usuário.</string>
+    <string name="sobre_privacidade">O ContaCerta não tem anúncios nem rastreamento, e o app nem sequer tem permissão para acessar a internet. Descrições, valores e nomes de contas ficam neste aparelho. Se você ligar a sincronização, eles vão cifrados com a sua senha para o serviço que você escolher.</string>
     <string name="sobre_bibliotecas_titulo">Bibliotecas de código aberto</string>
-    <string name="sobre_bibliotecas">AndroidX e Jetpack Compose, Kotlin e kotlinx, Dagger Hilt, Room, SQLCipher, Apache POI, supabase-kt, Ktor, OkHttp e Timber, sob as licenças Apache 2.0, BSD ou MIT de cada projeto. Fontes DM Sans e Inter, sob a SIL Open Font License 1.1.</string>
+    <string name="sobre_bibliotecas">AndroidX e Jetpack Compose, Kotlin e kotlinx, Dagger Hilt, Room, SQLCipher, Apache POI e Timber, sob as licenças Apache 2.0, BSD ou MIT de cada projeto. Fontes DM Sans e Inter, sob a SIL Open Font License 1.1.</string>
 </resources>

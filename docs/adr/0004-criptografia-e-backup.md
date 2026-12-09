@@ -12,7 +12,7 @@ modo "substituir tudo" ou "mesclar" (FR-025, FR-025a).
 ## Decisão
 
 - **Banco**: SQLCipher via Room. Chave aleatória de 256 bits, guardada cifrada com uma chave AES-GCM do
-  Android Keystore. A sessão do Supabase usa o mesmo esquema.
+  Android Keystore. O acesso ao arquivo de sincronização usa o mesmo esquema.
 - **Bloqueio**: `BiometricPrompt` (biometria forte ou credencial do aparelho); tempo em segundo plano
   configurável (imediatamente, 30 s, 1 min padrão, 5 min, 15 min).
 - **Recentes**: `setRecentsScreenshotEnabled(false)` na API 33+; `FLAG_SECURE` nas APIs 26–32.

@@ -3,6 +3,8 @@
 - **Status**: Aceito (plano da feature 001, 2026-12-04 — detalhes em
   `specs/001-controle-financas-pessoais/research.md` R3, R6, R7)
 - **Data**: 2026-12-04
+- **Substituído em parte** (2026-12-08): o Supabase e o login foram removidos. A sincronização usa um arquivo cifrado na
+  nuvem da própria pessoa ([spec 002](../../specs/002-sync-arquivo-nuvem/spec.md)).
 
 ## Contexto
 

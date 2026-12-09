@@ -3,7 +3,7 @@ package br.app.contacerta.data.sync
 import kotlinx.serialization.json.JsonObject
 import java.io.IOException
 
-/** [RemotoEmMemoria] com falhas simuladas e registro do que trafegou. A RLS é testada no pgTAP. */
+/** [RemotoEmMemoria] com falhas simuladas e registro do que trafegou. */
 class RemotoFalso : RemotoSync {
     private val nuvem = RemotoEmMemoria()
 
@@ -13,9 +13,8 @@ class RemotoFalso : RemotoSync {
     /** Quantos registros cada pull devolveu. */
     val recebidos = mutableListOf<Pair<TabelaSync, Int>>()
 
-    /** Simula queda de rede ou sessão expirada. */
+    /** Simula queda de rede. */
     var semRede = false
-    var sessaoExpirada = false
 
     /** Executado durante o envio (ex.: o usuário edita o registro enquanto ele sobe). */
     var aoEnviar: suspend (TabelaSync) -> Unit = {}
@@ -23,7 +22,6 @@ class RemotoFalso : RemotoSync {
     fun registros(tabela: TabelaSync): Collection<JsonObject> = nuvem.registros(tabela)
 
     private fun verificarAcesso() {
-        if (sessaoExpirada) throw SessaoExpiradaException()
         if (semRede) throw IOException("sem rede")
     }
 

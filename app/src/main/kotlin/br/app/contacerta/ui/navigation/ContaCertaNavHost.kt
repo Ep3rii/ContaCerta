@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
@@ -33,8 +32,8 @@ import br.app.contacerta.ui.cadastros.ContaEditViewModel
 import br.app.contacerta.ui.categorias.CategoriasScreen
 import br.app.contacerta.ui.categorias.DetalheCategoriaScreen
 import br.app.contacerta.ui.categorias.DetalheCategoriaViewModel
-import br.app.contacerta.ui.conta.ContaSincronizacaoScreen
-import br.app.contacerta.ui.conta.EntrarScreen
+import br.app.contacerta.ui.components.AvisosRapidos
+import br.app.contacerta.ui.components.BarraNavegacao
 import br.app.contacerta.ui.contas.AcoesContas
 import br.app.contacerta.ui.contas.ContasScreen
 import br.app.contacerta.ui.contas.MovimentoContasScreen
@@ -87,7 +86,7 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
     val rotaAtual = entrada?.destination?.route
     val comBarra = rotaAtual in listOf(ROTA_LANCAMENTOS, ROTA_MAIS, ROTA_MOVIMENTO) || Destino.entries.any { it.rota == rotaAtual }
     Scaffold(
-        snackbarHost = { SnackbarHost(snackbar) },
+        snackbarHost = { AvisosRapidos(snackbar) },
         bottomBar = {
             if (comBarra) {
                 BarraNavegacao(rotaAtual, onNovo = { navController.abrir(RotaFormulario.novo()) }) { d -> irPara(navController, d) }
@@ -101,7 +100,6 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
             modifier = Modifier.padding(padding).consumeWindowInsets(padding),
         ) {
             composable(Destino.INICIO.rota) {
-                val mais: MaisViewModel = hiltViewModel()
                 InicioScreen(
                     AcoesInicio(
                         onNovo = { navController.abrir(RotaFormulario.novo(it)) },
@@ -110,7 +108,7 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
                         onRegra = { irPara(navController, Destino.REGRA) },
                         onContas = { irPara(navController, Destino.CONTAS) },
                         onVerTodas = { navController.abrir(ROTA_LANCAMENTOS) },
-                        onNuvem = { navController.abrir(if (mais.contaSupabase) RotaConta.CONTA else ROTA_SINCRONIZACAO) },
+                        onNuvem = { navController.abrir(ROTA_SINCRONIZACAO) },
                         onMenu = { navController.abrir(ROTA_MAIS) },
                     ),
                 )
@@ -151,14 +149,13 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
                 )
             }
             composable(Destino.CONTAS.rota) {
-                val mais: MaisViewModel = hiltViewModel()
                 ContasScreen(
                     AcoesContas(
                         onAbrirLancamentos = { navController.abrir(ROTA_LANCAMENTOS) },
                         onEditarConta = { navController.abrir(RotaCadastros.conta(it)) },
                         onMovimento = { navController.abrir(ROTA_MOVIMENTO) },
                         onTransferir = { navController.abrir(RotaFormulario.novo(TipoLancamento.TRANSFERENCIA)) },
-                        onSincronizacao = { navController.abrir(if (mais.contaSupabase) RotaConta.CONTA else ROTA_SINCRONIZACAO) },
+                        onSincronizacao = { navController.abrir(ROTA_SINCRONIZACAO) },
                     ),
                 )
             }
@@ -202,7 +199,7 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
                         },
                         onCategorias = { navController.navigate(RotaCadastros.CATEGORIAS) },
                         onMetas = { navController.navigate(RotaRegra.METAS) },
-                        onConta = { navController.navigate(if (mais.contaSupabase) RotaConta.CONTA else ROTA_SINCRONIZACAO) },
+                        onConta = { navController.navigate(ROTA_SINCRONIZACAO) },
                         onSeguranca = { navController.navigate(ROTA_SEGURANCA) },
                         onSobre = { navController.navigate(ROTA_SOBRE) },
                     ),
@@ -212,15 +209,6 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
             composable(ROTA_SEGURANCA) { SegurancaScreen(onVoltar = { navController.popBackStack() }) }
             composable(ROTA_SINCRONIZACAO) { SincronizacaoScreen(onVoltar = { navController.popBackStack() }) }
             composable(ROTA_SOBRE) { SobreScreen(BuildConfig.VERSION_NAME, onVoltar = { navController.popBackStack() }) }
-            composable(RotaConta.CONTA) {
-                ContaSincronizacaoScreen(
-                    onEntrar = { navController.navigate(RotaConta.ENTRAR) },
-                    onVoltar = { navController.popBackStack() },
-                )
-            }
-            composable(RotaConta.ENTRAR) {
-                EntrarScreen(onConcluido = { navController.popBackStack() }, onVoltar = { navController.popBackStack() })
-            }
             composable(ROTA_IMPORTAR) { ImportarScreen(onVoltar = { navController.popBackStack() }) }
             composable(
                 route = RotaFormulario.PADRAO,

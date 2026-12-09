@@ -12,15 +12,12 @@ import br.app.contacerta.data.backup.RestaurarBackup
 import br.app.contacerta.data.db.DatabaseFactory
 import br.app.contacerta.data.escrita.MetadadosEscrita
 import br.app.contacerta.data.repo.ApagarDadosLocais
-import br.app.contacerta.data.sync.ProvedorAuth
-import br.app.contacerta.data.sync.SessaoNuvem
 import br.app.contacerta.di.Agora
 import br.app.contacerta.seguranca.Autenticador
 import br.app.contacerta.testutil.PreferenciasRepositoryFake
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
@@ -60,29 +57,6 @@ class SegurancaViewModelTest {
 
             override suspend fun deviceId() = "teste"
         }
-    private val provedor =
-        object : ProvedorAuth {
-            override val disponivel = false
-            override val sessao = flowOf<SessaoNuvem>(SessaoNuvem.Desconectado)
-
-            override suspend fun enviarCodigo(email: String) = Unit
-
-            override suspend fun verificarCodigo(
-                email: String,
-                codigo: String,
-            ) = Unit
-
-            override suspend fun entrarComGoogle(
-                idToken: String,
-                nonceBruto: String,
-            ) = Unit
-
-            override suspend fun sair() = Unit
-
-            override suspend fun encerrarSessaoLocal() = Unit
-
-            override suspend fun excluirConta() = Unit
-        }
     private val vinculos =
         object : VinculoRepository {
             override suspend fun obter(): VinculoNuvem? = null
@@ -113,7 +87,7 @@ class SegurancaViewModelTest {
             prefs,
             BackupWriter(db, "teste", iteracoes = 1_000),
             RestaurarBackup(db, meta),
-            ApagarDadosLocais(db, prefs, provedor, vinculos),
+            ApagarDadosLocais(db, prefs, vinculos),
             arquivos,
             Agora { LocalDateTime(2026, 12, 8, 1, 0) },
             autenticador,
