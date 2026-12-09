@@ -193,7 +193,6 @@
     <string name="fatura_aberta">Aberta</string>
     <string name="fatura_fechada">A pagar</string>
     <string name="fatura_paga">Paga</string>
-    <string name="contas_fatura_atual">Fatura %1$s · vence %2$s</string>
     <string name="fatura_pagar">Pagar fatura</string>
     <string name="fatura_pagar_de">Pagar com</string>
     <string name="fatura_confirmar_pagamento">Pagar</string>
@@ -201,6 +200,15 @@
     <string name="aviso_despesa_em_dobro">Você já tem um cartão de crédito cadastrado. Lançar a fatura como saída conta as compras duas vezes: use "Pagar fatura" no cartão, em Contas.</string>
     <string name="vg_formas">Despesas por forma de transação</string>
     <string name="forma_nao_informada">Não informada</string>
+    <string name="contas_fatura_vence">Fatura vence %1$s</string>
+    <string name="contas_fatura_sem_compras">Sem compras na fatura</string>
+    <string name="faturas_a_pagar">Falta pagar</string>
+    <string name="faturas_proximo_vencimento">A mais antiga vence em %1$s</string>
+    <string name="faturas_em_dia">Nenhuma fatura a pagar</string>
+    <string name="fatura_pagamento_registrado">Pagamento registrado</string>
+    <string name="parcela_so_esta_desc">As outras parcelas continuam como estão</string>
+    <string name="parcela_proximas_desc">Também as que ainda vão vencer</string>
+    <string name="parcela_todas_desc">Inclusive as que já passaram</string>
     <string name="buscar_opcao">Buscar</string>
     <string name="buscar">Buscar na descrição</string>
     <string name="limpar_busca">Limpar busca</string>
@@ -351,7 +359,7 @@
     <string name="tipo_conta_poupanca">Poupança</string>
     <string name="tipo_conta_investimento">Investimento</string>
     <string name="tipo_conta_carteira">Carteira</string>
-    <string name="tipo_conta_cartao">Cartão / outros</string>
+    <string name="tipo_conta_cartao">Outros</string>
     <string name="tipo_conta_cartao_credito">Cartão de crédito</string>
     <string name="cor_numero">Cor %1$d</string>
     <string name="icone_banco">Banco</string>

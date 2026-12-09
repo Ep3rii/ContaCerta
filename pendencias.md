@@ -20,6 +20,7 @@ O app está em **pré-alfa** e já serve para o uso diário. A versão mais rece
 | Relatórios por período, listas e calendário próprios, tela de abertura | ✅ Pronto (Entrega 4) |
 | Formas de transação, parcelas, transferência sem categoria e cartão de crédito | ✅ Pronto (Entrega 5) |
 | Faturas do cartão, filtro por forma e animações | ✅ Pronto (Entrega 6); spec 006 concluída |
+| Polimento visual: transições, faturas, cartão e textos | ✅ Pronto (Entrega 7, spec 007) |
 | Sincronização automática por arquivo | 🟡 Corrigida em 2026-12-08, depois que lançamentos sumiram entre dois aparelhos; falta confirmar nos celulares |
 | Desempenho com 10.000 lançamentos | 🔴 Ainda não medido |
 | Google Play | ⚪ Não planejado por enquanto |
@@ -87,6 +88,7 @@ Ficam registradas para não serem repetidas.
 | Na sincronização, a exclusão sempre vencia | Lançamentos restaurados ou ativos em um aparelho eram apagados por marcas de exclusão antigas do outro | Desde 2026-12-08 vale a última ação, o app pergunta antes de apagar muitos e dá para recuperar excluídos | Na dúvida, nunca apagar dados da pessoa |
 | Um commit feito com o e-mail pessoal | O endereço ficou público no histórico | Histórico reescrito em 2026-12-09, e o GitHub passou a bloquear esse envio | Ligar a privacidade do e-mail antes do primeiro envio |
 | Auto-merge do GitHub | Todo PR esperava o CI completo, e o trabalho atrasava | Desativado em 2026-12-06; o merge é feito depois do CI verde | Automatizar só o que poupa tempo |
+| Transições com esmaecer entre telas sem fundo próprio | Ao voltar, as duas telas apareciam sobrepostas e semitransparentes | Desde 2026-12-09, cada tela tem fundo e desliza inteira; só as abas esmaecem | Conferir animações em câmera lenta no emulador antes de publicar |
 | Esperar aprovação a cada fatia e repetir todos os testes | Ritmo lento e testes sem relação com a mudança | Entregas de 5 implementações, testando só a área alterada | Testar tudo uma vez por entrega |
 | Modularizar só os elementos visuais repetidos | Parte das telas continuaria fora do padrão | Todos viraram peças em 2026-12-08 | Confirmar o alcance de um pedido antes de planejar |
 | Deixar este arquivo e o README sem atualização | Citavam versões e problemas antigos | Reescritos em 2026-12-08 | Atualizar junto com a mudança, e não depois |

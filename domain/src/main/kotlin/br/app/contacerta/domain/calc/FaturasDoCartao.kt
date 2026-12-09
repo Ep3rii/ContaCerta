@@ -39,6 +39,15 @@ object FaturasDoCartao {
         }.reversed()
     }
 
+    /** Ordem da tela: primeiro as fechadas a pagar (a mais antiga antes), depois a aberta, as futuras e as pagas. */
+    fun emOrdemDeAtencao(faturas: List<Fatura>): List<Fatura> =
+        faturas.sortedWith(
+            compareBy<Fatura> { ORDEM.indexOf(it.situacao) }
+                .thenBy { if (it.situacao == SituacaoFatura.FECHADA) it.fechamento.toEpochDays() else -it.fechamento.toEpochDays() },
+        )
+
+    private val ORDEM = listOf(SituacaoFatura.FECHADA, SituacaoFatura.ABERTA, SituacaoFatura.FUTURA, SituacaoFatura.PAGA)
+
     /** Data em que fecha a fatura que recebe uma compra em [data]. */
     fun fechamento(
         data: LocalDate,

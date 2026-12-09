@@ -49,6 +49,7 @@ fun CampoValorDestaque(
         onValueChange = { onTextoChange(filtrarValor(it)) },
         singleLine = true,
         textStyle = estilo,
+        visualTransformation = MilharesNoValor,
         cursorBrush = SolidColor(cor),
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Next),
         modifier = modifier.fillMaxWidth().semantics { erro?.let { error(it) } },

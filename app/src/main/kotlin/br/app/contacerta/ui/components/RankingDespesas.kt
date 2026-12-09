@@ -19,11 +19,14 @@ import br.app.contacerta.domain.calc.TotalCategoria
 import br.app.contacerta.domain.format.PercentualBr
 import br.app.contacerta.domain.model.Id
 
-/** Maiores categorias de despesa, com barra proporcional à maior (US2-4). Tocar abre o detalhe da categoria. */
+/**
+ * Maiores categorias de despesa, com barra proporcional à maior (US2-4). Tocar abre o detalhe da categoria. Sem [onAbrir]
+ * (formas de transação), as linhas só mostram os valores, e a barra cinza fica para "Outras".
+ */
 @Composable
 internal fun RankingDespesas(
     itens: List<TotalCategoria>,
-    onAbrir: (Id) -> Unit,
+    onAbrir: ((Id) -> Unit)?,
 ) {
     val total = RankingCategorias.total(itens)
     val maior = itens.maxOf { it.valor.cents }.coerceAtLeast(1)
@@ -33,7 +36,7 @@ internal fun RankingDespesas(
             Column(
                 Modifier
                     .fillMaxWidth()
-                    .then(if (id == null) Modifier else Modifier.clickable { onAbrir(id) })
+                    .then(if (id == null || onAbrir == null) Modifier else Modifier.clickable { onAbrir(id) })
                     .heightIn(min = 48.dp)
                     .padding(vertical = 6.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically),

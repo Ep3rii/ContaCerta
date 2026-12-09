@@ -16,15 +16,14 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import br.app.contacerta.R
 import br.app.contacerta.domain.calc.Agrupamento
 import br.app.contacerta.domain.calc.Periodo
+import br.app.contacerta.domain.calc.TotalCategoria
 import br.app.contacerta.domain.model.Id
-import br.app.contacerta.domain.model.Money
 import br.app.contacerta.ui.components.AcoesPeriodo
 import br.app.contacerta.ui.components.CabecalhoPeriodo
 import br.app.contacerta.ui.components.CartaoSecao
 import br.app.contacerta.ui.components.EstadoErro
 import br.app.contacerta.ui.components.EstadoVazio
 import br.app.contacerta.ui.components.GraficoBarras
-import br.app.contacerta.ui.components.LinhaTotal
 import br.app.contacerta.ui.components.RankingDespesas
 import br.app.contacerta.ui.components.TextoCorpo
 import br.app.contacerta.ui.components.TotaisDoPeriodo
@@ -100,12 +99,17 @@ private fun Indicadores(
             }
         }
         if (estado.formas.isNotEmpty()) {
-            val total = Money.sum(estado.formas.map { it.second })
-            CartaoSecao(stringResource(R.string.vg_formas)) {
-                estado.formas.forEach { (forma, valor) ->
-                    LinhaTotal(stringResource(forma?.rotulo() ?: R.string.forma_nao_informada), valor, total)
+            val formas =
+                estado.formas.map { (forma, valor) ->
+                    TotalCategoria(
+                        "forma_$forma",
+                        stringResource(
+                            forma?.rotulo() ?: R.string.forma_nao_informada,
+                        ),
+                        valor,
+                    )
                 }
-            }
+            CartaoSecao(stringResource(R.string.vg_formas)) { RankingDespesas(formas, onAbrir = null) }
         }
     }
 }

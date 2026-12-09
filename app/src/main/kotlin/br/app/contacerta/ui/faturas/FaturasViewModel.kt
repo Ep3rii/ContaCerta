@@ -17,11 +17,13 @@ import br.app.contacerta.domain.repo.CadastroRepository
 import br.app.contacerta.domain.repo.LancamentoRepository
 import br.app.contacerta.ui.navigation.RotaFaturas
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -41,6 +43,10 @@ class FaturasViewModel
     ) : ViewModel() {
         private val cartaoId: Id = requireNotNull(savedStateHandle[RotaFaturas.ARG_ID]) { "Faturas sem cartão: esperado o id na rota" }
         private val pagamento = MutableStateFlow(FaturasUiState())
+        private val _pagos = Channel<Unit>(Channel.BUFFERED)
+
+        /** Um aviso a cada pagamento registrado. */
+        val pagos = _pagos.receiveAsFlow()
 
         val estado: StateFlow<FaturasUiState> =
             combine(cadastros.observarContas(), lancamentos.observarTodos(), pagamento) { contas, todos, p ->
@@ -75,7 +81,12 @@ class FaturasViewModel
                         cadastros.observarSubcategorias().first(),
                     )
                 val r = pagarFatura(cartao, fatura, origemId, valor, hoje.data(), contexto, grupos)
-                pagamento.update { if (r == ResultadoSalvar.Sucesso) FaturasUiState() else it.copy(falhaPagamento = true) }
+                if (r == ResultadoSalvar.Sucesso) {
+                    pagamento.value = FaturasUiState()
+                    _pagos.send(Unit)
+                } else {
+                    pagamento.update { it.copy(falhaPagamento = true) }
+                }
             }
         }
 

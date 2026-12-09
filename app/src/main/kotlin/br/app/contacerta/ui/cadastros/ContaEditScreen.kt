@@ -113,14 +113,17 @@ fun ContaEditConteudo(
             tag = TagsContaEdit.TIPO,
             modifier = Modifier.fillMaxWidth(),
         )
-        CampoMoeda(
-            texto = estado.saldoTexto,
-            onTextoChange = { t -> acoes.alterar { it.copy(saldoTexto = t) } },
-            rotulo = stringResource(R.string.conta_saldo_inicial),
-            erro = if (ErroConta.SALDO_INVALIDO in estado.erros) stringResource(R.string.erro_valor_invalido) else null,
-            modifier = Modifier.testTag(TagsContaEdit.SALDO),
-            permiteNegativo = true,
-        )
+        // O cartão de crédito não tem saldo inicial: o que ele deve está nas faturas.
+        if (estado.tipo != TipoConta.CARTAO_CREDITO) {
+            CampoMoeda(
+                texto = estado.saldoTexto,
+                onTextoChange = { t -> acoes.alterar { it.copy(saldoTexto = t) } },
+                rotulo = stringResource(R.string.conta_saldo_inicial),
+                erro = if (ErroConta.SALDO_INVALIDO in estado.erros) stringResource(R.string.erro_valor_invalido) else null,
+                modifier = Modifier.testTag(TagsContaEdit.SALDO),
+                permiteNegativo = true,
+            )
+        }
         if (estado.tipo == TipoConta.CARTAO_CREDITO) DiasDaFatura(estado, acoes)
         TituloSecao(stringResource(R.string.conta_cor))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
