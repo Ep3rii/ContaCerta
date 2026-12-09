@@ -14,10 +14,10 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 | Spec | Situação |
 | --- | --- |
 | [001 Controle de finanças pessoais](../specs/001-controle-financas-pessoais/tasks.md) | Pronta; falta medir o desempenho (T165) |
-| [002 Sincronização por arquivo](../specs/002-sync-arquivo-nuvem/tasks.md) | F2 a F4 prontas; faltam F5 a F9 |
+| [002 Sincronização por arquivo](../specs/002-sync-arquivo-nuvem/tasks.md) | F2 a F4 e F9 prontas; faltam F5 a F8 |
 | [003 Visual novo](../specs/003-visual-novo/tasks.md) | Concluída |
 | [004 Código limpo](../specs/004-codigo-limpo/tasks.md) | Concluída |
-| [005 Categorias e regra 50/30/20](../specs/005-categorias-e-regra/tasks.md) | C1 a C6 prontas; faltam C7 a C10 |
+| [005 Categorias e regra 50/30/20](../specs/005-categorias-e-regra/tasks.md) | Concluída |
 
 ## Entrega 1: categorias e telas
 
@@ -29,18 +29,18 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 
 ## Entrega 2: todos os elementos visuais modularizados
 
-- [ ] C7 Rosca e textos da tela 50/30/20
-- [ ] C8 Peças: barras de título e janelas
-- [ ] C9 Peças: botões, campos, interruptores e linhas
-- [ ] C10 Peças: cartões, gráficos, textos e avisos; nenhuma tela pendente
-- [ ] F5 Sincronização: casos raros ao juntar os dois lados
+- [X] C7 Rosca e textos da tela 50/30/20
+- [X] C8 Peças: barras de título e janelas
+- [X] C9 Peças: botões, campos, interruptores e linhas
+- [X] C10 Peças: cartões, gráficos, textos e avisos; nenhuma tela pendente
+- [X] F9 Remover o Supabase (antecipada: suas telas não precisam virar peças)
 
 ## Entrega 3: sincronização automática
 
+- [ ] F5 Casos raros ao juntar os dois lados
 - [ ] F6 Sincronizar sozinho
 - [ ] F7 Avisos de problema
 - [ ] F8 Trocar de arquivo ou de senha e apagar o arquivo
-- [ ] F9 Remover o Supabase
 - [ ] T165 Medir o desempenho com 10.000 lançamentos
 
 ## Depende do mantenedor

@@ -1,6 +1,6 @@
 # Feature Specification: categorias ligadas à regra 50/30/20
 
-**Created**: 2026-12-08 · **Status**: em andamento
+**Created**: 2026-12-08 · **Status**: concluída
 
 **Input**: "Rever as telas e os termos de Categorias e Grupos, seus propósitos, cadastros e redundâncias, sem perder a
 identidade visual. Cada elemento visual deve ser modularizado."

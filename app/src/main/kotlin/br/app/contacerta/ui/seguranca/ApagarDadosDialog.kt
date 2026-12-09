@@ -1,18 +1,15 @@
 package br.app.contacerta.ui.seguranca
 
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import br.app.contacerta.R
+import br.app.contacerta.ui.components.AcaoJanela
+import br.app.contacerta.ui.components.Janela
+import br.app.contacerta.ui.components.TextoCorpo
 
 /** Identificadores do diálogo de apagar dados para testes de UI. */
 object TagsApagar {
@@ -21,8 +18,7 @@ object TagsApagar {
 }
 
 /**
- * Dupla confirmação de "Apagar todos os dados deste aparelho" (FR-035a, US8-6). Também serve para outras
- * ações irreversíveis com textos próprios (ex.: excluir a conta).
+ * Dupla confirmação de "Apagar todos os dados deste aparelho" (FR-035a, US8-6).
  */
 @Composable
 fun DuplaConfirmacaoDialog(
@@ -35,23 +31,15 @@ fun DuplaConfirmacaoDialog(
     onCancelar: () -> Unit,
 ) {
     var segunda by remember { mutableStateOf(false) }
-    AlertDialog(
-        onDismissRequest = onCancelar,
-        title = { Text(stringResource(if (segunda) tituloConfirmar else titulo)) },
-        text = { Text(stringResource(if (segunda) textoConfirmar else texto)) },
-        confirmButton = {
-            if (segunda) {
-                TextButton(onClick = onConfirmar, modifier = Modifier.testTag(TagsApagar.CONFIRMAR)) {
-                    Text(stringResource(acao), color = MaterialTheme.colorScheme.error)
-                }
-            } else {
-                TextButton(onClick = { segunda = true }, modifier = Modifier.testTag(TagsApagar.CONTINUAR)) {
-                    Text(stringResource(R.string.apagar_continuar))
-                }
-            }
+    Janela(
+        stringResource(if (segunda) tituloConfirmar else titulo),
+        onCancelar,
+        if (segunda) {
+            AcaoJanela(stringResource(acao), onConfirmar, TagsApagar.CONFIRMAR, perigo = true)
+        } else {
+            AcaoJanela(stringResource(R.string.apagar_continuar), { segunda = true }, TagsApagar.CONTINUAR)
         },
-        dismissButton = { TextButton(onClick = onCancelar) { Text(stringResource(R.string.cancelar)) } },
-    )
+    ) { TextoCorpo(stringResource(if (segunda) textoConfirmar else texto)) }
 }
 
 /** "Apagar todos os dados deste aparelho" com os textos da US8-6. */

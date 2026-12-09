@@ -66,7 +66,7 @@ class VisaoGeralFluxoTest {
 
     @Test
     fun indicadoresAparecemDepoisDeLancar() {
-        compose.onNodeWithText("Todos os meses de todos os anos").assertIsDisplayed()
+        compose.onNodeWithText("Todo o período").assertIsDisplayed()
         lancarSaida("Mercado", "100")
         compose.waitUntil(espera) { compose.onAllNodesWithText("Despesas").fetchSemanticsNodes().isNotEmpty() }
         compose.onAllNodesWithText("R$ 100,00")[0].assertIsDisplayed()
@@ -97,6 +97,6 @@ class VisaoGeralFluxoTest {
         }
 
         compose.onNodeWithTag(TagsPeriodo.modo(ModoPeriodo.TUDO)).performScrollTo().performClick()
-        compose.waitUntil(espera) { compose.onAllNodesWithText("Todos os meses de todos os anos").fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(espera) { compose.onAllNodesWithText("Todo o período").fetchSemanticsNodes().isNotEmpty() }
     }
 }

@@ -14,8 +14,8 @@ import br.app.contacerta.domain.calc.Resumo
 import br.app.contacerta.domain.calc.TotalCategoria
 import br.app.contacerta.domain.calc.TotalMes
 import br.app.contacerta.domain.model.Money
+import br.app.contacerta.ui.components.BarraNavegacao
 import br.app.contacerta.ui.lancamentos.OPCOES
-import br.app.contacerta.ui.navigation.BarraNavegacao
 import br.app.contacerta.ui.theme.ContaCertaTheme
 import com.github.takahirom.roborazzi.captureRoboImage
 import kotlinx.datetime.LocalDate

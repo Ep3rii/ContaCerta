@@ -7,19 +7,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import br.app.contacerta.R
 import br.app.contacerta.domain.calc.Periodo
@@ -28,8 +19,12 @@ import br.app.contacerta.domain.filter.FiltroLancamentos
 import br.app.contacerta.domain.model.FaixaRegra
 import br.app.contacerta.domain.model.Id
 import br.app.contacerta.ui.cadastros.rotulo
+import br.app.contacerta.ui.components.BotaoContorno
+import br.app.contacerta.ui.components.BotaoPrincipal
 import br.app.contacerta.ui.components.CampoData
+import br.app.contacerta.ui.components.PainelInferior
 import br.app.contacerta.ui.components.SeletorOpcoes
+import br.app.contacerta.ui.components.TituloTela
 
 /** Identificadores do painel de filtros para testes de UI. */
 object TagsFiltros {
@@ -48,7 +43,6 @@ object TagsFiltros {
  * é aplicada na hora; "Limpar filtros" volta ao padrão sem mexer no período global (US3-5).
  * Itens arquivados continuam disponíveis, pois lançamentos antigos podem usá-los.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FiltrosSheet(
     estado: ListaUiState,
@@ -56,9 +50,7 @@ fun FiltrosSheet(
     onLimpar: () -> Unit,
     onFechar: () -> Unit,
 ) {
-    ModalBottomSheet(onDismissRequest = onFechar, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
-        FiltrosConteudo(estado, onFiltrar, onLimpar, onFechar)
-    }
+    PainelInferior(onFechar) { FiltrosConteudo(estado, onFiltrar, onLimpar, onFechar) }
 }
 
 /** Conteúdo do painel de filtros, sem o bottom sheet (usado também nos testes de screenshot). */
@@ -81,7 +73,7 @@ fun FiltrosConteudo(
             .padding(start = 16.dp, end = 16.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text(stringResource(R.string.filtros), style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+        TituloTela(stringResource(R.string.filtros))
         SeletorOpcoes<Id?>(
             rotulo = stringResource(R.string.campo_conta),
             opcoes = listOf<Pair<Id?, String>>(null to todas) + estado.contas.sortedBy { it.nome }.map { it.id to it.nome },
@@ -131,10 +123,13 @@ fun FiltrosConteudo(
             onLimpar = { onFiltrar { it.copy(dataFinal = null) } },
         )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = onLimpar, enabled = f.ativo, modifier = Modifier.weight(1f).testTag(TagsFiltros.LIMPAR)) {
-                Text(stringResource(R.string.limpar_filtros))
-            }
-            Button(onClick = onFechar, modifier = Modifier.weight(1f).testTag(TagsFiltros.FECHAR)) { Text(stringResource(R.string.fechar)) }
+            BotaoContorno(
+                stringResource(R.string.limpar_filtros),
+                onLimpar,
+                Modifier.weight(1f).testTag(TagsFiltros.LIMPAR),
+                ativo = f.ativo,
+            )
+            BotaoPrincipal(stringResource(R.string.fechar), onFechar, Modifier.weight(1f).testTag(TagsFiltros.FECHAR))
         }
     }
 }

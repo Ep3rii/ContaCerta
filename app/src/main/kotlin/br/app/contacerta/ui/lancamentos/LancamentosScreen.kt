@@ -4,41 +4,28 @@ import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
-import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.paging.compose.collectAsLazyPagingItems
 import br.app.contacerta.R
 import br.app.contacerta.data.repo.FormatoExportacao
-import br.app.contacerta.domain.format.MoedaBr
 import br.app.contacerta.domain.model.Lancamento
 import br.app.contacerta.ui.components.BarraTitulo
-import br.app.contacerta.ui.components.EstiloValor
+import br.app.contacerta.ui.components.RodapeTotais
 import br.app.contacerta.ui.components.SeletorPeriodoBar
-import br.app.contacerta.ui.components.ValorMonetario
 
 /** Identificadores da consulta para testes de UI. */
 object TagsLista {
@@ -149,25 +136,5 @@ fun LancamentosScreen(
     }
     estado.confirmandoExclusao?.let { item ->
         ExcluirLancamentoDialog(item, onConfirmar = viewModel::confirmarExclusao, onCancelar = viewModel::cancelarExclusao)
-    }
-}
-
-/** Rodapé com quantidade e totais do filtro, sem transferências (US3-3). */
-@Composable
-fun RodapeTotais(estado: ListaUiState) {
-    val t = estado.totais
-    Surface(tonalElevation = 2.dp, modifier = Modifier.fillMaxWidth().testTag(TagsLista.RODAPE)) {
-        Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
-            Text(pluralStringResource(R.plurals.encontrados, t.quantidade, t.quantidade), style = MaterialTheme.typography.labelLarge)
-            Text(
-                stringResource(R.string.rodape_entradas, MoedaBr.formatar(t.entradas)) + "  •  " +
-                    stringResource(R.string.rodape_saidas, MoedaBr.formatar(t.saidas)),
-                style = MaterialTheme.typography.bodySmall,
-            )
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(stringResource(R.string.rodape_saldo), style = MaterialTheme.typography.bodySmall)
-                ValorMonetario(t.saldo, estilo = EstiloValor.SINAL, textStyle = MaterialTheme.typography.bodySmall)
-            }
-        }
     }
 }

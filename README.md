@@ -22,8 +22,7 @@ novo). O app está em **pré-alfa**: faça backup dos seus dados. Cada arquivo v
 ## Como rodar
 
 Pré-requisitos: JDK 21 (os testes com Robolectric exigem 21; o app é compilado para Java 17) e Android SDK (Android Studio). Copie
-[`local.properties.example`](local.properties.example) para `local.properties` e ajuste `sdk.dir`
-(as chaves do Supabase só são necessárias para a sincronização; sem elas o app funciona só no aparelho).
+[`local.properties.example`](local.properties.example) para `local.properties` e ajuste `sdk.dir`.
 
 ```bash
 ./gradlew assembleDebug                         # gera app/build/outputs/apk/debug/app-debug.apk
@@ -32,12 +31,7 @@ Pré-requisitos: JDK 21 (os testes com Robolectric exigem 21; o app é compilado
 ./gradlew connectedDebugAndroidTest             # testes instrumentados (emulador ou aparelho)
 ./gradlew :benchmark:connectedBenchmarkReleaseAndroidTest   # Macrobenchmark (aparelho ou emulador dedicado)
 ./gradlew :app:generateBaselineProfile          # gera o Baseline Profile da abertura e das abas
-npx supabase start && npx supabase test db      # nuvem local + testes de RLS e sincronização (Docker)
-./gradlew :data:syncIntegrationTest             # convergência de dois aparelhos contra o Supabase local
-node --test supabase/functions/delete-account/index.test.ts   # Edge Function de exclusão de conta
 ```
-
-Sincronização com o Supabase local: [docs/guias/conta-e-sincronizacao.md](docs/guias/conta-e-sincronizacao.md#para-desenvolvedores).
 
 Guias de uso por funcionalidade: [docs/guias/](docs/guias/).
 
@@ -58,14 +52,14 @@ a planilha atual pode ser importada sem perda de dados.
 | P2 | Contas, categorias e subcategorias personalizáveis, com saldo por conta |
 | P3 | Regra 50/30/20 por categoria, com metas configuráveis, detalhamento por subcategoria e alertas |
 | P3 | Sincronização entre aparelhos por um arquivo cifrado na nuvem da própria pessoa (hoje, ao tocar em "Atualizar") |
-| P3 | Bloqueio por biometria, ocultar valores, backup completo e exclusão de conta |
+| P3 | Bloqueio por biometria, ocultar valores, backup completo e apagar os dados |
 
 Detalhes, critérios de aceite e requisitos: [spec 001](specs/001-controle-financas-pessoais/spec.md).
 
 ## Stack técnica
 
 Kotlin · Jetpack Compose (Material 3) · Hilt · Room (SQLite criptografado com SQLCipher) · WorkManager ·
-Supabase (Auth + PostgreSQL com RLS + Edge Function) · Apache POI · Macrobenchmark e Baseline Profile ·
+Apache POI · Macrobenchmark e Baseline Profile ·
 minSdk 26. Justificativas em [docs/adr](docs/adr/).
 
 ## Estrutura do repositório
@@ -84,7 +78,6 @@ domain/              regras de negócio em Kotlin puro (cálculos em centavos)
 data/                banco local (Room + SQLCipher), preferências e repositórios
 app/                 interface Android (Jetpack Compose)
 benchmark/           Macrobenchmark (abertura, lista, filtro) e gerador do Baseline Profile
-supabase/            nuvem: migrações SQL, testes pgTAP e a Edge Function delete-account
 docs/guias/          guias de uso de cada funcionalidade e a verificação de privacidade
 docs/referencia/     protótipo de referência e divergências decididas
 ```

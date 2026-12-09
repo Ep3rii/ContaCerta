@@ -13,6 +13,7 @@ import br.app.contacerta.domain.filter.Ordenacao
 import br.app.contacerta.domain.filter.TotaisFiltro
 import br.app.contacerta.domain.model.Money
 import br.app.contacerta.testutil.Dados
+import br.app.contacerta.ui.components.RodapeTotais
 import br.app.contacerta.ui.theme.ContaCertaTheme
 import com.github.takahirom.roborazzi.captureRoboImage
 import kotlinx.datetime.LocalDate

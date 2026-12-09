@@ -26,16 +26,18 @@ fun LinhaNavegacao(
     modifier: Modifier = Modifier,
     detalhe: String? = null,
     icone: ImageVector? = null,
+    perigo: Boolean = false,
 ) {
+    val erro = MaterialTheme.colorScheme.error
     val suave = MaterialTheme.colorScheme.onSurfaceVariant
     Row(
         modifier.clickable(onClick = onClick).fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        icone?.let { Icon(it, contentDescription = null, tint = suave) }
+        icone?.let { Icon(it, contentDescription = null, tint = if (perigo) erro else suave) }
         Column(Modifier.weight(1f)) {
-            Text(titulo, style = MaterialTheme.typography.bodyLarge)
+            Text(titulo, style = MaterialTheme.typography.bodyLarge, color = if (perigo) erro else MaterialTheme.colorScheme.onSurface)
             detalhe?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = suave) }
         }
         Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = suave)
