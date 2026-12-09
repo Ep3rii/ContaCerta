@@ -211,6 +211,8 @@
     <string name="parcela_todas_desc">Inclusive as que já passaram</string>
     <string name="conta_entradas">Entradas</string>
     <string name="conta_saidas">Saídas</string>
+    <string name="conta_saldo_atual">Saldo atual</string>
+    <string name="conta_em_aberto">Em aberto no cartão</string>
     <string name="buscar_opcao">Buscar</string>
     <string name="buscar">Buscar na descrição</string>
     <string name="limpar_busca">Limpar busca</string>

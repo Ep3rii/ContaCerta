@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
@@ -27,7 +28,7 @@ import br.app.contacerta.R
 import br.app.contacerta.ui.navigation.Destino
 import br.app.contacerta.ui.navigation.TAG_NOVO_LANCAMENTO
 
-/** Barra inferior: duas abas de cada lado e o botão de novo lançamento no centro (spec 003). */
+/** Barra inferior: duas abas de cada lado e o botão de novo lançamento no centro (spec 003); em telas largas, agrupadas. */
 @Composable
 fun BarraNavegacao(
     rotaAtual: String?,
@@ -37,9 +38,13 @@ fun BarraNavegacao(
     val esquema = MaterialTheme.colorScheme
     Box {
         Surface(color = esquema.surfaceContainer, modifier = Modifier.fillMaxWidth()) {
-            Column(Modifier.windowInsetsPadding(NavigationBarDefaults.windowInsets)) {
+            Column(Modifier.windowInsetsPadding(NavigationBarDefaults.windowInsets), horizontalAlignment = Alignment.CenterHorizontally) {
                 HorizontalDivider()
-                Row(Modifier.fillMaxWidth().selectableGroup(), verticalAlignment = Alignment.CenterVertically) {
+                // Em telas largas, as abas ficam agrupadas no centro, em volta do botão de novo lançamento.
+                Row(
+                    Modifier.widthIn(max = LARGURA_MAXIMA).fillMaxWidth().selectableGroup(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
                     Destino.entries.forEachIndexed { i, d ->
                         if (i == Destino.entries.size / 2) Spacer(Modifier.weight(1f))
                         AbaNavegacao(d, rotaAtual == d.rota, { onDestino(d) }, Modifier.weight(1f))

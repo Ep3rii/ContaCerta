@@ -8,3 +8,8 @@
 - [X] P6 Gesto de voltar sem encolher a tela (item 10)
 - [X] P7 Espaço entre Mês e Ano (item 11)
 - [X] P8 Extrato do banco (item 12)
+- [X] P9 Saldo atual no extrato do banco (item 13)
+- [X] P10 Controle segmentado dos modos de período (item 14)
+- [X] P11 Caixa de busca própria (item 15)
+- [X] P12 Telas grandes e deitadas (item 16)
+- [X] P13 Auditoria visual final no emulador em três tamanhos

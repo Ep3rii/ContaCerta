@@ -1,15 +1,12 @@
 package br.app.contacerta.ui.components
 
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
@@ -22,7 +19,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -115,21 +111,19 @@ fun CabecalhoPeriodo(
     }
 }
 
-/** Uma pílula por modo; em telas estreitas ou com a fonte ampliada, a linha rola até a escolhida. */
+/** Os cinco modos numa faixa segmentada; em telas estreitas ou com a fonte ampliada, a faixa rola até o escolhido. */
 @Composable
 private fun Modos(
     atual: ModoPeriodo,
     onModo: (ModoPeriodo) -> Unit,
 ) {
-    val rolagem = rememberScrollState()
-    LaunchedEffect(atual, rolagem.maxValue) {
-        if (rolagem.maxValue != Int.MAX_VALUE) rolagem.scrollTo(rolagem.maxValue * atual.ordinal / ModoPeriodo.entries.lastIndex)
-    }
-    Row(Modifier.fillMaxWidth().horizontalScroll(rolagem).selectableGroup(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        ModoPeriodo.entries.forEach { m ->
-            Pilula(stringResource(m.rotulo()), atual == m, { onModo(m) }, Modifier.testTag(TagsPeriodo.modo(m)))
-        }
-    }
+    FaixaSegmentada(
+        ModoPeriodo.entries.map { it to stringResource(it.rotulo()) },
+        atual,
+        onModo,
+        TagsPeriodo::modo,
+        Modifier.padding(top = 4.dp),
+    )
 }
 
 private fun ModoPeriodo.rotulo(): Int =
