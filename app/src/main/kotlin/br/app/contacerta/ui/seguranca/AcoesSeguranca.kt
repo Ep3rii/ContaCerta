@@ -7,6 +7,7 @@ data class AcoesSeguranca(
     val onOcultar: (Boolean) -> Unit = {},
     val onGerarBackup: () -> Unit = {},
     val onRestaurar: () -> Unit = {},
+    val onRecuperar: () -> Unit = {},
     val onApagar: () -> Unit = {},
     val onVoltar: () -> Unit = {},
 )

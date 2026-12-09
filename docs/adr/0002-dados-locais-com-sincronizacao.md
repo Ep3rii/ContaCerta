@@ -36,6 +36,7 @@ isolamento por usuário (FR-032) e exclusão total da conta (FR-035).
     abrir e pull a cada 30 s).
   - Uma exclusão local que perde para uma edição remota mais nova não ressuscita o registro: o
     tombstone é reemitido com `updated_at` posterior e enviado no mesmo ciclo.
+    **Substituído em 2026-12-08**: vale a ação mais recente, também para exclusões (FR-010 da spec 002).
   - Login com Google implementado e desativado enquanto não houver `GOOGLE_WEB_CLIENT_ID` (e o
     provedor no Supabase).
 

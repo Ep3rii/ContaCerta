@@ -8,11 +8,27 @@ import androidx.room.Transaction
  * Um aparelho sem rede pode continuar usando um cadastro que outro aparelho já uniu a um de mesmo nome. Depois de receber
  * os dados, quem aponta para o excluído passa a apontar para o ativo com o mesmo nome.
  */
+@Suppress("TooManyFunctions") // Uma consulta por referência.
 @Dao
 interface ReparoDeReferenciasDao {
-    /** Corrige todas as referências; sem nada a corrigir, nenhum registro muda. */
+    /** Corrige todas as referências e traz de volta os cadastros em uso; sem nada a corrigir, nenhum registro muda. */
     @Transaction
     suspend fun reparar(
+        agora: Long,
+        aparelho: String,
+    ) {
+        apontar(agora, aparelho)
+        reviverContas(agora, aparelho)
+        reviverCategorias(agora, aparelho)
+        reviverSubcategorias(agora, aparelho)
+        reviverGrupos(agora, aparelho)
+        // Um excluído de mesmo nome que o revivido também passa a apontar para ele.
+        apontar(agora, aparelho)
+    }
+
+    /** Passa quem usa um cadastro excluído para o ativo de mesmo nome. */
+    @Transaction
+    suspend fun apontar(
         agora: Long,
         aparelho: String,
     ) {
@@ -113,6 +129,55 @@ interface ReparoDeReferenciasDao {
             "WHERE x.id = categorias.grupo_padrao_id AND x.deleted_at IS NOT NULL AND a.deleted_at IS NULL)",
     )
     suspend fun gruposDasCategorias(
+        agora: Long,
+        aparelho: String,
+    )
+
+    /** Traz de volta o cadastro excluído que um lançamento ativo ainda usa: nenhum lançamento fica sem dono. */
+    @Query(
+        "UPDATE contas SET deleted_at = NULL, dirty = 1, updated_at = MAX(updated_at + 1, :agora), device_id = :aparelho " +
+            "WHERE id IN (SELECT MIN(id) FROM contas WHERE deleted_at IS NOT NULL " +
+            "AND id IN (SELECT conta_id FROM lancamentos WHERE deleted_at IS NULL " +
+            "UNION SELECT conta_vinculada_id FROM lancamentos WHERE deleted_at IS NULL) " +
+            "GROUP BY nome_norm)",
+    )
+    suspend fun reviverContas(
+        agora: Long,
+        aparelho: String,
+    )
+
+    /** Traz de volta o cadastro excluído que um lançamento ativo ainda usa: nenhum lançamento fica sem dono. */
+    @Query(
+        "UPDATE categorias SET deleted_at = NULL, dirty = 1, updated_at = MAX(updated_at + 1, :agora), device_id = :aparelho " +
+            "WHERE id IN (SELECT MIN(id) FROM categorias WHERE deleted_at IS NOT NULL " +
+            "AND id IN (SELECT categoria_id FROM lancamentos WHERE deleted_at IS NULL) " +
+            "GROUP BY nome_norm)",
+    )
+    suspend fun reviverCategorias(
+        agora: Long,
+        aparelho: String,
+    )
+
+    /** Traz de volta o cadastro excluído que um lançamento ativo ainda usa: nenhum lançamento fica sem dono. */
+    @Query(
+        "UPDATE subcategorias SET deleted_at = NULL, dirty = 1, updated_at = MAX(updated_at + 1, :agora), device_id = :aparelho " +
+            "WHERE id IN (SELECT MIN(id) FROM subcategorias WHERE deleted_at IS NOT NULL " +
+            "AND id IN (SELECT subcategoria_id FROM lancamentos WHERE deleted_at IS NULL) " +
+            "GROUP BY categoria_id, nome_norm)",
+    )
+    suspend fun reviverSubcategorias(
+        agora: Long,
+        aparelho: String,
+    )
+
+    /** Traz de volta o cadastro excluído que um lançamento ativo ainda usa: nenhum lançamento fica sem dono. */
+    @Query(
+        "UPDATE grupos SET deleted_at = NULL, dirty = 1, updated_at = MAX(updated_at + 1, :agora), device_id = :aparelho " +
+            "WHERE id IN (SELECT MIN(id) FROM grupos WHERE deleted_at IS NOT NULL " +
+            "AND id IN (SELECT grupo_id FROM lancamentos WHERE deleted_at IS NULL) " +
+            "GROUP BY nome_norm)",
+    )
+    suspend fun reviverGrupos(
         agora: Long,
         aparelho: String,
     )

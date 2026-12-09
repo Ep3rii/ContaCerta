@@ -56,7 +56,7 @@ internal fun SincronizacaoLigada(
             )
         }
     }
-    Saida(vinculo.erro, acoes)
+    Saida(vinculo, acoes)
     TextoApoio(
         stringResource(
             if (estado.situacao ==
@@ -91,10 +91,14 @@ internal fun SincronizacaoLigada(
 /** O que a pessoa pode fazer quando o problema não se resolve sozinho (US3-2, US3-3). */
 @Composable
 private fun Saida(
-    erro: ErroVinculo?,
+    vinculo: VinculoNuvem,
     acoes: AcoesSincronizacao,
 ) {
-    when (erro) {
+    when (vinculo.erro) {
+        ErroVinculo.EXCLUSAO_EM_MASSA -> {
+            BotaoPrincipal(stringResource(R.string.sync_manter, vinculo.exclusoes), acoes.onManter)
+            BotaoContorno(stringResource(R.string.sync_aceitar_exclusoes), acoes.onAceitarExclusoes)
+        }
         ErroVinculo.SENHA -> BotaoPrincipal(stringResource(R.string.sync_digitar_senha), acoes.onDigitarSenha)
         ErroVinculo.SEM_ACESSO, ErroVinculo.NAO_RECONHECIDO -> {
             BotaoContorno(stringResource(R.string.sync_escolher_de_novo), acoes.onJaTenho)

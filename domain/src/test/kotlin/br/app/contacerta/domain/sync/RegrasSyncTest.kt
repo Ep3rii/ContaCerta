@@ -11,7 +11,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
-/** T132 — LWW (updated_at, desempate por device_id), tombstone definitivo e mescla por nome (U1). */
+/** T132 — LWW (updated_at, desempate por device_id), exclusão e mescla por nome (U1). */
 class RegrasSyncTest {
     private fun v(
         t: Long,
@@ -37,11 +37,9 @@ class RegrasSyncTest {
     }
 
     @Test
-    fun `tombstone nunca reativa`() {
-        assertTrue(RegrasSync.excluidoApos(v(1, x = true), v(5)), "remoto ativo mais novo não reativa o excluído local")
-        assertTrue(RegrasSync.excluidoApos(v(5), v(1, x = true)))
-        assertTrue(RegrasSync.excluidoApos(null, v(1, x = true)))
-        assertFalse(RegrasSync.excluidoApos(v(1), v(2)))
+    fun `exclusao segue a mesma regra - vale a acao mais recente`() {
+        assertEquals(DecisaoPull.SUBSTITUIR, RegrasSync.decidir(v(1), true, v(2, x = true)))
+        assertEquals(DecisaoPull.MANTER_LOCAL, RegrasSync.decidir(v(3), true, v(2, x = true)), "restaurado depois de excluído")
     }
 
     @Test

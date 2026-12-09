@@ -410,6 +410,22 @@
     <string name="sync_apagar_texto">Os dados dos aparelhos não mudam, mas o arquivo deixa de existir e a sincronização para em todos eles.</string>
     <string name="sync_apagar">Apagar arquivo</string>
     <string name="inicio_aviso_nuvem">A sincronização precisa de atenção. Toque para ver.</string>
+    <string name="sync_erro_exclusao">O arquivo apagaria muitos lançamentos deste aparelho. Nada foi apagado. Se você não excluiu tudo isso em outro aparelho, mantenha os lançamentos.</string>
+    <string name="sync_manter">Manter os lançamentos (%1$d)</string>
+    <string name="sync_aceitar_exclusoes">Apagar aqui também</string>
+    <string name="recuperar_titulo">Recuperar lançamentos excluídos</string>
+    <string name="recuperar_desc">Inclusive os apagados por uma sincronização</string>
+    <string name="recuperar_texto">Toque numa exclusão para trazer os lançamentos de volta.</string>
+    <string name="recuperar_vazio">Nenhum lançamento excluído para recuperar.</string>
+    <string name="recuperar_data">Excluído em %1$s</string>
+    <plurals name="recuperar_itens">
+        <item quantity="one">%1$d lançamento: %2$s</item>
+        <item quantity="other">%1$d lançamentos, como %2$s</item>
+    </plurals>
+    <plurals name="recuperar_feito">
+        <item quantity="one">%1$d lançamento recuperado.</item>
+        <item quantity="other">%1$d lançamentos recuperados.</item>
+    </plurals>
     <string name="sync_titulo">Sincronização</string>
     <string name="sync_cartao_titulo">Sincronização na nuvem</string>
     <string name="sync_cartao_abrir">Ver detalhes da sincronização</string>

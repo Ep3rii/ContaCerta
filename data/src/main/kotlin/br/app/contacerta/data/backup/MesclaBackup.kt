@@ -22,7 +22,8 @@ internal class MesclaBackup(
     suspend fun mesclar(b: ConteudoBackup): ResultadoRestauracao {
         mesclarCadastros(b)
         val locais = dao.lancamentos()
-        val ids = locais.map { it.id }.toSet()
+        // O que foi excluído aqui volta: a pessoa está restaurando justamente para recuperar.
+        val ids = locais.filter { it.deletedAt == null }.map { it.id }.toSet()
         val chaves = locais.filter { it.deletedAt == null }.map { it.dedupeKey }.toSet()
         val ativos = b.lancamentos.filter { it.deletedAt == null }
         val grupos = ativos.groupBy { it.transferenciaId ?: it.id }.values
@@ -58,7 +59,7 @@ internal class MesclaBackup(
         ajustar: (E) -> E,
     ): List<E> {
         val porChave = locais.filter(ativo).associateBy(chave)
-        val ids = locais.map(id).toSet()
+        val ids = locais.filter(ativo).map(id).toSet()
         return backup.filter { ativo(it) && id(it) !in ids }.mapNotNull { e ->
             val local = porChave[chave(e)]
             if (local != null) mapa[id(e)] = id(local)

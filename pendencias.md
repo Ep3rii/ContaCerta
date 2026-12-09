@@ -17,7 +17,7 @@ O app está em **pré-alfa** e já serve para o uso diário. A versão mais rece
 | Regra 50/30/20 por categoria | ✅ Pronto |
 | Planilhas, backup e bloqueio por biometria | ✅ Pronto |
 | Visual novo e elementos visuais em peças | ✅ Pronto |
-| Sincronização automática por arquivo | 🟡 Pronta; falta confirmar no celular com o Google Drive |
+| Sincronização automática por arquivo | 🟡 Corrigida em 2026-12-08, depois que lançamentos sumiram entre dois aparelhos; falta confirmar nos celulares |
 | Desempenho com 10.000 lançamentos | 🔴 Ainda não medido |
 | Google Play | ⚪ Não planejado por enquanto |
 
@@ -29,6 +29,7 @@ O app está em **pré-alfa** e já serve para o uso diário. A versão mais rece
 
 | O quê | Por que importa |
 | --- | --- |
+| Atualizar os dois aparelhos, recuperar os lançamentos que sumiram e sincronizar de novo | Confirma a correção no uso real; a causa exata do caso não foi provada |
 | Confirmar no celular que o Google Drive grava o arquivo com o aparelho parado por 20 minutos | Sem isso, não dá para confiar na sincronização em segundo plano |
 | Testar a sincronização com OneDrive e Dropbox | Só o Google Drive foi testado |
 | Conectar um celular por USB para medir o desempenho (T165) | O emulador não dá números confiáveis |
@@ -40,6 +41,7 @@ O app está em **pré-alfa** e já serve para o uso diário. A versão mais rece
 
 | O quê | Prioridade |
 | --- | --- |
+| Spec 006: relatórios por período, seletores próprios, forma de transação, parcelas, fatura, tela de abertura e animações | Alta |
 | Trocar APIs depreciadas do Compose e dos testes | Média |
 | Kotlin 2.5 ([#18](https://github.com/Ep3rii/ContaCerta/pull/18)): esperar uma versão compatível do Hilt | Baixa |
 | Apache POI 6 ([#19](https://github.com/Ep3rii/ContaCerta/pull/19)): testar `.xls` no Android 8 antes | Baixa |
@@ -71,6 +73,7 @@ Ficam registradas para não serem repetidas.
 | Nuvem própria com Supabase e login | Muito código, testes e segurança para um serviço que nunca entrou no ar | Removida em 2026-12-08 | Validar como o serviço será mantido antes de construir |
 | Mostrar "Grupos" além de categorias | 8 dos 9 grupos repetiam algo que já existia, e a regra podia ficar errada ao trocar de categoria | Os grupos saíram das telas em 2026-12-08 | Não levar para o app a estrutura da planilha sem questionar |
 | Pedir que o dinheiro guardado fosse lançado como saída | Guardar aparecia como gasto | Transferir para Poupança ou Investimento conta como Futuro | Seguir como a pessoa pensa, e não como a conta é feita |
+| Na sincronização, a exclusão sempre vencia | Lançamentos restaurados ou ativos em um aparelho eram apagados por marcas de exclusão antigas do outro | Desde 2026-12-08 vale a última ação, o app pergunta antes de apagar muitos e dá para recuperar excluídos | Na dúvida, nunca apagar dados da pessoa |
 | Auto-merge do GitHub | Todo PR esperava o CI completo, e o trabalho atrasava | Desativado em 2026-12-06; o merge é feito depois do CI verde | Automatizar só o que poupa tempo |
 | Esperar aprovação a cada fatia e repetir todos os testes | Ritmo lento e testes sem relação com a mudança | Entregas de 5 implementações, testando só a área alterada | Testar tudo uma vez por entrega |
 | Modularizar só os elementos visuais repetidos | Parte das telas continuaria fora do padrão | Todos viraram peças em 2026-12-08 | Confirmar o alcance de um pedido antes de planejar |

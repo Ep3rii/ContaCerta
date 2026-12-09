@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import br.app.contacerta.R
+import br.app.contacerta.data.arquivonuvem.DecisaoExclusao
 import br.app.contacerta.ui.components.Andamento
 import br.app.contacerta.ui.components.BotaoContorno
 import br.app.contacerta.ui.components.BotaoPrincipal
@@ -52,6 +53,8 @@ fun SincronizacaoScreen(
             onCriar = { janela = JanelaSincronizacao.SENHA_DO_ARQUIVO_NOVO },
             onJaTenho = jaTenho,
             onAtualizar = viewModel::atualizar,
+            onManter = { viewModel.decidirExclusao(DecisaoExclusao.MANTER) },
+            onAceitarExclusoes = { viewModel.decidirExclusao(DecisaoExclusao.ACEITAR) },
             onDigitarSenha = viewModel::digitarSenhaNova,
             onTrocarArquivo = { janela = JanelaSincronizacao.TROCAR_ARQUIVO },
             onTrocarSenha = { janela = JanelaSincronizacao.TROCAR_SENHA },
@@ -128,5 +131,6 @@ internal fun ErroSincronizacao.mensagem(ligada: Boolean): Int =
         ErroSincronizacao.GRAVACAO_PENDENTE -> R.string.sync_erro_pendente
         ErroSincronizacao.SEM_ACESSO -> R.string.sync_erro_sem_acesso
         ErroSincronizacao.SENHA_TROCADA -> R.string.sync_erro_senha_trocada
+        ErroSincronizacao.EXCLUSAO_EM_MASSA -> R.string.sync_erro_exclusao
         ErroSincronizacao.NAO_APAGADO -> R.string.sync_erro_nao_apagado
     }

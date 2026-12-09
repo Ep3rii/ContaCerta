@@ -44,7 +44,8 @@ sequenceDiagram
 - **Dinheiro em centavos.** `Money` guarda um `Long`. `Double` e `Float` são proibidos em valores.
 - **A mesma conta em dois lugares.** Os totais são calculados em SQL, pela velocidade, e em Kotlin, pela clareza. O
   `ResumoDaoTest` garante que os dois dão o mesmo número.
-- **Exclusão marcada, não apagada.** O registro ganha `deleted_at`, para a exclusão chegar aos outros aparelhos.
+- **Exclusão marcada, não apagada.** O registro ganha `deleted_at`, para a exclusão chegar aos outros aparelhos e poder ser
+  desfeita em "Recuperar lançamentos excluídos".
 - **Grupo interno.** A pessoa escolhe só a faixa da regra; o lançamento guarda um grupo, compatível com planilhas e
   backups antigos. Veja `GrupoInterno`.
 
@@ -57,7 +58,8 @@ flowchart LR
 ```
 
 Ao sincronizar, o app lê o arquivo, junta os dados ao banco e grava o resultado, nessa ordem. No mesmo registro, vale a
-alteração mais recente, e uma exclusão nunca é desfeita. Um arquivo que não pôde ser lido nunca é sobrescrito. Detalhes
+alteração mais recente, inclusive entre excluir e restaurar. Se o arquivo fosse apagar muitos lançamentos, o app
+pergunta antes. Um arquivo que não pôde ser lido nunca é sobrescrito. Detalhes
 em [Sincronização por arquivo](guias/sincronizacao-por-arquivo.md).
 
 ## Peças visuais

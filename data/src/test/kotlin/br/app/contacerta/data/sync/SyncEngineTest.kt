@@ -203,21 +203,23 @@ class SyncEngineTest {
         }
 
     @Test
-    fun `exclusao nunca e revertida por edicao posterior em outro aparelho`() =
+    fun `entre excluir e editar, vale a acao mais recente`() =
         runTest {
             a.cadastros.carregarListaSugerida()
-            val l = a.saida("l1", "Original", 100)
+            a.saida("l1", "Editado depois", 100)
+            a.saida("l2", "Excluído depois", 100)
             a.sync.sincronizar()
             b.sync.sincronizar()
             a.lancamentos.excluir("l1")
+            a.lancamentos.salvar(a.lancamentos.obter("l2")!!.copy(descricao = "Editado em A"))
+            // B age depois (relógio de B está à frente).
             b.lancamentos.salvar(b.lancamentos.obter("l1")!!.copy(descricao = "Editado em B"))
-            b.sync.sincronizar()
-            a.sync.sincronizar()
-            b.sync.sincronizar()
-            assertNull(a.lancamentos.obter("l1"))
-            assertNull(b.lancamentos.obter("l1"), "o tombstone de A vence a edição de B")
-            assertNotNull(remoto.registros(TabelaSync.LANCAMENTOS).single()["deleted_at"]?.jsonPrimitive?.content)
-            assertEquals(l.id, "l1")
+            b.lancamentos.excluir("l2")
+            listOf(a, b, a).forEach { it.sync.sincronizar() }
+            listOf(a, b).forEach { x ->
+                assertEquals("Editado em B", x.lancamentos.obter("l1")?.descricao)
+                assertNull(x.lancamentos.obter("l2"))
+            }
         }
 
     @Test

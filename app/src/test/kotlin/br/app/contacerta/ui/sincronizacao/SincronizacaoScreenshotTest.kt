@@ -61,6 +61,13 @@ class SincronizacaoScreenshotTest {
     fun erro() = tela("sync_erro", SincronizacaoUiState(carregando = false, vinculo = vinculo, falha = ErroSincronizacao.GRAVACAO))
 
     @Test
+    fun exclusaoEmMassa() =
+        tela(
+            "sync_exclusao_em_massa",
+            SincronizacaoUiState(carregando = false, vinculo = vinculo.copy(erro = ErroVinculo.EXCLUSAO_EM_MASSA, exclusoes = 42)),
+        )
+
+    @Test
     fun semAcesso() =
         tela("sync_sem_acesso", SincronizacaoUiState(carregando = false, vinculo = vinculo.copy(erro = ErroVinculo.SEM_ACESSO)))
 }

@@ -10,4 +10,5 @@ enum class ErroSincronizacao {
     SEM_ACESSO,
     SENHA_TROCADA,
     NAO_APAGADO,
+    EXCLUSAO_EM_MASSA,
 }

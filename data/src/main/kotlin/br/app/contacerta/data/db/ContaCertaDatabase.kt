@@ -16,6 +16,7 @@ import br.app.contacerta.data.db.dao.ImportacaoDao
 import br.app.contacerta.data.db.dao.LancamentoDao
 import br.app.contacerta.data.db.dao.LancamentoFiltroDao
 import br.app.contacerta.data.db.dao.ManutencaoCadastrosDao
+import br.app.contacerta.data.db.dao.RecuperacaoDao
 import br.app.contacerta.data.db.dao.ReparoDeReferenciasDao
 import br.app.contacerta.data.db.dao.ResumoDao
 import br.app.contacerta.data.db.dao.SubcategoriaDao
@@ -99,6 +100,9 @@ abstract class ContaCertaDatabase : RoomDatabase() {
 
     /** Pendentes, marcações e reapontamentos do motor de sincronização (US7). */
     abstract fun syncLocalDao(): SyncLocalDao
+
+    /** Lançamentos excluídos que ainda podem voltar. */
+    abstract fun recuperacaoDao(): RecuperacaoDao
 
     /** Referências a cadastros unidos em outro aparelho. */
     abstract fun reparoDeReferenciasDao(): ReparoDeReferenciasDao
