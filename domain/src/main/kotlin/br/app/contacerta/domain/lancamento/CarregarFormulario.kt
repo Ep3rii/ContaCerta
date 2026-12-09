@@ -49,6 +49,8 @@ class CarregarFormulario(
             grupoId = saida.grupoId,
             valorTexto = MoedaBr.formatarSemSimbolo(saida.transfSaida),
             observacao = saida.observacao.orEmpty(),
+            forma = saida.forma,
+            modalidade = saida.modalidade,
         )
     }
 
@@ -73,6 +75,8 @@ class CarregarFormulario(
             grupoId = l.grupoId,
             valorTexto = MoedaBr.formatarSemSimbolo(valor),
             observacao = l.observacao.orEmpty(),
+            forma = l.forma,
+            modalidade = l.modalidade,
         )
     }
 }

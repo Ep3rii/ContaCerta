@@ -27,6 +27,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import br.app.contacerta.R
 import br.app.contacerta.domain.lancamento.CampoLancamento
+import br.app.contacerta.domain.model.FormaTransacao
 import br.app.contacerta.domain.model.TipoLancamento
 import br.app.contacerta.ui.cadastros.rotulo
 import br.app.contacerta.ui.components.BarraTitulo
@@ -35,6 +36,7 @@ import br.app.contacerta.ui.components.CampoValorDestaque
 import br.app.contacerta.ui.components.Cartao
 import br.app.contacerta.ui.components.EstadoVazio
 import br.app.contacerta.ui.components.SeletorFaixaRegra
+import br.app.contacerta.ui.components.SeletorForma
 import br.app.contacerta.ui.components.SeletorTipoLancamento
 import br.app.contacerta.ui.components.TextoApoio
 import br.app.contacerta.ui.components.TextoErro
@@ -70,6 +72,8 @@ fun LancamentoFormScreen(
                 onValor = viewModel::onValor,
                 onObservacao = viewModel::onObservacao,
                 onRepetir = viewModel::onRepetir,
+                onForma = viewModel::onForma,
+                onModalidade = viewModel::onModalidade,
                 onSalvar = viewModel::salvar,
                 onVoltar = { onConcluir(null) },
             ),
@@ -121,6 +125,14 @@ fun LancamentoFormConteudo(
                 modifier = Modifier.testTag(TagsFormulario.VALOR),
             )
             Cartao(Modifier.fillMaxWidth()) { LinhasLancamento(estado, acoes) }
+            SeletorForma(
+                FormaTransacao.entries.map { it to stringResource(it.rotulo()) },
+                f.forma,
+                f.forma?.modalidades.orEmpty().map { it to stringResource(rotulo(f.forma!!, it)) },
+                f.modalidade,
+                acoes.onForma,
+                acoes.onModalidade,
+            )
             if (f.tipo == TipoLancamento.SAIDA) {
                 SeletorFaixaRegra(
                     estado.faixa,

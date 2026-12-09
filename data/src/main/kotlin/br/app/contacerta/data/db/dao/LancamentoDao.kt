@@ -32,4 +32,8 @@ interface LancamentoDao {
     /** Insere ou substitui todos os [lancamentos] numa única operação (ex.: as duas pernas de uma transferência). */
     @Upsert
     suspend fun upsertTodos(lancamentos: List<LancamentoEntity>)
+
+    /** Forma do lançamento ativo criado por último, entre os que têm forma. */
+    @Query("SELECT forma FROM lancamentos WHERE deleted_at IS NULL AND forma IS NOT NULL ORDER BY created_at DESC LIMIT 1")
+    suspend fun ultimaForma(): String?
 }

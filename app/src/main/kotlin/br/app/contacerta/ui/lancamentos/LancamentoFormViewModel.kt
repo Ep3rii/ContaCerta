@@ -19,8 +19,10 @@ import br.app.contacerta.domain.lancamento.TrocaDeTipo
 import br.app.contacerta.domain.model.Categoria
 import br.app.contacerta.domain.model.Conta
 import br.app.contacerta.domain.model.FaixaRegra
+import br.app.contacerta.domain.model.FormaTransacao
 import br.app.contacerta.domain.model.Grupo
 import br.app.contacerta.domain.model.Id
+import br.app.contacerta.domain.model.Modalidade
 import br.app.contacerta.domain.model.Subcategoria
 import br.app.contacerta.domain.model.TipoLancamento
 import br.app.contacerta.domain.regra.GarantirGrupos
@@ -122,7 +124,7 @@ class LancamentoFormViewModel
                 tipo = TipoLancamento.SAIDA,
                 data = hoje.data(),
                 contaId = contas.firstOrNull()?.id,
-            )
+            ).comForma(lancamentos.ultimaForma() ?: FormaTransacao.PIX)
         }
 
         private suspend fun carregarExistente(origem: Id): FormularioLancamento? {
@@ -185,6 +187,10 @@ class LancamentoFormViewModel
         fun onObservacao(texto: String): Unit = editar(CampoLancamento.OBSERVACAO) { it.copy(observacao = texto) }
 
         fun onRepetir(repetir: Boolean): Unit = editar(CampoLancamento.DATA) { it.copy(repetir = repetir) }
+
+        fun onForma(forma: FormaTransacao): Unit = editar(null) { it.comForma(forma) }
+
+        fun onModalidade(modalidade: Modalidade): Unit = editar(null) { it.comModalidade(modalidade) }
 
         /** Faixa da regra 50/30/20 desta saída, que pode ser diferente da faixa da categoria. */
         fun onFaixa(faixa: FaixaRegra) {

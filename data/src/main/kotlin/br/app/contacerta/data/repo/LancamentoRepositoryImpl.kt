@@ -8,6 +8,7 @@ import br.app.contacerta.data.db.paraDominio
 import br.app.contacerta.data.escrita.MetadadosEscrita
 import br.app.contacerta.domain.calc.TransferenciaRule
 import br.app.contacerta.domain.importacao.DedupeKey
+import br.app.contacerta.domain.model.FormaTransacao
 import br.app.contacerta.domain.model.Id
 import br.app.contacerta.domain.model.Lancamento
 import br.app.contacerta.domain.model.novoIdAleatorio
@@ -133,6 +134,11 @@ class LancamentoRepositoryImpl(
                     }
                 }
             }
+        }
+
+    override suspend fun ultimaForma(): FormaTransacao? =
+        dao.ultimaForma()?.let { f ->
+            FormaTransacao.entries.firstOrNull { it.name == f }
         }
 
     private suspend fun paraEntidade(

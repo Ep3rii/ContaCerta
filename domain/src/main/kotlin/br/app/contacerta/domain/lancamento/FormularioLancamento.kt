@@ -1,6 +1,8 @@
 package br.app.contacerta.domain.lancamento
 
+import br.app.contacerta.domain.model.FormaTransacao
 import br.app.contacerta.domain.model.Id
+import br.app.contacerta.domain.model.Modalidade
 import br.app.contacerta.domain.model.TipoLancamento
 import kotlinx.datetime.LocalDate
 
@@ -20,4 +22,21 @@ data class FormularioLancamento(
     val valorTexto: String = "",
     val observacao: String = "",
     val repetir: Boolean = false,
-)
+    /** Forma de transação e como foi usada (spec 006); `null` num lançamento antigo, até a pessoa escolher. */
+    val forma: FormaTransacao? = null,
+    val modalidade: Modalidade? = null,
+) {
+    /** Troca a forma; a modalidade continua se a nova forma a aceitar e, senão, volta para "na hora". */
+    fun comForma(nova: FormaTransacao): FormularioLancamento =
+        copy(forma = nova, modalidade = modalidade?.takeIf { it in nova.modalidades } ?: Modalidade.NA_HORA)
+
+    /** Troca a modalidade, se a forma atual a aceitar. */
+    fun comModalidade(nova: Modalidade): FormularioLancamento =
+        if (forma?.modalidades?.contains(nova) ==
+            true
+        ) {
+            copy(modalidade = nova)
+        } else {
+            this
+        }
+}

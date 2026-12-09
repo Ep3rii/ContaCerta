@@ -69,6 +69,8 @@ class SalvarLancamento(
                 repetirDia = repetirDia(form, originais.firstOrNull()),
                 origem = originais.firstOrNull()?.origem ?: OrigemLancamento.MANUAL,
                 importacaoId = originais.firstOrNull()?.importacaoId,
+                forma = form.forma,
+                modalidade = form.modalidade,
             )
         if (eraTransferencia) repo.substituir(originais.map { it.id }, listOf(novo)) else repo.salvar(novo)
     }
@@ -108,6 +110,8 @@ class SalvarLancamento(
                 repetirDia = repetirDia(form, originais.firstOrNull()),
                 origem = originais.firstOrNull()?.origem ?: OrigemLancamento.MANUAL,
                 importacaoId = originais.firstOrNull()?.importacaoId,
+                forma = form.forma,
+                modalidade = form.modalidade,
             )
         val saida =
             comum.copy(
@@ -160,6 +164,8 @@ class SalvarLancamento(
                 saida = if (o.saida.isPositive) valor else Money.ZERO,
                 transfEntrada = if (o.transfEntrada.isPositive) valor else Money.ZERO,
                 transfSaida = if (o.transfSaida.isPositive) valor else Money.ZERO,
+                forma = form.forma,
+                modalidade = form.modalidade,
             ),
         )
     }
