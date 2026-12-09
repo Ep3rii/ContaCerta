@@ -26,6 +26,6 @@ Um guia por assunto, atualizado junto com o app. Dúvida rápida? Veja as
 
 ## As telas
 
-| Nova transação | Lançamentos | Categorias | Mais |
+| Novo lançamento | Lançamentos | Categorias | Mais |
 | :---: | :---: | :---: | :---: |
 | <img src="../../app/src/test/screenshots/formulario_carregado.png" width="190" alt="Formulário de nova transação"> | <img src="../../app/src/test/screenshots/lista_carregada.png" width="190" alt="Lista de lançamentos por dia"> | <img src="../../app/src/test/screenshots/categorias.png" width="190" alt="Categorias separadas pela faixa da regra"> | <img src="../../app/src/test/screenshots/mais_escuro.png" width="190" alt="Tela Mais, com ajustes e planilhas"> |

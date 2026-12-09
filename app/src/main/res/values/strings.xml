@@ -31,9 +31,9 @@
     <string name="inicio_ver_detalhes">Ver detalhes</string>
     <string name="inicio_regra_sem_receitas">Registre uma entrada neste mês para acompanhar a regra.</string>
     <string name="inicio_faixa">%1$s · meta %2$d%%</string>
-    <string name="inicio_ultimas">Últimas transações</string>
+    <string name="inicio_ultimas">Últimos lançamentos</string>
     <string name="inicio_ver_todas">Ver todas</string>
-    <string name="inicio_sem_transacoes">Nenhuma transação ainda. Toque em + para registrar a primeira.</string>
+    <string name="inicio_sem_transacoes">Nenhum lançamento ainda. Toque em + para registrar a primeira.</string>
     <string name="novo_lancamento">Novo lançamento</string>
     <string name="voltar">Voltar</string>
 
@@ -57,8 +57,8 @@
     <string name="tipo_entrada">Entrada</string>
     <string name="tipo_saida">Saída</string>
     <string name="tipo_transferencia">Transferência</string>
-    <string name="form_titulo_nova">Nova transação</string>
-    <string name="form_titulo_editar">Editar transação</string>
+    <string name="form_titulo_nova">Novo lançamento</string>
+    <string name="form_titulo_editar">Editar lançamento</string>
     <string name="form_de">De</string>
     <string name="form_para">Para</string>
     <string name="form_subcategoria">Subcategoria</string>
@@ -394,7 +394,7 @@
     <string name="categoria_nova_titulo">Nova categoria</string>
     <string name="categoria_editar_titulo">Editar categoria</string>
     <string name="categoria_tipo">Tipo</string>
-    <string name="categoria_regra_escolher">Escolher em cada transação</string>
+    <string name="categoria_regra_escolher">Escolher em cada lançamento</string>
     <string name="categoria_arquivada">Arquivada</string>
     <string name="tipo_categoria_receita">Entrada</string>
     <string name="tipo_categoria_despesa">Saída</string>

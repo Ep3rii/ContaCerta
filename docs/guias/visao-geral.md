@@ -5,7 +5,7 @@
 <img src="../imagens/relatorios.png" width="260" alt="Tela: Relatórios">
 
 > Fica na aba **Relatórios**. O **Início** mostra o saldo total das contas ativas, o mês atual, a regra 50/30/20 e as
-> três últimas transações. **Ver todas** abre a lista completa, e o menu no topo abre a tela **Mais**.
+> três últimos lançamentos. **Ver todas** abre a lista completa, e o menu no topo abre a tela **Mais**.
 
 Guia da User Story 2 da [spec 001](../../specs/001-controle-financas-pessoais/spec.md).
 
