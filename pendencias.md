@@ -1,6 +1,6 @@
 # Pendências, decisões e estado do ContaCerta
 
-**Atualizado em 2026-12-08.** Este arquivo responde a três perguntas: como o app está, o que falta e o que já foi
+**Atualizado em 2026-12-09.** Este arquivo responde a três perguntas: como o app está, o que falta e o que já foi
 decidido. A ordem das próximas implementações fica no [roadmap](docs/roadmap.md).
 
 [Estado atual](#estado-atual) · [O que falta](#o-que-falta) · [Decisões certas](#decisões-certas) ·
@@ -43,8 +43,8 @@ O app está em **pré-alfa** e já serve para o uso diário. A versão mais rece
 | --- | --- |
 | Spec 006: relatórios por período, seletores próprios, forma de transação, parcelas, fatura, tela de abertura e animações | Alta |
 | Trocar APIs depreciadas do Compose e dos testes | Média |
-| Kotlin 2.5 ([#18](https://github.com/Ep3rii/ContaCerta/pull/18)): esperar uma versão compatível do Hilt | Baixa |
-| Apache POI 6 ([#19](https://github.com/Ep3rii/ContaCerta/pull/19)): testar `.xls` no Android 8 antes | Baixa |
+| Kotlin 2.5 ([#18](https://github.com/Ep3rii/ContaCerta/pull/18)): PR fechado em 2026-12-09; esperar uma versão compatível do Hilt | Baixa |
+| Apache POI 6 ([#19](https://github.com/Ep3rii/ContaCerta/pull/19)): PR fechado em 2026-12-09; falha nos testes instrumentados, e falta testar `.xls` no Android 8 | Baixa |
 | Trocar os recursos incompatíveis com o Gradle 10 | Baixa |
 
 ## Decisões certas
@@ -62,6 +62,7 @@ Continuam valendo. Antes de mudar uma delas, leia o motivo.
 | 2026-12-08 | Guardar na poupança conta como Futuro | O dinheiro guardado deixou de parecer gasto |
 | 2026-12-08 | Retirar a permissão de internet | A promessa de privacidade passou a ser garantida pelo Android |
 | 2026-12-08 | Só gravar o arquivo de sincronização quando há novidade | Dois aparelhos abertos não ficam regravando o arquivo um para o outro |
+| 2026-12-09 | Fixar as ações do CI em commits exatos e ligar os alertas de dependências vulneráveis | Uma ação invadida não entra no CI, e o GitHub avisa de falhas conhecidas |
 | 2026-12-08 | O build impede elementos visuais fora de `ui/components` | A regra não depende de alguém lembrar dela |
 
 ## Decisões erradas
@@ -74,6 +75,7 @@ Ficam registradas para não serem repetidas.
 | Mostrar "Grupos" além de categorias | 8 dos 9 grupos repetiam algo que já existia, e a regra podia ficar errada ao trocar de categoria | Os grupos saíram das telas em 2026-12-08 | Não levar para o app a estrutura da planilha sem questionar |
 | Pedir que o dinheiro guardado fosse lançado como saída | Guardar aparecia como gasto | Transferir para Poupança ou Investimento conta como Futuro | Seguir como a pessoa pensa, e não como a conta é feita |
 | Na sincronização, a exclusão sempre vencia | Lançamentos restaurados ou ativos em um aparelho eram apagados por marcas de exclusão antigas do outro | Desde 2026-12-08 vale a última ação, o app pergunta antes de apagar muitos e dá para recuperar excluídos | Na dúvida, nunca apagar dados da pessoa |
+| Um commit feito com o e-mail pessoal | O endereço ficou público no histórico | Histórico reescrito em 2026-12-09, e o GitHub passou a bloquear esse envio | Ligar a privacidade do e-mail antes do primeiro envio |
 | Auto-merge do GitHub | Todo PR esperava o CI completo, e o trabalho atrasava | Desativado em 2026-12-06; o merge é feito depois do CI verde | Automatizar só o que poupa tempo |
 | Esperar aprovação a cada fatia e repetir todos os testes | Ritmo lento e testes sem relação com a mudança | Entregas de 5 implementações, testando só a área alterada | Testar tudo uma vez por entrega |
 | Modularizar só os elementos visuais repetidos | Parte das telas continuaria fora do padrão | Todos viraram peças em 2026-12-08 | Confirmar o alcance de um pedido antes de planejar |
