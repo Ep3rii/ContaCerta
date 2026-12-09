@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.30.0](https://github.com/Ep3rii/ContaCerta/compare/v0.29.0...v0.30.0) (2026-12-09)
+
+
+### Novidades
+
+* importar planilhas de bancos e outros apps, em português e inglês ([#86](https://github.com/Ep3rii/ContaCerta/issues/86)) ([309826d](https://github.com/Ep3rii/ContaCerta/commit/309826dfaf66136975a39552b5be7295f8c1e36b))
+
 ## [0.29.0](https://github.com/Ep3rii/ContaCerta/compare/v0.28.0...v0.29.0) (2026-12-09)
 
 
