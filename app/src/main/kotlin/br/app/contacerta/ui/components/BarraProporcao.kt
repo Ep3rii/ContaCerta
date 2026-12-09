@@ -16,8 +16,9 @@ fun BarraProporcao(
     fracao: Float,
     cor: Color,
 ) {
+    val progresso = progressoDeEntrada(fracao)
     LinearProgressIndicator(
-        progress = { fracao.coerceIn(0f, 1f) },
+        progress = { fracao.coerceIn(0f, 1f) * progresso },
         color = cor,
         trackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
         gapSize = 0.dp,

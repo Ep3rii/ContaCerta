@@ -7,6 +7,7 @@ import br.app.contacerta.domain.calc.Periodo
 import br.app.contacerta.domain.calc.Resumo
 import br.app.contacerta.domain.calc.TotalCategoria
 import br.app.contacerta.domain.calc.TotalDia
+import br.app.contacerta.domain.model.FormaTransacao
 import br.app.contacerta.domain.model.Id
 import br.app.contacerta.domain.model.Money
 import br.app.contacerta.domain.repo.ResumoRepository
@@ -70,6 +71,13 @@ class ResumoRepositoryImpl(
     ): Flow<Map<Id?, Money>> {
         val (ini, fim) = limites(periodo)
         return dao.observarDespesasPorSubcategoria(categoriaId, ini, fim).map { l -> l.associate { it.id to Money(it.valor) } }
+    }
+
+    override fun observarDespesasPorForma(periodo: Periodo): Flow<Map<FormaTransacao?, Money>> {
+        val (ini, fim) = limites(periodo)
+        return dao.observarDespesasPorForma(ini, fim).map { linhas ->
+            linhas.associate { l -> FormaTransacao.entries.firstOrNull { it.name == l.id } to Money(l.valor) }
+        }
     }
 
     private fun limites(periodo: Periodo): Pair<Int, Int> {

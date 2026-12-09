@@ -56,6 +56,7 @@ fun GraficoBarras(
                 "${b.descricao}: $receitasRotulo ${MoedaBr.formatar(b.receitas)}, $despesasRotulo ${MoedaBr.formatar(b.despesas)}"
             }
     val maximo = barras.maxOf { maxOf(it.receitas.cents, it.despesas.cents) }.coerceAtLeast(1)
+    val progresso = progressoDeEntrada(grafico)
     // Com a fonte ampliada, só a primeira letra cabe embaixo de cada barra.
     val soInicial = LocalDensity.current.fontScale > 1.3f
     val salto = (barras.size + ROTULOS_VISIVEIS - 1) / ROTULOS_VISIVEIS
@@ -67,8 +68,8 @@ fun GraficoBarras(
             val canto = CornerRadius(3.dp.toPx())
             barras.forEachIndexed { i, b ->
                 val x = i * grupo + grupo * 0.15f
-                val hR = size.height * (b.receitas.cents.toFloat() / maximo)
-                val hD = size.height * (b.despesas.cents.toFloat() / maximo)
+                val hR = size.height * progresso * (b.receitas.cents.toFloat() / maximo)
+                val hD = size.height * progresso * (b.despesas.cents.toFloat() / maximo)
                 drawRoundRect(cores.barraReceitas, Offset(x, size.height - hR), Size(barra, hR), canto)
                 drawRoundRect(cores.barraDespesas, Offset(x + barra + grupo * 0.04f, size.height - hD), Size(barra, hD), canto)
             }

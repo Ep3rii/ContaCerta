@@ -1,6 +1,6 @@
 # Feature Specification: formas de transação, parcelas, cartão e visual próprio
 
-**Created**: 2026-12-08 · **Status**: em implementação
+**Created**: 2026-12-08 · **Status**: concluída
 
 **Input**: pedidos feitos depois do teste entre dois aparelhos: relatórios e gráfico seguindo o período, seletores próprios,
 categorias separadas por entrada e saída, forma de transação com parcelas, transferência sem categoria, tela de abertura e

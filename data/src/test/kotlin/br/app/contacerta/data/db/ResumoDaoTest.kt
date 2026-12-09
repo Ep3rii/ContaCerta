@@ -6,6 +6,7 @@ import br.app.contacerta.data.repo.LancamentoRepositoryImpl
 import br.app.contacerta.data.repo.ResumoContasRepositoryImpl
 import br.app.contacerta.data.repo.ResumoRepositoryImpl
 import br.app.contacerta.data.testutil.MetadadosFake
+import br.app.contacerta.domain.calc.DespesasPorForma
 import br.app.contacerta.domain.calc.DetalheCategoria
 import br.app.contacerta.domain.calc.DinheiroGuardado
 import br.app.contacerta.domain.calc.GraficoDoPeriodo
@@ -17,6 +18,7 @@ import br.app.contacerta.domain.calc.ResumoPorConta
 import br.app.contacerta.domain.calc.SaldoConta
 import br.app.contacerta.domain.model.Categoria
 import br.app.contacerta.domain.model.Conta
+import br.app.contacerta.domain.model.FormaTransacao
 import br.app.contacerta.domain.model.Lancamento
 import br.app.contacerta.domain.model.Money
 import br.app.contacerta.domain.model.TipoCategoria
@@ -107,6 +109,7 @@ class ResumoDaoTest {
                 saida = valores[1],
                 transfEntrada = valores[2],
                 transfSaida = valores[3],
+                forma = FormaTransacao.entries.getOrNull(i % 5),
             )
         }
     }
@@ -121,6 +124,7 @@ class ResumoDaoTest {
             periodos.forEach { p ->
                 assertEquals(ResumoPeriodo.calcular(ativos, p), resumos.observarResumo(p).first(), "resumo ${p.rotulo()}")
                 assertEquals(GraficoDoPeriodo.deLancamentos(ativos, p), resumos.observarGrafico(p).first(), "gráfico ${p.rotulo()}")
+                assertEquals(DespesasPorForma.calcular(ativos, p), resumos.observarDespesasPorForma(p).first(), "formas ${p.rotulo()}")
                 assertEquals(
                     RankingCategorias.despesasPorCategoria(ativos, p, categorias),
                     resumos.observarDespesasPorCategoria(p).first(),

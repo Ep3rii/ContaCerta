@@ -20,7 +20,7 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 | [003 Visual novo](../specs/003-visual-novo/tasks.md) | Concluída |
 | [004 Código limpo](../specs/004-codigo-limpo/tasks.md) | Concluída |
 | [005 Categorias e regra 50/30/20](../specs/005-categorias-e-regra/tasks.md) | Concluída |
-| [006 Formas de transação e visual próprio](../specs/006-transacoes-e-visual/tasks.md) | Em implementação (Entrega 4) |
+| [006 Formas de transação e visual próprio](../specs/006-transacoes-e-visual/tasks.md) | Concluída |
 
 ## Entrega 1: categorias e telas
 
@@ -72,11 +72,11 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 
 ## Entrega 6: faturas e animações
 
-- [ ] D11 Faturas na tela Contas (US3)
-- [ ] D12 Pagar fatura, inclusive em parte, e aviso de despesa em dobro (US3)
-- [ ] D13 Filtro e total por forma de transação
-- [ ] D14 Animações entre telas e nas listas (US6)
-- [ ] D15 Animações nas peças: botões, cartões, gráficos e valores (US6)
+- [X] D11 Faturas na tela Contas (US3)
+- [X] D12 Pagar fatura, inclusive em parte, e aviso de despesa em dobro (US3)
+- [X] D13 Filtro e total por forma de transação
+- [X] D14 Animações entre telas e nas listas (US6)
+- [X] D15 Animações nas peças: botões, cartões, gráficos e valores (US6)
 
 ## Outras pendências
 

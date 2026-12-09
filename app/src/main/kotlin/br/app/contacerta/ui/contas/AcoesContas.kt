@@ -9,4 +9,5 @@ data class AcoesContas(
     val onMovimento: () -> Unit = {},
     val onTransferir: () -> Unit = {},
     val onSincronizacao: () -> Unit = {},
+    val onFaturas: (Id) -> Unit = {},
 )

@@ -1,6 +1,7 @@
 package br.app.contacerta.domain.filter
 
 import br.app.contacerta.domain.calc.Periodo
+import br.app.contacerta.domain.model.FormaTransacao
 import br.app.contacerta.domain.model.Id
 import br.app.contacerta.domain.model.Lancamento
 import br.app.contacerta.domain.model.Money
@@ -9,7 +10,7 @@ import kotlinx.datetime.number
 
 /**
  * Filtros da lista de lançamentos (regra F1, FR-010): texto da descrição (sem diferenciar maiúsculas e
- * acentos), conta, categoria, faixa da regra, mês (1–12, de qualquer ano) e intervalo de datas, combinados com AND
+ * acentos), conta, categoria, forma de transação, faixa da regra, mês (1–12, de qualquer ano) e intervalo de datas, combinados com AND
  * entre si e com o período global. Campos nulos/vazios não filtram.
  */
 data class FiltroLancamentos(
@@ -20,6 +21,8 @@ data class FiltroLancamentos(
     val mes: Int? = null,
     val dataInicial: LocalDate? = null,
     val dataFinal: LocalDate? = null,
+    /** Forma de transação (spec 006). */
+    val forma: FormaTransacao? = null,
 ) {
     /** Texto normalizado usado na busca. */
     val termo: String get() = TextoNormalizado.normalizar(texto)
@@ -35,6 +38,7 @@ data class FiltroLancamentos(
                 mes != null,
                 dataInicial != null,
                 dataFinal != null,
+                forma != null,
             )
                 .count { it }
 
@@ -51,6 +55,7 @@ data class FiltroLancamentos(
         (termo.isEmpty() || l.descricaoNorm.contains(termo)) &&
             (contaId == null || l.contaId == contaId) &&
             (categoriaId == null || l.categoriaId == categoriaId) &&
+            (forma == null || l.forma == forma) &&
             (regra == null || aceitaRegra(l, regra))
 
     private fun aceitaRegra(

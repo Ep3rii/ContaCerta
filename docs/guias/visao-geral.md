@@ -43,6 +43,8 @@ recebida (divergência D1).
 - **Receitas × despesas**: segue o período escolhido. Até 14 dias, uma barra por dia; até 3 meses, por semana; até 2
   anos, por mês; acima disso, por ano. Assim a semana sai por dia, o mês por semana e o ano por mês. Em "Todo o período",
   o gráfico vai do primeiro ao último lançamento. Transferências não entram (spec 006).
+- **Despesas por forma de transação**: quanto saiu no Pix, no débito, no crédito e no boleto; as antigas, sem forma,
+  aparecem como "Não informada".
 - **Para onde vai seu dinheiro**: as 7 maiores categorias e o restante somado em "Outras", com percentual (até
   uma casa decimal), valor e barra proporcional à maior. Tocar numa categoria abre o detalhe dela.
 

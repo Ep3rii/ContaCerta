@@ -1,5 +1,8 @@
 package br.app.contacerta.ui.navigation
 
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
@@ -37,6 +40,7 @@ import br.app.contacerta.ui.components.BarraNavegacao
 import br.app.contacerta.ui.contas.AcoesContas
 import br.app.contacerta.ui.contas.ContasScreen
 import br.app.contacerta.ui.contas.MovimentoContasScreen
+import br.app.contacerta.ui.faturas.FaturasScreen
 import br.app.contacerta.ui.importar.ImportarScreen
 import br.app.contacerta.ui.inicio.AcoesInicio
 import br.app.contacerta.ui.inicio.InicioScreen
@@ -49,6 +53,7 @@ import br.app.contacerta.ui.mais.MetasScreen
 import br.app.contacerta.ui.mais.SobreScreen
 import br.app.contacerta.ui.seguranca.SegurancaScreen
 import br.app.contacerta.ui.sincronizacao.SincronizacaoScreen
+import br.app.contacerta.ui.theme.Movimento
 import br.app.contacerta.ui.visaogeral.VisaoGeralScreen
 import kotlinx.coroutines.launch
 
@@ -98,6 +103,11 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
             startDestination = Destino.INICIO.rota,
             // Espaço das barras do sistema já aplicado: as telas internas não o somam de novo.
             modifier = Modifier.padding(padding).consumeWindowInsets(padding),
+            // A tela nova desliza um pouco e aparece; a anterior só some. Voltar desliza para o outro lado.
+            enterTransition = { fadeIn(Movimento.medio()) + slideInHorizontally(Movimento.medio()) { it / DESLIZE } },
+            exitTransition = { fadeOut(Movimento.curto()) },
+            popEnterTransition = { fadeIn(Movimento.medio()) + slideInHorizontally(Movimento.medio()) { -it / DESLIZE } },
+            popExitTransition = { fadeOut(Movimento.curto()) },
         ) {
             composable(Destino.INICIO.rota) {
                 InicioScreen(
@@ -156,8 +166,12 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
                         onMovimento = { navController.abrir(ROTA_MOVIMENTO) },
                         onTransferir = { navController.abrir(RotaFormulario.novo(TipoLancamento.TRANSFERENCIA)) },
                         onSincronizacao = { navController.abrir(ROTA_SINCRONIZACAO) },
+                        onFaturas = { navController.abrir(RotaFaturas.de(it)) },
                     ),
                 )
+            }
+            composable(RotaFaturas.ROTA, arguments = listOf(navArgument(RotaFaturas.ARG_ID) { type = NavType.StringType })) {
+                FaturasScreen(onVoltar = { navController.popBackStack() })
             }
             composable(ROTA_MOVIMENTO) {
                 MovimentoContasScreen(
@@ -263,3 +277,6 @@ private fun irPara(
         restoreState = true
     }
 }
+
+/** Fração da largura que a tela desliza ao entrar. */
+private const val DESLIZE = 12

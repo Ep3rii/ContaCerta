@@ -4,11 +4,14 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import br.app.contacerta.data.log.RegistroDeEventos
 import br.app.contacerta.di.Hoje
+import br.app.contacerta.domain.calc.FaturasDoCartao
 import br.app.contacerta.domain.calc.ModoPeriodo
 import br.app.contacerta.domain.calc.ResumoConta
 import br.app.contacerta.domain.calc.ResumoPorConta
+import br.app.contacerta.domain.calc.SituacaoFatura
 import br.app.contacerta.domain.model.Id
 import br.app.contacerta.domain.repo.CadastroRepository
+import br.app.contacerta.domain.repo.LancamentoRepository
 import br.app.contacerta.domain.repo.ResumoContasRepository
 import br.app.contacerta.ui.periodo.ControlePeriodo
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -35,6 +38,7 @@ class ContasViewModel
         private val controlePeriodo: ControlePeriodo,
         private val hoje: Hoje,
         private val navegacao: NavegacaoLista,
+        private val lancamentos: LancamentoRepository,
     ) : ViewModel() {
         private val tentativa = MutableStateFlow(0)
 
@@ -46,12 +50,21 @@ class ContasViewModel
         private fun estadoDaTela(): Flow<ContasUiState> =
             controlePeriodo.estado
                 .flatMapLatest { ep ->
-                    combine(cadastros.observarContas(), resumos.observarResumoPorConta(ep.periodo), resumos.observarSaldos(hoje.data())) {
-                        contas,
-                        porConta,
-                        saldos,
-                        ->
-                        val itens = contas.map { ItemConta(it, porConta[it.id] ?: ResumoConta(it.id), saldos[it.id] ?: it.saldoInicial) }
+                    combine(
+                        cadastros.observarContas(),
+                        resumos.observarResumoPorConta(ep.periodo),
+                        resumos.observarSaldos(hoje.data()),
+                        lancamentos.observarTodos(),
+                    ) { contas, porConta, saldos, todos ->
+                        val itens =
+                            contas.map {
+                                val fatura =
+                                    FaturasDoCartao.calcular(it, todos, hoje.data()).firstOrNull { f ->
+                                        f.situacao !=
+                                            SituacaoFatura.FUTURA
+                                    }
+                                ItemConta(it, porConta[it.id] ?: ResumoConta(it.id), saldos[it.id] ?: it.saldoInicial, fatura)
+                            }
                         val (arquivadas, ativas) = itens.partition { it.conta.arquivada }
                         ContasUiState(
                             carregando = false,

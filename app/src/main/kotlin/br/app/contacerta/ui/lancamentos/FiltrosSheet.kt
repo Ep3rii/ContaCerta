@@ -17,6 +17,7 @@ import br.app.contacerta.domain.calc.Periodo
 import br.app.contacerta.domain.filter.FiltroFaixa
 import br.app.contacerta.domain.filter.FiltroLancamentos
 import br.app.contacerta.domain.model.FaixaRegra
+import br.app.contacerta.domain.model.FormaTransacao
 import br.app.contacerta.domain.model.Id
 import br.app.contacerta.ui.cadastros.rotulo
 import br.app.contacerta.ui.components.BotaoContorno
@@ -31,6 +32,7 @@ object TagsFiltros {
     const val CONTA = "filtro_conta"
     const val CATEGORIA = "filtro_categoria"
     const val REGRA = "filtro_regra"
+    const val FORMA = "filtro_forma"
     const val MES = "filtro_mes"
     const val DATA_INICIAL = "filtro_data_inicial"
     const val DATA_FINAL = "filtro_data_final"
@@ -88,6 +90,18 @@ fun FiltrosConteudo(
             selecionado = f.categoriaId,
             onSelecionar = { id -> onFiltrar { it.copy(categoriaId = id) } },
             tag = TagsFiltros.CATEGORIA,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        SeletorOpcoes<FormaTransacao?>(
+            rotulo = stringResource(R.string.forma_titulo),
+            opcoes =
+                listOf<Pair<FormaTransacao?, String>>(null to todas) +
+                    FormaTransacao.entries.map {
+                        it to stringResource(it.rotulo())
+                    },
+            selecionado = f.forma,
+            onSelecionar = { forma -> onFiltrar { it.copy(forma = forma) } },
+            tag = TagsFiltros.FORMA,
             modifier = Modifier.fillMaxWidth(),
         )
         SeletorOpcoes<FaixaRegra?>(

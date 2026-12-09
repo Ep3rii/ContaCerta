@@ -26,6 +26,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import br.app.contacerta.R
+import br.app.contacerta.domain.lancamento.AvisoDespesaEmDobro
 import br.app.contacerta.domain.lancamento.CampoLancamento
 import br.app.contacerta.domain.model.FormaTransacao
 import br.app.contacerta.domain.model.Modalidade
@@ -130,6 +131,7 @@ fun LancamentoFormConteudo(
                 modifier = Modifier.testTag(TagsFormulario.VALOR),
             )
             Cartao(Modifier.fillMaxWidth()) { LinhasLancamento(estado, acoes) }
+            if (AvisoDespesaEmDobro.mostrar(f, estado.categorias, estado.contas)) TextoErro(stringResource(R.string.aviso_despesa_em_dobro))
             SeletorForma(
                 FormaTransacao.entries.map { it to stringResource(it.rotulo()) },
                 f.forma,

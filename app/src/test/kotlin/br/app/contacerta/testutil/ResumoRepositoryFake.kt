@@ -46,4 +46,9 @@ class ResumoRepositoryFake(
         categoriaId: Id,
     ): Flow<Map<Id?, br.app.contacerta.domain.model.Money>> =
         lancamentos.observarTodos().map { br.app.contacerta.domain.calc.DetalheCategoria.despesasPorSubcategoria(it, periodo, categoriaId) }
+
+    override fun observarDespesasPorForma(
+        periodo: Periodo,
+    ): Flow<Map<br.app.contacerta.domain.model.FormaTransacao?, br.app.contacerta.domain.model.Money>> =
+        lancamentos.observarTodos().map { br.app.contacerta.domain.calc.DespesasPorForma.calcular(it, periodo) }
 }

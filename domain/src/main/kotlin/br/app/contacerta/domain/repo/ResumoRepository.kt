@@ -4,6 +4,7 @@ import br.app.contacerta.domain.calc.GraficoPeriodo
 import br.app.contacerta.domain.calc.Periodo
 import br.app.contacerta.domain.calc.Resumo
 import br.app.contacerta.domain.calc.TotalCategoria
+import br.app.contacerta.domain.model.FormaTransacao
 import br.app.contacerta.domain.model.Id
 import br.app.contacerta.domain.model.Money
 import kotlinx.coroutines.flow.Flow
@@ -36,4 +37,7 @@ interface ResumoRepository {
         periodo: Periodo,
         categoriaId: Id,
     ): Flow<Map<Id?, Money>>
+
+    /** Despesas do [periodo] por forma de transação; a chave nula junta as sem forma. */
+    fun observarDespesasPorForma(periodo: Periodo): Flow<Map<FormaTransacao?, Money>>
 }
