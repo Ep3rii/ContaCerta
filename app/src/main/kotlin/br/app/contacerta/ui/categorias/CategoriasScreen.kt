@@ -19,6 +19,7 @@ import br.app.contacerta.ui.components.AcoesPeriodo
 import br.app.contacerta.ui.components.CabecalhoPeriodo
 import br.app.contacerta.ui.components.EstadoErro
 import br.app.contacerta.ui.components.LinhaTotal
+import br.app.contacerta.ui.theme.Movimento
 
 /** Aba 50/30/20 (US6, com o visual da spec 003): regra, alertas e despesas por categoria (toque abre o detalhe). */
 @Composable
@@ -69,7 +70,7 @@ fun CategoriasConteudo(
                             c.nome,
                             c.valor,
                             estado.totalDespesas,
-                            Modifier.testTag(TagsCategorias.categoria(c.categoriaId)),
+                            Modifier.animateItem(placementSpec = Movimento.medio()).testTag(TagsCategorias.categoria(c.categoriaId)),
                             rotuloClique = stringResource(R.string.categoria_detalhe_abrir, c.nome),
                             onClick = c.categoriaId?.let { id -> { acoes.onAbrirCategoria(id) } },
                         )

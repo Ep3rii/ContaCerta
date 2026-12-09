@@ -1,5 +1,8 @@
 package br.app.contacerta.ui.navigation
 
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
@@ -50,6 +53,7 @@ import br.app.contacerta.ui.mais.MetasScreen
 import br.app.contacerta.ui.mais.SobreScreen
 import br.app.contacerta.ui.seguranca.SegurancaScreen
 import br.app.contacerta.ui.sincronizacao.SincronizacaoScreen
+import br.app.contacerta.ui.theme.Movimento
 import br.app.contacerta.ui.visaogeral.VisaoGeralScreen
 import kotlinx.coroutines.launch
 
@@ -99,6 +103,11 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
             startDestination = Destino.INICIO.rota,
             // Espaço das barras do sistema já aplicado: as telas internas não o somam de novo.
             modifier = Modifier.padding(padding).consumeWindowInsets(padding),
+            // A tela nova desliza um pouco e aparece; a anterior só some. Voltar desliza para o outro lado.
+            enterTransition = { fadeIn(Movimento.medio()) + slideInHorizontally(Movimento.medio()) { it / DESLIZE } },
+            exitTransition = { fadeOut(Movimento.curto()) },
+            popEnterTransition = { fadeIn(Movimento.medio()) + slideInHorizontally(Movimento.medio()) { -it / DESLIZE } },
+            popExitTransition = { fadeOut(Movimento.curto()) },
         ) {
             composable(Destino.INICIO.rota) {
                 InicioScreen(
@@ -268,3 +277,6 @@ private fun irPara(
         restoreState = true
     }
 }
+
+/** Fração da largura que a tela desliza ao entrar. */
+private const val DESLIZE = 12

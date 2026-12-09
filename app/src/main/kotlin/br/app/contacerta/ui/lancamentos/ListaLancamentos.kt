@@ -1,6 +1,7 @@
 package br.app.contacerta.ui.lancamentos
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -21,6 +22,7 @@ import br.app.contacerta.ui.components.DivisorCartao
 import br.app.contacerta.ui.components.EstadoErro
 import br.app.contacerta.ui.components.EstadoVazio
 import br.app.contacerta.ui.components.LinhaLancamento
+import br.app.contacerta.ui.theme.Movimento
 
 /** Conteúdo sem estado da lista (usado também nos testes de screenshot). */
 @Composable
@@ -68,13 +70,22 @@ fun LancamentosConteudo(
                         },
                     contentType = { i -> if (linhas.peek(i) is LinhaLista.Cabecalho) 0 else 1 },
                 ) { i ->
-                    when (val linha = linhas[i]) {
-                        is LinhaLista.Cabecalho -> CabecalhoDia(linha.data)
-                        is LinhaLista.Item -> {
-                            LinhaLancamento(linha.item, onEditar, onDuplicar, onExcluir)
-                            DivisorCartao()
+                    // Itens que entram, saem ou mudam de lugar se movem em vez de pular.
+                    Column(
+                        Modifier.animateItem(
+                            fadeInSpec = Movimento.medio(),
+                            placementSpec = Movimento.medio(),
+                            fadeOutSpec = Movimento.curto(),
+                        ),
+                    ) {
+                        when (val linha = linhas[i]) {
+                            is LinhaLista.Cabecalho -> CabecalhoDia(linha.data)
+                            is LinhaLista.Item -> {
+                                LinhaLancamento(linha.item, onEditar, onDuplicar, onExcluir)
+                                DivisorCartao()
+                            }
+                            null -> Box(Modifier.fillMaxWidth().heightIn(min = 64.dp))
                         }
-                        null -> Box(Modifier.fillMaxWidth().heightIn(min = 64.dp))
                     }
                 }
             }

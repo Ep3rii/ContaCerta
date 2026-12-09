@@ -1,5 +1,8 @@
 package br.app.contacerta.ui.components
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -21,6 +24,7 @@ import br.app.contacerta.domain.calc.Fatura
 import br.app.contacerta.domain.calc.Periodo
 import br.app.contacerta.domain.calc.SituacaoFatura
 import br.app.contacerta.domain.format.DataBr
+import br.app.contacerta.ui.theme.Movimento
 import kotlinx.datetime.number
 
 /** Uma fatura: mês, situação, total, o que falta e, ao tocar em "Ver compras", as compras dela. */
@@ -53,10 +57,12 @@ fun CartaoFatura(
                     { aberta = !aberta },
                 )
             }
-            if (aberta) {
-                fatura.compras.forEach { c ->
-                    val parcela = c.parcela?.let { " ($it/${c.parcelas})" }.orEmpty()
-                    LinhaValor("${DataBr.formatar(c.data).take(5)} ${c.descricao}$parcela", c.saida - c.entrada, EstiloValor.NEUTRO)
+            AnimatedVisibility(aberta, enter = expandVertically(Movimento.medio()), exit = shrinkVertically(Movimento.curto())) {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    fatura.compras.forEach { c ->
+                        val parcela = c.parcela?.let { " ($it/${c.parcelas})" }.orEmpty()
+                        LinhaValor("${DataBr.formatar(c.data).take(5)} ${c.descricao}$parcela", c.saida - c.entrada, EstiloValor.NEUTRO)
+                    }
                 }
             }
         }

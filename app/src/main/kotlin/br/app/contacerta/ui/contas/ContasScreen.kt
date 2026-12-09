@@ -32,6 +32,7 @@ import br.app.contacerta.ui.components.CartaoSemInternet
 import br.app.contacerta.ui.components.EstadoErro
 import br.app.contacerta.ui.components.EstadoVazio
 import br.app.contacerta.ui.sincronizacao.CartaoSincronizacao
+import br.app.contacerta.ui.theme.Movimento
 
 /**
  * Aba Contas (spec 003): saldo de cada conta, transferência e sincronização. Tocar numa conta abre a lista filtrada (US5-6);
@@ -119,7 +120,13 @@ private fun ListaContas(
                     Modifier.testTag(TagsContas.ARQUIVADAS),
                 )
             }
-            if (mostrarArquivadas) item { CartaoContas(estado.arquivadas, onAbrirConta, acoes.onEditarConta) }
+            if (mostrarArquivadas) {
+                item(key = "arquivadas") {
+                    Box(Modifier.animateItem(fadeInSpec = Movimento.medio(), fadeOutSpec = Movimento.curto())) {
+                        CartaoContas(estado.arquivadas, onAbrirConta, acoes.onEditarConta)
+                    }
+                }
+            }
         }
         item { BotaoComIcone(R.string.contas_transferir, Icons.Filled.SwapHoriz, TagsContas.TRANSFERIR, acoes.onTransferir) }
         item { BotaoComIcone(R.string.contas_movimento, Icons.Filled.BarChart, TagsContas.MOVIMENTO, acoes.onMovimento) }

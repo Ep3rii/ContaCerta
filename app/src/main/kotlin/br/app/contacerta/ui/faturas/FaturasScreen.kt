@@ -20,6 +20,7 @@ import br.app.contacerta.ui.components.BotaoPrincipal
 import br.app.contacerta.ui.components.CartaoFatura
 import br.app.contacerta.ui.components.EstadoVazio
 import br.app.contacerta.ui.components.TelaComTitulo
+import br.app.contacerta.ui.theme.Movimento
 
 /** Faturas de um cartão de crédito, da mais nova para a mais antiga, com as compras de cada uma. */
 @Composable
@@ -51,7 +52,7 @@ fun FaturasConteudo(
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         items(estado.faturas, key = { it.fechamento.toString() }) { f ->
-            CartaoFatura(f) {
+            CartaoFatura(f, Modifier.animateItem(placementSpec = Movimento.medio())) {
                 // Só a fatura fechada ou aberta, com valor a pagar, tem o botão.
                 if (f.falta.isPositive && f.situacao != SituacaoFatura.FUTURA) {
                     BotaoPrincipal(stringResource(R.string.fatura_pagar), { onPagar(f) }, Modifier.testTag(TagsFaturas.PAGAR))
