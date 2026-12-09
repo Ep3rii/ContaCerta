@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Icon
@@ -24,6 +25,7 @@ import br.app.contacerta.domain.calc.Alerta
 import br.app.contacerta.domain.format.PercentualBr
 import br.app.contacerta.domain.model.FaixaRegra
 import br.app.contacerta.ui.cadastros.nome
+import br.app.contacerta.ui.theme.LocalCoresMarca
 
 /** Alertas da regra 50/30/20 no período (regra A1). */
 @Composable
@@ -43,12 +45,15 @@ fun CartaoAlertas(
             )
             alertas.forEach { a ->
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Icon(
-                        if (a is Alerta.Neutro || a is Alerta.Sobrou) Icons.Filled.Info else Icons.Filled.Warning,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(20.dp),
-                    )
+                    // Cada tipo com o seu ícone e cor: bom em verde, aviso em âmbar, informação em cinza.
+                    val (icone, cor) =
+                        when (a) {
+                            is Alerta.Sobrou -> Icons.Filled.CheckCircle to MaterialTheme.colorScheme.primary
+                            is Alerta.GastouAMais, is Alerta.FuturoAbaixo, is Alerta.NecessidadesAcima ->
+                                Icons.Filled.Warning to LocalCoresMarca.current.avisoTexto
+                            else -> Icons.Filled.Info to MaterialTheme.colorScheme.onSurfaceVariant
+                        }
+                    Icon(icone, contentDescription = null, tint = cor, modifier = Modifier.size(20.dp))
                     Text(textoAlerta(a), style = MaterialTheme.typography.bodyMedium)
                 }
             }

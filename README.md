@@ -8,7 +8,7 @@
 
 App Android gratuito para registrar gastos, acompanhar contas e seguir a regra 50/30/20.
 
-[![Versão](https://img.shields.io/github/v/release/Ep3rii/ContaCerta?include_prereleases&label=vers%C3%A3o&color=0b7d3e)](https://github.com/Ep3rii/ContaCerta/releases)
+[![Versão](https://img.shields.io/github/v/release/Ep3rii/ContaCerta?label=vers%C3%A3o&color=0b7d3e)](https://github.com/Ep3rii/ContaCerta/releases)
 [![CI](https://github.com/Ep3rii/ContaCerta/actions/workflows/ci.yml/badge.svg)](https://github.com/Ep3rii/ContaCerta/actions/workflows/ci.yml)
 ![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3ddc84?logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7f52ff?logo=kotlin&logoColor=white)
@@ -29,8 +29,8 @@ App Android gratuito para registrar gastos, acompanhar contas e seguir a regra 5
 
 <sub>Imagens geradas pelos testes do próprio app, com dados fictícios. Mais telas nos [guias](docs/guias/README.md).</sub>
 
-> [!WARNING]
-> O ContaCerta está em **pré-alfa**. Atualizar mantém seus dados, mas faça um
+> [!NOTE]
+> A **versão 1.0** é o primeiro lançamento oficial do ContaCerta. Atualizar mantém seus dados; mesmo assim, faça um
 > [backup](docs/guias/seguranca-e-backup.md) de vez em quando. O que está pronto, o que falta e as decisões tomadas:
 > [estado do projeto](pendencias.md).
 

@@ -68,8 +68,8 @@ internal fun CartaoSaldo(
                         .padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 20.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    ValorDoMes(R.string.vg_receitas, estado.receitas, EstiloValor.ENTRADA, "+ ", Modifier.weight(1f))
-                    ValorDoMes(R.string.vg_despesas, estado.despesas, EstiloValor.SAIDA, "− ", Modifier.weight(1f))
+                    ValorDoMes(R.string.vg_receitas, estado.receitas, EstiloValor.ENTRADA, "+", Modifier.weight(1f))
+                    ValorDoMes(R.string.vg_despesas, estado.despesas, EstiloValor.SAIDA, "−", Modifier.weight(1f))
                 }
             }
         }

@@ -28,8 +28,8 @@ internal fun LinhaTransacao(
 ) {
     val (estilo, sinal) =
         when (item.tipo) {
-            TipoItem.ENTRADA -> EstiloValor.ENTRADA to "+ "
-            TipoItem.SAIDA -> EstiloValor.SAIDA to "− "
+            TipoItem.ENTRADA -> EstiloValor.ENTRADA to "+"
+            TipoItem.SAIDA -> EstiloValor.SAIDA to "−"
             TipoItem.TRANSFERENCIA -> EstiloValor.TRANSFERENCIA to ""
             TipoItem.MISTO -> EstiloValor.SINAL to ""
         }

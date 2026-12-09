@@ -108,6 +108,10 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 - [X] Q6 Importar: ajuste das colunas quando o app não tem certeza, guardado para a próxima vez (nível 2, [spec 010](../specs/010-importar-mapeamento/spec.md))
 - [X] Q7 Importar: revisar antes de gravar, corrigindo linhas e trocando categorias e contas novas por existentes (nível 3, [spec 011](../specs/011-importar-revisao/spec.md))
 
+## Auditoria visual
+
+- [X] V1 Auditoria completa no emulador, nos dois temas e com fonte ampliada ([spec 012](../specs/012-auditoria-visual/spec.md))
+
 ## Outras pendências
 
 O que depende do mantenedor, a dívida técnica e o histórico de decisões estão em

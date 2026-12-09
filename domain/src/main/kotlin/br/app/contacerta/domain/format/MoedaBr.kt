@@ -17,9 +17,10 @@ object MoedaBr {
     private val regexInteiro = Regex("""^(\d+|\d{1,3}(\.\d{3})+)$""")
     private val LIMITE_LONG = BigDecimal.valueOf(Long.MAX_VALUE)
 
-    /** `R$ 1.234,56`; negativos como `-R$ 1.234,56`. */
+    /** `R$ 1.234,56`; negativos como `−R$ 1.234,56`. */
     fun formatar(valor: Money): String {
-        val sinal = if (valor.isNegative) "-" else ""
+        // Sinal de menos tipográfico (U+2212), o mesmo dos valores de saída nas listas.
+        val sinal = if (valor.isNegative) "−" else ""
         return "${sinal}R$ ${formatarAbsoluto(valor, milhar = true)}"
     }
 

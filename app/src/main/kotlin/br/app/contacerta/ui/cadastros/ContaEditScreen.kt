@@ -28,16 +28,17 @@ import br.app.contacerta.domain.model.TipoConta
 import br.app.contacerta.ui.components.AmostraDeCor
 import br.app.contacerta.ui.components.BotaoIcone
 import br.app.contacerta.ui.components.BotaoPrincipal
-import br.app.contacerta.ui.components.CampoMoeda
-import br.app.contacerta.ui.components.CampoTexto
 import br.app.contacerta.ui.components.Cartao
+import br.app.contacerta.ui.components.DivisorCartao
 import br.app.contacerta.ui.components.LinhaInterruptor
+import br.app.contacerta.ui.components.LinhaSelecao
+import br.app.contacerta.ui.components.LinhaTexto
 import br.app.contacerta.ui.components.OpcaoDeIcone
-import br.app.contacerta.ui.components.SeletorOpcoes
 import br.app.contacerta.ui.components.TelaComTitulo
 import br.app.contacerta.ui.components.TextoApoio
 import br.app.contacerta.ui.components.TextoErro
 import br.app.contacerta.ui.components.TituloSecao
+import br.app.contacerta.ui.components.filtrarValor
 import br.app.contacerta.ui.contas.ICONES_CONTA
 import br.app.contacerta.ui.contas.PALETA_CONTAS
 import br.app.contacerta.ui.contas.ROTULOS_ICONE
@@ -98,36 +99,58 @@ fun ContaEditConteudo(
                 ErroConta.NOME_DUPLICADO in estado.erros -> stringResource(R.string.erro_nome_duplicado)
                 else -> null
             }
-        CampoTexto(
-            estado.nome,
-            { t -> acoes.alterar { it.copy(nome = t.take(Conta.NOME_MAX + 1)) } },
-            stringResource(R.string.conta_nome),
-            Modifier.testTag(TagsContaEdit.NOME),
-            erroNome,
-        )
-        SeletorOpcoes(
-            rotulo = stringResource(R.string.conta_tipo),
-            opcoes = TipoConta.entries.map { it to stringResource(it.rotulo()) },
-            selecionado = estado.tipo,
-            onSelecionar = acoes.escolherTipo,
-            tag = TagsContaEdit.TIPO,
-            modifier = Modifier.fillMaxWidth(),
-        )
-        // O cartão de crédito não tem saldo inicial: o que ele deve está nas faturas.
-        if (estado.tipo != TipoConta.CARTAO_CREDITO) {
-            CampoMoeda(
-                texto = estado.saldoTexto,
-                onTextoChange = { t -> acoes.alterar { it.copy(saldoTexto = t) } },
-                rotulo = stringResource(R.string.conta_saldo_inicial),
-                erro = if (ErroConta.SALDO_INVALIDO in estado.erros) stringResource(R.string.erro_valor_invalido) else null,
-                modifier = Modifier.testTag(TagsContaEdit.SALDO),
-                permiteNegativo = true,
+        // Mesmo visual dos formulários de categoria e de lançamento: linhas dentro de um cartão.
+        Cartao(Modifier.fillMaxWidth()) {
+            LinhaTexto(
+                stringResource(R.string.conta_nome),
+                estado.nome,
+                { t -> acoes.alterar { it.copy(nome = t.take(Conta.NOME_MAX + 1)) } },
+                erroNome,
+                Modifier.testTag(TagsContaEdit.NOME),
             )
+            DivisorCartao()
+            LinhaSelecao(
+                stringResource(R.string.conta_tipo),
+                TipoConta.entries.map { it.name to stringResource(it.rotulo()) },
+                estado.tipo.name,
+                null,
+                { acoes.escolherTipo(TipoConta.valueOf(it)) },
+                TagsContaEdit.TIPO,
+            )
+            // O cartão de crédito não tem saldo inicial: o que ele deve está nas faturas.
+            if (estado.tipo != TipoConta.CARTAO_CREDITO) {
+                DivisorCartao()
+                LinhaTexto(
+                    stringResource(R.string.conta_saldo_inicial),
+                    estado.saldoTexto,
+                    { t ->
+                        val sinal = if (t.trimStart().startsWith("-")) "-" else ""
+                        acoes.alterar { it.copy(saldoTexto = sinal + filtrarValor(t)) }
+                    },
+                    if (ErroConta.SALDO_INVALIDO in estado.erros) stringResource(R.string.erro_valor_invalido) else null,
+                    Modifier.testTag(TagsContaEdit.SALDO),
+                    teclado = KeyboardType.Number,
+                )
+            } else {
+                DiasDaFatura(estado, acoes)
+            }
+            if (!estado.novo) {
+                DivisorCartao()
+                LinhaInterruptor(
+                    stringResource(R.string.conta_arquivada),
+                    null,
+                    estado.arquivada,
+                    { v -> acoes.alterar { it.copy(arquivada = v) } },
+                    Modifier.testTag(TagsContaEdit.ARQUIVADA),
+                )
+            }
         }
-        if (estado.tipo == TipoConta.CARTAO_CREDITO) DiasDaFatura(estado, acoes)
+        if (estado.tipo == TipoConta.CARTAO_CREDITO) TextoApoio(stringResource(R.string.conta_cartao_ajuda))
         TituloSecao(stringResource(R.string.conta_cor))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            PALETA_CONTAS.forEachIndexed { i, cor ->
+            // A cor atual vem primeiro quando não está na paleta (ex.: a cor de um banco da lista sugerida).
+            val cores = if (estado.cor in PALETA_CONTAS) PALETA_CONTAS else listOf(estado.cor) + PALETA_CONTAS
+            cores.forEachIndexed { i, cor ->
                 AmostraDeCor(Color(cor), stringResource(R.string.cor_numero, i + 1), cor == estado.cor, {
                     acoes.alterar { it.copy(cor = cor) }
                 })
@@ -138,17 +161,6 @@ fun ContaEditConteudo(
             ICONES_CONTA.forEach { (chave, icone) ->
                 val descricao = ROTULOS_ICONE[chave]?.let { stringResource(it) }
                 OpcaoDeIcone(icone, descricao, chave == estado.icone, { acoes.alterar { it.copy(icone = chave) } })
-            }
-        }
-        if (!estado.novo) {
-            Cartao(Modifier.fillMaxWidth()) {
-                LinhaInterruptor(
-                    stringResource(R.string.conta_arquivada),
-                    null,
-                    estado.arquivada,
-                    { v -> acoes.alterar { it.copy(arquivada = v) } },
-                    Modifier.testTag(TagsContaEdit.ARQUIVADA),
-                )
             }
         }
         if (ErroConta.GRAVACAO in estado.erros) TextoErro(stringResource(R.string.cadastro_erro_gravacao))
@@ -163,21 +175,22 @@ private fun DiasDaFatura(
     acoes: AcoesContaEdit,
 ) {
     val erroDia = stringResource(R.string.erro_dia_fatura)
-    CampoTexto(
+    DivisorCartao()
+    LinhaTexto(
+        stringResource(R.string.conta_dia_fechamento),
         estado.fechamentoTexto,
         { t -> acoes.alterar { it.copy(fechamentoTexto = t.filter(Char::isDigit).take(2)) } },
-        stringResource(R.string.conta_dia_fechamento),
-        Modifier.testTag(TagsContaEdit.FECHAMENTO),
         erroDia.takeIf { ErroConta.DIA_FECHAMENTO in estado.erros },
+        Modifier.testTag(TagsContaEdit.FECHAMENTO),
         teclado = KeyboardType.Number,
     )
-    CampoTexto(
+    DivisorCartao()
+    LinhaTexto(
+        stringResource(R.string.conta_dia_vencimento),
         estado.vencimentoTexto,
         { t -> acoes.alterar { it.copy(vencimentoTexto = t.filter(Char::isDigit).take(2)) } },
-        stringResource(R.string.conta_dia_vencimento),
-        Modifier.testTag(TagsContaEdit.VENCIMENTO),
         erroDia.takeIf { ErroConta.DIA_VENCIMENTO in estado.erros },
+        Modifier.testTag(TagsContaEdit.VENCIMENTO),
         teclado = KeyboardType.Number,
     )
-    TextoApoio(stringResource(R.string.conta_cartao_ajuda))
 }

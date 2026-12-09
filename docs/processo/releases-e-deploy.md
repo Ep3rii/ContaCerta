@@ -59,12 +59,10 @@ Para lançar a 1.0.0 quando a v1 estiver completa, integre um PR com o rodapé
 O job que gera os arquivos assinados roda no ambiente **producao** do GitHub. Os secrets de assinatura ficam guardados nesse ambiente, não no repositório, e só esse job
 os enxerga.
 
-Desde 2026-12-08, com o app em pré-alfa, as versões saem só em *Releases*: `deployment: false` no
-`release.yml` impede que cada publicação apareça também na aba *Deployments*. Para voltar a registrar,
-remova essa linha.
-
-As versões 0.x saem marcadas como *Pre-release* (`prerelease` no `release-please-config.json`). A partir da
-1.0.0 o release-please volta a publicá-las como versões normais.
+Desde a **1.0.0** (2026-12-09), o primeiro lançamento oficial, cada publicação fica registrada também na aba
+*Deployments* do repositório, no ambiente **producao** (`deployment: true` no `release.yml`), e as versões saem como
+versões normais, não mais como *Pre-release* (`"prerelease": false` no `release-please-config.json`). Entre
+2026-12-08 e a 0.32.0, com o app em pré-alfa, as versões saíam só em *Releases*, marcadas como *Pre-release*.
 
 Opcionalmente, em *Settings → Environments → producao*, você pode exigir aprovação manual
 (*Required reviewers*) antes de cada publicação.

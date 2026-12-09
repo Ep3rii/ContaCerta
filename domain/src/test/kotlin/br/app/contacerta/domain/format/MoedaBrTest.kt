@@ -10,7 +10,7 @@ class MoedaBrTest {
     fun `formata em pt-BR com simbolo, milhar e virgula`() {
         assertEquals("R$ 1.234,56", MoedaBr.formatar(Money(123_456)))
         assertEquals("R$ 0,05", MoedaBr.formatar(Money(5)))
-        assertEquals("-R$ 487,30", MoedaBr.formatar(Money(-48_730)))
+        assertEquals("−R$ 487,30", MoedaBr.formatar(Money(-48_730)))
         assertEquals("R$ 999.999.999,99", MoedaBr.formatar(Money(Money.MAX_LANCAMENTO_CENTS)))
     }
 
