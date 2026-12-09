@@ -24,6 +24,8 @@ data class FormUiState(
     val salvando: Boolean = false,
     val falhaGravacao: Boolean = false,
     val indisponivel: Indisponivel? = null,
+    /** Editando uma parcela: falta escolher a quais parcelas a mudança vale. */
+    val perguntandoEscopo: Boolean = false,
 ) {
     /** Faixa da regra escolhida, ou `null` se ainda falta escolher. */
     val faixa: FaixaRegra? get() = grupos.firstOrNull { it.id == form.grupoId }?.faixa

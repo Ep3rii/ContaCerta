@@ -60,4 +60,7 @@ interface LancamentoRepository {
 
     /** Forma de transação do lançamento criado por último, para preencher o próximo (spec 006, FR-002). */
     suspend fun ultimaForma(): FormaTransacao? = null
+
+    /** Parcelas da compra [parcelamentoId] que não foram excluídas. */
+    suspend fun obterParcelamento(parcelamentoId: Id): List<Lancamento>
 }

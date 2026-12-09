@@ -16,6 +16,7 @@ import br.app.contacerta.di.Hoje
 import br.app.contacerta.domain.filter.CampoOrdenacao
 import br.app.contacerta.domain.filter.FiltroLancamentos
 import br.app.contacerta.domain.filter.Ordenacao
+import br.app.contacerta.domain.lancamento.EscopoParcela
 import br.app.contacerta.domain.lancamento.ExcluirLancamento
 import br.app.contacerta.domain.model.Id
 import br.app.contacerta.domain.model.Lancamento
@@ -174,12 +175,12 @@ class LancamentosViewModel
             confirmando.value = null
         }
 
-        fun confirmarExclusao() {
+        fun confirmarExclusao(escopo: EscopoParcela = EscopoParcela.SO_ESTA) {
             val item = confirmando.value ?: return
             confirmando.value = null
             viewModelScope.launch {
                 try {
-                    val excluidos = excluirLancamento(item.id)
+                    val excluidos = excluirLancamento(item.id, escopo)
                     if (excluidos.isNotEmpty()) _eventos.send(EventoLista.Excluido(excluidos))
                 } catch (e: FalhaDeGravacaoException) {
                     RegistroDeEventos.aviso("falha_excluir_lancamento", e)
@@ -270,7 +271,9 @@ class LancamentosViewModel
                         TipoLancamento.ENTRADA -> TipoItem.ENTRADA to l.entrada
                         else -> TipoItem.SAIDA to l.saida
                     }
-                return ItemLancamento(l.id, l.data, l.descricao, "$categoria • $conta", valor, tipo, futuro)
+                val parcela = l.parcela?.let { "$it/${l.parcelas}" }
+                val detalhe = listOfNotNull(parcela, categoria, conta).joinToString(" • ")
+                return ItemLancamento(l.id, l.data, l.descricao, detalhe, valor, tipo, futuro, parcela = parcela)
             }
         }
     }

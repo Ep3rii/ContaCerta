@@ -36,4 +36,8 @@ interface LancamentoDao {
     /** Forma do lançamento ativo criado por último, entre os que têm forma. */
     @Query("SELECT forma FROM lancamentos WHERE deleted_at IS NULL AND forma IS NOT NULL ORDER BY created_at DESC LIMIT 1")
     suspend fun ultimaForma(): String?
+
+    /** Parcelas ativas da compra [parcelamentoId], em ordem. */
+    @Query("SELECT * FROM lancamentos WHERE parcelamento_id = :parcelamentoId AND deleted_at IS NULL ORDER BY parcela")
+    suspend fun obterParcelamento(parcelamentoId: String): List<LancamentoEntity>
 }

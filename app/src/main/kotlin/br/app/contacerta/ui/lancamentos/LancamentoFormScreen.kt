@@ -28,6 +28,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import br.app.contacerta.R
 import br.app.contacerta.domain.lancamento.CampoLancamento
 import br.app.contacerta.domain.model.FormaTransacao
+import br.app.contacerta.domain.model.Modalidade
 import br.app.contacerta.domain.model.TipoLancamento
 import br.app.contacerta.ui.cadastros.rotulo
 import br.app.contacerta.ui.components.BarraTitulo
@@ -74,6 +75,9 @@ fun LancamentoFormScreen(
                 onRepetir = viewModel::onRepetir,
                 onForma = viewModel::onForma,
                 onModalidade = viewModel::onModalidade,
+                onParcelas = viewModel::onParcelas,
+                onEscopo = viewModel::salvarParcelas,
+                onCancelarEscopo = viewModel::cancelarEscopo,
                 onSalvar = viewModel::salvar,
                 onVoltar = { onConcluir(null) },
             ),
@@ -87,6 +91,7 @@ fun LancamentoFormConteudo(
     acoes: AcoesForm,
 ) {
     val disponivel = !estado.carregando && estado.indisponivel == null
+    PerguntaEscopo(estado, acoes)
     Scaffold(
         topBar = {
             BarraTitulo(stringResource(if (estado.editando) R.string.form_titulo_editar else R.string.form_titulo_nova), acoes.onVoltar)
@@ -128,11 +133,20 @@ fun LancamentoFormConteudo(
             SeletorForma(
                 FormaTransacao.entries.map { it to stringResource(it.rotulo()) },
                 f.forma,
-                f.forma?.modalidades.orEmpty().map { it to stringResource(rotulo(f.forma!!, it)) },
+                (
+                    if (f.parcela !=
+                        null
+                    ) {
+                        listOf(Modalidade.PARCELADO)
+                    } else {
+                        f.modalidadesPermitidas()
+                    }
+                ).map { it to stringResource(rotulo(f.forma!!, it)) },
                 f.modalidade,
                 acoes.onForma,
                 acoes.onModalidade,
             )
+            ParcelasDoFormulario(estado, acoes.onParcelas)
             if (f.tipo == TipoLancamento.SAIDA) {
                 SeletorFaixaRegra(
                     estado.faixa,
@@ -145,6 +159,15 @@ fun LancamentoFormConteudo(
             TextoApoio(stringResource(R.string.form_salvo_no_aparelho), Modifier.fillMaxWidth(), TextAlign.Center)
         }
     }
+}
+
+/** Ao salvar uma parcela editada, pergunta a quais parcelas a mudança vale. */
+@Composable
+private fun PerguntaEscopo(
+    estado: FormUiState,
+    acoes: AcoesForm,
+) {
+    if (estado.perguntandoEscopo) EscopoParcelaDialog(R.string.parcela_escopo_titulo, acoes.onEscopo, acoes.onCancelarEscopo)
 }
 
 @Composable

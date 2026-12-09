@@ -64,4 +64,7 @@ class LancamentoRepositoryFake : LancamentoRepository {
         if (repetiam && novas) ativos.value += copias.associateBy { it.id }
         return repetiam && novas
     }
+
+    override suspend fun obterParcelamento(parcelamentoId: Id): List<Lancamento> =
+        ativos.value.values.filter { it.parcelamentoId == parcelamentoId }.sortedBy { it.parcela }
 }

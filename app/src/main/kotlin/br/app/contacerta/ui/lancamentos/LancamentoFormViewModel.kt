@@ -10,6 +10,7 @@ import br.app.contacerta.domain.lancamento.CarregarFormulario
 import br.app.contacerta.domain.lancamento.CategoriasCompativeis
 import br.app.contacerta.domain.lancamento.ContextoCadastros
 import br.app.contacerta.domain.lancamento.ErroCampo
+import br.app.contacerta.domain.lancamento.EscopoParcela
 import br.app.contacerta.domain.lancamento.FormularioLancamento
 import br.app.contacerta.domain.lancamento.GerarRepeticoes
 import br.app.contacerta.domain.lancamento.ResultadoSalvar
@@ -20,7 +21,6 @@ import br.app.contacerta.domain.model.Categoria
 import br.app.contacerta.domain.model.Conta
 import br.app.contacerta.domain.model.FaixaRegra
 import br.app.contacerta.domain.model.FormaTransacao
-import br.app.contacerta.domain.model.Grupo
 import br.app.contacerta.domain.model.Id
 import br.app.contacerta.domain.model.Modalidade
 import br.app.contacerta.domain.model.Subcategoria
@@ -69,7 +69,7 @@ class LancamentoFormViewModel
         private val idEditado: Id? = savedStateHandle[RotaFormulario.ARG_ID]
         private val duplicarDe: Id? = savedStateHandle[RotaFormulario.ARG_DUPLICAR]
 
-        /** Tipo escolhido nas ações rápidas do Início. */
+        // Tipo escolhido nas ações rápidas do Início.
         private val tipoInicial: TipoLancamento? =
             savedStateHandle.get<String>(RotaFormulario.ARG_TIPO)?.let { nome -> TipoLancamento.entries.firstOrNull { it.name == nome } }
 
@@ -94,17 +94,10 @@ class LancamentoFormViewModel
                     cadastros.observarCategorias(),
                     cadastros.observarSubcategorias(),
                     cadastros.observarGrupos(),
-                ) { c, cat, sub, g -> Cadastros(c, cat, sub, g) }
+                ) { c, cat, sub, g -> CadastrosDoFormulario(c, cat, sub, g) }
                     .collect { atualizarCadastros(it) }
             }
         }
-
-        private data class Cadastros(
-            val contas: List<Conta>,
-            val categorias: List<Categoria>,
-            val subcategorias: List<Subcategoria>,
-            val grupos: List<Grupo>,
-        )
 
         private suspend fun iniciar() {
             val origem = idEditado ?: duplicarDe
@@ -140,7 +133,7 @@ class LancamentoFormViewModel
             return carregado
         }
 
-        private fun atualizarCadastros(c: Cadastros) {
+        private fun atualizarCadastros(c: CadastrosDoFormulario) {
             todasContas = c.contas
             todasCategorias = c.categorias
             todasSubcategorias = c.subcategorias
@@ -171,7 +164,12 @@ class LancamentoFormViewModel
 
         fun onTipo(tipo: TipoLancamento) {
             if (tipo != _estado.value.form.tipo) regraEscolhidaPeloUsuario = false
-            editar(CampoLancamento.GRUPO) { f -> TrocaDeTipo.aplicar(f, tipo, todasCategorias, _estado.value.grupos) }
+            editar(CampoLancamento.GRUPO) { f ->
+                TrocaDeTipo.aplicar(f, tipo, todasCategorias, _estado.value.grupos).let { n ->
+                    n.forma?.let(n::comForma)
+                        ?: n
+                }
+            }
             _estado.update { it.copy(erros = it.erros - CampoLancamento.CATEGORIA - CampoLancamento.CONTA_DESTINO) }
             recalcularListas()
         }
@@ -190,7 +188,17 @@ class LancamentoFormViewModel
 
         fun onForma(forma: FormaTransacao): Unit = editar(null) { it.comForma(forma) }
 
-        fun onModalidade(modalidade: Modalidade): Unit = editar(null) { it.comModalidade(modalidade) }
+        fun onModalidade(modalidade: Modalidade): Unit = editar(null) { it.comModalidade(modalidade).copy(repetir = false) }
+
+        fun onParcelas(texto: String): Unit = editar(CampoLancamento.PARCELAS) { it.copy(parcelasTexto = texto) }
+
+        fun cancelarEscopo(): Unit = _estado.update { it.copy(perguntandoEscopo = false) }
+
+        /** Salva a parcela editada e as do [escopo]. */
+        fun salvarParcelas(escopo: EscopoParcela) {
+            _estado.update { it.copy(perguntandoEscopo = false) }
+            salvar(escopo)
+        }
 
         /** Faixa da regra 50/30/20 desta saída, que pode ser diferente da faixa da categoria. */
         fun onFaixa(faixa: FaixaRegra) {
@@ -248,9 +256,15 @@ class LancamentoFormViewModel
                 }
         }
 
-        fun salvar() {
+        fun salvar(): Unit = salvar(null)
+
+        private fun salvar(escopo: EscopoParcela?) {
             if (_estado.value.salvando) return
             val form = _estado.value.form
+            if (escopo == null && form.parcela != null) {
+                _estado.update { it.copy(perguntandoEscopo = true) }
+                return
+            }
             // Cada mês passado ganha uma cópia: um ano digitado errado criaria centenas delas.
             if (form.repetir && form.data?.let { it < hoje.data().minus(1, DateTimeUnit.YEAR) } == true) {
                 _estado.update { it.copy(erros = it.erros + (CampoLancamento.DATA to ErroCampo.REPETICAO_ANTIGA)) }
@@ -259,7 +273,7 @@ class LancamentoFormViewModel
             _estado.update { it.copy(salvando = true, falhaGravacao = false) }
             viewModelScope.launch {
                 val contexto = ContextoCadastros(todasContas, todasCategorias, todasSubcategorias)
-                when (val r = salvarLancamento(_estado.value.form, contexto, idEditado)) {
+                when (val r = salvarLancamento(_estado.value.form, contexto, idEditado, escopo ?: EscopoParcela.SO_ESTA)) {
                     ResultadoSalvar.Sucesso -> {
                         // Já está salvo: se a cópia dos meses passados falhar, o app tenta de novo na próxima abertura.
                         if (form.repetir) {

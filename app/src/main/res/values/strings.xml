@@ -159,6 +159,16 @@
     <string name="modalidade_carne">Carnê</string>
     <string name="modalidade_automatico">Automático</string>
     <string name="modalidade_agendado">Agendado</string>
+    <string name="parcelas_quantidade">Parcelas</string>
+    <string name="parcelas_previa">%1$d parcelas: a primeira de %2$s e as outras de %3$s, uma por mês</string>
+    <string name="parcelas_previa_iguais">%1$d parcelas de %2$s, uma por mês</string>
+    <string name="parcela_de">Parcela %1$d de %2$d</string>
+    <string name="erro_parcelas">De 2 a 72 parcelas</string>
+    <string name="parcela_escopo_titulo">Aplicar a quais parcelas?</string>
+    <string name="parcela_so_esta">Só esta parcela</string>
+    <string name="parcela_proximas">Esta e as próximas</string>
+    <string name="parcela_todas">Todas as parcelas</string>
+    <string name="parcela_excluir_titulo">Excluir quais parcelas?</string>
     <string name="buscar_opcao">Buscar</string>
     <string name="buscar">Buscar na descrição</string>
     <string name="limpar_busca">Limpar busca</string>

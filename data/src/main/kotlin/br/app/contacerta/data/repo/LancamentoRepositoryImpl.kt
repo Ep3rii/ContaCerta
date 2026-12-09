@@ -136,6 +136,9 @@ class LancamentoRepositoryImpl(
             }
         }
 
+    override suspend fun obterParcelamento(parcelamentoId: Id): List<Lancamento> =
+        dao.obterParcelamento(parcelamentoId).map { it.paraDominio() }
+
     override suspend fun ultimaForma(): FormaTransacao? =
         dao.ultimaForma()?.let { f ->
             FormaTransacao.entries.firstOrNull { it.name == f }
