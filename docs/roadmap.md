@@ -114,6 +114,11 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 - [X] V2 Período só no topo (fora do painel de filtros) e despesas da regra num cartão
 - [X] V3 Segunda auditoria: cartão, parcelas, transferência e faturas ([spec 013](../specs/013-auditoria-visual-2/spec.md))
 
+## Lançamento na Google Play
+
+- [X] L1 Licença PolyForm Noncommercial 1.0.0: código visível, uso pessoal livre, venda só com autorização ([LICENSE.md](../LICENSE.md))
+- [ ] L2 Conta de desenvolvedor, ficha da loja, política de privacidade num endereço público e pacote AAB
+
 ## Outras pendências
 
 O que depende do mantenedor, a dívida técnica e o histórico de decisões estão em

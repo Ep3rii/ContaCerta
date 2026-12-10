@@ -44,6 +44,7 @@ fun SobreScreen(
                 ),
             )
             Secao(stringResource(R.string.sobre_privacidade_titulo), stringResource(R.string.sobre_privacidade))
+            Secao(stringResource(R.string.sobre_licenca_titulo), stringResource(R.string.sobre_licenca))
             Secao(stringResource(R.string.sobre_bibliotecas_titulo), stringResource(R.string.sobre_bibliotecas))
         }
     }
