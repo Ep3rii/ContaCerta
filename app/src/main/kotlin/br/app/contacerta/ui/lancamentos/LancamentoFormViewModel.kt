@@ -173,7 +173,10 @@ class LancamentoFormViewModel
 
         fun onData(data: LocalDate): Unit = editar(CampoLancamento.DATA) { it.copy(data = data) }
 
-        fun onConta(id: Id): Unit = editar(CampoLancamento.CONTA) { it.copy(contaId = id) }
+        fun onConta(id: Id) {
+            editar(CampoLancamento.CONTA) { ContaDaForma.aoEscolherConta(it, id, todasContas) }
+            recalcularListas()
+        }
 
         fun onContaDestino(id: Id): Unit = editar(CampoLancamento.CONTA_DESTINO) { it.copy(contaDestinoId = id) }
 

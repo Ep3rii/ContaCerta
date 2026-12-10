@@ -60,6 +60,7 @@ Continuam valendo. Antes de mudar uma delas, leia o motivo.
 | Data | Decisão | Por que deu certo |
 | --- | --- | --- |
 | 2026-12-04 | Guardar tudo no aparelho, com o banco criptografado | O app funciona sem internet e sem cadastro |
+| 2026-12-09 | Escolher um cartão de crédito numa saída troca a forma para Crédito, e Crédito só existe na saída | A segunda auditoria achou compra no cartão marcada como Pix e transferência no crédito |
 | 2026-12-09 | Versão 1.0.0 como lançamento oficial, sem a marca de pré-lançamento e com deployment registrado no ambiente de produção | Pedido do mantenedor depois da auditoria visual; o código e a assinatura não mudam, então quem já usa só atualiza |
 | 2026-12-09 | Um só jeito de mostrar sinais ("+R$" e "−R$") e formulários sempre em linhas dentro de cartões | A auditoria achou três sinais diferentes e dois estilos de formulário |
 | 2026-12-09 | Revisão antes de importar refaz a leitura do arquivo a cada correção, em vez de guardar o estado da leitura | Sem estado escondido entre telas; o arquivo já está no aparelho e a leitura é rápida |

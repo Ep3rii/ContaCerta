@@ -23,9 +23,21 @@ internal fun SiglaTransacao(item: ItemLancamento) {
             else -> c.tertiaryContainer to c.onTertiaryContainer
         }
     Box(Modifier.size(38.dp).background(fundo, MaterialTheme.shapes.small).clearAndSetSemantics {}, contentAlignment = Alignment.Center) {
-        val sigla = if (item.tipo == TipoItem.TRANSFERENCIA) SIGLA_TRANSFERENCIA else item.detalhe.take(2).uppercase()
-        LinhaUnica(sigla, MaterialTheme.typography.labelLarge.copy(color = cor))
+        val texto = if (item.tipo == TipoItem.TRANSFERENCIA) SIGLA_TRANSFERENCIA else sigla(item)
+        LinhaUnica(texto, MaterialTheme.typography.labelLarge.copy(color = cor))
     }
 }
 
 private const val SIGLA_TRANSFERENCIA = "TR"
+private val PALAVRAS_PEQUENAS = setOf("e", "de", "da", "do", "das", "dos", "a", "o")
+
+/**
+ * Sigla da categoria (o detalhe sem a parcela "1/6 • "): a primeira letra de duas palavras ("Não Classificado" → "NC")
+ * ou, com uma palavra só, as duas primeiras letras ("Moradia" → "MO").
+ */
+internal fun sigla(item: ItemLancamento): String {
+    val categoria = item.detalhe.removePrefix(item.parcela?.let { "$it • " }.orEmpty()).substringBefore(" • ")
+    val palavras = categoria.split(' ', '-').filter { it.isNotBlank() && it.lowercase() !in PALAVRAS_PEQUENAS }
+    val letras = if (palavras.size >= 2) palavras.take(2).map { it.first() }.joinToString("") else categoria.filter(Char::isLetter).take(2)
+    return letras.uppercase()
+}

@@ -133,7 +133,11 @@ fun LancamentoFormConteudo(
             Cartao(Modifier.fillMaxWidth()) { LinhasLancamento(estado, acoes) }
             if (AvisoDespesaEmDobro.mostrar(f, estado.categorias, estado.contas)) TextoErro(stringResource(R.string.aviso_despesa_em_dobro))
             SeletorForma(
-                FormaTransacao.entries.map { it to stringResource(it.rotulo()) },
+                // Crédito só aparece na saída: entrada e transferência não são compra no cartão.
+                FormaTransacao.entries.filter { it != FormaTransacao.CREDITO || f.tipo == TipoLancamento.SAIDA }.map {
+                    it to
+                        stringResource(it.rotulo())
+                },
                 f.forma,
                 (
                     if (f.parcela !=
