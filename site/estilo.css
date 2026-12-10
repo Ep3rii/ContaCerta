@@ -1,0 +1,23 @@
+/* Página pública do ContaCerta: sem fontes, scripts ou recursos de terceiros. */
+:root {
+  --fundo: #f6f8fb; --cartao: #ffffff; --texto: #1b2430; --suave: #556070;
+  --marca: #0b2545; --verde: #0b7d3e; --borda: #dfe5ee;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --fundo: #0f141b; --cartao: #18202b; --texto: #e7ecf3; --suave: #a7b2c2; --marca: #0e3a6b; --verde: #2bd47a; --borda: #2a3444; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fundo); color: var(--texto); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+header { background: var(--marca); color: #fff; padding: 40px 20px 32px; }
+header .conteudo { max-width: 720px; margin: 0 auto; }
+header p { margin: 4px 0 0; opacity: .85; }
+h1 { margin: 0; font-size: 1.9rem; line-height: 1.2; }
+main { max-width: 720px; margin: 0 auto; padding: 24px 20px 48px; }
+section { background: var(--cartao); border: 1px solid var(--borda); border-radius: 16px; padding: 4px 24px 12px; margin-bottom: 16px; }
+h2 { font-size: 1.15rem; color: var(--verde); margin: 20px 0 8px; }
+a { color: var(--verde); }
+ul { padding-left: 1.2em; }
+li { margin: 4px 0; }
+.resumo { font-size: 1.05rem; }
+footer { color: var(--suave); font-size: .9rem; text-align: center; padding: 0 20px 40px; }

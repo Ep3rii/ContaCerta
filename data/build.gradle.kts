@@ -28,6 +28,9 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    // Os testes no aparelho leem as mesmas planilhas de exemplo dos testes de unidade, sem cópia.
+    sourceSets["androidTest"].assets.srcDir("src/test/resources/fixtures")
+
     testOptions {
         unitTests {
             isIncludeAndroidResources = true
@@ -46,6 +49,7 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
+    ksp(libs.kotlin.metadata.jvm)
 
     implementation(libs.room.runtime)
     implementation(libs.room.ktx)

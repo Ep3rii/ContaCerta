@@ -111,6 +111,19 @@ jobs:
           cp app/build/outputs/bundle/release/app-release.aab "dist/ContaCerta-$TAG.aab"
           (cd dist && sha256sum ContaCerta-* > "ContaCerta-$TAG.sha256")
           gh release upload "$TAG" dist/* --clobber --repo "$GITHUB_REPOSITORY"
+      - name: Notas detalhadas da versão
+        # docs/notas-de-versao/<tag>.md explica as mudanças para quem usa o app; a lista do changelog fica embaixo.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notas="docs/notas-de-versao/$TAG.md"
+          if [ ! -f "$notas" ]; then
+            echo "::warning::Sem $notas: a release fica só com a lista do changelog."
+            exit 0
+          fi
+          gh release view "$TAG" --json body --jq .body --repo "$GITHUB_REPOSITORY" > "$RUNNER_TEMP/changelog.md"
+          { cat "$notas"; printf '\n\n---\n\n### Lista de mudanças\n\n'; sed '1{/^## /d}' "$RUNNER_TEMP/changelog.md"; } > "$RUNNER_TEMP/notas.md"
+          gh release edit "$TAG" --notes-file "$RUNNER_TEMP/notas.md" --repo "$GITHUB_REPOSITORY"
       - name: Apagar a chave do runner
         if: always()
         run: rm -f "$RUNNER_TEMP/contacerta.jks"

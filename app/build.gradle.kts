@@ -98,6 +98,7 @@ dependencies {
 
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
+    ksp(libs.kotlin.metadata.jvm)
     implementation(libs.hilt.lifecycle.viewmodel.compose)
     implementation(libs.paging.compose)
     implementation(libs.biometric)
@@ -129,6 +130,7 @@ dependencies {
     androidTestImplementation(libs.hilt.android.testing)
     androidTestImplementation(libs.work.testing)
     kspAndroidTest(libs.hilt.compiler)
+    kspAndroidTest(libs.kotlin.metadata.jvm)
     androidTestImplementation(libs.datastore.preferences)
     androidTestImplementation(libs.room.runtime)
 }

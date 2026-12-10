@@ -27,7 +27,7 @@ No Windows, use `gradlew.bat`.
 | Formatar o código | `./gradlew ktlintFormat` |
 | Comparar as imagens das telas | `./gradlew verifyRoborazziDebug` |
 | Atualizar as imagens das telas | `./gradlew recordRoborazziDebug` |
-| Medir o desempenho | `./gradlew :benchmark:connectedBenchmarkReleaseAndroidTest` |
+| Medir o desempenho (celular no USB) | `node scripts/medir-desempenho.mjs` (no emulador, com `--emulador`, só para conferir o roteiro) |
 
 Antes de enviar:
 

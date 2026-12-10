@@ -24,7 +24,7 @@ O app está na **versão 1.0**, o primeiro lançamento oficial, depois da audito
 | Primeira abertura, lista sugerida nova, nomes da regra e parcelas só com números | ✅ Pronto (Entrega 8, spec 008) |
 | Importar planilhas de bancos e outros apps, em português e inglês (nível 1) | ✅ Pronto (specs 009, 010 e 011: reconhecimento, ajuste das colunas e revisão antes de gravar) |
 | Sincronização automática por arquivo | 🟡 Corrigida em 2026-12-08, depois que lançamentos sumiram entre dois aparelhos; falta confirmar nos celulares |
-| Desempenho com 10.000 lançamentos | 🔴 Ainda não medido |
+| Desempenho com 10.000 lançamentos | 🟡 Medição pronta e conferida no emulador (abertura ~0,5 s, rolagem no prazo); falta o celular |
 | Google Play | 🔴 Lançamento grátis em breve; licença PolyForm Noncommercial escolhida |
 
 ✅ pronto · 🟡 em parte · 🔴 falta · ⚪ fora do plano
@@ -39,8 +39,8 @@ O app está na **versão 1.0**, o primeiro lançamento oficial, depois da audito
 | Atualizar os dois aparelhos, recuperar os lançamentos que sumiram e sincronizar de novo | Confirma a correção no uso real; a causa exata do caso não foi provada |
 | Confirmar no celular que o Google Drive grava o arquivo com o aparelho parado por 20 minutos | Sem isso, não dá para confiar na sincronização em segundo plano |
 | Testar a sincronização com OneDrive e Dropbox | Só o Google Drive foi testado |
-| Conectar um celular por USB para medir o desempenho (T165) | O emulador não dá números confiáveis |
-| Publicar na Google Play: conta de desenvolvedor, ficha da loja, política de privacidade num endereço público e pacote AAB | O app vai ser lançado de graça na loja |
+| Conectar um celular por USB e rodar `node scripts/medir-desempenho.mjs` (T165) | O comando já está pronto; o emulador não dá números confiáveis |
+| Publicar na Google Play: conta de desenvolvedor, ficha da loja e envio do AAB (a [política de privacidade](https://ep3rii.github.io/ContaCerta/privacidade/) já está no ar) | O app vai ser lançado de graça na loja |
 | Decidir o que fazer com lançamentos importados que têm entrada e saída juntas | Hoje só podem ser excluídos, não editados |
 | Testar com pessoas: registrar um gasto em até 15 segundos e importar uma planilha sem ajuda | São metas da [spec 001](specs/001-controle-financas-pessoais/spec.md) (SC-001 e SC-008) |
 
@@ -48,9 +48,7 @@ O app está na **versão 1.0**, o primeiro lançamento oficial, depois da audito
 
 | O quê | Prioridade |
 | --- | --- |
-| Kotlin 2.5 ([#18](https://github.com/Ep3rii/ContaCerta/pull/18)): PR fechado em 2026-12-09; esperar uma versão compatível do Hilt | Baixa |
-| Apache POI 6 ([#19](https://github.com/Ep3rii/ContaCerta/pull/19)): PR fechado em 2026-12-09; falha nos testes instrumentados, e falta testar `.xls` no Android 8 | Baixa |
-| Trocar os recursos incompatíveis com o Gradle 10 | Baixa |
+| Gradle 10: ainda não lançado (só versões de teste). No nosso código não há nada a trocar; o único bloqueio é o plugin do detekt 1.23.8, e o detekt 2.0 ainda está em alfa. Atualizar quando os dois saírem | Baixa |
 
 ## Decisões certas
 
@@ -59,6 +57,10 @@ Continuam valendo. Antes de mudar uma delas, leia o motivo.
 | Data | Decisão | Por que deu certo |
 | --- | --- | --- |
 | 2026-12-04 | Guardar tudo no aparelho, com o banco criptografado | O app funciona sem internet e sem cadastro |
+| 2026-12-10 | Kotlin 2.5 com o `kotlin-metadata-jvm` do processador do Hilt seguindo a versão do Kotlin | O Hilt 2.61 trazia a 2.3 dessa biblioteca, que não lê os metadados da 2.5; não foi preciso esperar um Hilt novo |
+| 2026-12-10 | Apache POI 6, testado lendo `.xls` num emulador Android 8 | A falha antiga do PR #19 era o emulador do CI que não ligava, não o POI |
+| 2026-12-10 | Notas detalhadas em cada release (`docs/notas-de-versao/vX.Y.Z.md`), com a lista do changelog embaixo | Pedido do mantenedor: quem atualiza precisa entender o que mudou |
+| 2026-12-10 | Política de privacidade e página do app no GitHub Pages, sem fontes ou scripts de terceiros | A Google Play exige a política num endereço público; a página não rastreia quem a lê |
 | 2026-12-10 | Licença PolyForm Noncommercial 1.0.0, com o código visível | O app é grátis: qualquer um pode estudar e usar para si, mas ninguém pode vender o app ou o código sem autorização; licenças abertas como MIT e GPL permitiriam a venda |
 | 2026-12-10 | Campos de texto no estado próprio do Compose (TextFieldState), com um só ajudante que ignora o eco atrasado do ViewModel | Tirou os 52 avisos de APIs depreciadas sem trazer de volta as letras perdidas ao digitar rápido |
 | 2026-12-09 | Escolher um cartão de crédito numa saída troca a forma para Crédito, e Crédito só existe na saída | A segunda auditoria achou compra no cartão marcada como Pix e transferência no crédito |
