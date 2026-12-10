@@ -687,7 +687,7 @@
     <string name="sobre_versao">Versão %1$s</string>
     <string name="sobre_descricao">Controle de finanças pessoais que funciona sem internet. Os dados ficam criptografados no aparelho; com a sincronização ligada, um arquivo cifrado com a sua senha mantém seus aparelhos iguais pela nuvem que você escolher.</string>
     <string name="sobre_privacidade_titulo">Privacidade</string>
-    <string name="sobre_privacidade">O ContaCerta não tem anúncios nem rastreamento, e o app nem sequer tem permissão para acessar a internet. Descrições, valores e nomes de contas ficam neste aparelho. Se você ligar a sincronização, eles vão cifrados com a sua senha para o serviço que você escolher.</string>
+    <string name="sobre_privacidade">O ContaCerta não tem anúncios nem rastreamento, e o app nem sequer tem permissão para acessar a internet. Descrições, valores e nomes de contas ficam neste aparelho. Se você ligar a sincronização, eles vão cifrados com a sua senha para o serviço que você escolher. Política completa: ep3rii.github.io/ContaCerta/privacidade</string>
     <string name="sobre_licenca_titulo">Licença</string>
     <string name="sobre_licenca">O ContaCerta é gratuito. O código é aberto sob a PolyForm Noncommercial 1.0.0: pode ser estudado, usado e modificado para fins pessoais e não comerciais. Vender o app ou o código depende de autorização do autor.</string>
     <string name="sobre_bibliotecas_titulo">Bibliotecas de código aberto</string>

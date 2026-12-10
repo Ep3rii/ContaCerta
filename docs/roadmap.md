@@ -45,7 +45,7 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 - [X] F6 Sincronizar sozinho
 - [X] F7 Avisos de problema
 - [X] F8 Trocar de arquivo ou de senha e apagar o arquivo
-- [ ] T165 Medir o desempenho com 10.000 lançamentos (espera um celular conectado por USB)
+- [ ] T165 Medir o desempenho com 10.000 lançamentos: roteiro e `node scripts/medir-desempenho.mjs` prontos e conferidos no emulador; falta rodar num celular conectado por USB
 
 ## Correção urgente: lançamentos que sumiam ao sincronizar
 
@@ -117,7 +117,10 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 ## Lançamento na Google Play
 
 - [X] L1 Licença PolyForm Noncommercial 1.0.0: código visível, uso pessoal livre, venda só com autorização ([LICENSE.md](../LICENSE.md))
-- [ ] L2 Conta de desenvolvedor, ficha da loja, política de privacidade num endereço público e pacote AAB
+- [X] L2 [Política de privacidade](https://ep3rii.github.io/ContaCerta/privacidade/) e página do app no GitHub Pages
+- [X] L3 Notas detalhadas em cada release ([notas de versão](notas-de-versao/))
+- [X] L4 Kotlin 2.5 e Apache POI 6, com leitura de `.xls` testada no Android 8
+- [ ] L5 Conta de desenvolvedor, ficha da loja e envio do AAB
 
 ## Outras pendências
 

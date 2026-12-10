@@ -75,7 +75,8 @@ Para atualizar, instale a versão nova por cima, **sem desinstalar**. Dúvidas? 
 | Sincronização | Opcional. O arquivo é cifrado com a sua senha antes de ir para o serviço que você escolheu |
 | Anúncios e rastreamento | Nenhum |
 
-Como isso foi conferido: [verificação de privacidade](docs/guias/privacidade.md). Encontrou uma falha? Siga a
+Texto completo: [política de privacidade](https://ep3rii.github.io/ContaCerta/privacidade/). Como isso foi conferido:
+[verificação de privacidade](docs/guias/privacidade.md). Encontrou uma falha? Siga a
 [política de segurança](SECURITY.md).
 
 ## Para desenvolvedores
@@ -96,7 +97,7 @@ cp local.properties.example local.properties   # ajuste o sdk.dir
 | Entender como o código se organiza | [Arquitetura](docs/arquitetura.md) |
 | Saber por que algo foi decidido | [Decisões de arquitetura](docs/README.md#decisões-de-arquitetura) |
 | Propor ou fazer uma mudança | [Como contribuir](CONTRIBUTING.md) |
-| Ver o que mudou em cada versão | [Changelog](CHANGELOG.md) |
+| Ver o que mudou em cada versão | [Notas de versão](docs/notas-de-versao/) e [changelog](CHANGELOG.md) |
 | Ver o que vem a seguir | [Roadmap](docs/roadmap.md) |
 | Saber o estado atual e o que já deu certo ou errado | [Pendências e decisões](pendencias.md) |
 

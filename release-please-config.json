@@ -12,9 +12,9 @@
     { "type": "fix", "section": "Correções" },
     { "type": "perf", "section": "Desempenho" },
     { "type": "docs", "section": "Documentação" },
-    { "type": "refactor", "section": "Melhorias internas", "hidden": true },
+    { "type": "refactor", "section": "Melhorias internas" },
     { "type": "test", "section": "Testes", "hidden": true },
-    { "type": "build", "section": "Build", "hidden": true },
+    { "type": "build", "section": "Dependências e build" },
     { "type": "ci", "section": "CI", "hidden": true },
     { "type": "chore", "section": "Manutenção", "hidden": true }
   ],
