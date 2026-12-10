@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/Ep3rii/ContaCerta/compare/v1.1.1...v1.2.0) (2026-12-10)
+
+
+### Novidades
+
+* licença PolyForm Noncommercial e aviso na tela Sobre ([#99](https://github.com/Ep3rii/ContaCerta/issues/99)) ([1ac42b1](https://github.com/Ep3rii/ContaCerta/commit/1ac42b189ebb1433d8a027f9756b28bc8d8b72c9))
+
 ## [1.1.1](https://github.com/Ep3rii/ContaCerta/compare/v1.1.0...v1.1.1) (2026-12-10)
 
 
