@@ -112,7 +112,7 @@ object XlsxWriter {
     }
 
     /** Data serial do Excel (sistema 1900), sem horário. */
-    internal fun serial(data: LocalDate): Long = (data.toEpochDays() - baseExcel.toEpochDays()).toLong()
+    internal fun serial(data: LocalDate): Long = data.toEpochDays() - baseExcel.toEpochDays()
 
     /** Escapa os caracteres especiais do XML e remove os de controle, que o Excel recusa. */
     internal fun escapar(texto: String): String =

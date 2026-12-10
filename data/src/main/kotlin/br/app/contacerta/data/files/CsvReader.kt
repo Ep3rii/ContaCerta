@@ -51,7 +51,9 @@ object CsvReader {
 
     private fun lerAteOFim(leitor: InputStreamReader) {
         val buffer = CharArray(TAMANHO_BLOCO)
-        while (leitor.read(buffer) >= 0) Unit
+        do {
+            val lidos = leitor.read(buffer)
+        } while (lidos >= 0)
     }
 
     private fun leitor(

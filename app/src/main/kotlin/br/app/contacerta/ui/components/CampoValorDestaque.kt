@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -45,15 +46,14 @@ fun CampoValorDestaque(
         }
     val estilo = MaterialTheme.typography.displayMedium.copy(color = cor, fontSize = (base * minOf(escala, AMPLIACAO_VALOR) / escala).sp)
     BasicTextField(
-        value = texto,
-        onValueChange = { onTextoChange(filtrarValor(it)) },
-        singleLine = true,
+        state = rememberTextoSincronizado(texto) { onTextoChange(filtrarValor(it)) },
+        lineLimits = TextFieldLineLimits.SingleLine,
         textStyle = estilo,
-        visualTransformation = MilharesNoValor,
+        outputTransformation = MilharesNoValor,
         cursorBrush = SolidColor(cor),
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Next),
         modifier = modifier.fillMaxWidth().semantics { erro?.let { error(it) } },
-        decorationBox = { campo ->
+        decorator = { campo ->
             Column(Modifier.fillMaxWidth().padding(vertical = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(rotulo, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Row {
