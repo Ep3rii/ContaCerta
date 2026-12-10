@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/Ep3rii/ContaCerta/compare/v1.1.0...v1.1.1) (2026-12-10)
+
+
+### Correções
+
+* segunda auditoria visual: cartão, transferência, siglas e faturas ([#96](https://github.com/Ep3rii/ContaCerta/issues/96)) ([8007b22](https://github.com/Ep3rii/ContaCerta/commit/8007b22f7146420c9fea70c48ce73fbcac04ea75))
+
 ## [1.1.0](https://github.com/Ep3rii/ContaCerta/compare/v1.0.0...v1.1.0) (2026-12-09)
 
 
