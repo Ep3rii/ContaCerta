@@ -23,7 +23,7 @@ O app está na **versão 1.0**, o primeiro lançamento oficial, depois da audito
 | Polimento visual: transições, faturas, cartão, textos, extrato do banco, busca e telas grandes | ✅ Pronto (Entrega 7, spec 007) |
 | Primeira abertura, lista sugerida nova, nomes da regra e parcelas só com números | ✅ Pronto (Entrega 8, spec 008) |
 | Importar planilhas de bancos e outros apps, em português e inglês (nível 1) | ✅ Pronto (specs 009, 010 e 011: reconhecimento, ajuste das colunas e revisão antes de gravar) |
-| Sincronização automática por arquivo | 🟡 Corrigida em 2026-12-08, depois que lançamentos sumiram entre dois aparelhos; falta confirmar nos celulares |
+| Sincronização automática por arquivo | ✅ Corrigida em 2026-12-08 e aprovada pelo mantenedor nos aparelhos Android em 2026-12-10 |
 | Desempenho com 10.000 lançamentos | 🟡 Medição pronta e conferida no emulador (abertura ~0,5 s, rolagem no prazo); falta o celular |
 | Google Play | 🔴 Lançamento grátis em breve; licença PolyForm Noncommercial escolhida |
 
@@ -35,8 +35,6 @@ O app está na **versão 1.0**, o primeiro lançamento oficial, depois da audito
 
 | O quê | Por que importa |
 | --- | --- |
-| Depois da Entrega 8, usar a mesma versão nos dois aparelhos | O arquivo de sincronização mudou de formato (agora 5), e a versão antiga pede atualização |
-| Atualizar os dois aparelhos, recuperar os lançamentos que sumiram e sincronizar de novo | Confirma a correção no uso real; a causa exata do caso não foi provada |
 | Confirmar no celular que o Google Drive grava o arquivo com o aparelho parado por 20 minutos | Sem isso, não dá para confiar na sincronização em segundo plano |
 | Testar a sincronização com OneDrive e Dropbox | Só o Google Drive foi testado |
 | Conectar um celular por USB e rodar `node scripts/medir-desempenho.mjs` (T165) | O comando já está pronto; o emulador não dá números confiáveis |
@@ -57,6 +55,7 @@ Continuam valendo. Antes de mudar uma delas, leia o motivo.
 | Data | Decisão | Por que deu certo |
 | --- | --- | --- |
 | 2026-12-04 | Guardar tudo no aparelho, com o banco criptografado | O app funciona sem internet e sem cadastro |
+| 2026-12-10 | Página do app com a divisão 50/30/20 interativa, telas e fontes copiadas do app na publicação | Uma ideia central (a regra) em vez de uma vitrine genérica; as imagens acompanham os testes de tela sem cópia no git |
 | 2026-12-10 | Kotlin 2.5 com o `kotlin-metadata-jvm` do processador do Hilt seguindo a versão do Kotlin | O Hilt 2.61 trazia a 2.3 dessa biblioteca, que não lê os metadados da 2.5; não foi preciso esperar um Hilt novo |
 | 2026-12-10 | Apache POI 6, testado lendo `.xls` num emulador Android 8 | A falha antiga do PR #19 era o emulador do CI que não ligava, não o POI |
 | 2026-12-10 | Notas detalhadas em cada release (`docs/notas-de-versao/vX.Y.Z.md`), com a lista do changelog embaixo | Pedido do mantenedor: quem atualiza precisa entender o que mudou |

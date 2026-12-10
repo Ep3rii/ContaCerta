@@ -11,10 +11,12 @@ App Android gratuito para registrar gastos, acompanhar contas e seguir a regra 5
 [![Versão](https://img.shields.io/github/v/release/Ep3rii/ContaCerta?label=vers%C3%A3o&color=0b7d3e)](https://github.com/Ep3rii/ContaCerta/releases)
 [![CI](https://github.com/Ep3rii/ContaCerta/actions/workflows/ci.yml/badge.svg)](https://github.com/Ep3rii/ContaCerta/actions/workflows/ci.yml)
 ![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3ddc84?logo=android&logoColor=white)
-![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7f52ff?logo=kotlin&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-2.5-7f52ff?logo=kotlin&logoColor=white)
 ![Permissão de internet: nenhuma](https://img.shields.io/badge/permiss%C3%A3o%20de%20internet-nenhuma-0b2545)
+[![Licença: PolyForm Noncommercial](https://img.shields.io/badge/licen%C3%A7a-PolyForm%20Noncommercial-f5a524)](LICENSE.md)
 
-[**Baixar o APK**](https://github.com/Ep3rii/ContaCerta/releases) ·
+[**Baixar o APK**](https://github.com/Ep3rii/ContaCerta/releases/latest) ·
+[Página do app](https://ep3rii.github.io/ContaCerta/) ·
 [Guias de uso](docs/guias/README.md) ·
 [Perguntas frequentes](docs/perguntas-frequentes.md) ·
 [Roadmap](docs/roadmap.md) ·
@@ -30,9 +32,9 @@ App Android gratuito para registrar gastos, acompanhar contas e seguir a regra 5
 <sub>Imagens geradas pelos testes do próprio app, com dados fictícios. Mais telas nos [guias](docs/guias/README.md).</sub>
 
 > [!NOTE]
-> A **versão 1.0** é o primeiro lançamento oficial do ContaCerta. Atualizar mantém seus dados; mesmo assim, faça um
-> [backup](docs/guias/seguranca-e-backup.md) de vez em quando. O que está pronto, o que falta e as decisões tomadas:
-> [estado do projeto](pendencias.md).
+> O ContaCerta está pronto para uso e chega em breve à **Google Play**, de graça. Enquanto isso, instale pelo APK da
+> [versão mais recente](https://github.com/Ep3rii/ContaCerta/releases/latest). Cada versão explica o que mudou nas
+> [notas de versão](docs/notas-de-versao/). Atualizar mantém seus dados.
 
 ## Por que usar
 
