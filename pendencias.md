@@ -48,7 +48,6 @@ O app está na **versão 1.0**, o primeiro lançamento oficial, depois da audito
 
 | O quê | Prioridade |
 | --- | --- |
-| Trocar APIs depreciadas do Compose e dos testes | Média |
 | Kotlin 2.5 ([#18](https://github.com/Ep3rii/ContaCerta/pull/18)): PR fechado em 2026-12-09; esperar uma versão compatível do Hilt | Baixa |
 | Apache POI 6 ([#19](https://github.com/Ep3rii/ContaCerta/pull/19)): PR fechado em 2026-12-09; falha nos testes instrumentados, e falta testar `.xls` no Android 8 | Baixa |
 | Trocar os recursos incompatíveis com o Gradle 10 | Baixa |
@@ -60,6 +59,7 @@ Continuam valendo. Antes de mudar uma delas, leia o motivo.
 | Data | Decisão | Por que deu certo |
 | --- | --- | --- |
 | 2026-12-04 | Guardar tudo no aparelho, com o banco criptografado | O app funciona sem internet e sem cadastro |
+| 2026-12-10 | Campos de texto no estado próprio do Compose (TextFieldState), com um só ajudante que ignora o eco atrasado do ViewModel | Tirou os 52 avisos de APIs depreciadas sem trazer de volta as letras perdidas ao digitar rápido |
 | 2026-12-09 | Escolher um cartão de crédito numa saída troca a forma para Crédito, e Crédito só existe na saída | A segunda auditoria achou compra no cartão marcada como Pix e transferência no crédito |
 | 2026-12-09 | Versão 1.0.0 como lançamento oficial, sem a marca de pré-lançamento e com deployment registrado no ambiente de produção | Pedido do mantenedor depois da auditoria visual; o código e a assinatura não mudam, então quem já usa só atualiza |
 | 2026-12-09 | Um só jeito de mostrar sinais ("+R$" e "−R$") e formulários sempre em linhas dentro de cartões | A auditoria achou três sinais diferentes e dois estilos de formulário |
