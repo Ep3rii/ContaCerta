@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/Ep3rii/ContaCerta/compare/v1.2.0...v1.3.0) (2026-12-10)
+
+
+### Novidades
+
+* política de privacidade pública, Kotlin 2.5, POI 6 e notas de versão ([#101](https://github.com/Ep3rii/ContaCerta/issues/101)) ([f834010](https://github.com/Ep3rii/ContaCerta/commit/f834010105e6fd17c551a2199218e9cc75b19f49))
+
 ## [1.2.0](https://github.com/Ep3rii/ContaCerta/compare/v1.1.1...v1.2.0) (2026-12-10)
 
 
