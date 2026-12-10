@@ -120,7 +120,8 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 - [X] L2 [Política de privacidade](https://ep3rii.github.io/ContaCerta/privacidade/) e página do app no GitHub Pages
 - [X] L3 Notas detalhadas em cada release ([notas de versão](notas-de-versao/))
 - [X] L4 Kotlin 2.5 e Apache POI 6, com leitura de `.xls` testada no Android 8
-- [ ] L5 Conta de desenvolvedor, ficha da loja e envio do AAB
+- [X] L5 Página do app redesenhada, imagem de compartilhamento e README atualizado
+- [ ] L6 Conta de desenvolvedor, ficha da loja e envio do AAB
 
 ## Outras pendências
 

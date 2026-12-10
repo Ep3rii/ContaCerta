@@ -3,32 +3,137 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ContaCerta · finanças pessoais sem internet</title>
-  <meta name="description" content="App Android gratuito de finanças pessoais. Seus dados ficam no seu aparelho, criptografados.">
+  <title>ContaCerta: finanças pessoais no seu celular, sem internet</title>
+  <meta name="description" content="App Android gratuito para anotar entradas e saídas, acompanhar contas e cartões e seguir a regra 50/30/20. Seus dados ficam no seu celular, criptografados.">
+  <meta name="theme-color" content="#0b2545">
+  <link rel="icon" href="imagens/logo.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://ep3rii.github.io/ContaCerta/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="ContaCerta: finanças pessoais no seu celular">
+  <meta property="og:description" content="Gratuito, sem conta, sem anúncios e sem permissão de internet.">
+  <meta property="og:url" content="https://ep3rii.github.io/ContaCerta/">
+  <meta property="og:image" content="https://ep3rii.github.io/ContaCerta/imagens/compartilhar.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-  <header>
-    <div class="conteudo">
-      <h1>ContaCerta</h1>
-      <p>Controle de finanças pessoais para Android, gratuito e sem internet</p>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <nav class="faixa" aria-label="Principal">
+      <a class="marca" href="./"><img src="imagens/logo.svg" alt="" width="40" height="40">ContaCerta</a>
+      <ul>
+        <li class="opcional"><a href="#recursos">Recursos</a></li>
+        <li><a href="privacidade/">Privacidade</a></li>
+        <li><a href="https://github.com/Ep3rii/ContaCerta">Código</a></li>
+      </ul>
+    </nav>
+    <div class="faixa abertura">
+      <div>
+        <h1>Saiba para onde vai cada real, sem mostrar suas contas a ninguém.</h1>
+        <p class="chamada">App Android gratuito para anotar entradas e saídas, acompanhar contas e cartões e seguir a
+          regra 50/30/20. Tudo fica no seu celular.</p>
+        <div class="acoes">
+          <a class="botao botao-principal" href="https://github.com/Ep3rii/ContaCerta/releases/latest">Baixar para Android</a>
+          <a class="botao botao-secundario" href="#instalar">Como instalar</a>
+        </div>
+        <p class="aviso-loja">Em breve também na Google Play. Android 8.0 ou mais novo.</p>
+      </div>
+      <div class="celular">
+        <img src="imagens/inicio.png" width="1233" height="2673" alt="Tela inicial do ContaCerta: saldo total, ações rápidas, resumo da regra 50/30/20 e últimos lançamentos">
+      </div>
     </div>
   </header>
-  <main>
-    <section>
-      <h2>O que é</h2>
-      <p>Registre entradas e saídas, acompanhe contas e cartões, veja relatórios e a regra 50/30/20. Tudo fica no
-        seu aparelho, criptografado, sem cadastro, anúncios ou rastreamento.</p>
+
+  <main id="conteudo">
+    <section class="divisao" aria-labelledby="titulo-divisao">
+      <div class="faixa">
+        <h2 id="titulo-divisao">Quanto da sua renda pode ir para cada coisa</h2>
+        <p class="explica">A regra 50/30/20 divide a renda em três partes: metade para o que é necessário, 30% para o
+          que você quer e 20% para o futuro. O ContaCerta mostra, mês a mês, se você ficou dentro de cada parte.
+          Digite uma renda para ver a divisão.</p>
+        <div class="renda">
+          <label for="renda">Renda do mês</label>
+          <span class="campo-renda"><span aria-hidden="true">R$</span><input id="renda" inputmode="numeric" value="4.000" autocomplete="off" aria-describedby="resultado-divisao"></span>
+        </div>
+        <div class="barra" aria-hidden="true"><span class="necessidades"></span><span class="desejos"></span><span class="futuro"></span></div>
+        <ul class="partes" id="resultado-divisao" aria-live="polite">
+          <li class="necessidades"><strong data-parte="0.5">R$ 2.000</strong><span class="nome">Necessidades</span><small>Moradia, mercado, contas e transporte</small></li>
+          <li class="desejos"><strong data-parte="0.3">R$ 1.200</strong><span class="nome">Desejos</span><small>Lazer, restaurantes e compras</small></li>
+          <li class="futuro"><strong data-parte="0.2">R$ 800</strong><span class="nome">Futuro</span><small>Reserva e investimentos</small></li>
+        </ul>
+      </div>
     </section>
-    <section>
-      <h2>Links</h2>
-      <ul>
-        <li><a href="privacidade/">Política de privacidade</a></li>
-        <li><a href="https://github.com/Ep3rii/ContaCerta/releases/latest">Versão mais recente</a></li>
-        <li><a href="https://github.com/Ep3rii/ContaCerta">Código do projeto</a></li>
+
+    <section class="telas faixa" aria-labelledby="titulo-telas">
+      <h2 id="titulo-telas">Feito para a conferência rápida do mês</h2>
+      <ul class="galeria">
+        <li><figure>
+          <div class="celular"><img src="imagens/regra.png" width="1233" height="2673" loading="lazy" alt="Tela da regra 50/30/20 com a rosca da renda e o andamento de cada faixa"></div>
+          <figcaption><b>Regra 50/30/20</b>Quanto falta, quanto passou e o que fazer para fechar o mês dentro da regra.</figcaption>
+        </figure></li>
+        <li><figure>
+          <div class="celular"><img src="imagens/relatorios.png" width="1233" height="2673" loading="lazy" alt="Tela de relatórios com receitas, despesas e gráfico do período"></div>
+          <figcaption><b>Relatórios</b>Receitas e despesas da semana, do mês, do ano ou das datas que você escolher.</figcaption>
+        </figure></li>
+        <li><figure>
+          <div class="celular"><img src="imagens/contas.png" width="1233" height="2673" loading="lazy" alt="Tela de contas com o saldo de cada banco e cartão"></div>
+          <figcaption><b>Contas e cartões</b>O saldo de cada banco e as faturas do cartão, com parcelas.</figcaption>
+        </figure></li>
       </ul>
     </section>
+
+    <section class="recursos faixa" id="recursos" aria-labelledby="titulo-recursos">
+      <h2 id="titulo-recursos">O que dá para fazer</h2>
+      <dl class="lista-recursos">
+        <div><dt>Anotar em segundos</dt><dd>Entradas, saídas e transferências, com Pix, débito, crédito e parcelas. O app lembra a categoria do que você já lançou.</dd></div>
+        <div><dt>Cartão de crédito</dt><dd>Faturas por mês, pagamento total ou parcial e compras parceladas no lugar certo.</dd></div>
+        <div><dt>Trazer sua planilha</dt><dd>Importa .xlsx, .xls e .csv do seu banco ou de outros apps, em português ou inglês, e mostra tudo antes de gravar.</dd></div>
+        <div><dt>Encontrar qualquer gasto</dt><dd>Busca sem se preocupar com acentos, filtros combinados e o total do que foi encontrado.</dd></div>
+        <div><dt>Usar em mais de um aparelho</dt><dd>Sincroniza por um arquivo cifrado com a sua senha, no Google Drive ou no serviço que você preferir.</dd></div>
+        <div><dt>Proteger o que é seu</dt><dd>Bloqueio por digital, valores escondidos, backup com senha e recuperação de lançamentos apagados.</dd></div>
+      </dl>
+    </section>
+
+    <section class="privacidade" aria-labelledby="titulo-privacidade">
+      <div class="faixa">
+        <div>
+          <h2 id="titulo-privacidade">Suas finanças ficam com você</h2>
+          <p>O ContaCerta não tem servidor, cadastro ou propaganda. Não há para onde seus dados irem.</p>
+          <p><a href="privacidade/">Ler a política de privacidade</a></p>
+        </div>
+        <ul class="fatos">
+          <li><b>Sem permissão de internet.</b> O Android impede o app de se conectar a qualquer lugar.</li>
+          <li><b>Banco de dados criptografado</b>, com a chave guardada pelo próprio Android.</li>
+          <li><b>Sincronização opcional</b>, por um arquivo que só abre com a senha que você criou.</li>
+          <li><b>Sem anúncios e sem rastreamento.</b> Nenhuma biblioteca de análise ou publicidade.</li>
+          <li><b>Código aberto para leitura</b>, para qualquer pessoa conferir o que o app faz.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="instalar faixa" id="instalar" aria-labelledby="titulo-instalar">
+      <h2 id="titulo-instalar">Como instalar</h2>
+      <ol class="passos">
+        <li><b>Baixe o APK</b><p>No celular, abra a <a href="https://github.com/Ep3rii/ContaCerta/releases/latest">versão mais recente</a> e toque no arquivo que termina em .apk.</p></li>
+        <li><b>Permita a instalação</b><p>O Android pede para liberar a instalação pelo navegador. Isso vale só para este arquivo.</p></li>
+        <li><b>Comece com a lista sugerida</b><p>Na primeira abertura, escolha a lista com os bancos e categorias mais usados, ou importe sua planilha.</p></li>
+      </ol>
+    </section>
   </main>
-  <footer>ContaCerta é gratuito</footer>
+
+  <footer class="rodape">
+    <div class="faixa">
+      <span>ContaCerta é gratuito, sob a licença PolyForm Noncommercial.</span>
+      <ul>
+        <li><a href="privacidade/">Privacidade</a></li>
+        <li><a href="https://github.com/Ep3rii/ContaCerta/releases">Versões</a></li>
+        <li><a href="https://github.com/Ep3rii/ContaCerta/issues">Relatar um problema</a></li>
+        <li><a href="https://github.com/Ep3rii/ContaCerta">Código</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="divisao.js" defer></script>
 </body>
 </html>

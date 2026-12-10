@@ -5,54 +5,55 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Política de privacidade · ContaCerta</title>
   <meta name="description" content="Como o ContaCerta trata os seus dados: tudo fica no seu aparelho, sem conta, anúncios ou rastreamento.">
+  <meta name="theme-color" content="#0b2545">
+  <link rel="icon" href="../imagens/logo.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://ep3rii.github.io/ContaCerta/privacidade/">
   <link rel="stylesheet" href="../estilo.css">
 </head>
 <body>
-  <header>
-    <div class="conteudo">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <nav class="faixa" aria-label="Principal">
+      <a class="marca" href="../"><img src="../imagens/logo.svg" alt="" width="40" height="40">ContaCerta</a>
+      <ul>
+        <li><a href="../">Página do app</a></li>
+        <li><a href="https://github.com/Ep3rii/ContaCerta">Código</a></li>
+      </ul>
+    </nav>
+    <div class="faixa documento-topo">
       <h1>Política de privacidade</h1>
-      <p>ContaCerta · controle de finanças pessoais para Android</p>
-      <p>Vigente desde 10 de dezembro de 2026</p>
+      <p>Vigente desde 10 de dezembro de 2026.</p>
     </div>
   </header>
-  <main>
-    <section class="resumo">
+  <main class="documento" id="conteudo">
+    <div class="resumo">
       <h2>Em resumo</h2>
       <p>O ContaCerta não coleta, não vende e não compartilha seus dados. Não há cadastro, anúncios, análise de uso
         nem rastreamento. O app nem sequer tem permissão para acessar a internet: tudo o que você registra fica
         guardado no seu aparelho, criptografado.</p>
-    </section>
+    </div>
 
-    <section>
       <h2>Quais dados o app guarda</h2>
       <p>Somente o que você mesmo cadastra: lançamentos (data, descrição, valor, forma de pagamento, parcelas),
         contas, cartões, categorias, metas da regra 50/30/20 e suas preferências. Esses dados ficam num banco
         criptografado dentro do aparelho e nunca são enviados ao desenvolvedor, que não tem servidor nem acesso a
         eles.</p>
-    </section>
 
-    <section>
       <h2>Sincronização entre aparelhos (opcional)</h2>
       <p>Se você ligar a sincronização, o app grava um arquivo com seus dados, cifrado com uma senha que só você
         conhece, no serviço de armazenamento que você escolher (por exemplo, Google Drive). O envio é feito pelo app
         desse serviço, usando o seletor de arquivos do Android. Sem a sua senha, o conteúdo do arquivo não pode ser
         lido, nem pelo serviço escolhido nem pelo desenvolvedor. O armazenamento do arquivo segue a política de
         privacidade do serviço que você escolheu.</p>
-    </section>
 
-    <section>
       <h2>Importar e exportar planilhas</h2>
       <p>Planilhas (.xlsx, .xls e .csv) que você escolhe são lidas dentro do aparelho. Ao exportar, o arquivo é salvo
         ou compartilhado só para onde você indicar.</p>
-    </section>
 
-    <section>
       <h2>Bloqueio por digital ou rosto</h2>
       <p>Se você ativar o bloqueio, a verificação é feita pelo próprio Android. O app recebe apenas a resposta
         "liberado" ou "não liberado" e nunca tem acesso à sua digital ou ao seu rosto.</p>
-    </section>
 
-    <section>
       <h2>Permissões usadas</h2>
       <ul>
         <li><strong>Biometria</strong>: para o bloqueio do app, se você ativar.</li>
@@ -60,38 +61,35 @@
           sincronização automática quando ela estiver ligada. O app continua sem acesso à internet; quem envia o
           arquivo é o serviço escolhido.</li>
       </ul>
-    </section>
 
-    <section>
       <h2>Backup do Android</h2>
       <p>Os dados financeiros ficam fora do backup automático do Android e da transferência entre aparelhos. Para
         guardar uma cópia, use a exportação ou a sincronização do próprio app.</p>
-    </section>
 
-    <section>
       <h2>Como apagar seus dados</h2>
       <p>Desinstalar o app ou limpar os dados dele nas configurações do Android apaga tudo o que está no aparelho. Se
         você usou a sincronização, apague também o arquivo no serviço de armazenamento que escolheu.</p>
-    </section>
 
-    <section>
       <h2>Crianças</h2>
       <p>O app não é direcionado a crianças e não coleta dados de ninguém, de nenhuma idade.</p>
-    </section>
 
-    <section>
       <h2>Mudanças nesta política</h2>
       <p>Se esta política mudar, a nova versão será publicada nesta página com a data de vigência atualizada. O
         histórico das mudanças fica público no
         <a href="https://github.com/Ep3rii/ContaCerta/commits/main/site/privacidade/index.html">repositório do projeto</a>.</p>
-    </section>
 
-    <section>
       <h2>Contato</h2>
       <p>Dúvidas sobre privacidade podem ser enviadas pelas
         <a href="https://github.com/Ep3rii/ContaCerta/issues">issues do projeto no GitHub</a>.</p>
-    </section>
   </main>
-  <footer>ContaCerta é gratuito · <a href="../">Página do app</a></footer>
+  <footer class="rodape">
+    <div class="faixa">
+      <span>ContaCerta é gratuito, sob a licença PolyForm Noncommercial.</span>
+      <ul>
+        <li><a href="../">Página do app</a></li>
+        <li><a href="https://github.com/Ep3rii/ContaCerta/issues">Relatar um problema</a></li>
+      </ul>
+    </div>
+  </footer>
 </body>
 </html>

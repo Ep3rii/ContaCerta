@@ -64,3 +64,7 @@ prototipo-nuvem/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Página do app: montada por site/montar.sh a partir das telas e fontes do app
+site/imagens/
+site/fontes/
