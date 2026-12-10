@@ -108,5 +108,9 @@ cp local.properties.example local.properties   # ajuste o sdk.dir
 
 ## Licença
 
-O projeto ainda não tem uma licença definida. O código pode ser lido aqui, mas copiar, modificar ou redistribuir depende
-de autorização do mantenedor.
+O ContaCerta é gratuito e está sob a [PolyForm Noncommercial 1.0.0](LICENSE.md). O código é aberto para leitura e você
+pode estudar, usar e modificar para fins pessoais e não comerciais, mantendo o aviso de copyright. Vender o app ou o
+código, ou usá-lo num produto ou serviço comercial, depende de autorização do mantenedor. A versão oficial é a publicada
+por Ep3rii, aqui e na Google Play.
+
+As bibliotecas usadas pelo app mantêm as próprias licenças (Apache 2.0, BSD, MIT e SIL Open Font License 1.1).

@@ -25,7 +25,7 @@ O app está na **versão 1.0**, o primeiro lançamento oficial, depois da audito
 | Importar planilhas de bancos e outros apps, em português e inglês (nível 1) | ✅ Pronto (specs 009, 010 e 011: reconhecimento, ajuste das colunas e revisão antes de gravar) |
 | Sincronização automática por arquivo | 🟡 Corrigida em 2026-12-08, depois que lançamentos sumiram entre dois aparelhos; falta confirmar nos celulares |
 | Desempenho com 10.000 lançamentos | 🔴 Ainda não medido |
-| Google Play | ⚪ Não planejado por enquanto |
+| Google Play | 🔴 Lançamento grátis em breve; licença PolyForm Noncommercial escolhida |
 
 ✅ pronto · 🟡 em parte · 🔴 falta · ⚪ fora do plano
 
@@ -40,7 +40,7 @@ O app está na **versão 1.0**, o primeiro lançamento oficial, depois da audito
 | Confirmar no celular que o Google Drive grava o arquivo com o aparelho parado por 20 minutos | Sem isso, não dá para confiar na sincronização em segundo plano |
 | Testar a sincronização com OneDrive e Dropbox | Só o Google Drive foi testado |
 | Conectar um celular por USB para medir o desempenho (T165) | O emulador não dá números confiáveis |
-| Escolher uma licença | Sem ela, ninguém pode reutilizar o código |
+| Publicar na Google Play: conta de desenvolvedor, ficha da loja, política de privacidade num endereço público e pacote AAB | O app vai ser lançado de graça na loja |
 | Decidir o que fazer com lançamentos importados que têm entrada e saída juntas | Hoje só podem ser excluídos, não editados |
 | Testar com pessoas: registrar um gasto em até 15 segundos e importar uma planilha sem ajuda | São metas da [spec 001](specs/001-controle-financas-pessoais/spec.md) (SC-001 e SC-008) |
 
@@ -59,6 +59,7 @@ Continuam valendo. Antes de mudar uma delas, leia o motivo.
 | Data | Decisão | Por que deu certo |
 | --- | --- | --- |
 | 2026-12-04 | Guardar tudo no aparelho, com o banco criptografado | O app funciona sem internet e sem cadastro |
+| 2026-12-10 | Licença PolyForm Noncommercial 1.0.0, com o código visível | O app é grátis: qualquer um pode estudar e usar para si, mas ninguém pode vender o app ou o código sem autorização; licenças abertas como MIT e GPL permitiriam a venda |
 | 2026-12-10 | Campos de texto no estado próprio do Compose (TextFieldState), com um só ajudante que ignora o eco atrasado do ViewModel | Tirou os 52 avisos de APIs depreciadas sem trazer de volta as letras perdidas ao digitar rápido |
 | 2026-12-09 | Escolher um cartão de crédito numa saída troca a forma para Crédito, e Crédito só existe na saída | A segunda auditoria achou compra no cartão marcada como Pix e transferência no crédito |
 | 2026-12-09 | Versão 1.0.0 como lançamento oficial, sem a marca de pré-lançamento e com deployment registrado no ambiente de produção | Pedido do mantenedor depois da auditoria visual; o código e a assinatura não mudam, então quem já usa só atualiza |
