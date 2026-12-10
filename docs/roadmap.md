@@ -112,6 +112,7 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 
 - [X] V1 Auditoria completa no emulador, nos dois temas e com fonte ampliada ([spec 012](../specs/012-auditoria-visual/spec.md))
 - [X] V2 Período só no topo (fora do painel de filtros) e despesas da regra num cartão
+- [X] V3 Segunda auditoria: cartão, parcelas, transferência e faturas ([spec 013](../specs/013-auditoria-visual-2/spec.md))
 
 ## Outras pendências
 

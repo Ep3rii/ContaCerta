@@ -45,7 +45,11 @@ fun CartaoFatura(
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.weight(1f),
                 )
-                Selo(stringResource(fatura.situacao.rotulo()), aviso = fatura.situacao == SituacaoFatura.FECHADA)
+                Selo(
+                    stringResource(fatura.situacao.rotulo()),
+                    aviso = fatura.situacao == SituacaoFatura.FECHADA,
+                    neutro = fatura.situacao == SituacaoFatura.FUTURA,
+                )
             }
             TextoApoio(stringResource(R.string.fatura_datas, DataBr.formatar(fatura.fechamento), DataBr.formatar(v)))
             LinhaValor(stringResource(R.string.fatura_total), fatura.total, EstiloValor.NEUTRO)

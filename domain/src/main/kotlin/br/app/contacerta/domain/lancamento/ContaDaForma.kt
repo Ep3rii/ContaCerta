@@ -25,6 +25,12 @@ object ContaDaForma {
         form: FormularioLancamento,
         contas: List<Conta>,
     ): FormularioLancamento {
+        // Só a saída é compra no crédito: entrada e transferência voltam para Pix.
+        if (form.tipo != TipoLancamento.SAIDA &&
+            form.forma == FormaTransacao.CREDITO
+        ) {
+            return ajustar(form.comForma(FormaTransacao.PIX), contas)
+        }
         val atual = contas.firstOrNull { it.id == form.contaId }
         val ehCartao = atual?.tipo == TipoConta.CARTAO_CREDITO
         val ativas = contas.filter { !it.arquivada }
@@ -39,6 +45,18 @@ object ContaDaForma {
                 else -> null
             }
         return nova?.let { form.copy(contaId = it.id) } ?: form
+    }
+
+    /** A conta [id] escolhida; numa saída, escolher um cartão de crédito é comprar no crédito: a forma passa a Crédito. */
+    fun aoEscolherConta(
+        form: FormularioLancamento,
+        id: String,
+        contas: List<Conta>,
+    ): FormularioLancamento {
+        val escolhida = form.copy(contaId = id)
+        val ehCartao = contas.firstOrNull { it.id == id }?.tipo == TipoConta.CARTAO_CREDITO
+        val virarCredito = ehCartao && form.tipo == TipoLancamento.SAIDA && form.forma != FormaTransacao.CREDITO
+        return if (virarCredito) escolhida.comForma(FormaTransacao.CREDITO) else escolhida
     }
 
     private fun noCredito(form: FormularioLancamento): Boolean = form.forma == FormaTransacao.CREDITO && form.tipo == TipoLancamento.SAIDA

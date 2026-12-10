@@ -63,4 +63,13 @@ class FaturasDoCartaoTest {
         val quitada = FaturasDoCartao.calcular(cartao, l.take(1) + pagamento("p", LocalDate(2026, 3, 20), 10_00), LocalDate(2026, 3, 20))
         assertEquals(SituacaoFatura.PAGA, quitada.single().situacao)
     }
+
+    @Test
+    fun `futuras em ordem de vencimento e pagas da mais recente`() {
+        val parcelas = (0 until 4).map { compra("p$it", LocalDate(2026, 3 + it, 10), 10_00) }
+        val f = FaturasDoCartao.emOrdemDeAtencao(FaturasDoCartao.calcular(cartao, parcelas, LocalDate(2026, 3, 20)))
+        val futuras = f.filter { it.situacao == SituacaoFatura.FUTURA }.map { it.fechamento }
+        assertEquals(futuras.sorted(), futuras)
+        assertEquals(SituacaoFatura.ABERTA, f.first().situacao)
+    }
 }

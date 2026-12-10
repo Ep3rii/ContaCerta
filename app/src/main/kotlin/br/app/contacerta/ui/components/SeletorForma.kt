@@ -24,7 +24,7 @@ object TagsForma {
 
 /**
  * Forma de transação em pílulas e, embaixo, as opções daquela forma em botões de escolha única (spec 006, US2). Sem
- * forma escolhida (lançamento antigo), só as pílulas aparecem.
+ * forma escolhida (lançamento antigo) ou com uma opção só, só as pílulas aparecem.
  */
 @Composable
 fun SeletorForma(
@@ -39,7 +39,8 @@ fun SeletorForma(
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         TituloSecao(stringResource(R.string.forma_titulo))
         SeletorPilulas<FormaTransacao?>(formas, forma, { it?.let(onForma) }, { f -> f?.let(TagsForma::forma).orEmpty() })
-        if (modalidades.isNotEmpty()) {
+        // Uma opção só não é escolha: o cartão some.
+        if (modalidades.size > 1) {
             Cartao(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(horizontal = 8.dp).semantics { selectableGroup() }) {
                     modalidades.forEach { (m, nome) ->
