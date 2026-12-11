@@ -103,6 +103,7 @@ Ficam registradas para não serem repetidas.
 
 | O que foi decidido | O que deu errado | Como ficou | O que aprendemos |
 | --- | --- | --- | --- |
+| Conferir os testes instrumentados só compilando o código deles | Um módulo novo de injeção duplicou repositórios do módulo de teste; só o CI pegou, ao montar o APK de testes | O módulo de teste deixou de fornecer o que o `ConsultasModule` já fornece; o gate local monta o APK de testes | Compilar não roda o Hilt dos testes: montar o APK (`assembleDebugAndroidTest`) antes de enviar |
 | Caixa de busca ligada direto ao texto do ViewModel | Ao digitar rápido, letras sumiam e o cursor voltava ao início, porque o valor voltava atrasado | A caixa guarda o próprio texto e só aceita o de fora sem foco | Campo de texto não deve depender de um valor que chega depois |
 | "Limpar filtros" apagava também o banco do extrato | A tela saía do extrato e virava a lista geral | O extrato guarda o banco e o mantém ao limpar | Filtro que define a tela não é filtro da pessoa |
 | Nuvem própria com Supabase e login | Muito código, testes e segurança para um serviço que nunca entrou no ar | Removida em 2026-12-08 | Validar como o serviço será mantido antes de construir |
