@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/Ep3rii/ContaCerta/compare/v1.3.1...v1.4.0) (2026-12-11)
+
+
+### Novidades
+
+* ajustes dos testadores: repetição com prazo, mês no Início e relatórios completos ([#106](https://github.com/Ep3rii/ContaCerta/issues/106)) ([4604029](https://github.com/Ep3rii/ContaCerta/commit/46040296c6219e0ef3f86dde9df7d6cb95446a23))
+
 ## [1.3.1](https://github.com/Ep3rii/ContaCerta/compare/v1.3.0...v1.3.1) (2026-12-11)
 
 
