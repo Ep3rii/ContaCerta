@@ -15,10 +15,10 @@
 
 ## Fase 3: relatórios (US3)
 
-- [ ] T008 `Periodo.anterior()` com testes
-- [ ] T009 `MontarRelatorio` e `CompromissosFuturos` no domínio, com testes
-- [ ] T010 `RelatorioRepository` e `VisaoGeralViewModel` com o relatório
-- [ ] T011 Peças dos blocos novos e screenshots da aba Relatórios
+- [X] T008 `Periodo.anterior()` com testes
+- [X] T009 `MontarRelatorio` e `CompromissosFuturos` no domínio, com testes
+- [X] T010 `RelatorioRepository` e `VisaoGeralViewModel` com o relatório
+- [X] T011 Peças dos blocos novos e screenshots da aba Relatórios
 
 ## Fase 4: exportação (US4)
 

@@ -8,9 +8,11 @@ import br.app.contacerta.domain.model.Lancamento
 import br.app.contacerta.domain.model.Money
 import br.app.contacerta.domain.model.TipoLancamento
 import br.app.contacerta.testutil.CadastroRepositoryFake
+import br.app.contacerta.testutil.ConfigRepositoryFake
 import br.app.contacerta.testutil.Dados
 import br.app.contacerta.testutil.LancamentoRepositoryFake
 import br.app.contacerta.testutil.PreferenciasRepositoryFake
+import br.app.contacerta.testutil.RelatorioRepositoryFake
 import br.app.contacerta.testutil.ResumoRepositoryFake
 import br.app.contacerta.ui.periodo.ControlePeriodo
 import kotlinx.coroutines.Dispatchers
@@ -46,6 +48,16 @@ class VisaoGeralViewModelTest {
         VisaoGeralViewModel(
             ControlePeriodo(prefs, ResumoRepositoryFake(lancamentos, cadastros), hoje),
             ResumoRepositoryFake(lancamentos, cadastros),
+            fontes(),
+        )
+
+    private fun fontes() =
+        FontesRelatorio(
+            RelatorioRepositoryFake(lancamentos),
+            ResumoRepositoryFake(lancamentos, cadastros),
+            cadastros,
+            ConfigRepositoryFake(),
+            hoje,
         )
 
     private suspend fun lancar(
@@ -168,11 +180,30 @@ class VisaoGeralViewModelTest {
                 VisaoGeralViewModel(
                     ControlePeriodo(prefs, ResumoRepositoryFake(lancamentos, cadastros), hoje),
                     ResumoRepositoryFake(lancamentos, cadastros, falhar = true),
+                    fontes(),
                 )
             backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.estado.collect {} }
             assertTrue(vm.estado.value.erro)
             assertFalse(vm.estado.value.vazio)
             vm.tentarNovamente()
             assertTrue(vm.estado.value.erro)
+        }
+
+    @Test
+    fun `relatorio do mes compara com o anterior e lista os maiores gastos (spec 014)`() =
+        runTest {
+            lancar("salario-nov", LocalDate(2026, 11, 1), entrada = 400_000)
+            lancar("salario", LocalDate(2026, 12, 1), entrada = 500_000)
+            lancar("mercado", LocalDate(2026, 12, 2), saida = 30_000)
+            lancar("feira", LocalDate(2026, 12, 3), saida = 10_000)
+            val vm = vm()
+            backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.estado.collect {} }
+            vm.escolherModo(ModoPeriodo.MES)
+            val r = vm.estado.value.relatorio
+            assertEquals(25, r.receitas.percentual)
+            assertEquals(listOf("mercado", "feira"), r.maioresGastos.map { it.descricao })
+            assertEquals(Money(500_000), r.receitasPorCategoria.single().valor)
+            assertEquals(6, r.compromissos.size)
+            assertEquals(Money(500_000), vm.estado.value.regra?.receitas)
         }
 }

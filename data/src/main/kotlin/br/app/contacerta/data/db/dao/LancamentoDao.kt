@@ -13,6 +13,17 @@ interface LancamentoDao {
     @Query("SELECT * FROM lancamentos WHERE deleted_at IS NULL ORDER BY data DESC, created_at DESC")
     fun observarAtivos(): Flow<List<LancamentoEntity>>
 
+    /** Lançamentos ativos entre os dias [inicio] e [fim] (dias desde 1970), em ordem de data. */
+    @Query("SELECT * FROM lancamentos WHERE deleted_at IS NULL AND data BETWEEN :inicio AND :fim ORDER BY data, created_at")
+    fun observarEntre(
+        inicio: Int,
+        fim: Int,
+    ): Flow<List<LancamentoEntity>>
+
+    /** Repetições ativas, para o relatório acompanhar mudanças. */
+    @Query("SELECT * FROM lancamentos WHERE repetir_dia IS NOT NULL AND deleted_at IS NULL")
+    fun observarRepetindo(): Flow<List<LancamentoEntity>>
+
     /** Busca o lançamento pelo [id], inclusive se estiver excluído; `null` se não existir. */
     @Query("SELECT * FROM lancamentos WHERE id = :id")
     suspend fun obter(id: String): LancamentoEntity?

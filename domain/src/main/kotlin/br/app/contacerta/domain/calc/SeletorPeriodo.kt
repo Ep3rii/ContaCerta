@@ -74,6 +74,9 @@ object SeletorPeriodo {
 
     private fun mesDe(data: LocalDate): ClosedRange<LocalDate> = YearMonth(data.year, data.month).let { it.firstDay..it.lastDay }
 
+    /** Período do mesmo tamanho imediatamente antes (spec 014, comparação dos relatórios); "Tudo" não tem anterior. */
+    fun anterior(atual: Periodo): Periodo? = if (atual.modo == ModoPeriodo.TUDO) null else mover(atual, -1)
+
     private fun moverDatas(
         atual: Periodo,
         passos: Int,

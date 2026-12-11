@@ -77,6 +77,7 @@ private fun Indicadores(
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         TotaisDoPeriodo(estado.resumo)
+        BlocoComparacao(estado.relatorio)
         estado.grafico?.let { g ->
             // Em "Todo o período", o subtítulo diz de quando a quando vão os lançamentos.
             val subtitulo =
@@ -111,6 +112,7 @@ private fun Indicadores(
                 }
             CartaoSecao(stringResource(R.string.vg_formas)) { RankingDespesas(formas, onAbrir = null) }
         }
+        BlocosDetalhados(estado.relatorio, estado.regra)
     }
 }
 
