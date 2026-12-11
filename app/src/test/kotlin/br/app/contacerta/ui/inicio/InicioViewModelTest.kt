@@ -118,6 +118,38 @@ class InicioViewModelTest {
         }
 
     @Test
+    fun `outro mes muda receitas, despesas e regra, mas nao o saldo de hoje`() =
+        runTest {
+            lancar("fevereiro", LocalDate(2026, 2, 10), entrada = 50_000)
+            lancar("salario", LocalDate(2026, 3, 1), entrada = 100_000)
+            val vm = vm()
+            vm.moverMes(-1)
+            val e = vm.estado.value
+            assertEquals(Periodo(2, 2026), e.mesResumo)
+            assertFalse(e.noMesAtual)
+            assertEquals(Periodo(3, 2026), e.mes, "o cabeçalho continua no mês de hoje")
+            assertEquals(Money(50_000), e.receitas)
+            assertEquals(Money(150_000), e.saldoTotal)
+            vm.voltarAoMesAtual()
+            assertEquals(Periodo(3, 2026), vm.estado.value.mesResumo)
+            assertTrue(vm.estado.value.noMesAtual)
+        }
+
+    @Test
+    fun `escolher mes e ano leva a outro ano e todos e ignorado`() =
+        runTest {
+            val vm = vm()
+            vm.escolherAno(2025)
+            vm.escolherMes(12)
+            assertEquals(Periodo(12, 2025), vm.estado.value.mesResumo)
+            vm.escolherMes(0)
+            vm.escolherAno(0)
+            assertEquals(Periodo(12, 2025), vm.estado.value.mesResumo)
+            vm.moverMes(1)
+            assertEquals(Periodo(1, 2026), vm.estado.value.mesResumo)
+        }
+
+    @Test
     fun `conta arquivada fica fora do saldo total`() =
         runTest {
             cadastros.contas.value =

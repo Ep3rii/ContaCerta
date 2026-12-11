@@ -5,11 +5,17 @@ import br.app.contacerta.domain.calc.ResultadoRegra
 import br.app.contacerta.domain.model.Money
 import br.app.contacerta.ui.lancamentos.ItemLancamento
 
-/** Estado do Início (spec 003, US2). Os valores do mês são sempre do mês atual, e não do período global. */
+/**
+ * Estado do Início (spec 003, US2). [mes] é o mês de hoje (cabeçalho); receitas, despesas e regra são do [mesResumo],
+ * que a pessoa pode trocar (spec 014, US2) sem mexer no período global.
+ */
 data class InicioUiState(
     val carregando: Boolean = true,
     val saudacao: Saudacao = Saudacao.BOM_DIA,
     val mes: Periodo = Periodo.TODOS,
+    val mesResumo: Periodo = Periodo.TODOS,
+    /** Anos com lançamentos, para a escolha de mês e ano. */
+    val anos: List<Int> = emptyList(),
     val saldoTotal: Money = Money.ZERO,
     val contas: Int = 0,
     val receitas: Money = Money.ZERO,
@@ -21,4 +27,7 @@ data class InicioUiState(
     /** A sincronização pede uma ação ou está parada há mais de 7 dias. */
     val avisoNuvem: Boolean = false,
     val erro: Boolean = false,
-)
+) {
+    /** O resumo está no mês de hoje (sem o atalho "Voltar para o mês atual"). */
+    val noMesAtual: Boolean get() = mesResumo == mes
+}

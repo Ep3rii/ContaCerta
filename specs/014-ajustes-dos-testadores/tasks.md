@@ -10,8 +10,8 @@
 
 ## Fase 2: mês no Início (US2)
 
-- [ ] T006 `InicioViewModel` com mês escolhido e testes
-- [ ] T007 Peça `SeletorDeMes`, "Voltar para o mês atual" e screenshots
+- [X] T006 `InicioViewModel` com mês escolhido e testes
+- [X] T007 Peça `SeletorDeMes`, "Voltar para o mês atual" e screenshots
 
 ## Fase 3: relatórios (US3)
 

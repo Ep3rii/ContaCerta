@@ -24,6 +24,10 @@
         <item quantity="other">em %1$d contas</item>
     </plurals>
     <string name="inicio_no_mes">%1$s do mês</string>
+    <string name="mes_anterior">Mês anterior</string>
+    <string name="mes_proximo">Próximo mês</string>
+    <string name="mes_escolher">Escolher mês e ano</string>
+    <string name="mes_voltar_atual">Mês atual</string>
     <string name="inicio_entrada">Entrada</string>
     <string name="inicio_saida">Saída</string>
     <string name="inicio_transferir">Transferir</string>
