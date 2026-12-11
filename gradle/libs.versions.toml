@@ -9,6 +9,8 @@ minSdk = "26"
 
 composeBom = "2026.12.00"
 activityCompose = "1.13.0"
+# Corrige o app fechar ao voltar com gesto com um menu aberto ("This input is not added to any dispatcher").
+navigationEvent = "1.2.0"
 coreKtx = "1.19.1"
 lifecycle = "2.11.1"
 navigation = "2.10.2"
@@ -46,6 +48,7 @@ ktlintGradle = "14.2.0"
 [libraries]
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
+androidx-navigationevent-compose = { module = "androidx.navigationevent:navigationevent-compose", version.ref = "navigationEvent" }
 androidx-lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycle" }
 androidx-lifecycle-viewmodel-compose = { module = "androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "lifecycle" }
 androidx-lifecycle-process = { module = "androidx.lifecycle:lifecycle-process", version.ref = "lifecycle" }
