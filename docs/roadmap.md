@@ -22,6 +22,7 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 | [005 Categorias e regra 50/30/20](../specs/005-categorias-e-regra/tasks.md) | Concluída |
 | [006 Formas de transação e visual próprio](../specs/006-transacoes-e-visual/tasks.md) | Concluída |
 | [007 Polimento visual](../specs/007-polimento-visual/spec.md) | Concluída |
+| [014 Ajustes dos testadores](../specs/014-ajustes-dos-testadores/spec.md) | Concluída |
 
 ## Entrega 1: categorias e telas
 
@@ -113,6 +114,16 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 - [X] V1 Auditoria completa no emulador, nos dois temas e com fonte ampliada ([spec 012](../specs/012-auditoria-visual/spec.md))
 - [X] V2 Período só no topo (fora do painel de filtros) e despesas da regra num cartão
 - [X] V3 Segunda auditoria: cartão, parcelas, transferência e faturas ([spec 013](../specs/013-auditoria-visual-2/spec.md))
+
+## Entrega 9: ajustes pedidos pelos testadores
+
+[Spec 014](../specs/014-ajustes-dos-testadores/spec.md)
+
+- [X] T1 Voltar com gesto com um menu aberto não fecha mais o app (v1.3.1)
+- [X] T2 Repetição por um prazo em meses (contrato de 6 meses ou 1 ano)
+- [X] T3 Escolher o mês e o ano do resumo no Início
+- [X] T4 Relatórios com comparação, receitas, contas, regra, maiores gastos, médias e compromissos
+- [X] T5 Exportar o relatório completo em PDF ou planilha
 
 ## Lançamento na Google Play
 

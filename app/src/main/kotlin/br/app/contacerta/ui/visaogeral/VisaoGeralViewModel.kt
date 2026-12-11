@@ -32,6 +32,7 @@ class VisaoGeralViewModel
     constructor(
         private val controlePeriodo: ControlePeriodo,
         private val resumos: ResumoRepository,
+        private val fontes: FontesRelatorio,
     ) : ViewModel() {
         private val tentativa = MutableStateFlow(0)
 
@@ -48,7 +49,8 @@ class VisaoGeralViewModel
                         resumos.observarGrafico(ep.periodo),
                         resumos.observarDespesasPorCategoria(ep.periodo),
                         resumos.observarDespesasPorForma(ep.periodo),
-                    ) { resumo, grafico, categorias, formas ->
+                        combine(fontes.observar(ep.periodo), fontes.observarRegra(ep.periodo), ::Pair),
+                    ) { resumo, grafico, categorias, formas, (relatorio, regra) ->
                         VisaoGeralUiState(
                             carregando = false,
                             periodo = ep.periodo,
@@ -57,6 +59,8 @@ class VisaoGeralViewModel
                             grafico = grafico,
                             categorias = RankingCategorias.rosca(categorias),
                             formas = formas.toList().sortedByDescending { it.second.cents },
+                            relatorio = relatorio,
+                            regra = regra,
                         )
                     }
                 }.catch { e ->

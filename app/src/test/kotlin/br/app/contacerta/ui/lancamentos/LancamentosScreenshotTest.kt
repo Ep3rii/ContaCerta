@@ -165,6 +165,14 @@ class LancamentosScreenshotTest {
             LancamentoFormConteudo(form.copy(form = f), AcoesForm())
         }
 
+    /** Repetição por 6 meses (spec 014): o prazo aparece logo abaixo da chave. */
+    @Test
+    @Config(qualifiers = "w411dp-h1300dp")
+    fun formularioRepetirComPrazo() =
+        capturar("formulario_repetir_prazo") {
+            LancamentoFormConteudo(form.copy(form = form.form.copy(repetir = true, repetirMesesTexto = "6")), AcoesForm())
+        }
+
     /** Fonte do sistema em 200% num aparelho estreito. */
     @Test
     @Config(qualifiers = "w360dp-h1600dp-xxhdpi")

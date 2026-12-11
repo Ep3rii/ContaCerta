@@ -10,17 +10,13 @@ import br.app.contacerta.data.escrita.MetadadosEscrita
 import br.app.contacerta.data.escrita.RelogioDeGravacao
 import br.app.contacerta.data.prefs.PreferenciasRepositoryImpl
 import br.app.contacerta.data.repo.CadastroRepositoryImpl
-import br.app.contacerta.data.repo.ConsultaLancamentosRepository
-import br.app.contacerta.data.repo.ConsultaLancamentosRepositoryImpl
 import br.app.contacerta.data.repo.LancamentoRepositoryImpl
 import br.app.contacerta.data.repo.MapeamentosSalvos
 import br.app.contacerta.data.repo.MapeamentosSalvosPrefs
-import br.app.contacerta.data.repo.ResumoRepositoryImpl
 import br.app.contacerta.data.security.CofreDaChaveDoBanco
 import br.app.contacerta.domain.repo.CadastroRepository
 import br.app.contacerta.domain.repo.LancamentoRepository
 import br.app.contacerta.domain.repo.PreferenciasRepository
-import br.app.contacerta.domain.repo.ResumoRepository
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -96,14 +92,4 @@ object DataModule {
         db: ContaCertaDatabase,
         meta: MetadadosEscrita,
     ): LancamentoRepository = LancamentoRepositoryImpl(db, meta)
-
-    /** Repositório das consultas de resumo (regras R1, S1, C1 e M1). */
-    @Provides
-    @Singleton
-    fun resumoRepository(db: ContaCertaDatabase): ResumoRepository = ResumoRepositoryImpl(db)
-
-    /** Lista filtrada e paginada (US3). */
-    @Provides
-    @Singleton
-    fun consultaLancamentos(db: ContaCertaDatabase): ConsultaLancamentosRepository = ConsultaLancamentosRepositoryImpl(db)
 }

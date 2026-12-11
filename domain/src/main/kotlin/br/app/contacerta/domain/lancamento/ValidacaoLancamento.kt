@@ -29,9 +29,7 @@ object ValidacaoLancamento {
         validarCategoria(form, categorias)?.let { erros[CampoLancamento.CATEGORIA] = it }
         validarSubcategoria(form, subcategorias)?.let { erros[CampoLancamento.SUBCATEGORIA] = it }
         if (form.grupoId == null) erros[CampoLancamento.GRUPO] = ErroCampo.OBRIGATORIO
-        if (form.criaParcelas && Parcelamento.quantidade(form.parcelasTexto) == null) {
-            erros[CampoLancamento.PARCELAS] = ErroCampo.PARCELAS_INVALIDAS
-        }
+        erros += errosDeQuantidade(form)
         if (form.observacao.trim().length > Lancamento.OBSERVACAO_MAX) {
             erros[CampoLancamento.OBSERVACAO] = ErroCampo.TEXTO_LONGO
         }
@@ -40,6 +38,17 @@ object ValidacaoLancamento {
 
     /** Valor interpretado (sempre positivo) ou `null` se inválido. */
     fun valor(texto: String): Money? = MoedaBr.interpretar(texto)?.takeIf { validarValor(texto) == null }
+
+    /** Parcelas de uma compra nova e prazo de uma repetição: números dentro do intervalo aceito. */
+    private fun errosDeQuantidade(form: FormularioLancamento): Map<CampoLancamento, ErroCampo> =
+        buildMap {
+            if (form.criaParcelas && Parcelamento.quantidade(form.parcelasTexto) == null) {
+                put(CampoLancamento.PARCELAS, ErroCampo.PARCELAS_INVALIDAS)
+            }
+            if (form.repetir && PrazoRepeticao.ler(form.repetirMesesTexto) == PrazoRepeticao.Leitura.Invalido) {
+                put(CampoLancamento.REPETIR_MESES, ErroCampo.PRAZO_INVALIDO)
+            }
+        }
 
     private fun validarDestino(
         form: FormularioLancamento,

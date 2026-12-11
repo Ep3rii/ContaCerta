@@ -114,7 +114,28 @@ class MigracaoTest {
         }
     }
 
+    @Test
+    fun migra_de_6_para_7_mantendo_a_repeticao_sem_prazo() {
+        helper.createDatabase(NOME_7, 6).use { v6 ->
+            v6.execSQL(
+                "INSERT INTO lancamentos (id, data, tipo, conta_id, descricao, descricao_norm, categoria_id, grupo_id, entrada, saida, " +
+                    "transf_entrada, transf_saida, origem, eh_transferencia, dedupe_key, created_at, updated_at, device_id, dirty, " +
+                    "repetir_dia) " +
+                    "VALUES ('l', 20522, 'ENTRADA', 'c', 'Salário', 'salario', 'cat', 'g', 300000, 0, 0, 0, 'MANUAL', 0, 'k', 1, 1, 'd', 1, 5)",
+            )
+        }
+        helper.runMigrationsAndValidate(NOME_7, 7, true).use { v7 ->
+            v7.query("SELECT entrada, repetir_dia, repetir_ate FROM lancamentos WHERE id = 'l'").use { c ->
+                c.moveToFirst()
+                assertEquals(300000L, c.getLong(0))
+                assertEquals(5, c.getInt(1))
+                assertEquals(true, c.isNull(2))
+            }
+        }
+    }
+
     private companion object {
+        const val NOME_7 = "migracao-teste-7.db"
         const val NOME_6 = "migracao-teste-6.db"
         const val NOME_4 = "migracao-teste-4.db"
         const val NOME_5 = "migracao-teste-5.db"

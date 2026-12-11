@@ -112,14 +112,8 @@ class LancamentoFormViewModel
             if (tipo != null) onTipo(tipo) else recalcularListas()
         }
 
-        private suspend fun novoFormulario(): FormularioLancamento {
-            val contas = cadastros.observarContas().first().filter { !it.arquivada }
-            return FormularioLancamento(
-                tipo = TipoLancamento.SAIDA,
-                data = hoje.data(),
-                contaId = contas.firstOrNull()?.id,
-            ).comForma(lancamentos.ultimaForma() ?: FormaTransacao.PIX)
-        }
+        private suspend fun novoFormulario(): FormularioLancamento =
+            FormularioLancamento.novo(hoje.data(), cadastros.observarContas().first(), lancamentos.ultimaForma())
 
         private suspend fun carregarExistente(origem: Id): FormularioLancamento? {
             val dataDuplicada = duplicarDe?.let { hoje.data() }
@@ -193,7 +187,11 @@ class LancamentoFormViewModel
 
         fun onModalidade(modalidade: Modalidade): Unit = editar(null) { it.comModalidade(modalidade).copy(repetir = false) }
 
-        fun onParcelas(texto: String): Unit = editar(CampoLancamento.PARCELAS) { it.copy(parcelasTexto = texto) }
+        /** Quantidade de parcelas ou prazo da repetição em meses (os dois campos só aceitam números). */
+        fun onQuantidade(
+            campo: CampoLancamento,
+            texto: String,
+        ): Unit = editar(campo) { it.comQuantidade(campo, texto) }
 
         fun cancelarEscopo(): Unit = _estado.update { it.copy(perguntandoEscopo = false) }
 

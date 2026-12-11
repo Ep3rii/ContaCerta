@@ -9,16 +9,12 @@ import br.app.contacerta.data.di.DataModule
 import br.app.contacerta.data.escrita.MetadadosEscrita
 import br.app.contacerta.data.prefs.PreferenciasRepositoryImpl
 import br.app.contacerta.data.repo.CadastroRepositoryImpl
-import br.app.contacerta.data.repo.ConsultaLancamentosRepository
-import br.app.contacerta.data.repo.ConsultaLancamentosRepositoryImpl
 import br.app.contacerta.data.repo.LancamentoRepositoryImpl
 import br.app.contacerta.data.repo.MapeamentosSalvos
 import br.app.contacerta.data.repo.MapeamentosSalvosPrefs
-import br.app.contacerta.data.repo.ResumoRepositoryImpl
 import br.app.contacerta.domain.repo.CadastroRepository
 import br.app.contacerta.domain.repo.LancamentoRepository
 import br.app.contacerta.domain.repo.PreferenciasRepository
-import br.app.contacerta.domain.repo.ResumoRepository
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -29,6 +25,7 @@ import javax.inject.Singleton
 
 /** Substitui o banco criptografado por um banco em memória nos testes de UI. */
 @Module
+// Resumos, lista e relatório vêm do ConsultasModule, que usa o banco em memória daqui.
 @TestInstallIn(components = [SingletonComponent::class], replaces = [DataModule::class])
 object TesteDataModule {
     @Provides
@@ -79,12 +76,4 @@ object TesteDataModule {
         db: ContaCertaDatabase,
         meta: MetadadosEscrita,
     ): LancamentoRepository = LancamentoRepositoryImpl(db, meta)
-
-    @Provides
-    @Singleton
-    fun resumos(db: ContaCertaDatabase): ResumoRepository = ResumoRepositoryImpl(db)
-
-    @Provides
-    @Singleton
-    fun consulta(db: ContaCertaDatabase): ConsultaLancamentosRepository = ConsultaLancamentosRepositoryImpl(db)
 }

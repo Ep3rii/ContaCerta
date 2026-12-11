@@ -76,7 +76,7 @@ fun LancamentoFormScreen(
                 onRepetir = viewModel::onRepetir,
                 onForma = viewModel::onForma,
                 onModalidade = viewModel::onModalidade,
-                onParcelas = viewModel::onParcelas,
+                onQuantidade = viewModel::onQuantidade,
                 onEscopo = viewModel::salvarParcelas,
                 onCancelarEscopo = viewModel::cancelarEscopo,
                 onSalvar = viewModel::salvar,
@@ -152,7 +152,7 @@ fun LancamentoFormConteudo(
                 acoes.onForma,
                 acoes.onModalidade,
             )
-            ParcelasDoFormulario(estado, acoes.onParcelas)
+            ParcelasDoFormulario(estado) { acoes.onQuantidade(CampoLancamento.PARCELAS, it) }
             if (f.tipo == TipoLancamento.SAIDA) {
                 SeletorFaixaRegra(
                     estado.faixa,

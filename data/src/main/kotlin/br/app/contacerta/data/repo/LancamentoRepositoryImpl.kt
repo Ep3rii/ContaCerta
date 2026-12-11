@@ -79,7 +79,11 @@ class LancamentoRepositoryImpl(
                 val podeCopiar = repetindo.size == origens.size && copias.all { dao.obter(it.id) == null }
                 val agora = meta.agora()
                 val aparelho = meta.deviceId()
-                dao.upsertTodos(repetindo.map { it.copy(repetirDia = null, updatedAt = agora, deviceId = aparelho, dirty = true) })
+                dao.upsertTodos(
+                    repetindo.map {
+                        it.copy(repetirDia = null, repetirAte = null, updatedAt = agora, deviceId = aparelho, dirty = true)
+                    },
+                )
                 if (podeCopiar) dao.upsertTodos(copias.map { paraEntidade(it) })
                 podeCopiar
             }
@@ -190,6 +194,7 @@ class LancamentoRepositoryImpl(
             dirty = true,
             serverRevision = atual?.serverRevision,
             repetirDia = l.repetirDia,
+            repetirAte = l.repetirAte?.toEpochDays()?.toInt(),
             forma = l.forma?.name,
             modalidade = l.modalidade?.name,
             parcelamentoId = l.parcelamentoId,

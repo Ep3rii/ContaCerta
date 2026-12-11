@@ -4,8 +4,16 @@
 
 <img src="../imagens/relatorios.png" width="260" alt="Tela: Relatórios">
 
-> Fica na aba **Relatórios**. O **Início** mostra o saldo total das contas ativas, o mês atual, a regra 50/30/20 e as
-> três últimos lançamentos. **Ver todas** abre a lista completa, e o menu no topo abre a tela **Mais**.
+> Fica na aba **Relatórios**. O **Início** mostra o saldo total das contas ativas, o resumo de um mês (receitas,
+> despesas e regra 50/30/20) e os três últimos lançamentos. **Ver todas** abre a lista completa, e o menu no topo abre
+> a tela **Mais**.
+
+## Mês no Início
+
+O resumo do Início abre no mês atual. As setas no cartão de saldo vão para o mês anterior ou o seguinte, e tocar no
+nome do mês abre a escolha de mês e ano. Receitas, despesas e a regra 50/30/20 acompanham o mês escolhido; o saldo
+total continua sendo o de hoje. Fora do mês atual aparece o atalho **Mês atual**. A escolha vale só para o Início:
+os relatórios e a lista continuam com o período deles.
 
 Guia da User Story 2 da [spec 001](../../specs/001-controle-financas-pessoais/spec.md).
 
@@ -51,6 +59,24 @@ recebida (divergência D1).
 Sem lançamentos no período, a tela explica que não há nada para mostrar; sem despesas, os gráficos de
 categoria mostram "Nenhuma despesa registrada neste período" (US2-5). Leitores de tela (TalkBack) leem os
 gráficos como texto: cada barra com as datas, as receitas e as despesas, cada categoria com percentual e valor.
+
+## Relatório completo
+
+Abaixo dos gráficos, a aba mostra também (spec 014):
+
+| Bloco | O que mostra |
+| --- | --- |
+| Comparação com o período anterior | Receitas, despesas e saldo do período de mesmo tamanho logo antes, com a variação em %. Não aparece em "Todo o período" |
+| De onde veio o dinheiro | Receitas por categoria |
+| Por onde o dinheiro saiu | Despesas por conta ou cartão |
+| Regra 50/30/20 do período | Quanto foi para cada faixa, em % da renda do período |
+| Maiores gastos | Os 5 maiores lançamentos de saída |
+| Médias | Gasto médio por dia (num mês em andamento, só os dias que já passaram) e valor médio de cada gasto |
+| Compromissos dos próximos 6 meses | Parcelas, lançamentos com data futura e as próximas repetições, respeitando o prazo delas |
+
+**Exportar relatório** gera tudo isso num arquivo, para o período escolhido: **PDF** (A4, pronto para ler, imprimir ou
+mandar) ou **Planilha** (.xlsx, uma aba por bloco e mais uma com os lançamentos do período). Escolha **Salvar em
+arquivo** ou **Compartilhar**. Os números são os mesmos da tela.
 
 ## Conferência com a planilha
 

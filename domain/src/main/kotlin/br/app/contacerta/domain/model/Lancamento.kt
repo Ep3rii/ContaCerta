@@ -29,6 +29,8 @@ data class Lancamento(
     val transferenciaId: Id? = null,
     val ehTransferencia: Boolean = false,
     val repetirDia: Int? = null,
+    /** Último dia em que a repetição ainda cria uma cópia (spec 014); `null` repete sem fim. */
+    val repetirAte: LocalDate? = null,
     /** Forma de transação; `null` nos lançamentos antigos ("Não informada"). */
     val forma: FormaTransacao? = null,
     val modalidade: Modalidade? = null,

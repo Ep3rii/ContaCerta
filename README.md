@@ -47,8 +47,8 @@ App Android gratuito para registrar gastos, acompanhar contas e seguir a regra 5
 
 | | Funcionalidade | Guia |
 | :---: | --- | --- |
-| 💸 | Entradas, saídas e transferências, com forma de transação, parcelas, cartão de crédito, repetição mensal e desfazer | [Lançamentos](docs/guias/lancamentos.md) |
-| 📊 | Receitas e despesas por semana, mês, ano ou datas escolhidas, com gráfico que acompanha o período | [Relatórios](docs/guias/visao-geral.md) |
+| 💸 | Entradas, saídas e transferências, com forma de transação, parcelas, cartão de crédito, repetição mensal (sem fim ou por N meses) e desfazer | [Lançamentos](docs/guias/lancamentos.md) |
+| 📊 | Receitas e despesas por semana, mês, ano ou datas escolhidas, com gráfico, comparação com o período anterior, maiores gastos, médias e compromissos futuros; relatório completo em PDF ou planilha; resumo de qualquer mês no Início | [Relatórios](docs/guias/visao-geral.md) |
 | 🎯 | Regra 50/30/20 por categoria, com nomes e metas ajustáveis e alertas; guardar na poupança conta como Futuro | [Regra 50/30/20](docs/guias/regra-50-30-20.md) |
 | 💳 | Cartão de crédito com faturas, pagamento total ou parcial e compras parceladas | [Contas e categorias](docs/guias/contas-e-cadastros.md) |
 | 🏦 | Saldo de cada conta, extrato por banco com o saldo atual, categorias de entrada e de saída e subcategorias do seu jeito | [Contas e categorias](docs/guias/contas-e-cadastros.md) |

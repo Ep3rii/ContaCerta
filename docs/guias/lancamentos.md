@@ -43,6 +43,9 @@ R$ 999.999.999,99.
 - **Repetir todo mês**: quando a data do mês seguinte chega e você abre o app, ele cria uma cópia do lançamento mais
   recente. Para mudar o valor dali em diante, edite o mais recente; para parar, desligue a opção nele ou exclua-o.
   Com uma data passada (até um ano), os meses até hoje são criados na hora.
+- **Por quantos meses**: ao ligar "Repetir todo mês", diga por quantos meses (contando o deste lançamento) ele deve
+  repetir, de 1 a 120. Um contrato de 6 meses gera exatamente 6 lançamentos e para sozinho, mesmo que o app fique
+  fechado. Deixe vazio para repetir sem fim. Ao editar o mais recente, o campo mostra quantos meses ainda faltam.
 - **Sugestão**: ao digitar a descrição de um lançamento novo, o app procura o lançamento mais recente
   do mesmo tipo, com a mesma descrição (sem diferenciar maiúsculas e acentos) ou, se não houver, com as mesmas 3
   primeiras palavras, e sugere a categoria, a subcategoria e a regra dele (FR-004). Escolher uma

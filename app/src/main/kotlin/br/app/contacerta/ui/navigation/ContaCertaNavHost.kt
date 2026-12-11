@@ -120,7 +120,15 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
                 )
             }
             tela(Destino.RELATORIOS.rota) {
-                VisaoGeralScreen(onAbrirCategoria = { navController.abrir(RotaRegra.detalhe(it)) })
+                VisaoGeralScreen(
+                    onAbrirCategoria = { navController.abrir(RotaRegra.detalhe(it)) },
+                    onMensagem = { m ->
+                        escopo.launch {
+                            snackbar.currentSnackbarData?.dismiss()
+                            snackbar.showSnackbar(m)
+                        }
+                    },
+                )
             }
             tela(ROTA_LANCAMENTOS) {
                 LancamentosScreen(

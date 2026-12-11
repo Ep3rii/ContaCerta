@@ -24,6 +24,25 @@
         <item quantity="other">em %1$d contas</item>
     </plurals>
     <string name="inicio_no_mes">%1$s do mês</string>
+    <string name="comparacao_subiu">↑ %1$d%% em relação a %2$s no período anterior</string>
+    <string name="comparacao_caiu">↓ %1$d%% em relação a %2$s no período anterior</string>
+    <string name="comparacao_igual">Igual ao período anterior (%1$s)</string>
+    <string name="comparacao_sem_base">Período anterior: %1$s</string>
+    <string name="compromissos_nada">Nada previsto</string>
+    <string name="vg_comparacao">Comparação com o período anterior</string>
+    <string name="vg_receitas_categorias">De onde veio o dinheiro</string>
+    <string name="vg_despesas_contas">Por onde o dinheiro saiu</string>
+    <string name="vg_regra_periodo">Regra 50/30/20 do período</string>
+    <string name="vg_maiores_gastos">Maiores gastos</string>
+    <string name="vg_medias">Médias</string>
+    <string name="vg_media_dia">Gasto médio por dia</string>
+    <string name="vg_media_gasto">Valor médio de cada gasto</string>
+    <string name="vg_compromissos">Compromissos dos próximos 6 meses</string>
+    <string name="vg_compromissos_sub">Parcelas, lançamentos com data futura e repetições</string>
+    <string name="mes_anterior">Mês anterior</string>
+    <string name="mes_proximo">Próximo mês</string>
+    <string name="mes_escolher">Escolher mês e ano</string>
+    <string name="mes_voltar_atual">Mês atual</string>
     <string name="inicio_entrada">Entrada</string>
     <string name="inicio_saida">Saída</string>
     <string name="inicio_transferir">Transferir</string>
@@ -76,7 +95,10 @@
     <string name="form_salvar_saida">Salvar saída</string>
     <string name="form_salvar_transferencia">Salvar transferência</string>
     <string name="form_repetir">Repetir todo mês</string>
-    <string name="form_repetir_ajuda">O próximo é criado quando a data chegar e você abrir o app. Para parar, desligue no lançamento mais recente.</string>
+    <string name="form_repetir_ajuda">O próximo é criado quando a data chegar e você abrir o app. Para parar antes do prazo, desligue no lançamento mais recente.</string>
+    <string name="form_repetir_meses">Por quantos meses (contando este)</string>
+    <string name="form_repetir_sem_fim">Sem fim</string>
+    <string name="erro_prazo_repeticao">De 1 a 120 meses, ou vazio para não ter fim</string>
     <string name="erro_repeticao_antiga">Para repetir, use uma data do último ano</string>
     <string name="form_salvo_no_aparelho">Fica salvo no aparelho, mesmo sem internet</string>
     <string name="campo_data">Data</string>
@@ -136,6 +158,7 @@
     <!-- Visão geral (US2) -->
     <string name="vg_receitas">Receitas</string>
     <string name="vg_despesas">Despesas</string>
+    <string name="vg_saldo">Saldo</string>
     <string name="vg_sobrou">Sobrou</string>
     <string name="vg_faltou">Faltou</string>
     <string name="vg_transferido">Transferido entre contas:</string>
@@ -368,6 +391,11 @@
 
     <!-- Exportação (US4) -->
     <string name="exportar">Exportar</string>
+    <string name="relatorio_exportar">Exportar relatório</string>
+    <string name="relatorio_exportar_texto">Todos os blocos desta tela e a lista de lançamentos do período, num arquivo para guardar ou enviar.</string>
+    <string name="relatorio_pdf">PDF</string>
+    <string name="relatorio_planilha">Planilha</string>
+    <string name="relatorio_salvo">Relatório salvo</string>
     <string name="exportar_csv">Exportar CSV</string>
     <string name="exportar_xlsx">Exportar XLSX</string>
     <string name="exportar_como_titulo">Exportar %1$s</string>

@@ -60,6 +60,7 @@ fun LancamentoEntity.paraDominio(): Lancamento =
         transferenciaId = transferenciaId,
         ehTransferencia = ehTransferencia,
         repetirDia = repetirDia,
+        repetirAte = repetirAte?.let { LocalDate.fromEpochDays(it) },
         forma = forma?.let { f -> FormaTransacao.entries.firstOrNull { it.name == f } },
         modalidade = modalidade?.let { m -> Modalidade.entries.firstOrNull { it.name == m } },
         parcelamentoId = parcelamentoId,

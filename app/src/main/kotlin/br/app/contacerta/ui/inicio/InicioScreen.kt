@@ -23,11 +23,13 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import br.app.contacerta.R
 import br.app.contacerta.domain.model.TipoLancamento
 import br.app.contacerta.ui.components.AcaoRapida
+import br.app.contacerta.ui.components.AcoesMes
 import br.app.contacerta.ui.components.AvisoDiscreto
 import br.app.contacerta.ui.components.CabecalhoInicio
 import br.app.contacerta.ui.components.CartaoResumoRegra
 import br.app.contacerta.ui.components.CartaoSaldo
 import br.app.contacerta.ui.components.EstadoErro
+import br.app.contacerta.ui.components.nomeCurto
 
 /** Início (spec 003, US2): saldo, mês atual, ações rápidas, regra 50/30/20 e últimas transações. */
 @Composable
@@ -36,7 +38,8 @@ fun InicioScreen(
     viewModel: InicioViewModel = hiltViewModel(),
 ) {
     val estado by viewModel.estado.collectAsStateWithLifecycle()
-    InicioConteudo(estado, acoes, viewModel::tentarNovamente)
+    val acoesMes = AcoesMes(viewModel::moverMes, viewModel::escolherMes, viewModel::escolherAno, viewModel::voltarAoMesAtual)
+    InicioConteudo(estado, acoes, viewModel::tentarNovamente, acoesMes)
 }
 
 /** Conteúdo sem ViewModel (usado nos screenshots). */
@@ -45,6 +48,7 @@ fun InicioConteudo(
     estado: InicioUiState,
     acoes: AcoesInicio,
     onTentarNovamente: () -> Unit = {},
+    acoesMes: AcoesMes = AcoesMes(),
 ) {
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 12.dp),
@@ -58,9 +62,9 @@ fun InicioConteudo(
                 if (estado.avisoNuvem) {
                     AvisoDiscreto(stringResource(R.string.inicio_aviso_nuvem), acoes.onNuvem, Modifier.testTag(TagsInicio.AVISO_NUVEM))
                 }
-                CartaoSaldo(estado, acoes)
+                CartaoSaldo(estado, acoes, acoesMes)
                 AcoesRapidas(acoes.onNovo)
-                CartaoResumoRegra(estado.regra, acoes.onRegra)
+                CartaoResumoRegra(estado.regra, acoes.onRegra, nomeCurto(estado.mesResumo).takeIf { !estado.noMesAtual })
                 UltimasTransacoes(estado.ultimas, acoes)
             }
         }

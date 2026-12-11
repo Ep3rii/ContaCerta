@@ -29,7 +29,9 @@ class CarregarFormulario(
         val data = duplicarCom ?: l.data
         val form = if (l.transferenciaId != null) deTransferenciaEmPar(l, l.transferenciaId, data) else deLinhaUnica(l, data)
         // A cópia de um lançamento que repete não começa outra repetição.
-        val copia = form?.copy(repetir = duplicarCom == null && l.repetirDia != null)
+        val repete = duplicarCom == null && l.repetirDia != null
+        val meses = l.repetirAte?.takeIf { repete }?.let { PrazoRepeticao.mesesRestantes(l.data, it).toString() }.orEmpty()
+        val copia = form?.copy(repetir = repete, repetirMesesTexto = meses)
         // A cópia de uma parcela é um gasto à vista; editar mostra qual parcela é.
         return when {
             l.parcelamentoId == null -> copia

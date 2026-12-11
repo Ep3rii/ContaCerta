@@ -56,4 +56,6 @@ data class LancamentoEntity(
     @ColumnInfo(name = "parcelamento_id") val parcelamentoId: String? = null,
     val parcela: Int? = null,
     val parcelas: Int? = null,
+    /** Último dia da repetição, em dias desde 1970 (spec 014); `null` repete sem fim. */
+    @ColumnInfo(name = "repetir_ate") val repetirAte: Int? = null,
 )
