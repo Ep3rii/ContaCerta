@@ -55,6 +55,7 @@ Continuam valendo. Antes de mudar uma delas, leia o motivo.
 | Data | Decisão | Por que deu certo |
 | --- | --- | --- |
 | 2026-12-04 | Guardar tudo no aparelho, com o banco criptografado | O app funciona sem internet e sem cadastro |
+| 2026-12-10 | `androidx.navigationevent` 1.2.0 fixado no app | Com a 1.1.2, o gesto de voltar com um menu aberto fechava o app (achado pelos testadores em Mais → Exportar) |
 | 2026-12-10 | Página do app com a divisão 50/30/20 interativa, telas e fontes copiadas do app na publicação | Uma ideia central (a regra) em vez de uma vitrine genérica; as imagens acompanham os testes de tela sem cópia no git |
 | 2026-12-10 | Kotlin 2.5 com o `kotlin-metadata-jvm` do processador do Hilt seguindo a versão do Kotlin | O Hilt 2.61 trazia a 2.3 dessa biblioteca, que não lê os metadados da 2.5; não foi preciso esperar um Hilt novo |
 | 2026-12-10 | Apache POI 6, testado lendo `.xls` num emulador Android 8 | A falha antiga do PR #19 era o emulador do CI que não ligava, não o POI |
