@@ -76,7 +76,10 @@
     <string name="form_salvar_saida">Salvar saída</string>
     <string name="form_salvar_transferencia">Salvar transferência</string>
     <string name="form_repetir">Repetir todo mês</string>
-    <string name="form_repetir_ajuda">O próximo é criado quando a data chegar e você abrir o app. Para parar, desligue no lançamento mais recente.</string>
+    <string name="form_repetir_ajuda">O próximo é criado quando a data chegar e você abrir o app. Para parar antes do prazo, desligue no lançamento mais recente.</string>
+    <string name="form_repetir_meses">Por quantos meses (contando este)</string>
+    <string name="form_repetir_sem_fim">Sem fim</string>
+    <string name="erro_prazo_repeticao">De 1 a 120 meses, ou vazio para não ter fim</string>
     <string name="erro_repeticao_antiga">Para repetir, use uma data do último ano</string>
     <string name="form_salvo_no_aparelho">Fica salvo no aparelho, mesmo sem internet</string>
     <string name="campo_data">Data</string>

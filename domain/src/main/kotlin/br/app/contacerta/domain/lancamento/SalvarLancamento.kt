@@ -10,6 +10,7 @@ import br.app.contacerta.domain.model.TipoLancamento
 import br.app.contacerta.domain.model.novoIdAleatorio
 import br.app.contacerta.domain.repo.FalhaDeGravacaoException
 import br.app.contacerta.domain.repo.LancamentoRepository
+import kotlinx.datetime.LocalDate
 
 private val gerarUuid: () -> String = { novoIdAleatorio() }
 
@@ -79,6 +80,7 @@ class SalvarLancamento(
             saida = if (form.tipo == TipoLancamento.SAIDA) valor else Money.ZERO,
             observacao = form.observacao.trim().ifEmpty { null },
             repetirDia = repetirDia(form, originais.firstOrNull()),
+            repetirAte = repetirAte(form),
             origem = originais.firstOrNull()?.origem ?: OrigemLancamento.MANUAL,
             importacaoId = originais.firstOrNull()?.importacaoId,
             forma = form.forma,
@@ -93,7 +95,7 @@ class SalvarLancamento(
         originais: List<Lancamento>,
     ) {
         val quantidade = validado(Parcelamento.quantidade(form.parcelasTexto), CampoLancamento.PARCELAS)
-        val primeira = simples(form, valor, null, originais).copy(repetirDia = null)
+        val primeira = simples(form, valor, null, originais).copy(repetirDia = null, repetirAte = null)
         val parcelamentoId = novoId()
         val valores = Parcelamento.dividir(valor, quantidade)
         val parcelas =
@@ -117,7 +119,7 @@ class SalvarLancamento(
         original: Lancamento,
         escopo: EscopoParcela,
     ) {
-        val editada = simples(form, valor, original, listOf(original)).copy(repetirDia = null)
+        val editada = simples(form, valor, original, listOf(original)).copy(repetirDia = null, repetirAte = null)
         val alvos =
             Parcelamento.alvos(
                 repo.obterParcelamento(validado(original.parcelamentoId, CampoLancamento.PARCELAS)),
@@ -175,6 +177,7 @@ class SalvarLancamento(
                 transferenciaId = transferenciaId,
                 ehTransferencia = true,
                 repetirDia = repetirDia(form, originais.firstOrNull()),
+                repetirAte = repetirAte(form),
                 origem = originais.firstOrNull()?.origem ?: OrigemLancamento.MANUAL,
                 importacaoId = originais.firstOrNull()?.importacaoId,
                 forma = form.forma,
@@ -227,6 +230,7 @@ class SalvarLancamento(
                 grupoId = validado(form.grupoId, CampoLancamento.GRUPO),
                 observacao = form.observacao.trim().ifEmpty { null },
                 repetirDia = repetirDia(form, o),
+                repetirAte = repetirAte(form),
                 entrada = if (o.entrada.isPositive) valor else Money.ZERO,
                 saida = if (o.saida.isPositive) valor else Money.ZERO,
                 transfEntrada = if (o.transfEntrada.isPositive) valor else Money.ZERO,
@@ -246,7 +250,19 @@ class SalvarLancamento(
     private fun repetirDia(
         form: FormularioLancamento,
         original: Lancamento?,
-    ): Int? = if (form.repetir) original?.repetirDia?.takeIf { original.data == form.data } ?: form.data?.day else null
+    ): Int? =
+        if (form.repetir && PrazoRepeticao.ler(form.repetirMesesTexto) != PrazoRepeticao.Leitura.Meses(1)) {
+            original?.repetirDia?.takeIf { original.data == form.data } ?: form.data?.day
+        } else {
+            null
+        }
+
+    /** Fim da repetição "por N meses" (spec 014); um mês só não repete, e vazio repete sem fim. */
+    private fun repetirAte(form: FormularioLancamento): LocalDate? {
+        val meses = (PrazoRepeticao.ler(form.repetirMesesTexto) as? PrazoRepeticao.Leitura.Meses)?.quantidade?.takeIf { it > 1 }
+        val data = form.data
+        return if (form.repetir && data != null && meses != null) PrazoRepeticao.ate(data, meses) else null
+    }
 
     /**
      * Se a categoria escolhida for "TRANSF ENTRADA" ou "TRANSF SAIDA", cada lado recebe a sua (padrão da

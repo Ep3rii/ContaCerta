@@ -8,6 +8,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import br.app.contacerta.R
 import br.app.contacerta.domain.lancamento.CampoLancamento
@@ -84,6 +85,18 @@ internal fun LinhasLancamento(
             Modifier.testTag(TagsFormulario.REPETIR),
         )
         DivisorCartao()
+        if (f.repetir) {
+            LinhaTexto(
+                rotulo = stringResource(R.string.form_repetir_meses),
+                texto = f.repetirMesesTexto,
+                onTextoChange = { t -> acoes.onQuantidade(CampoLancamento.REPETIR_MESES, t.filter(Char::isDigit).take(3)) },
+                erro = estado.erro(CampoLancamento.REPETIR_MESES),
+                modifier = Modifier.testTag(TagsFormulario.REPETIR_MESES),
+                teclado = KeyboardType.Number,
+                exemplo = stringResource(R.string.form_repetir_sem_fim),
+            )
+            DivisorCartao()
+        }
     }
     LinhaTexto(
         rotulo = stringResource(R.string.campo_observacao),
@@ -141,4 +154,5 @@ private fun mensagemErro(e: ErroCampo): Int =
         ErroCampo.CATEGORIA_INCOMPATIVEL -> R.string.erro_categoria_incompativel
         ErroCampo.REPETICAO_ANTIGA -> R.string.erro_repeticao_antiga
         ErroCampo.PARCELAS_INVALIDAS -> R.string.erro_parcelas
+        ErroCampo.PRAZO_INVALIDO -> R.string.erro_prazo_repeticao
     }

@@ -6,6 +6,7 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
@@ -15,7 +16,10 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 
-/** Linha com texto digitável; tocar em qualquer ponto dela dá foco ao campo. [teclado] escolhe letras ou números. */
+/**
+ * Linha com texto digitável; tocar em qualquer ponto dela dá foco ao campo. [teclado] escolhe letras ou números, e
+ * [exemplo] aparece apagado enquanto o campo está vazio.
+ */
 @Composable
 fun LinhaTexto(
     rotulo: String,
@@ -25,6 +29,7 @@ fun LinhaTexto(
     modifier: Modifier = Modifier,
     umaLinha: Boolean = true,
     teclado: KeyboardType = KeyboardType.Text,
+    exemplo: String? = null,
 ) {
     BasicTextField(
         state = rememberTextoSincronizado(texto, onTextoChange),
@@ -38,6 +43,15 @@ fun LinhaTexto(
                 imeAction = if (umaLinha) ImeAction.Next else ImeAction.Default,
             ),
         modifier = modifier.fillMaxWidth().semantics { erro?.let { error(it) } },
-        decorator = { campo -> LinhaFormulario(rotulo, erro) { m -> Box(m, propagateMinConstraints = true) { campo() } } },
+        decorator = { campo ->
+            LinhaFormulario(rotulo, erro) { m ->
+                Box(m, propagateMinConstraints = true) {
+                    if (texto.isEmpty() && exemplo != null) {
+                        Text(exemplo, style = estiloValor(), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    campo()
+                }
+            }
+        },
     )
 }

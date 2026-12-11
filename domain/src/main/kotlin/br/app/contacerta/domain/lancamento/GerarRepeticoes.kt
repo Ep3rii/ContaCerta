@@ -13,7 +13,8 @@ import java.util.UUID
 
 /**
  * Repetição mensal (spec 003, FR-011). Só o lançamento mais recente da série tem `repetirDia`; quando chega a data
- * do mês seguinte, ele é copiado e a marca passa para a cópia. Excluir ou desmarcar o mais recente encerra a série.
+ * do mês seguinte, ele é copiado e a marca passa para a cópia. Excluir ou desmarcar o mais recente encerra a série,
+ * e um prazo ([Lancamento.repetirAte], spec 014) também.
  */
 class GerarRepeticoes(
     private val repo: LancamentoRepository,
@@ -42,7 +43,7 @@ class GerarRepeticoes(
         hoje: LocalDate,
     ) {
         var atual = inicio
-        while (proximaData(atual.first()) <= hoje) {
+        while (proximaData(atual.first()).let { it <= hoje && dentroDoPrazo(atual.first(), it) }) {
             val copias = copiar(atual)
             if (!repo.avancarRepeticao(atual.map { it.id }, copias)) return
             atual = copias
@@ -51,12 +52,15 @@ class GerarRepeticoes(
 
     private fun copiar(lados: List<Lancamento>): List<Lancamento> {
         val data = proximaData(lados.first())
+        // A última cópia do prazo sai sem a marca: a série termina sem deixar nada repetindo.
+        val continua = lados.first().let { dentroDoPrazo(it, proximaData(it.copy(data = data))) }
         return lados.map {
             it.copy(
                 id = derivar(it.id, data),
                 data = data,
                 transferenciaId = it.transferenciaId?.let { t -> derivar(t, data) },
-                repetirDia = lados.first().repetirDia,
+                repetirDia = lados.first().repetirDia.takeIf { continua },
+                repetirAte = lados.first().repetirAte.takeIf { continua },
                 origem = OrigemLancamento.MANUAL,
                 importacaoId = null,
             )
@@ -68,6 +72,11 @@ class GerarRepeticoes(
         id: Id,
         data: LocalDate,
     ): Id = UUID.nameUUIDFromBytes("$id:${data.year}-${data.month.number}".toByteArray()).toString()
+
+    private fun dentroDoPrazo(
+        l: Lancamento,
+        data: LocalDate,
+    ): Boolean = l.repetirAte?.let { data <= it } ?: true
 
     companion object {
         /** Data do mês seguinte, no dia da repetição ou no último dia de um mês mais curto. */

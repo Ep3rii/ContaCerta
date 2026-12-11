@@ -1,5 +1,6 @@
 package br.app.contacerta.domain.lancamento
 
+import br.app.contacerta.domain.model.Conta
 import br.app.contacerta.domain.model.FormaTransacao
 import br.app.contacerta.domain.model.Id
 import br.app.contacerta.domain.model.Modalidade
@@ -22,6 +23,8 @@ data class FormularioLancamento(
     val valorTexto: String = "",
     val observacao: String = "",
     val repetir: Boolean = false,
+    /** "Por quantos meses" a repetição vai (spec 014); vazio repete sem fim. */
+    val repetirMesesTexto: String = "",
     /** Forma de transação e como foi usada (spec 006); `null` num lançamento antigo, até a pessoa escolher. */
     val forma: FormaTransacao? = null,
     val modalidade: Modalidade? = null,
@@ -44,6 +47,26 @@ data class FormularioLancamento(
         return com.copy(modalidade = modalidade?.takeIf { it in com.modalidadesPermitidas() } ?: Modalidade.NA_HORA)
     }
 
+    /** Parcelas ([CampoLancamento.PARCELAS]) ou prazo da repetição em meses ([CampoLancamento.REPETIR_MESES]). */
+    fun comQuantidade(
+        campo: CampoLancamento,
+        texto: String,
+    ): FormularioLancamento = if (campo == CampoLancamento.PARCELAS) copy(parcelasTexto = texto) else copy(repetirMesesTexto = texto)
+
     /** Troca a modalidade, se a forma atual a aceitar. */
     fun comModalidade(nova: Modalidade): FormularioLancamento = if (nova in modalidadesPermitidas()) copy(modalidade = nova) else this
+
+    companion object {
+        /** Saída de hoje na primeira conta ativa, com a última forma usada (ou Pix, na primeira vez). */
+        fun novo(
+            data: LocalDate,
+            contas: List<Conta>,
+            ultimaForma: FormaTransacao?,
+        ): FormularioLancamento =
+            FormularioLancamento(
+                tipo = TipoLancamento.SAIDA,
+                data = data,
+                contaId = contas.firstOrNull { !it.arquivada }?.id,
+            ).comForma(ultimaForma ?: FormaTransacao.PIX)
+    }
 }

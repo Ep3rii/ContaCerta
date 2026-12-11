@@ -1,5 +1,6 @@
 package br.app.contacerta.ui.lancamentos
 
+import br.app.contacerta.domain.lancamento.CampoLancamento
 import br.app.contacerta.domain.lancamento.EscopoParcela
 import br.app.contacerta.domain.model.FaixaRegra
 import br.app.contacerta.domain.model.FormaTransacao
@@ -21,7 +22,8 @@ data class AcoesForm(
     val onRepetir: (Boolean) -> Unit = {},
     val onForma: (FormaTransacao) -> Unit = {},
     val onModalidade: (Modalidade) -> Unit = {},
-    val onParcelas: (String) -> Unit = {},
+    /** Parcelas ou prazo da repetição em meses. */
+    val onQuantidade: (CampoLancamento, String) -> Unit = { _, _ -> },
     val onEscopo: (EscopoParcela) -> Unit = {},
     val onCancelarEscopo: () -> Unit = {},
     val onSalvar: () -> Unit = {},
