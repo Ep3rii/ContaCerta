@@ -22,6 +22,7 @@ O app está na **versão 1.0**, o primeiro lançamento oficial, depois da audito
 | Faturas do cartão, filtro por forma e animações | ✅ Pronto (Entrega 6); spec 006 concluída |
 | Polimento visual: transições, faturas, cartão, textos, extrato do banco, busca e telas grandes | ✅ Pronto (Entrega 7, spec 007) |
 | Primeira abertura, lista sugerida nova, nomes da regra e parcelas só com números | ✅ Pronto (Entrega 8, spec 008) |
+| Ajustes dos testadores: repetição com prazo, mês no Início, relatórios completos e exportação em PDF e planilha | ✅ Pronto (Entrega 9, spec 014) |
 | Importar planilhas de bancos e outros apps, em português e inglês (nível 1) | ✅ Pronto (specs 009, 010 e 011: reconhecimento, ajuste das colunas e revisão antes de gravar) |
 | Sincronização automática por arquivo | ✅ Corrigida em 2026-12-08 e aprovada pelo mantenedor nos aparelhos Android em 2026-12-10 |
 | Desempenho com 10.000 lançamentos | 🟡 Medição pronta e conferida no emulador (abertura ~0,5 s, rolagem no prazo); falta o celular |
@@ -35,6 +36,7 @@ O app está na **versão 1.0**, o primeiro lançamento oficial, depois da audito
 
 | O quê | Por que importa |
 | --- | --- |
+| Atualizar todos os aparelhos para a 1.4.0 | O arquivo de sincronização passou para o formato 6 (prazo das repetições); a versão antiga pede atualização |
 | Confirmar no celular que o Google Drive grava o arquivo com o aparelho parado por 20 minutos | Sem isso, não dá para confiar na sincronização em segundo plano |
 | Testar a sincronização com OneDrive e Dropbox | Só o Google Drive foi testado |
 | Conectar um celular por USB e rodar `node scripts/medir-desempenho.mjs` (T165) | O comando já está pronto; o emulador não dá números confiáveis |
@@ -55,6 +57,9 @@ Continuam valendo. Antes de mudar uma delas, leia o motivo.
 | Data | Decisão | Por que deu certo |
 | --- | --- | --- |
 | 2026-12-04 | Guardar tudo no aparelho, com o banco criptografado | O app funciona sem internet e sem cadastro |
+| 2026-12-10 | Prazo da repetição guardado como data (`repetir_ate`), banco versão 7 e arquivo de sincronização formato 6 | O prazo sobrevive a meses sem abrir o app; um app antigo pede atualização em vez de fazer a repetição voltar a ser sem fim |
+| 2026-12-10 | Relatório calculado no domínio a partir dos lançamentos, e o PDF e a planilha desenham o mesmo documento | A tela, o PDF e a planilha mostram os mesmos números; o PDF usa o `PdfDocument` do Android, sem biblioteca nova |
+| 2026-12-10 | Mês do Início separado do período global | Trocar o mês no Início não muda os relatórios nem a lista, e o saldo total continua o de hoje |
 | 2026-12-10 | `androidx.navigationevent` 1.2.0 fixado no app | Com a 1.1.2, o gesto de voltar com um menu aberto fechava o app (achado pelos testadores em Mais → Exportar) |
 | 2026-12-10 | Página do app com a divisão 50/30/20 interativa, telas e fontes copiadas do app na publicação | Uma ideia central (a regra) em vez de uma vitrine genérica; as imagens acompanham os testes de tela sem cópia no git |
 | 2026-12-10 | Kotlin 2.5 com o `kotlin-metadata-jvm` do processador do Hilt seguindo a versão do Kotlin | O Hilt 2.61 trazia a 2.3 dessa biblioteca, que não lê os metadados da 2.5; não foi preciso esperar um Hilt novo |

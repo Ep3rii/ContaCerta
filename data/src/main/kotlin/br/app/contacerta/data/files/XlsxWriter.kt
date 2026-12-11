@@ -129,10 +129,10 @@ object XlsxWriter {
             }
         }
 
-    private const val XML = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n"
-    private const val NS = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
-    private const val NS_REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
-    private const val NS_PKG = "http://schemas.openxmlformats.org/package/2006/relationships"
+    internal const val XML = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n"
+    internal const val NS = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
+    internal const val NS_REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+    internal const val NS_PKG = "http://schemas.openxmlformats.org/package/2006/relationships"
 
     private const val TIPOS =
         XML +
@@ -164,7 +164,7 @@ object XlsxWriter {
             "<sheet name=\"${escapar(NOME_ABA)}\" sheetId=\"1\" r:id=\"rId1\"/></sheets></workbook>"
 
     /** Estilos: 0 padrão, 1 data `dd/mm/yyyy`, 2 número `#,##0.00` (formato embutido 4), 3 cabeçalho em negrito. */
-    private const val ESTILOS =
+    internal const val ESTILOS =
         XML +
             "<styleSheet xmlns=\"$NS\">" +
             "<numFmts count=\"1\"><numFmt numFmtId=\"164\" formatCode=\"dd/mm/yyyy\"/></numFmts>" +

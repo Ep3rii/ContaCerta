@@ -1,6 +1,6 @@
 # Spec 014: ajustes pedidos pelos testadores
 
-**Criada em**: 2026-12-10 · **Status**: em andamento
+**Criada em**: 2026-12-10 · **Status**: concluída
 
 **Input**: observações de amigos que testaram o app:
 

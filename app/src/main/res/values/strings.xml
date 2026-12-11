@@ -391,6 +391,11 @@
 
     <!-- Exportação (US4) -->
     <string name="exportar">Exportar</string>
+    <string name="relatorio_exportar">Exportar relatório</string>
+    <string name="relatorio_exportar_texto">Todos os blocos desta tela e a lista de lançamentos do período, num arquivo para guardar ou enviar.</string>
+    <string name="relatorio_pdf">PDF</string>
+    <string name="relatorio_planilha">Planilha</string>
+    <string name="relatorio_salvo">Relatório salvo</string>
     <string name="exportar_csv">Exportar CSV</string>
     <string name="exportar_xlsx">Exportar XLSX</string>
     <string name="exportar_como_titulo">Exportar %1$s</string>

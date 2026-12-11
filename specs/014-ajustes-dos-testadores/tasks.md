@@ -22,10 +22,10 @@
 
 ## Fase 4: exportação (US4)
 
-- [ ] T012 `XlsxRelatorioWriter` com testes
-- [ ] T013 `RelatorioPdf` e teste instrumentado
-- [ ] T014 Botão "Exportar relatório" (PDF ou planilha; salvar ou compartilhar)
+- [X] T012 `XlsxRelatorioWriter` com testes
+- [X] T013 `RelatorioPdf` e teste instrumentado
+- [X] T014 Botão "Exportar relatório" (PDF ou planilha; salvar ou compartilhar)
 
 ## Fase 5: entrega
 
-- [ ] T015 README, guias, roadmap, pendências e notas de versão
+- [X] T015 README, guias, roadmap, pendências e notas de versão

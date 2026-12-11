@@ -19,6 +19,7 @@ import br.app.contacerta.domain.calc.Periodo
 import br.app.contacerta.domain.calc.TotalCategoria
 import br.app.contacerta.domain.model.Id
 import br.app.contacerta.ui.components.AcoesPeriodo
+import br.app.contacerta.ui.components.BotaoExportarRelatorio
 import br.app.contacerta.ui.components.CabecalhoPeriodo
 import br.app.contacerta.ui.components.CartaoSecao
 import br.app.contacerta.ui.components.EstadoErro
@@ -33,7 +34,9 @@ import br.app.contacerta.ui.lancamentos.rotulo
 @Composable
 fun VisaoGeralScreen(
     onAbrirCategoria: (Id) -> Unit,
+    onMensagem: (String) -> Unit = {},
     viewModel: VisaoGeralViewModel = hiltViewModel(),
+    exportar: ExportarRelatorioViewModel = hiltViewModel(),
 ) {
     val estado by viewModel.estado.collectAsStateWithLifecycle()
     VisaoGeralConteudo(
@@ -41,6 +44,7 @@ fun VisaoGeralScreen(
         AcoesPeriodo(viewModel::escolherMes, viewModel::escolherAno, viewModel::escolherModo, viewModel::mover, viewModel::escolherDatas),
         onAbrirCategoria = onAbrirCategoria,
         onTentarNovamente = viewModel::tentarNovamente,
+        exportarRelatorio = lembrarExportacaoDoRelatorio(exportar, onMensagem),
     )
 }
 
@@ -51,6 +55,7 @@ fun VisaoGeralConteudo(
     periodo: AcoesPeriodo = AcoesPeriodo(),
     onAbrirCategoria: (Id) -> Unit = {},
     onTentarNovamente: () -> Unit = {},
+    exportarRelatorio: AcoesExportarRelatorio = AcoesExportarRelatorio(),
 ) {
     Column(Modifier.fillMaxSize()) {
         CabecalhoPeriodo(stringResource(R.string.nav_relatorios), estado.periodo, estado.anos, periodo)
@@ -62,7 +67,7 @@ fun VisaoGeralConteudo(
                     titulo = stringResource(R.string.vg_sem_dados_titulo),
                     texto = stringResource(R.string.vg_sem_dados_texto),
                 )
-            else -> Indicadores(estado, onAbrirCategoria)
+            else -> Indicadores(estado, onAbrirCategoria, exportarRelatorio)
         }
     }
 }
@@ -71,12 +76,14 @@ fun VisaoGeralConteudo(
 private fun Indicadores(
     estado: VisaoGeralUiState,
     onAbrirCategoria: (Id) -> Unit,
+    exportar: AcoesExportarRelatorio,
 ) {
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         TotaisDoPeriodo(estado.resumo)
+        BotaoExportarRelatorio(exportar.onSalvar, exportar.onCompartilhar)
         BlocoComparacao(estado.relatorio)
         estado.grafico?.let { g ->
             // Em "Todo o período", o subtítulo diz de quando a quando vão os lançamentos.
