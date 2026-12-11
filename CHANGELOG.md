@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.1](https://github.com/Ep3rii/ContaCerta/compare/v1.3.0...v1.3.1) (2026-12-11)
+
+
+### Correções
+
+* app fechava ao voltar com gesto com um menu aberto ([#104](https://github.com/Ep3rii/ContaCerta/issues/104)) ([917f3ef](https://github.com/Ep3rii/ContaCerta/commit/917f3ef343d748fba5c6b29e68819e0bcea6a2ec))
+
 ## [1.3.0](https://github.com/Ep3rii/ContaCerta/compare/v1.2.0...v1.3.0) (2026-12-10)
 
 
