@@ -44,6 +44,14 @@ class CadastroRepositoryTest {
     fun tearDown() = db.close()
 
     @Test
+    fun `lista sugerida com bancos escolhidos grava so essas contas e todas as categorias (spec 016)`() =
+        runTest {
+            repo.carregarListaSugerida(setOf("Itaú", "PicPay"))
+            assertEquals(listOf("Itaú", "PicPay"), repo.observarContas().first().map { it.nome })
+            assertEquals(12, repo.observarCategorias().first().size)
+        }
+
+    @Test
     fun `lista sugerida grava 10 contas, 5 grupos e 12 categorias e e idempotente`() =
         runTest {
             repo.carregarListaSugerida()

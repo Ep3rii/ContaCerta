@@ -61,4 +61,14 @@ class ListaSugeridaTest {
     fun `lista sugerida nao contem lancamentos (FR-026)`() {
         assertTrue(ListaSugerida::class.java.declaredFields.none { it.name.contains("lancamento", ignoreCase = true) })
     }
+
+    @Test
+    fun `so os bancos escolhidos viram contas, na ordem da lista, e as categorias vem todas`() {
+        val lista = ListaSugerida.gerar(bancos = setOf("Inter", "Nubank"))
+        assertEquals(listOf("Nubank", "Inter"), lista.contas.map { it.nome })
+        assertEquals(listOf(0, 1), lista.contas.map { it.ordem })
+        assertEquals(ListaSugerida.gerar().categorias.map { it.nome }, lista.categorias.map { it.nome })
+        assertTrue(ListaSugerida.gerar(bancos = emptySet()).contas.isEmpty())
+        assertEquals(10, ListaSugerida.bancos.size)
+    }
 }

@@ -38,6 +38,7 @@ import br.app.contacerta.ui.navigation.Destino
 import br.app.contacerta.ui.navigation.TAG_NOVO_LANCAMENTO
 import br.app.contacerta.ui.salvarFormulario
 import br.app.contacerta.ui.sincronizacao.TagsSincronizacao
+import br.app.contacerta.ui.usarListaSugerida
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import org.junit.Before
@@ -60,7 +61,7 @@ class ContasFluxoTest {
         hilt.inject()
         compose.waitUntil(espera) { compose.onAllNodesWithText("Usar lista sugerida").fetchSemanticsNodes().isNotEmpty() }
         // US5-1: começa com a lista sugerida.
-        compose.onNodeWithText("Usar lista sugerida").performClick()
+        compose.usarListaSugerida()
         compose.esperarInicio()
     }
 

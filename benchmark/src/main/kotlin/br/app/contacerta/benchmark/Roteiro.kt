@@ -19,9 +19,12 @@ fun MacrobenchmarkScope.semear10Mil() {
     killProcess()
 }
 
-/** Na primeira abertura sem dados, escolhe a lista sugerida (sem lançamentos de exemplo). */
+/** Na primeira abertura sem dados, escolhe a lista sugerida com todos os bancos (sem lançamentos de exemplo). */
 fun MacrobenchmarkScope.passarPelaPrimeiraAbertura() {
-    device.wait(Until.findObject(By.text("Usar lista sugerida")), ESPERA_CURTA_MS)?.click()
+    device.wait(Until.findObject(By.text("Usar lista sugerida")), ESPERA_CURTA_MS)?.click() ?: return
+    // Segunda etapa (spec 016): todos os bancos, como antes.
+    device.wait(Until.findObject(By.text("Marcar todos")), ESPERA_MS)?.click()
+    device.wait(Until.findObject(By.textStartsWith("Continuar com")), ESPERA_MS)?.click()
 }
 
 /** Toca numa aba da barra inferior e espera ela aparecer. */

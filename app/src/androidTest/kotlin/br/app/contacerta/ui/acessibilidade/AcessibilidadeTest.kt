@@ -20,6 +20,7 @@ import br.app.contacerta.ui.abrirAba
 import br.app.contacerta.ui.abrirLancamentos
 import br.app.contacerta.ui.abrirMais
 import br.app.contacerta.ui.contas.TagsContas
+import br.app.contacerta.ui.escolherTodosOsBancos
 import br.app.contacerta.ui.esperarInicio
 import br.app.contacerta.ui.mais.TagsMais
 import br.app.contacerta.ui.navigation.Destino
@@ -74,6 +75,8 @@ class AcessibilidadeTest {
         esperarTexto("Usar lista sugerida")
         conferir()
         compose.onNodeWithText("Usar lista sugerida").performClick()
+        conferir()
+        compose.escolherTodosOsBancos()
         compose.esperarInicio()
         conferir()
         compose.abrirLancamentos()

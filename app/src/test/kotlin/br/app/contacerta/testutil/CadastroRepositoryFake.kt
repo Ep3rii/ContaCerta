@@ -29,7 +29,12 @@ class CadastroRepositoryFake : CadastroRepository {
 
     override fun observarSubcategorias(): Flow<List<Subcategoria>> = subcategorias
 
-    override suspend fun carregarListaSugerida() = Unit
+    /** Bancos pedidos na última carga da lista sugerida (spec 016); nulo se ela não foi carregada. */
+    var bancosDaLista: Set<String>? = null
+
+    override suspend fun carregarListaSugerida(bancos: Set<String>?) {
+        bancosDaLista = bancos ?: emptySet()
+    }
 
     private fun <T> duplicado(
         lista: List<T>,

@@ -21,8 +21,11 @@ interface CadastroRepository {
     /** Subcategorias ativas, em ordem alfabética. */
     fun observarSubcategorias(): Flow<List<Subcategoria>>
 
-    /** Grava a lista sugerida (FR-017). Cadastros com nome já existente são mantidos. */
-    suspend fun carregarListaSugerida()
+    /**
+     * Grava a lista sugerida (FR-017), só com os [bancos] escolhidos (spec 016; nulo grava todos). Cadastros com nome já
+     * existente são mantidos.
+     */
+    suspend fun carregarListaSugerida(bancos: Set<String>? = null)
 
     /** @throws NomeDuplicadoException se outro cadastro ativo tiver o mesmo nome normalizado. */
     suspend fun salvarConta(conta: Conta)

@@ -28,11 +28,14 @@ class OnboardingScreenshotTest {
         nome: String,
         escuro: Boolean = false,
         fonte: Float = 1f,
+        bancos: Set<String>? = null,
     ) {
         compose.setContent {
             val d = LocalDensity.current
             CompositionLocalProvider(LocalDensity provides Density(d.density, fonte)) {
-                ContaCertaTheme(escuro = escuro) { Surface { OnboardingConteudo(processando = false, onListaSugerida = {}, onVazio = {}) } }
+                ContaCertaTheme(escuro = escuro) {
+                    Surface { OnboardingConteudo(processando = false, onListaSugerida = {}, onVazio = {}, bancos = bancos) }
+                }
             }
         }
         compose.onRoot().captureRoboImage("src/test/screenshots/$nome.png", roborazziOptions = OPCOES)
@@ -47,4 +50,13 @@ class OnboardingScreenshotTest {
     @Test
     @Config(qualifiers = "w360dp-h1600dp-xxhdpi")
     fun primeiraAberturaFonteAmpliada() = capturar("primeira_abertura_fonte_200", fonte = 2f)
+
+    /** Segunda etapa da lista sugerida (spec 016), com dois bancos marcados. */
+    @Test
+    @Config(qualifiers = "w411dp-h1100dp-xxhdpi")
+    fun escolhaDosBancos() = capturar("primeira_abertura_bancos", bancos = setOf("Nubank", "Inter"))
+
+    @Test
+    @Config(qualifiers = "w411dp-h1100dp-xxhdpi")
+    fun escolhaDosBancosEscura() = capturar("primeira_abertura_bancos_escuro", escuro = true, bancos = setOf("Nubank", "Inter"))
 }

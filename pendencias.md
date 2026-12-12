@@ -57,6 +57,7 @@ Continuam valendo. Antes de mudar uma delas, leia o motivo.
 | Data | Decisão | Por que deu certo |
 | --- | --- | --- |
 | 2026-12-04 | Guardar tudo no aparelho, com o banco criptografado | O app funciona sem internet e sem cadastro |
+| 2026-12-11 | Na lista sugerida, a pessoa escolhe os bancos que usa, e nenhum vem marcado | Com os 10 criados de uma vez, quem usa dois via oito contas paradas em Contas, no formulário e nos filtros |
 | 2026-12-11 | Valor digitado a partir dos centavos em todos os campos de dinheiro, com foco no valor ao criar um lançamento | Na auditoria, "4590" virou R$ 4.590,00 sem aviso; é o jeito dos apps de banco e não precisa da vírgula |
 | 2026-12-11 | Menu ≡ no topo de todas as abas, por um `CompositionLocal` da navegação | A tela Mais só era achada pelo Início; o local evita passar a ação por todas as telas |
 | 2026-12-11 | Uma só peça de aviso de erro (fundo de erro e ícone) para as 16 mensagens do app | Os erros eram parágrafos vermelhos soltos, cada tela de um jeito |

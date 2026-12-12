@@ -22,6 +22,7 @@ import br.app.contacerta.ui.esperarInicio
 import br.app.contacerta.ui.fecharTeclado
 import br.app.contacerta.ui.navigation.TAG_NOVO_LANCAMENTO
 import br.app.contacerta.ui.salvarFormulario
+import br.app.contacerta.ui.usarListaSugerida
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import org.junit.Before
@@ -43,7 +44,7 @@ class LancamentoFluxoTest {
     fun setUp() {
         hilt.inject()
         compose.waitUntil(espera) { compose.onAllNodesWithText("Usar lista sugerida").fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithText("Usar lista sugerida").performClick()
+        compose.usarListaSugerida()
         // A tela inicial é a Visão geral (US2); os fluxos da US1 começam na aba Lançamentos.
         compose.esperarInicio()
         compose.abrirLancamentos()

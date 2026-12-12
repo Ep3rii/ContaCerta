@@ -23,6 +23,7 @@ import br.app.contacerta.ui.lancamentos.TagsFormulario
 import br.app.contacerta.ui.navigation.Destino
 import br.app.contacerta.ui.navigation.TAG_NOVO_LANCAMENTO
 import br.app.contacerta.ui.salvarFormulario
+import br.app.contacerta.ui.usarListaSugerida
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import org.junit.Before
@@ -44,7 +45,7 @@ class VisaoGeralFluxoTest {
     fun setUp() {
         hilt.inject()
         compose.waitUntil(espera) { compose.onAllNodesWithText("Usar lista sugerida").fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithText("Usar lista sugerida").performClick()
+        compose.usarListaSugerida()
         compose.esperarInicio()
         compose.abrirAba(Destino.RELATORIOS)
         compose.waitUntil(espera) { compose.onAllNodesWithText("Nada para mostrar neste período").fetchSemanticsNodes().isNotEmpty() }

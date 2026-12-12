@@ -68,7 +68,16 @@
     <string name="onboarding_entradas">Entradas: %1$s</string>
     <string name="onboarding_previa_desc">Bancos: %1$s. Saídas: %2$s. Entradas: %3$s.</string>
     <string name="onboarding_lista_sugerida">Usar lista sugerida</string>
-    <string name="onboarding_lista_sugerida_desc">10 bancos e 10 categorias prontos para editar</string>
+    <string name="onboarding_lista_sugerida_desc">Você escolhe seus bancos; 10 categorias já prontas</string>
+    <string name="bancos_titulo">Quais bancos você usa?</string>
+    <string name="bancos_texto">Marque só os que você usa: cada um vira uma conta. Dá para criar outras contas depois, inclusive cartão de crédito e carteira.</string>
+    <string name="bancos_marcar_todos">Marcar todos</string>
+    <string name="bancos_desmarcar_todos">Desmarcar todos</string>
+    <string name="bancos_continuar_sem">Continuar sem bancos</string>
+    <plurals name="bancos_continuar">
+        <item quantity="one">Continuar com %1$d banco</item>
+        <item quantity="other">Continuar com %1$d bancos</item>
+    </plurals>
     <string name="onboarding_vazio">Começar vazio</string>
     <string name="onboarding_vazio_desc">Você cria suas contas e categorias</string>
     <string name="onboarding_erro">Não foi possível preparar o app neste aparelho. Libere espaço e tente de novo.</string>
