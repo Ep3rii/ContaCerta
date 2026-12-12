@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.0](https://github.com/Ep3rii/ContaCerta/compare/v1.9.0...v1.10.0) (2026-12-12)
+
+
+### Novidades
+
+* organização das telas (spec 019) ([#120](https://github.com/Ep3rii/ContaCerta/issues/120)) ([943a8e3](https://github.com/Ep3rii/ContaCerta/commit/943a8e3f6a3003cdf5ee8d637f488305ac603d8c))
+
 ## [1.9.0](https://github.com/Ep3rii/ContaCerta/compare/v1.8.0...v1.9.0) (2026-12-12)
 
 
