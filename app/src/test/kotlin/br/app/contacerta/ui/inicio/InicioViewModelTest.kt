@@ -110,6 +110,7 @@ class InicioViewModelTest {
             assertFalse(e.carregando)
             assertEquals(Saudacao.BOA_NOITE, e.saudacao)
             assertEquals(Periodo(3, 2026), e.mes)
+            assertEquals("Domingo, 15 de março", e.hojePorExtenso)
             assertEquals(Money(125_000), e.saldoTotal)
             assertEquals(Money(100_000), e.receitas)
             assertEquals(Money(26_000), e.despesas)

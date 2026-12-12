@@ -9,6 +9,7 @@ import br.app.contacerta.di.Agora
 import br.app.contacerta.domain.calc.Periodo
 import br.app.contacerta.domain.calc.Regra503020
 import br.app.contacerta.domain.calc.SeletorPeriodo
+import br.app.contacerta.domain.format.DataBr
 import br.app.contacerta.domain.model.Money
 import br.app.contacerta.domain.repo.CadastroRepository
 import br.app.contacerta.domain.repo.ConfigRepository
@@ -92,6 +93,7 @@ class InicioViewModel
                     carregando = false,
                     saudacao = Saudacao.da(momento.hour),
                     mes = atual,
+                    hojePorExtenso = DataBr.porExtenso(hoje),
                     mesResumo = mes,
                     anos = anos,
                     saldoTotal = Money.sum(ativas.map { saldos[it.id] ?: it.saldoInicial }),

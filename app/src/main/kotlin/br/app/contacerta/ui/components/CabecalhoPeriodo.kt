@@ -93,6 +93,7 @@ fun CabecalhoPeriodo(
             IconButton(onClick = { acoes.onMover(1) }, enabled = movel, modifier = Modifier.testTag(TagsPeriodo.PROXIMO)) {
                 Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = stringResource(R.string.periodo_proximo))
             }
+            if (onVoltar == null) BotaoMais()
         }
         Modos(periodo.modo) { m -> if (m == ModoPeriodo.PERSONALIZADO) escolhendoDatas = true else acoes.onModo(m) }
     }

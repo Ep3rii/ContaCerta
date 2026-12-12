@@ -88,7 +88,7 @@ fun <T> FaixaSegmentada(
             if (rolagem.maxValue > 0) rolagem.animateScrollTo(with(densidade) { (inicios[i] - ALTURA).roundToPx() }.coerceAtLeast(0))
         }
         Surface(shape = CircleShape, color = c.surfaceContainer, border = BorderStroke(1.dp, c.outlineVariant)) {
-            Box(Modifier.horizontalScroll(rolagem).padding(TRILHO)) {
+            Box(Modifier.bordasQueSomem(rolagem).horizontalScroll(rolagem).padding(TRILHO)) {
                 Box(Modifier.offset(x = x).width(largura).height(ALTURA).background(c.secondary, CircleShape))
                 Row(Modifier.selectableGroup()) {
                     opcoes.forEachIndexed { k, (valor, rotulo) ->

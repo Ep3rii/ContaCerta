@@ -84,7 +84,7 @@ class LancamentoFluxoTest {
         abrirFormulario()
         compose.onNodeWithTag(TagsFormulario.DESCRICAO).performTextInput("Supermercado")
         escolher(TagsFormulario.CATEGORIA, "Alimentação")
-        compose.onNodeWithTag(TagsFormulario.VALOR).performTextInput("487,30")
+        compose.onNodeWithTag(TagsFormulario.VALOR).performTextInput("48730")
         salvarEVoltarParaLista()
         // A lista pode ainda estar entrando na tela depois de salvar.
         compose.waitUntil(espera) {
@@ -114,7 +114,7 @@ class LancamentoFluxoTest {
         escolher(TagsFormulario.CONTA, "Inter")
         escolher(TagsFormulario.CONTA_DESTINO, "Banco do Brasil")
         compose.onNodeWithTag(TagsFormulario.DESCRICAO).performTextInput("Reserva")
-        compose.onNodeWithTag(TagsFormulario.VALOR).performTextInput("500")
+        compose.onNodeWithTag(TagsFormulario.VALOR).performTextInput("50000")
         salvarEVoltarParaLista()
         compose.onAllNodesWithText("Reserva").assertCountEquals(1)
         compose.onAllNodesWithText("R$ 500,00").assertCountEquals(1)
@@ -126,7 +126,7 @@ class LancamentoFluxoTest {
         abrirFormulario()
         compose.onNodeWithTag(TagsFormulario.DESCRICAO).performTextInput("Academia")
         escolher(TagsFormulario.CATEGORIA, "Transporte")
-        compose.onNodeWithTag(TagsFormulario.VALOR).performTextInput("120")
+        compose.onNodeWithTag(TagsFormulario.VALOR).performTextInput("12000")
         salvarEVoltarParaLista()
         compose.onNodeWithContentDescription("Editar, Duplicar, Excluir").performClick()
         compose.onNode(hasText("Duplicar") and hasClickAction()).performClick()

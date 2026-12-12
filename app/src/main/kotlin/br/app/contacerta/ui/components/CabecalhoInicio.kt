@@ -21,7 +21,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import br.app.contacerta.R
-import br.app.contacerta.domain.calc.Periodo
 import br.app.contacerta.ui.inicio.AcoesInicio
 import br.app.contacerta.ui.inicio.InicioUiState
 import br.app.contacerta.ui.inicio.Saudacao
@@ -46,8 +45,8 @@ internal fun CabecalhoInicio(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     LinhaUnica(
-                        "${Periodo.MESES[estado.mes.mes - 1]} ${estado.mes.ano}",
-                        MaterialTheme.typography.titleLarge.copy(fontSize = 19.sp),
+                        estado.hojePorExtenso,
+                        MaterialTheme.typography.titleMedium.copy(fontSize = 17.sp),
                         Modifier.semantics { heading() },
                     )
                 }

@@ -20,7 +20,7 @@ import br.app.contacerta.R
 import br.app.contacerta.ui.lancamentos.ItemLancamento
 import br.app.contacerta.ui.lancamentos.TipoItem
 
-/** Transação resumida: sigla, descrição, detalhe e valor. */
+/** Transação resumida: ícone do tipo, descrição, detalhe e valor. */
 @Composable
 internal fun LinhaTransacao(
     item: ItemLancamento,
@@ -43,7 +43,7 @@ internal fun LinhaTransacao(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        SiglaTransacao(item)
+        IconeTransacao(item)
         Column(Modifier.weight(1f)) {
             Text(item.descricao, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(

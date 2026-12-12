@@ -7,6 +7,7 @@ import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -33,6 +34,7 @@ import br.app.contacerta.ui.categorias.DetalheCategoriaScreen
 import br.app.contacerta.ui.categorias.DetalheCategoriaViewModel
 import br.app.contacerta.ui.components.AvisosRapidos
 import br.app.contacerta.ui.components.BarraNavegacao
+import br.app.contacerta.ui.components.LocalAbrirMais
 import br.app.contacerta.ui.contas.AcoesContas
 import br.app.contacerta.ui.contas.ContasScreen
 import br.app.contacerta.ui.contas.MovimentoContasScreen
@@ -120,15 +122,18 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
                 )
             }
             tela(Destino.RELATORIOS.rota) {
-                VisaoGeralScreen(
-                    onAbrirCategoria = { navController.abrir(RotaRegra.detalhe(it)) },
-                    onMensagem = { m ->
-                        escopo.launch {
-                            snackbar.currentSnackbarData?.dismiss()
-                            snackbar.showSnackbar(m)
-                        }
-                    },
-                )
+                // As abas principais mostram o ≡ no topo (spec 015).
+                CompositionLocalProvider(LocalAbrirMais provides { navController.abrir(ROTA_MAIS) }) {
+                    VisaoGeralScreen(
+                        onAbrirCategoria = { navController.abrir(RotaRegra.detalhe(it)) },
+                        onMensagem = { m ->
+                            escopo.launch {
+                                snackbar.currentSnackbarData?.dismiss()
+                                snackbar.showSnackbar(m)
+                            }
+                        },
+                    )
+                }
             }
             tela(ROTA_LANCAMENTOS) {
                 LancamentosScreen(
@@ -163,16 +168,19 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
                 )
             }
             tela(Destino.CONTAS.rota) {
-                ContasScreen(
-                    AcoesContas(
-                        onAbrirLancamentos = { navController.abrir(ROTA_LANCAMENTOS) },
-                        onEditarConta = { navController.abrir(RotaCadastros.conta(it)) },
-                        onMovimento = { navController.abrir(ROTA_MOVIMENTO) },
-                        onTransferir = { navController.abrir(RotaFormulario.novo(TipoLancamento.TRANSFERENCIA)) },
-                        onSincronizacao = { navController.abrir(ROTA_SINCRONIZACAO) },
-                        onFaturas = { navController.abrir(RotaFaturas.de(it)) },
-                    ),
-                )
+                // As abas principais mostram o ≡ no topo (spec 015).
+                CompositionLocalProvider(LocalAbrirMais provides { navController.abrir(ROTA_MAIS) }) {
+                    ContasScreen(
+                        AcoesContas(
+                            onAbrirLancamentos = { navController.abrir(ROTA_LANCAMENTOS) },
+                            onEditarConta = { navController.abrir(RotaCadastros.conta(it)) },
+                            onMovimento = { navController.abrir(ROTA_MOVIMENTO) },
+                            onTransferir = { navController.abrir(RotaFormulario.novo(TipoLancamento.TRANSFERENCIA)) },
+                            onSincronizacao = { navController.abrir(ROTA_SINCRONIZACAO) },
+                            onFaturas = { navController.abrir(RotaFaturas.de(it)) },
+                        ),
+                    )
+                }
             }
             tela(RotaFaturas.ROTA, arguments = listOf(navArgument(RotaFaturas.ARG_ID) { type = NavType.StringType })) {
                 FaturasScreen(onVoltar = { navController.popBackStack() })
@@ -195,11 +203,14 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
             ) { ContaEditScreen(onConcluir = { navController.popBackStack() }) }
             tela(RotaCadastros.CATEGORIAS) { CategoriasEditScreen(onVoltar = { navController.popBackStack() }) }
             tela(Destino.REGRA.rota) {
-                CategoriasScreen(
-                    onAbrirCategoria = { navController.navigate(RotaRegra.detalhe(it)) },
-                    onAjustarMetas = { navController.navigate(RotaRegra.METAS) },
-                    onGuardar = { navController.abrir(RotaFormulario.novo(TipoLancamento.TRANSFERENCIA)) },
-                )
+                // As abas principais mostram o ≡ no topo (spec 015).
+                CompositionLocalProvider(LocalAbrirMais provides { navController.abrir(ROTA_MAIS) }) {
+                    CategoriasScreen(
+                        onAbrirCategoria = { navController.navigate(RotaRegra.detalhe(it)) },
+                        onAjustarMetas = { navController.navigate(RotaRegra.METAS) },
+                        onGuardar = { navController.abrir(RotaFormulario.novo(TipoLancamento.TRANSFERENCIA)) },
+                    )
+                }
             }
             tela(
                 route = RotaRegra.DETALHE,

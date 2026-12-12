@@ -82,6 +82,7 @@ fun LancamentoFormScreen(
                 onSalvar = viewModel::salvar,
                 onVoltar = { onConcluir(null) },
             ),
+        focarValor = !estado.editando,
     )
 }
 
@@ -90,6 +91,7 @@ fun LancamentoFormScreen(
 fun LancamentoFormConteudo(
     estado: FormUiState,
     acoes: AcoesForm,
+    focarValor: Boolean = false,
 ) {
     val disponivel = !estado.carregando && estado.indisponivel == null
     PerguntaEscopo(estado, acoes)
@@ -129,6 +131,7 @@ fun LancamentoFormConteudo(
                 erro = estado.erro(CampoLancamento.VALOR),
                 cor = corTipo(f.tipo),
                 modifier = Modifier.testTag(TagsFormulario.VALOR),
+                focarAoAbrir = focarValor,
             )
             Cartao(Modifier.fillMaxWidth()) { LinhasLancamento(estado, acoes) }
             if (AvisoDespesaEmDobro.mostrar(f, estado.categorias, estado.contas)) TextoErro(stringResource(R.string.aviso_despesa_em_dobro))

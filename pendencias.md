@@ -57,6 +57,9 @@ Continuam valendo. Antes de mudar uma delas, leia o motivo.
 | Data | Decisão | Por que deu certo |
 | --- | --- | --- |
 | 2026-12-04 | Guardar tudo no aparelho, com o banco criptografado | O app funciona sem internet e sem cadastro |
+| 2026-12-11 | Valor digitado a partir dos centavos em todos os campos de dinheiro, com foco no valor ao criar um lançamento | Na auditoria, "4590" virou R$ 4.590,00 sem aviso; é o jeito dos apps de banco e não precisa da vírgula |
+| 2026-12-11 | Menu ≡ no topo de todas as abas, por um `CompositionLocal` da navegação | A tela Mais só era achada pelo Início; o local evita passar a ação por todas as telas |
+| 2026-12-11 | Uma só peça de aviso de erro (fundo de erro e ícone) para as 16 mensagens do app | Os erros eram parágrafos vermelhos soltos, cada tela de um jeito |
 | 2026-12-10 | Prazo da repetição guardado como data (`repetir_ate`), banco versão 7 e arquivo de sincronização formato 6 | O prazo sobrevive a meses sem abrir o app; um app antigo pede atualização em vez de fazer a repetição voltar a ser sem fim |
 | 2026-12-10 | Relatório calculado no domínio a partir dos lançamentos, e o PDF e a planilha desenham o mesmo documento | A tela, o PDF e a planilha mostram os mesmos números; o PDF usa o `PdfDocument` do Android, sem biblioteca nova |
 | 2026-12-10 | Mês do Início separado do período global | Trocar o mês no Início não muda os relatórios nem a lista, e o saldo total continua o de hoje |
@@ -103,6 +106,8 @@ Ficam registradas para não serem repetidas.
 
 | O que foi decidido | O que deu errado | Como ficou | O que aprendemos |
 | --- | --- | --- | --- |
+| Mostrar o valor trocando o texto inteiro na exibição | Apagar um dígito zerava o valor, porque o campo tratava a exibição como um bloco só | A exibição só insere vírgula, pontos e zeros | Transformação de exibição deve inserir, não substituir: cada caractere digitado precisa continuar existindo |
+| Pedir o foco do valor dentro da peça usada também nas fotos de teste | O teclado aberto no Robolectric deixava as fotos seguintes da mesma classe em branco | Quem pede o foco é a tela de verdade, por parâmetro | Efeitos que mexem na janela (foco, teclado) ficam fora do conteúdo usado nos screenshots |
 | Conferir os testes instrumentados só compilando o código deles | Um módulo novo de injeção duplicou repositórios do módulo de teste; só o CI pegou, ao montar o APK de testes | O módulo de teste deixou de fornecer o que o `ConsultasModule` já fornece; o gate local monta o APK de testes | Compilar não roda o Hilt dos testes: montar o APK (`assembleDebugAndroidTest`) antes de enviar |
 | Caixa de busca ligada direto ao texto do ViewModel | Ao digitar rápido, letras sumiam e o cursor voltava ao início, porque o valor voltava atrasado | A caixa guarda o próprio texto e só aceita o de fora sem foco | Campo de texto não deve depender de um valor que chega depois |
 | "Limpar filtros" apagava também o banco do extrato | A tela saía do extrato e virava a lista geral | O extrato guarda o banco e o mantém ao limpar | Filtro que define a tela não é filtro da pessoa |

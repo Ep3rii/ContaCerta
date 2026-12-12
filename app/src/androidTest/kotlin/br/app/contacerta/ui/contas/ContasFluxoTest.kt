@@ -103,7 +103,7 @@ class ContasFluxoTest {
         conta?.let { escolher(TagsFormulario.CONTA, it) }
         compose.onNodeWithTag(TagsFormulario.DESCRICAO).performTextInput("Compra")
         escolher(TagsFormulario.CATEGORIA, categoria)
-        compose.onNodeWithTag(TagsFormulario.VALOR).performTextInput(valor)
+        compose.onNodeWithTag(TagsFormulario.VALOR).performTextInput(valor + "00")
         compose.salvarFormulario()
     }
 
@@ -116,7 +116,7 @@ class ContasFluxoTest {
         compose.onNodeWithTag(TagsContas.NOVA).performClick()
         esperarTag(TagsContaEdit.SALVAR)
         compose.onNodeWithTag(TagsContaEdit.NOME).performTextInput(nome)
-        compose.onNodeWithTag(TagsContaEdit.SALDO).performTextInput(saldo)
+        compose.onNodeWithTag(TagsContaEdit.SALDO).performTextInput(saldo + "00")
         compose.fecharTeclado()
         compose.onNodeWithTag(TagsContaEdit.SALVAR).performScrollTo().performClick()
         esperarTag(TagsContas.NOVA)

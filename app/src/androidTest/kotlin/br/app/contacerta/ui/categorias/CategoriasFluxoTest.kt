@@ -86,7 +86,7 @@ class CategoriasFluxoTest {
         compose.onNodeWithTag(TagsFormulario.DESCRICAO).performTextInput(categoria)
         escolher(TagsFormulario.CATEGORIA, categoria)
         faixa?.let { compose.onNodeWithTag(TagsFormulario.faixa(it)).performScrollTo().performClick() }
-        compose.onNodeWithTag(TagsFormulario.VALOR).performScrollTo().performTextInput(valor)
+        compose.onNodeWithTag(TagsFormulario.VALOR).performScrollTo().performTextInput(valor + "00")
         compose.salvarFormulario()
     }
 

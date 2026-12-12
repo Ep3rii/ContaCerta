@@ -413,13 +413,11 @@
     <string name="contas_resultado">Resultado</string>
     <string name="contas_entradas">Entradas</string>
     <string name="contas_saidas">Saídas</string>
-    <string name="contas_recebidas">Transf. recebidas</string>
-    <string name="contas_enviadas">Transf. enviadas</string>
+    <string name="contas_recebidas">Transferências recebidas</string>
+    <string name="contas_enviadas">Transferências enviadas</string>
     <string name="contas_saldo_total">Saldo total:</string>
     <string name="contas_transferir">Transferir entre contas</string>
     <string name="contas_movimento">Entradas e saídas por conta</string>
-    <string name="contas_offline_titulo">Funciona sem internet</string>
-    <string name="contas_offline_texto">Tudo fica salvo no aparelho. Sem conexão, você registra normalmente.</string>
     <plurals name="contas_lancamentos">
         <item quantity="one">%1$d lançamento no período</item>
         <item quantity="other">%1$d lançamentos no período</item>
@@ -427,7 +425,7 @@
     <string name="contas_sem_lancamentos">Nenhum lançamento no período</string>
     <string name="contas_sem_movimento">Sem movimento no período</string>
     <string name="contas_movimento_titulo">Movimento</string>
-    <string name="contas_reordenar">Reordenar contas</string>
+    <string name="contas_reordenar">Mudar a ordem das contas</string>
     <string name="reordenar_titulo">Reordenar contas</string>
     <string name="reordenar_ajuda">Arraste pela alça ou use as setas. A ordem vale em todo o app.</string>
     <string name="reordenar_concluir">Concluir</string>
