@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.11.0](https://github.com/Ep3rii/ContaCerta/compare/v1.10.0...v1.11.0) (2026-12-12)
+
+
+### Novidades
+
+* datas personalizadas e Início no mês de hoje (spec 020) ([#122](https://github.com/Ep3rii/ContaCerta/issues/122)) ([d89c374](https://github.com/Ep3rii/ContaCerta/commit/d89c37426144be3db467512e36e51a453ab75bab))
+
 ## [1.10.0](https://github.com/Ep3rii/ContaCerta/compare/v1.9.0...v1.10.0) (2026-12-12)
 
 
