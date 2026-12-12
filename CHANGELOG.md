@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.0](https://github.com/Ep3rii/ContaCerta/compare/v1.7.0...v1.8.0) (2026-12-12)
+
+
+### Novidades
+
+* auditoria de UX, entrega 2: aviso de fatura, fichas de filtro e prévia na importação ([#116](https://github.com/Ep3rii/ContaCerta/issues/116)) ([6fb5286](https://github.com/Ep3rii/ContaCerta/commit/6fb5286f2a78c7797977a7aad0e0a04814f0ed9e))
+
 ## [1.7.0](https://github.com/Ep3rii/ContaCerta/compare/v1.6.1...v1.7.0) (2026-12-12)
 
 
