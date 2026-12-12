@@ -9,8 +9,9 @@ próprias contas, categorias e subcategorias e acompanhar cada conta no período
 
 ## Começo
 
-Na primeira abertura, escolha **Usar lista sugerida** (contas dos 10 bancos mais usados no Brasil e 5 categorias
-de saída e 5 de entrada, todas editáveis) ou **Começar vazio** (US5-1). Nenhum lançamento de exemplo é criado.
+Na primeira abertura, escolha **Usar lista sugerida** (você marca quais dos 10 bancos mais usados no Brasil usa, e
+entram 5 categorias de saída e 5 de entrada, todas editáveis) ou **Começar vazio** (US5-1). Nenhum lançamento de
+exemplo é criado.
 
 ## Aba Contas
 

@@ -37,11 +37,14 @@ import br.app.contacerta.ui.components.TituloSecao
 fun OnboardingScreen(viewModel: OnboardingViewModel = hiltViewModel()) {
     val processando by viewModel.processando.collectAsStateWithLifecycle()
     val falha by viewModel.falha.collectAsStateWithLifecycle()
+    val bancos by viewModel.bancos.collectAsStateWithLifecycle()
     OnboardingConteudo(
         processando = processando,
         falha = falha,
         onListaSugerida = viewModel::usarListaSugerida,
         onVazio = viewModel::comecarVazio,
+        bancos = bancos,
+        acoesBancos = AcoesBancos(viewModel::alternarBanco, viewModel::marcarTodos, viewModel::voltarAoInicio, viewModel::confirmarBancos),
     )
 }
 
@@ -52,6 +55,8 @@ fun OnboardingConteudo(
     falha: Boolean = false,
     onListaSugerida: () -> Unit,
     onVazio: () -> Unit,
+    bancos: Set<String>? = null,
+    acoesBancos: AcoesBancos = AcoesBancos(),
 ) {
     val lista = remember { ListaSugerida.gerar() }
     val contas = lista.contas.map { it.nome to it.cor }
@@ -62,6 +67,11 @@ fun OnboardingConteudo(
             Modifier.widthIn(max = LARGURA_MAXIMA).fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
+            // Lista sugerida escolhida: a segunda etapa, só com os bancos (spec 016).
+            if (bancos != null) {
+                EscolhaDeBancos(bancos, processando, falha, acoesBancos)
+                return@Column
+            }
             CartaoBoasVindas(
                 stringResource(R.string.onboarding_titulo),
                 stringResource(R.string.onboarding_texto),

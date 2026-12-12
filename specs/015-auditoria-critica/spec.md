@@ -29,8 +29,7 @@ voltar, teclado e menus.
 
 ## Fora desta entrega
 
-- A lista sugerida cria 10 bancos com saldo zero; quem usa só dois vê oito contas paradas. Arquivar é possível, mas
-  uma escolha dos bancos na primeira abertura seria melhor (decidir com o mantenedor).
+- A lista sugerida criava 10 bancos com saldo zero: resolvido na [spec 016](../016-escolha-dos-bancos/spec.md).
 - Na lista de lançamentos, o detalhe corta a conta quando a categoria é longa.
 
 ## Requirements

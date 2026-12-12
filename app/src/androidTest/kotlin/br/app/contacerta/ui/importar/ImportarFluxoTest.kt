@@ -28,6 +28,7 @@ import br.app.contacerta.ui.abrirMais
 import br.app.contacerta.ui.esperarInicio
 import br.app.contacerta.ui.lancamentos.TagsExportar
 import br.app.contacerta.ui.mais.TagsMais
+import br.app.contacerta.ui.usarListaSugerida
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import org.junit.After
@@ -55,7 +56,7 @@ class ImportarFluxoTest {
         hilt.inject()
         Intents.init()
         compose.waitUntil(espera) { compose.onAllNodesWithText("Usar lista sugerida").fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithText("Usar lista sugerida").performClick()
+        compose.usarListaSugerida()
         compose.esperarInicio()
     }
 

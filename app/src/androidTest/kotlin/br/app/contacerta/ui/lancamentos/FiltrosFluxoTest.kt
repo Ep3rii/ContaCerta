@@ -18,6 +18,7 @@ import br.app.contacerta.ui.esperarInicio
 import br.app.contacerta.ui.fecharTeclado
 import br.app.contacerta.ui.navigation.TAG_NOVO_LANCAMENTO
 import br.app.contacerta.ui.salvarFormulario
+import br.app.contacerta.ui.usarListaSugerida
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import org.junit.Assert.assertTrue
@@ -40,7 +41,7 @@ class FiltrosFluxoTest {
     fun setUp() {
         hilt.inject()
         compose.waitUntil(espera) { compose.onAllNodesWithText("Usar lista sugerida").fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithText("Usar lista sugerida").performClick()
+        compose.usarListaSugerida()
         compose.esperarInicio()
         compose.abrirLancamentos()
         compose.waitUntil(espera) { compose.onAllNodesWithText("Nenhum lançamento ainda").fetchSemanticsNodes().isNotEmpty() }

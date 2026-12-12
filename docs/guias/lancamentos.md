@@ -11,10 +11,10 @@ sem internet: os dados ficam no banco criptografado do aparelho.
 
 Ao abrir o app pela primeira vez, escolha:
 
-- **Usar lista sugerida** (recomendada): cria contas dos 10 bancos mais usados no Brasil (Nubank, Itaú, Bradesco,
-  Banco do Brasil, Caixa, Santander, Inter, C6 Bank, Mercado Pago e PicPay) e 10 categorias, 5 de saída e 5 de entrada
-  (spec 008). O cartão mostra a cor de cada banco e as categorias antes de escolher. Tudo pode ser renomeado ou
-  arquivado depois.
+- **Usar lista sugerida** (recomendada): abre a lista dos 10 bancos mais usados no Brasil (Nubank, Itaú, Bradesco,
+  Banco do Brasil, Caixa, Santander, Inter, C6 Bank, Mercado Pago e PicPay) para você marcar os que usa; só esses
+  viram contas (spec 016). Entram também 10 categorias, 5 de saída e 5 de entrada (spec 008). **Marcar todos** marca os
+  10, e **Voltar** retorna sem gravar nada. Tudo pode ser renomeado ou arquivado depois.
 - **Começar vazio**: você cadastra as próprias contas e categorias.
 
 O app **nunca** cria lançamentos de exemplo (FR-026).

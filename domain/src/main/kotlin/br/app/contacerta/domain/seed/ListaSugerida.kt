@@ -15,8 +15,11 @@ import br.app.contacerta.domain.model.novoIdAleatorio
  * As categorias internas de transferência entram junto, sem aparecer na lista de categorias.
  */
 object ListaSugerida {
-    /** (nome, cor ARGB): a cor lembra a do banco, para reconhecer a conta de relance. */
-    private val contas =
+    /**
+     * Os 10 bancos, como (nome, cor ARGB): a cor lembra a do banco, para reconhecer a conta de relance. Na primeira
+     * abertura, a pessoa escolhe quais usa (spec 016).
+     */
+    val bancos: List<Pair<String, Int>> =
         listOf(
             "Nubank" to 0xFF820AD1,
             "Itaú" to 0xFFEC7000,
@@ -82,14 +85,20 @@ object ListaSugerida {
             0xFF37474F,
         ).map { it.toInt() }
 
-    /** Gera os cadastros com IDs novos (cada aparelho gera os seus; a mescla por nome unifica — FR-030a). */
-    fun gerar(novoId: () -> String = { novoIdAleatorio() }): CadastrosSugeridos {
+    /**
+     * Gera os cadastros com IDs novos (cada aparelho gera os seus; a mescla por nome unifica — FR-030a). Com [bancos], só
+     * os bancos com esses nomes viram contas; sem, todos.
+     */
+    fun gerar(
+        novoId: () -> String = { novoIdAleatorio() },
+        bancos: Set<String>? = null,
+    ): CadastrosSugeridos {
         val gruposGerados =
             gruposCriados.mapIndexed { i, nome -> Grupo(id = novoId(), nome = nome, faixa = faixaDoGrupo(nome), ordem = i) }
         val grupoPorNome = gruposGerados.associateBy { it.nome }
         return CadastrosSugeridos(
             contas =
-                contas.mapIndexed { i, (nome, cor) ->
+                this.bancos.filter { (nome, _) -> bancos == null || nome in bancos }.mapIndexed { i, (nome, cor) ->
                     Conta(
                         id = novoId(),
                         nome = nome,

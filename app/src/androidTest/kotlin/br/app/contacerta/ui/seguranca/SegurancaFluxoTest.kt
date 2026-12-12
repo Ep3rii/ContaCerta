@@ -37,6 +37,7 @@ import br.app.contacerta.ui.esperarInicio
 import br.app.contacerta.ui.fecharTeclado
 import br.app.contacerta.ui.mais.TagsMais
 import br.app.contacerta.ui.navigation.Destino
+import br.app.contacerta.ui.usarListaSugerida
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import kotlinx.coroutines.runBlocking
@@ -72,7 +73,7 @@ class SegurancaFluxoTest {
         AutenticadorFalso.pedidos = 0
         hilt.inject()
         esperarTexto("Usar lista sugerida")
-        compose.onNodeWithText("Usar lista sugerida").performClick()
+        compose.usarListaSugerida()
         compose.esperarInicio()
     }
 

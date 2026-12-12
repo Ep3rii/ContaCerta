@@ -46,8 +46,8 @@ class CadastroRepositoryImpl(
     override fun observarSubcategorias(): Flow<List<Subcategoria>> =
         db.subcategoriaDao().observarAtivas().map { l -> l.map { it.paraDominio() } }
 
-    override suspend fun carregarListaSugerida() {
-        val sugerida = ListaSugerida.gerar()
+    override suspend fun carregarListaSugerida(bancos: Set<String>?) {
+        val sugerida = ListaSugerida.gerar(bancos = bancos)
         db.withTransaction {
             val idGrupoReal = mutableMapOf<String, String>()
             sugerida.grupos.forEach { g ->

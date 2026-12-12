@@ -24,6 +24,7 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 | [007 Polimento visual](../specs/007-polimento-visual/spec.md) | Concluída |
 | [014 Ajustes dos testadores](../specs/014-ajustes-dos-testadores/spec.md) | Concluída |
 | [015 Auditoria crítica](../specs/015-auditoria-critica/spec.md) | Concluída |
+| [016 Escolha dos bancos](../specs/016-escolha-dos-bancos/spec.md) | Concluída |
 
 ## Entrega 1: categorias e telas
 
@@ -135,6 +136,10 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 - [X] A3 Início com o dia de hoje no topo e ícones do tipo nas últimas transações
 - [X] A4 Avisos de erro iguais em todo o app, ordem das contas com texto, sem o cartão "Funciona sem internet"
 - [X] A5 Fonte ampliada: rótulos do gráfico inteiros, rosca sem vazar e bordas da faixa de períodos
+
+## Entrega 11: escolha dos bancos
+
+- [X] B1 Primeira abertura com a escolha dos bancos que a pessoa usa ([spec 016](../specs/016-escolha-dos-bancos/spec.md))
 
 ## Lançamento na Google Play
 

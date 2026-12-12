@@ -63,7 +63,8 @@ App Android gratuito para registrar gastos, acompanhar contas e seguir a regra 5
 1. No celular (Android 8.0 ou mais novo), abra [Releases](https://github.com/Ep3rii/ContaCerta/releases) e baixe o
    arquivo `ContaCerta-vX.Y.Z.apk` mais recente.
 2. Abra o arquivo e, quando o Android pedir, permita instalar apps desta origem.
-3. Escolha **Usar lista sugerida**, com os 10 bancos mais usados e 10 categorias prontas para editar, ou **Começar vazio**.
+3. Escolha **Usar lista sugerida** (você marca quais dos 10 bancos mais usados usa; 10 categorias vêm prontas para editar) ou
+   **Começar vazio**.
 
 Para atualizar, instale a versão nova por cima, **sem desinstalar**. Dúvidas? Veja as
 [perguntas frequentes](docs/perguntas-frequentes.md).
