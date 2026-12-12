@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.0](https://github.com/Ep3rii/ContaCerta/compare/v1.5.0...v1.6.0) (2026-12-12)
+
+
+### Novidades
+
+* escolher os bancos na primeira abertura ([#110](https://github.com/Ep3rii/ContaCerta/issues/110)) ([3291b1a](https://github.com/Ep3rii/ContaCerta/commit/3291b1a991221e64e0639c03a18190913b8e1279))
+
 ## [1.5.0](https://github.com/Ep3rii/ContaCerta/compare/v1.4.0...v1.5.0) (2026-12-12)
 
 
