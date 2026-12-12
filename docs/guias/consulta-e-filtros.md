@@ -9,7 +9,7 @@ lançamentos, combinar filtros, ordenar e ver os totais do que está na tela.
 
 ## Onde fica
 
-Em **Início → Ver todas**, abaixo do seletor de período global:
+Na aba **Lançamentos** (ou em **Início → Ver todas**), abaixo do seletor de período global:
 
 1. **Buscar na descrição**: campo de busca. O botão ✕ apaga o texto.
 2. **Data · Entrada · Saída**: ordenação. O campo ativo fica destacado, com uma seta indicando o sentido.

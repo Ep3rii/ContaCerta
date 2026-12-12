@@ -34,6 +34,7 @@ import br.app.contacerta.ui.components.Fundo
 import br.app.contacerta.ui.components.LocalOcultarValores
 import br.app.contacerta.ui.navigation.ContaCertaNavHost
 import br.app.contacerta.ui.onboarding.OnboardingScreen
+import br.app.contacerta.ui.periodo.ControlePeriodo
 import br.app.contacerta.ui.theme.ContaCertaTheme
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
@@ -49,11 +50,15 @@ class MainActivity : FragmentActivity() {
 
     @Inject lateinit var autenticador: Autenticador
 
+    @Inject lateinit var periodo: ControlePeriodo
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         protegerNosRecentes()
         bloqueio.iniciar()
         enableEdgeToEdge()
+        // Aberto do zero, o app começa no mês de hoje, em todas as telas (spec 019, O3).
+        if (savedInstanceState == null) lifecycleScope.launch { periodo.voltarAoMesAtual() }
         lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.STARTED) { viewModel.atualizarRepeticoes() } }
         lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.STARTED) { sincronizacao.emPrimeiroPlano() } }
         setContent {

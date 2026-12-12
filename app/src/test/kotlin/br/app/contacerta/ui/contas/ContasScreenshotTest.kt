@@ -7,7 +7,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.Density
-import br.app.contacerta.data.arquivonuvem.VinculoNuvem
 import br.app.contacerta.domain.calc.Periodo
 import br.app.contacerta.domain.calc.ResumoConta
 import br.app.contacerta.domain.model.Conta
@@ -25,9 +24,7 @@ import br.app.contacerta.ui.cadastros.ErroConta
 import br.app.contacerta.ui.cadastros.FormCategoria
 import br.app.contacerta.ui.cadastros.ListaCategorias
 import br.app.contacerta.ui.cadastros.PaginaCategoria
-import br.app.contacerta.ui.components.CartaoSincronizacaoConteudo
 import br.app.contacerta.ui.lancamentos.OPCOES
-import br.app.contacerta.ui.sincronizacao.SincronizacaoUiState
 import br.app.contacerta.ui.theme.ContaCertaTheme
 import com.github.takahirom.roborazzi.captureRoboImage
 import org.junit.Before
@@ -78,13 +75,6 @@ class ContasScreenshotTest {
     @Before
     fun fuso() = TimeZone.setDefault(TimeZone.getTimeZone("America/Sao_Paulo"))
 
-    // 10/03/2026 14:30 em São Paulo.
-    private val ligada =
-        SincronizacaoUiState(
-            carregando = false,
-            vinculo = VinculoNuvem("content://x", "contacerta.contacerta", "Google Drive", "", "", 1, 1_773_163_800_000L),
-        )
-
     private fun capturar(
         nome: String,
         escuro: Boolean = false,
@@ -95,7 +85,7 @@ class ContasScreenshotTest {
     }
 
     @Test
-    fun contas() = capturar("contas") { ContasConteudo(estado) { CartaoSincronizacaoConteudo(ligada) } }
+    fun contas() = capturar("contas") { ContasConteudo(estado) }
 
     /** Fonte do sistema em 200% num aparelho estreito. */
     @Test
@@ -103,7 +93,7 @@ class ContasScreenshotTest {
     fun fonteAmpliada() =
         capturar("contas_fonte_200") {
             CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, fontScale = 2f)) {
-                ContasConteudo(estado) { CartaoSincronizacaoConteudo(ligada) }
+                ContasConteudo(estado)
             }
         }
 
@@ -113,7 +103,7 @@ class ContasScreenshotTest {
     @Test
     fun contasEscuro() =
         capturar("contas_escuro", escuro = true) {
-            ContasConteudo(estado) { CartaoSincronizacaoConteudo(SincronizacaoUiState(carregando = false)) }
+            ContasConteudo(estado)
         }
 
     @Test

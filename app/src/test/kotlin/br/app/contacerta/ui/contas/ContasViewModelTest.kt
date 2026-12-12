@@ -47,7 +47,6 @@ class ContasViewModelTest {
     private val hoje = LocalDate(2026, 3, 15)
     private val lancamentos = LancamentoRepositoryFake()
     private val cadastros = CadastroRepositoryFake()
-    private val navegacao = NavegacaoLista()
 
     @Before
     fun setUp() = Dispatchers.setMain(UnconfinedTestDispatcher())
@@ -78,7 +77,7 @@ class ContasViewModelTest {
     private fun TestScope.contasVm(): ContasViewModel {
         val periodo = ControlePeriodo(PreferenciasRepositoryFake(), ResumoRepositoryFake(lancamentos, cadastros), Hoje { hoje })
         val vm =
-            ContasViewModel(cadastros, ResumoContasRepositoryFake(lancamentos, cadastros), periodo, Hoje { hoje }, navegacao, lancamentos)
+            ContasViewModel(cadastros, ResumoContasRepositoryFake(lancamentos, cadastros), periodo, Hoje { hoje }, lancamentos)
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.estado.collect {} }
         return vm
     }
@@ -99,14 +98,12 @@ class ContasViewModelTest {
         }
 
     @Test
-    fun `arquivadas ficam separadas e o card abre a lista filtrada`() =
+    fun `arquivadas ficam separadas`() =
         runTest {
             cadastros.contas.value = listOf(Dados.nubank, Dados.inter.copy(arquivada = true))
             val vm = contasVm()
             assertEquals(listOf(Dados.nubank.id), vm.estado.value.ativas.map { it.conta.id })
             assertEquals(listOf(Dados.inter.id), vm.estado.value.arquivadas.map { it.conta.id })
-            vm.abrirLancamentosDa(Dados.inter.id)
-            assertEquals(Dados.inter.id, navegacao.contaPendente.value)
         }
 
     @Test

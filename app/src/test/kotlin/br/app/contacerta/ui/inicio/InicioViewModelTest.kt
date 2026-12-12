@@ -3,6 +3,8 @@ package br.app.contacerta.ui.inicio
 import br.app.contacerta.data.arquivonuvem.VinculoNuvem
 import br.app.contacerta.data.arquivonuvem.VinculoRepository
 import br.app.contacerta.di.Agora
+import br.app.contacerta.di.Hoje
+import br.app.contacerta.domain.calc.ModoPeriodo
 import br.app.contacerta.domain.calc.Periodo
 import br.app.contacerta.domain.model.FaixaRegra
 import br.app.contacerta.domain.model.Lancamento
@@ -13,11 +15,14 @@ import br.app.contacerta.testutil.ConfigRepositoryFake
 import br.app.contacerta.testutil.ConsultaLancamentosRepositoryFake
 import br.app.contacerta.testutil.Dados
 import br.app.contacerta.testutil.LancamentoRepositoryFake
+import br.app.contacerta.testutil.PreferenciasRepositoryFake
 import br.app.contacerta.testutil.ResumoContasRepositoryFake
 import br.app.contacerta.testutil.ResumoRepositoryFake
+import br.app.contacerta.ui.periodo.ControlePeriodo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -62,17 +67,21 @@ class InicioViewModelTest {
     @After
     fun tearDown() = Dispatchers.resetMain()
 
+    private val resumos = ResumoRepositoryFake(lancamentos, cadastros)
+    private val periodo = ControlePeriodo(PreferenciasRepositoryFake(), resumos, Hoje { LocalDate(2026, 3, 15) })
+
     private fun TestScope.vm(): InicioViewModel {
         val vm =
             InicioViewModel(
                 cadastros,
-                ResumoRepositoryFake(lancamentos, cadastros),
+                resumos,
                 ResumoContasRepositoryFake(lancamentos, cadastros),
                 consulta,
                 ConfigRepositoryFake(),
                 vinculos,
                 Agora { LocalDateTime(2026, 3, 15, 19, 30) },
                 lancamentos,
+                periodo,
             )
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.estado.collect {} }
         return vm
@@ -135,6 +144,20 @@ class InicioViewModelTest {
             vm.voltarAoMesAtual()
             assertEquals(Periodo(3, 2026), vm.estado.value.mesResumo)
             assertTrue(vm.estado.value.noMesAtual)
+        }
+
+    @Test
+    fun `o mes do Inicio e o periodo do app sao o mesmo (spec 019, O3)`() =
+        runTest {
+            val vm = vm()
+            vm.moverMes(-1)
+            assertEquals(Periodo(2, 2026), periodo.estado.first().periodo, "mudar no Início muda nas outras telas")
+            periodo.escolherMes(7)
+            assertEquals(Periodo(7, 2026), vm.estado.value.mesResumo, "mudar em outra tela muda no Início")
+            periodo.escolherModo(ModoPeriodo.ANO)
+            assertEquals(Periodo(3, 2026), vm.estado.value.mesResumo, "fora do modo mês, o Início mostra o mês de hoje")
+            vm.levarMes()
+            assertEquals(Periodo(3, 2026), periodo.estado.first().periodo, "Ver todas leva o mês que estava na tela")
         }
 
     @Test

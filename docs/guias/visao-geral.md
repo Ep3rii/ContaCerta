@@ -5,15 +5,17 @@
 <img src="../imagens/relatorios.png" width="260" alt="Tela: Relatórios">
 
 > Fica na aba **Relatórios**. O **Início** mostra o saldo total das contas ativas, o resumo de um mês (receitas,
-> despesas e regra 50/30/20) e os três últimos lançamentos. **Ver todas** abre a lista completa, e o menu no topo abre
-> a tela **Mais**.
+> despesas e regra 50/30/20) e os três últimos lançamentos. **Ver todas** abre a aba **Lançamentos**, e o menu no topo
+> abre a tela **Mais**. A aba Relatórios tem duas vistas, **Visão geral** e **Regra 50/30/20**, na faixa logo abaixo do
+> período.
 
 ## Mês no Início
 
 O resumo do Início abre no mês atual. As setas no cartão de saldo vão para o mês anterior ou o seguinte, e tocar no
 nome do mês abre a escolha de mês e ano. Receitas, despesas e a regra 50/30/20 acompanham o mês escolhido; o saldo
-total continua sendo o de hoje. Fora do mês atual aparece o atalho **Mês atual**. A escolha vale só para o Início:
-os relatórios e a lista continuam com o período deles.
+total continua sendo o de hoje. Fora do mês atual aparece o atalho **Mês atual**. O mês do Início é o mesmo período
+do resto do app: mudar o mês aqui muda a lista e os relatórios, e **Ver todas** e **Ver detalhes** abrem no mês que
+estava na tela. Se em outra tela você escolheu semana, ano ou tudo, o Início mostra o mês atual.
 
 Guia da User Story 2 da [spec 001](../../specs/001-controle-financas-pessoais/spec.md).
 
@@ -22,8 +24,8 @@ Guia da User Story 2 da [spec 001](../../specs/001-controle-financas-pessoais/sp
 Em **Relatórios**, escolha **Semana** (domingo a sábado), **Mês**, **Ano**, **Tudo** ou **Personalizado** (duas
 datas no calendário do app: toque no primeiro e no último dia; tocar no nome do mês troca o ano) e use as setas para avançar ou voltar. Tocar no nome do
 período abre os dois seletores que também aparecem em outras telas: **Mês** (Todos, Janeiro…Dezembro) e
-**Ano** (Todos e os anos que têm lançamentos). O período escolhido vale para todas as telas e é lembrado
-na próxima abertura do app (FR-006).
+**Ano** (Todos e os anos que têm lançamentos). O período escolhido vale para todas as telas, o Início incluído
+(FR-006). Ao abrir o app de novo, ele volta para o mês atual.
 
 - Combinações possíveis: mês + ano ("Março de 2026"), todos os meses de um ano ("Todos os meses de
   2026") e tudo ("Todo o período").

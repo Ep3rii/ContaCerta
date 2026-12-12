@@ -33,6 +33,7 @@ import br.app.contacerta.ui.lancamentos.rotulo
 fun VisaoGeralScreen(
     onAbrirCategoria: (Id) -> Unit,
     onMensagem: (String) -> Unit = {},
+    vistas: @Composable () -> Unit = {},
     viewModel: VisaoGeralViewModel = hiltViewModel(),
     exportar: ExportarRelatorioViewModel = hiltViewModel(),
 ) {
@@ -43,6 +44,7 @@ fun VisaoGeralScreen(
         onAbrirCategoria = onAbrirCategoria,
         onTentarNovamente = viewModel::tentarNovamente,
         exportarRelatorio = lembrarExportacaoDoRelatorio(exportar, onMensagem),
+        vistas = vistas,
     )
 }
 
@@ -54,9 +56,11 @@ fun VisaoGeralConteudo(
     onAbrirCategoria: (Id) -> Unit = {},
     onTentarNovamente: () -> Unit = {},
     exportarRelatorio: AcoesExportarRelatorio = AcoesExportarRelatorio(),
+    vistas: @Composable () -> Unit = {},
 ) {
     Column(Modifier.fillMaxSize()) {
         CabecalhoPeriodo(stringResource(R.string.nav_relatorios), estado.periodo, estado.anos, periodo)
+        vistas()
         when {
             estado.carregando -> Unit
             estado.erro -> EstadoErro(stringResource(R.string.erro_carregar), onTentarNovamente = onTentarNovamente)

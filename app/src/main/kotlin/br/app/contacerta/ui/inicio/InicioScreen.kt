@@ -40,7 +40,19 @@ fun InicioScreen(
 ) {
     val estado by viewModel.estado.collectAsStateWithLifecycle()
     val acoesMes = AcoesMes(viewModel::moverMes, viewModel::escolherMes, viewModel::escolherAno, viewModel::voltarAoMesAtual)
-    InicioConteudo(estado, acoes, viewModel::tentarNovamente, acoesMes)
+    // A lista e a regra abrem no mês que estava na tela (spec 019, O3).
+    val comMes =
+        acoes.copy(
+            onVerTodas = {
+                viewModel.levarMes()
+                acoes.onVerTodas()
+            },
+            onRegra = {
+                viewModel.levarMes()
+                acoes.onRegra()
+            },
+        )
+    InicioConteudo(estado, comMes, viewModel::tentarNovamente, acoesMes)
 }
 
 /** Conteúdo sem ViewModel (usado nos screenshots). */

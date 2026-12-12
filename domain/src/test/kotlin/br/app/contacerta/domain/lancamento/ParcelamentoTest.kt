@@ -37,7 +37,7 @@ class ParcelamentoTest {
     fun `total dividido com os centavos na primeira, uma parcela por mes`() =
         runTest {
             assertEquals(listOf(Money(34), Money(33), Money(33)), Parcelamento.dividir(Money(100), 3))
-            assertEquals(ResultadoSalvar.Sucesso, salvar(compra, contexto))
+            assertIs<ResultadoSalvar.Sucesso>(salvar(compra, contexto))
             val p = parcelas()
             assertEquals(listOf(Money(33_34), Money(33_33), Money(33_33)), p.map { it.saida })
             assertEquals(listOf(LocalDate(2026, 1, 31), LocalDate(2026, 2, 28), LocalDate(2026, 3, 31)), p.map { it.data })

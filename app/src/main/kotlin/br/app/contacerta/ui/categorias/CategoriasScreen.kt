@@ -24,12 +24,16 @@ import br.app.contacerta.ui.components.EstadoErro
 import br.app.contacerta.ui.components.LinhaTotal
 import br.app.contacerta.ui.theme.Movimento
 
-/** Aba 50/30/20 (US6, com o visual da spec 003): regra, alertas e despesas por categoria (toque abre o detalhe). */
+/**
+ * Regra 50/30/20 (US6, com o visual da spec 003): regra, alertas e despesas por categoria (toque abre o detalhe). Desde a
+ * spec 019, é uma das vistas da aba Relatórios; [vistas] desenha a faixa que troca de vista.
+ */
 @Composable
 fun CategoriasScreen(
     onAbrirCategoria: (Id) -> Unit,
     onAjustarMetas: () -> Unit,
     onGuardar: () -> Unit,
+    vistas: @Composable () -> Unit = {},
     viewModel: CategoriasViewModel = hiltViewModel(),
 ) {
     val estado by viewModel.estado.collectAsStateWithLifecycle()
@@ -48,6 +52,7 @@ fun CategoriasScreen(
                 viewModel::escolherDatas,
             ),
         ),
+        vistas,
     )
 }
 
@@ -56,9 +61,11 @@ fun CategoriasScreen(
 fun CategoriasConteudo(
     estado: CategoriasUiState,
     acoes: AcoesRegra = AcoesRegra(),
+    vistas: @Composable () -> Unit = {},
 ) {
     Column(Modifier.fillMaxSize()) {
-        CabecalhoPeriodo(stringResource(R.string.regra_titulo), estado.periodo, estado.anos, acoes.periodo)
+        CabecalhoPeriodo(stringResource(R.string.nav_relatorios), estado.periodo, estado.anos, acoes.periodo)
+        vistas()
         when {
             estado.erro -> EstadoErro(stringResource(R.string.erro_carregar), onTentarNovamente = acoes.onTentarNovamente)
             estado.carregando -> Unit

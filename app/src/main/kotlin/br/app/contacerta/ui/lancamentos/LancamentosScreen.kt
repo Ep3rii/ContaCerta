@@ -46,7 +46,8 @@ object TagsLista {
 
 /**
  * Lista de lançamentos com busca, filtros, ordenação e totais (US1, US3). A exclusão confirmada é
- * repassada a [onExcluido], que mostra o "Desfazer" num escopo que sobrevive à navegação (FR-003).
+ * repassada a [onExcluido], que mostra o "Desfazer" num escopo que sobrevive à navegação (FR-003). Na aba Lançamentos
+ * (spec 019), [onVoltar] é nulo e o topo mostra o ≡; no extrato de um banco, a seta de voltar.
  */
 @Composable
 fun LancamentosScreen(
@@ -55,7 +56,7 @@ fun LancamentosScreen(
     onNovo: () -> Unit,
     onEditar: (String) -> Unit,
     onDuplicar: (String) -> Unit,
-    onVoltar: () -> Unit,
+    onVoltar: (() -> Unit)? = null,
     onMensagem: (String) -> Unit = {},
     viewModel: LancamentosViewModel = hiltViewModel(),
 ) {

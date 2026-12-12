@@ -81,7 +81,7 @@ class FaturasViewModel
                         cadastros.observarSubcategorias().first(),
                     )
                 val r = pagarFatura(cartao, fatura, origemId, valor, hoje.data(), contexto, grupos)
-                if (r == ResultadoSalvar.Sucesso) {
+                if (r is ResultadoSalvar.Sucesso) {
                     pagamento.value = FaturasUiState()
                     _pagos.send(Unit)
                 } else {

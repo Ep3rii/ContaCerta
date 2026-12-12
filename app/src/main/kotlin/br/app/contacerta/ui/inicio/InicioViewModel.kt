@@ -18,6 +18,7 @@ import br.app.contacerta.domain.repo.LancamentoRepository
 import br.app.contacerta.domain.repo.ResumoContasRepository
 import br.app.contacerta.domain.repo.ResumoRepository
 import br.app.contacerta.ui.lancamentos.LancamentosViewModel
+import br.app.contacerta.ui.periodo.ControlePeriodo
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -26,15 +27,18 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.number
 import kotlinx.datetime.toInstant
 import javax.inject.Inject
 
-/** Reúne saldo, resumo do mês escolhido (o atual, ao abrir), regra 50/30/20 e últimas transações para o Início. */
+/** Reúne saldo, resumo do mês do período do app (o atual, ao abrir), regra 50/30/20 e últimas transações para o Início. */
 @OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
 class InicioViewModel
@@ -48,15 +52,17 @@ class InicioViewModel
         private val vinculos: VinculoRepository,
         private val agora: Agora,
         private val lancamentos: LancamentoRepository,
+        private val controlePeriodo: ControlePeriodo,
     ) : ViewModel() {
         private val tentativa = MutableStateFlow(0)
 
-        /** Mês do resumo; `null` acompanha o mês de hoje. */
-        private val mesEscolhido = MutableStateFlow<Periodo?>(null)
+        /** Mês do resumo: o do período do app, que vale para todas as telas (spec 019, O3). */
+        private val mesDoPeriodo: Flow<Periodo> =
+            controlePeriodo.estado.map { SeletorPeriodo.mesDoInicio(it.periodo, agora.dataHora().date) }.distinctUntilChanged()
 
         val estado: StateFlow<InicioUiState> =
             combine(
-                combine(tentativa, mesEscolhido, ::Pair).flatMapLatest { (_, mes) -> dados(agora.dataHora(), mes) },
+                combine(tentativa, mesDoPeriodo, ::Pair).flatMapLatest { (_, mes) -> dados(agora.dataHora(), mes) },
                 vinculos.observar(),
             ) { e, v ->
                 val instante = agora.dataHora().toInstant(TimeZone.currentSystemDefault()).toEpochMilliseconds()
@@ -66,11 +72,10 @@ class InicioViewModel
 
         private fun dados(
             momento: LocalDateTime,
-            escolhido: Periodo?,
+            mes: Periodo,
         ): Flow<InicioUiState> {
             val hoje = momento.date
             val atual = Periodo(hoje.month.number, hoje.year)
-            val mes = escolhido ?: atual
             val regra =
                 combine(
                     resumos.observarResumo(mes),
@@ -113,23 +118,37 @@ class InicioViewModel
             }
         }
 
-        /** Mês anterior ([passos] negativo) ou seguinte do resumo. */
+        /** Mês anterior ([passos] negativo) ou seguinte do resumo; muda o período de todas as telas. */
         fun moverMes(passos: Int) {
-            mesEscolhido.value = SeletorPeriodo.mover(estado.value.mesResumo.takeIf { it.mes != 0 } ?: mesDeHoje(), passos)
+            usarMes(SeletorPeriodo.mover(estado.value.mesResumo.takeIf { it.mes != 0 } ?: mesDeHoje(), passos))
         }
 
         /** Mês do resumo (1 a 12); "Todos" não se aplica ao Início e é ignorado. */
         fun escolherMes(mes: Int) {
-            if (mes != 0) mesEscolhido.value = Periodo(mes, (mesEscolhido.value ?: mesDeHoje()).ano)
+            if (mes != 0) usarMes(Periodo(mes, mesMostrado().ano))
         }
 
         /** Ano do resumo, mantendo o mês; "Todos" é ignorado. */
         fun escolherAno(ano: Int) {
-            if (ano != 0) mesEscolhido.value = Periodo((mesEscolhido.value ?: mesDeHoje()).mes, ano)
+            if (ano != 0) usarMes(Periodo(mesMostrado().mes, ano))
         }
 
         fun voltarAoMesAtual() {
-            mesEscolhido.value = null
+            viewModelScope.launch { controlePeriodo.voltarAoMesAtual() }
+        }
+
+        /**
+         * Antes de "Ver todas" ou "Ver detalhes": o período passa a ser o mês que o Início mostrava, para a tela
+         * seguinte abrir nele (spec 019, O3).
+         */
+        fun levarMes() {
+            usarMes(mesMostrado())
+        }
+
+        private fun mesMostrado(): Periodo = estado.value.mesResumo.takeIf { it.mes != 0 } ?: mesDeHoje()
+
+        private fun usarMes(mes: Periodo) {
+            viewModelScope.launch { controlePeriodo.usarMes(mes) }
         }
 
         private fun mesDeHoje(): Periodo = agora.dataHora().date.let { Periodo(it.month.number, it.year) }

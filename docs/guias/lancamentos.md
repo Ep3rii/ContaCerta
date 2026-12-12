@@ -38,6 +38,9 @@ valor (digitado a partir dos centavos, como nos apps de banco: `4590` vira R$ 45
 mostram a mensagem no próprio campo (FR-002); o valor precisa ser maior que zero e no máximo
 R$ 999.999.999,99.
 
+- **Desfazer ao salvar**: num lançamento novo, sem parcelas e sem repetição, a mensagem "Lançamento salvo" traz
+  **Desfazer** por pelo menos 5 segundos; tocar nele apaga o que acabou de ser criado (os dois lados, numa
+  transferência). Edições, parcelas e repetições não têm esse atalho: para elas, use excluir.
 - **Regra 50/30/20**: numa saída, a categoria já marca Necessidades, Desejos, Futuro ou Fora da regra, e o formulário
   mostra só uma linha com a faixa e **Mudar**, para trocar naquela transação. Se a categoria pede a escolha em cada
   lançamento, as quatro opções aparecem, e o app pede a escolha ao salvar.
@@ -86,7 +89,7 @@ a categoria é do tipo transferência — mesmo que a categoria tenha sido renom
 
 ## Lista e período
 
-A lista de Lançamentos mostra os registros do **período global** escolhido no topo (o mesmo da Visão
+A aba **Lançamentos** mostra os registros do **período global** escolhido no topo (o mesmo do Início e da Visão
 geral — veja [visao-geral.md](visao-geral.md)), do mais recente para o mais antigo.
 
 ## Editar, duplicar e excluir

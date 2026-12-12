@@ -11,12 +11,13 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.number
 import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Período global compartilhado por todas as telas e lembrado entre sessões (FR-006, US2-6), salvo nas
- * preferências do aparelho. Aplica a regra P1 ao escolher mês/ano e ao ler valores salvos.
+ * Período global compartilhado por todas as telas, Início incluído (FR-006, US2-6; spec 019), salvo nas preferências
+ * do aparelho; ao abrir o app, volta ao mês de hoje. Aplica a regra P1 ao escolher mês/ano e ao ler valores salvos.
  */
 @Singleton
 class ControlePeriodo
@@ -54,6 +55,12 @@ class ControlePeriodo
 
         /** Avança ou volta [passos] períodos (spec 003). */
         suspend fun mover(passos: Int): Unit = salvar(SeletorPeriodo.mover(estado.first().periodo, passos))
+
+        /** Passa o período para o mês de [mes], como no Início (spec 019, O3). */
+        suspend fun usarMes(mes: Periodo): Unit = salvar(Periodo(mes.mes, mes.ano))
+
+        /** Ao abrir o app, o período volta ao mês de hoje (spec 019, O3). */
+        suspend fun voltarAoMesAtual(): Unit = hoje.data().let { salvar(Periodo(it.month.number, it.year)) }
 
         private suspend fun salvar(p: Periodo) {
             preferencias.atualizar { it.copy(periodoMes = p.mes, periodoAno = p.ano, periodoInicio = p.inicio, periodoFim = p.fim) }

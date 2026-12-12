@@ -29,6 +29,7 @@ import br.app.contacerta.R
 import br.app.contacerta.domain.lancamento.AvisoDespesaEmDobro
 import br.app.contacerta.domain.lancamento.CampoLancamento
 import br.app.contacerta.domain.model.FormaTransacao
+import br.app.contacerta.domain.model.Id
 import br.app.contacerta.domain.model.Modalidade
 import br.app.contacerta.domain.model.TipoLancamento
 import br.app.contacerta.ui.cadastros.rotulo
@@ -43,10 +44,13 @@ import br.app.contacerta.ui.components.TextoApoio
 import br.app.contacerta.ui.components.TextoErro
 import br.app.contacerta.ui.components.corTipo
 
-/** Formulário de lançamento (FR-001). [onConcluir] recebe a mensagem de confirmação. */
+/**
+ * Formulário de lançamento (FR-001). [onConcluir] recebe a mensagem de confirmação e, num lançamento novo e simples, o
+ * id que o aviso pode desfazer (spec 019, O5).
+ */
 @Composable
 fun LancamentoFormScreen(
-    onConcluir: (String?) -> Unit,
+    onConcluir: (mensagem: String?, desfazer: Id?) -> Unit,
     viewModel: LancamentoFormViewModel = hiltViewModel(),
 ) {
     val estado by viewModel.estado.collectAsStateWithLifecycle()
@@ -55,7 +59,7 @@ fun LancamentoFormScreen(
     LaunchedEffect(viewModel, ciclo) {
         // Só consome o "Salvo" com a tela em primeiro plano: fora dele, o evento espera em vez de se perder.
         ciclo.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-            viewModel.eventos.collect { if (it is EventoForm.Salvo) onConcluir(contexto.getString(R.string.salvo)) }
+            viewModel.eventos.collect { if (it is EventoForm.Salvo) onConcluir(contexto.getString(R.string.salvo), it.desfazer) }
         }
     }
     LancamentoFormConteudo(
@@ -79,7 +83,7 @@ fun LancamentoFormScreen(
                 onEscopo = viewModel::salvarParcelas,
                 onCancelarEscopo = viewModel::cancelarEscopo,
                 onSalvar = viewModel::salvar,
-                onVoltar = { onConcluir(null) },
+                onVoltar = { onConcluir(null, null) },
             ),
         focarValor = !estado.editando,
     )
