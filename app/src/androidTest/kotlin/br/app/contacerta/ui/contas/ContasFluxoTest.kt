@@ -125,12 +125,12 @@ class ContasFluxoTest {
 
     @Test
     fun carteiraComSaldoInicialECardAbreAListaFiltrada() {
-        novaConta("Carteira", "100")
-        lancarSaida("Carteira", "Alimentação", "30")
+        novaConta("Cofrinho", "100")
+        lancarSaida("Cofrinho", "Alimentação", "30")
         compose.abrirAba(Destino.CONTAS)
-        rolarAte("Carteira")
+        rolarAte("Cofrinho")
         // US5-5: saldo atual = 100 − 30.
-        val linha = hasText("Carteira") and hasText("R$ 70,00") and hasClickAction()
+        val linha = hasText("Cofrinho") and hasText("R$ 70,00") and hasClickAction()
         // Ação semântica de clique: a linha pode ficar no rodapé, sob a snackbar.
         compose.onNode(linha).performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
         // US5-6: a lista abre filtrada pela conta.
@@ -172,7 +172,7 @@ class ContasFluxoTest {
 
     @Test
     fun renomearEArquivarConta() {
-        novaConta("Carteira", "")
+        novaConta("Cofrinho", "")
         compose.onAllNodes(hasScrollToNodeAction()).onFirst().performScrollToNode(hasContentDescription("Editar Carteira"))
         compose.onNodeWithContentDescription("Editar Carteira").performClick()
         esperarTag(TagsContaEdit.SALVAR)

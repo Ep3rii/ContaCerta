@@ -9,11 +9,16 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.Density
+import br.app.contacerta.domain.calc.Fatura
+import br.app.contacerta.domain.calc.FaturaParaPagar
 import br.app.contacerta.domain.calc.Periodo
 import br.app.contacerta.domain.calc.ResultadoFaixa
 import br.app.contacerta.domain.calc.ResultadoRegra
+import br.app.contacerta.domain.calc.SituacaoFatura
+import br.app.contacerta.domain.model.Conta
 import br.app.contacerta.domain.model.FaixaRegra
 import br.app.contacerta.domain.model.Money
+import br.app.contacerta.domain.model.TipoConta
 import br.app.contacerta.ui.components.BarraNavegacao
 import br.app.contacerta.ui.lancamentos.ItemLancamento
 import br.app.contacerta.ui.lancamentos.OPCOES
@@ -103,6 +108,21 @@ class InicioScreenshotTest {
     /** Resumo de outro mês (spec 014): o atalho para o mês atual aparece e a regra mostra o mês. */
     @Test
     fun outroMes() = capturar("inicio_outro_mes", carregado.copy(mesResumo = Periodo(11, 2025)))
+
+    /** Fatura vencendo em 3 dias (spec 017, E3): aviso com "Pagar fatura" no topo. */
+    @Test
+    fun faturaVencendo() =
+        capturar(
+            "inicio_fatura",
+            carregado.copy(
+                faturaParaPagar =
+                    FaturaParaPagar(
+                        Conta("cc", "Cartão Nubank", TipoConta.CARTAO_CREDITO, cor = 0, icone = "cartao"),
+                        Fatura(dia, LocalDate(2026, 3, 13), emptyList(), Money(84_250), Money.ZERO, SituacaoFatura.FECHADA),
+                        3,
+                    ),
+            ),
+        )
 
     /** Fonte do sistema em 200% num aparelho estreito. */
     @Test

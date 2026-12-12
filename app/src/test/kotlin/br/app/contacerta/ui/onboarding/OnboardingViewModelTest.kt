@@ -54,7 +54,7 @@ class OnboardingViewModelTest {
             val vm = vm()
             vm.usarListaSugerida()
             vm.marcarTodos()
-            assertEquals(ListaSugerida.bancos.map { it.first }.toSet(), vm.bancos.value)
+            assertEquals(ListaSugerida.opcoesDeConta.map { it.first }.toSet(), vm.bancos.value)
             vm.marcarTodos()
             assertEquals(emptySet(), vm.bancos.value, "com todos marcados, o mesmo botão desmarca")
             vm.voltarAoInicio()

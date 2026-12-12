@@ -71,4 +71,14 @@ class ListaSugeridaTest {
         assertTrue(ListaSugerida.gerar(bancos = emptySet()).contas.isEmpty())
         assertEquals(10, ListaSugerida.bancos.size)
     }
+
+    @Test
+    fun `carteira so entra quando marcada e e do tipo carteira`() {
+        assertTrue(ListaSugerida.gerar().contas.none { it.nome == ListaSugerida.CARTEIRA })
+        val contas = ListaSugerida.gerar(bancos = setOf("Nubank", ListaSugerida.CARTEIRA)).contas
+        assertEquals(listOf("Nubank", "Carteira"), contas.map { it.nome })
+        assertEquals(TipoConta.CARTEIRA, contas.last().tipo)
+        assertEquals("carteira", contas.last().icone)
+        assertEquals(11, ListaSugerida.opcoesDeConta.size)
+    }
 }

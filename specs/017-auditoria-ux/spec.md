@@ -1,6 +1,6 @@
 # Spec 017: auditoria de UX/UI (heurísticas de Nielsen e WCAG)
 
-**Criada em**: 2026-12-12 · **Status**: em andamento
+**Criada em**: 2026-12-12 · **Status**: concluída
 
 **Input**: auditoria de UX/UI como Product Designer sênior (heurísticas de Nielsen e acessibilidade), aceita pelo
 mantenedor: "Eu quero que todos os pontos de atrito sejam corrigidos, aceito suas recomendações; comece com o top 3."
@@ -38,7 +38,7 @@ foi** (categorias, contas, formas, receitas, maiores gastos, médias, regra) e *
 | E3 | Início | Atalho "Pagar fatura" quando uma fatura vence em até 5 dias |
 | E4 | Lista | Filtros ativos como fichas removíveis ("Alimentação ✕") |
 | E5 | Lista | Toque longo na linha abre as mesmas ações do ⋮ |
-| E6 | Contas | Lápis de editar com área de toque de 48dp |
+| E6 | Contas | Lápis de editar com área de toque de 48dp: conferido, o botão já tem 48dp (área mínima do Material); sem mudança |
 | E7 | Importar | Prévia em tabela das primeiras linhas interpretadas no ajuste das colunas |
 | E8 | Sincronização | Explicações encurtadas, com o detalhe em "Como funciona" |
 

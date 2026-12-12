@@ -12,4 +12,6 @@ data class AcoesInicio(
     val onVerTodas: () -> Unit = {},
     val onNuvem: () -> Unit = {},
     val onMenu: () -> Unit = {},
+    /** Abre as faturas do cartão [String] (o atalho "Pagar fatura"). */
+    val onFatura: (String) -> Unit = {},
 )

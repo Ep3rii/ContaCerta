@@ -13,12 +13,14 @@ import br.app.contacerta.R
 import br.app.contacerta.domain.importacao.CampoPlanilha
 import br.app.contacerta.domain.importacao.DuvidaDaAba
 import br.app.contacerta.domain.importacao.OrdemData
+import br.app.contacerta.domain.importacao.PreviaDaImportacao
 import br.app.contacerta.domain.importacao.SentidoDoValor
 import br.app.contacerta.ui.components.BotaoContorno
 import br.app.contacerta.ui.components.BotaoPrincipal
 import br.app.contacerta.ui.components.ColunaDaPlanilha
 import br.app.contacerta.ui.components.FaixaSegmentada
 import br.app.contacerta.ui.components.SeletorOpcoes
+import br.app.contacerta.ui.components.TabelaPrevia
 import br.app.contacerta.ui.components.TextoCorpo
 import br.app.contacerta.ui.components.TextoErro
 import br.app.contacerta.ui.components.TituloSecao
@@ -128,6 +130,11 @@ internal fun AjusteDeColunas(
             TagsImportar.MAPA_CONTA,
             Modifier.fillMaxWidth(),
         )
+    }
+    // Como as primeiras linhas vão entrar com este ajuste (spec 017, E7).
+    PreviaDaImportacao.linhas(aba, mapa).takeIf { it.isNotEmpty() }?.let { previa ->
+        TituloSecao(stringResource(R.string.previa_titulo))
+        TabelaPrevia(previa)
     }
     if (!edicao.podeContinuar) TextoErro(stringResource(R.string.mapa_falta))
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {

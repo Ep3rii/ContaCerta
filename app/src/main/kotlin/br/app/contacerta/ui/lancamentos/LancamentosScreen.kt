@@ -130,6 +130,7 @@ fun LancamentosScreen(
                 onOrdenar = viewModel::ordenarPor,
                 onAbrirFiltros = { painelAberto = true },
                 onLimpar = limpar,
+                onFiltrar = viewModel::filtrar,
                 acoes = {
                     ExportarMenu(
                         onSalvar = { f ->

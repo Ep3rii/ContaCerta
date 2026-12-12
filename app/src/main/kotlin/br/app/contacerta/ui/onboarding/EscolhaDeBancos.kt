@@ -36,14 +36,16 @@ internal fun EscolhaDeBancos(
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         TituloTela(stringResource(R.string.bancos_titulo))
         TextoApoio(stringResource(R.string.bancos_texto))
+        TextoApoio(stringResource(R.string.bancos_categorias))
         if (falha) TextoErro(stringResource(R.string.onboarding_erro))
         Cartao(Modifier.fillMaxWidth()) {
-            ListaSugerida.bancos.forEachIndexed { i, (nome, cor) ->
+            ListaSugerida.opcoesDeConta.forEachIndexed { i, (nome, cor) ->
                 if (i > 0) DivisorCartao()
-                OpcaoBanco(nome, cor, nome in marcados) { acoes.onAlternar(nome) }
+                val rotulo = if (nome == ListaSugerida.CARTEIRA) stringResource(R.string.bancos_carteira) else nome
+                OpcaoBanco(rotulo, cor, nome in marcados) { acoes.onAlternar(nome) }
             }
         }
-        val todos = marcados.size == ListaSugerida.bancos.size
+        val todos = marcados.size == ListaSugerida.opcoesDeConta.size
         BotaoTexto(
             stringResource(if (todos) R.string.bancos_desmarcar_todos else R.string.bancos_marcar_todos),
             acoes.onMarcarTodos,

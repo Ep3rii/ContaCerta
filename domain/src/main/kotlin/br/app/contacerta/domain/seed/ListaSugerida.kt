@@ -33,6 +33,13 @@ object ListaSugerida {
             "PicPay" to 0xFF11C76F,
         ).map { (nome, cor) -> nome to cor.toInt() }
 
+    /** Conta de dinheiro vivo, oferecida junto com os bancos na primeira abertura (spec 017, E1); só entra se marcada. */
+    const val CARTEIRA = "Carteira"
+    private const val COR_CARTEIRA = 0xFF2E7D32
+
+    /** Tudo o que a primeira abertura oferece para marcar: os 10 bancos e a carteira. */
+    val opcoesDeConta: List<Pair<String, Int>> get() = bancos + (CARTEIRA to COR_CARTEIRA.toInt())
+
     /**
      * Grupos que o app conhece pelo nome, com a faixa na regra. Servem também à importação (regra I2), que reconhece
      * os grupos da planilha de referência.
@@ -87,7 +94,7 @@ object ListaSugerida {
 
     /**
      * Gera os cadastros com IDs novos (cada aparelho gera os seus; a mescla por nome unifica — FR-030a). Com [bancos], só
-     * os bancos com esses nomes viram contas; sem, todos.
+     * as contas com esses nomes (bancos e, se marcada, a carteira) são criadas; sem, os 10 bancos.
      */
     fun gerar(
         novoId: () -> String = { novoIdAleatorio() },
@@ -98,15 +105,9 @@ object ListaSugerida {
         val grupoPorNome = gruposGerados.associateBy { it.nome }
         return CadastrosSugeridos(
             contas =
-                this.bancos.filter { (nome, _) -> bancos == null || nome in bancos }.mapIndexed { i, (nome, cor) ->
-                    Conta(
-                        id = novoId(),
-                        nome = nome,
-                        tipo = TipoConta.CORRENTE,
-                        cor = cor,
-                        icone = iconePara(TipoConta.CORRENTE),
-                        ordem = i,
-                    )
+                (if (bancos == null) this.bancos else opcoesDeConta.filter { (nome, _) -> nome in bancos }).mapIndexed { i, (nome, cor) ->
+                    val tipo = if (nome == CARTEIRA) TipoConta.CARTEIRA else TipoConta.CORRENTE
+                    Conta(id = novoId(), nome = nome, tipo = tipo, cor = cor, icone = iconePara(tipo), ordem = i)
                 },
             grupos = gruposGerados,
             categorias =

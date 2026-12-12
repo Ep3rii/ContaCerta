@@ -118,6 +118,7 @@ fun ContaCertaNavHost(navController: NavHostController = rememberNavController()
                         onVerTodas = { navController.abrir(ROTA_LANCAMENTOS) },
                         onNuvem = { navController.abrir(ROTA_SINCRONIZACAO) },
                         onMenu = { navController.abrir(ROTA_MAIS) },
+                        onFatura = { navController.abrir(RotaFaturas.de(it)) },
                     ),
                 )
             }

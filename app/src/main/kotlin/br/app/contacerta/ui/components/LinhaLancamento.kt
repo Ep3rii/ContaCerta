@@ -1,6 +1,6 @@
 package br.app.contacerta.ui.components
 
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -47,7 +47,10 @@ internal fun LinhaLancamento(
             Modifier
                 .fillMaxWidth()
                 .heightIn(min = 64.dp)
-                .clickable { onEditar(item.id) }
+                // Toque longo abre as mesmas ações do ⋮ (spec 017, E5).
+                .combinedClickable(onLongClickLabel = stringResource(R.string.lancamento_mais_acoes), onLongClick = { menu = true }) {
+                    onEditar(item.id)
+                }
                 .padding(start = 16.dp, top = 8.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),

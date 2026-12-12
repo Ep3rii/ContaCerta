@@ -46,7 +46,7 @@ class OnboardingViewModel
 
         /** Marca todos os bancos; com todos marcados, desmarca. */
         fun marcarTodos() {
-            val todos = ListaSugerida.bancos.map { it.first }.toSet()
+            val todos = ListaSugerida.opcoesDeConta.map { it.first }.toSet()
             _bancos.value = if (_bancos.value == todos) emptySet() else todos
         }
 

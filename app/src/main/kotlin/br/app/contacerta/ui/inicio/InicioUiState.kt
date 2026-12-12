@@ -1,5 +1,6 @@
 package br.app.contacerta.ui.inicio
 
+import br.app.contacerta.domain.calc.FaturaParaPagar
 import br.app.contacerta.domain.calc.Periodo
 import br.app.contacerta.domain.calc.ResultadoRegra
 import br.app.contacerta.domain.model.Money
@@ -15,6 +16,8 @@ data class InicioUiState(
     val mes: Periodo = Periodo.TODOS,
     /** "Sexta-feira, 11 de dezembro": o topo mostra o dia de hoje, e o cartão, o mês do resumo. */
     val hojePorExtenso: String = "",
+    /** Fatura fechada que vence em até 5 dias ou já venceu (spec 017, E3); `null` quando nada pede atenção. */
+    val faturaParaPagar: FaturaParaPagar? = null,
     val mesResumo: Periodo = Periodo.TODOS,
     /** Anos com lançamentos, para a escolha de mês e ano. */
     val anos: List<Int> = emptyList(),
