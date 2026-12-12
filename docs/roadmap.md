@@ -140,6 +140,7 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 ## Entrega 11: escolha dos bancos
 
 - [X] B1 Primeira abertura com a escolha dos bancos que a pessoa usa ([spec 016](../specs/016-escolha-dos-bancos/spec.md))
+- [X] B2 Conta inteira nas linhas da lista de lançamentos (v1.6.1)
 
 ## Lançamento na Google Play
 

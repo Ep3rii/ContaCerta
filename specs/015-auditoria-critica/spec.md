@@ -30,7 +30,8 @@ voltar, teclado e menus.
 ## Fora desta entrega
 
 - A lista sugerida criava 10 bancos com saldo zero: resolvido na [spec 016](../016-escolha-dos-bancos/spec.md).
-- Na lista de lançamentos, o detalhe corta a conta quando a categoria é longa.
+- Na lista de lançamentos, o detalhe cortava a conta: resolvido na v1.6.1 (a data sai quando o dia já está no
+  cabeçalho, e o detalhe usa até duas linhas).
 
 ## Requirements
 
