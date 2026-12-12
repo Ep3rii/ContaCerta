@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.12.0](https://github.com/Ep3rii/ContaCerta/compare/v1.11.0...v1.12.0) (2026-12-12)
+
+
+### Novidades
+
+* repetições com os meses futuros e ajustes do formulário (spec 021) ([#124](https://github.com/Ep3rii/ContaCerta/issues/124)) ([0c013a8](https://github.com/Ep3rii/ContaCerta/commit/0c013a84bd37056e673aa9d79d605f7700366464))
+
 ## [1.11.0](https://github.com/Ep3rii/ContaCerta/compare/v1.10.0...v1.11.0) (2026-12-12)
 
 
