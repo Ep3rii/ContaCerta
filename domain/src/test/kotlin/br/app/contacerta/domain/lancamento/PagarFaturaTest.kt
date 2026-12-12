@@ -13,6 +13,7 @@ import kotlinx.datetime.LocalDate
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertIs
 import kotlin.test.assertTrue
 
 class PagarFaturaTest {
@@ -38,7 +39,7 @@ class PagarFaturaTest {
                 PagarFatura(
                     SalvarLancamento(repo),
                 )(cartao, fatura, Fabrica.inter.id, Money(300_00), hoje, contexto, listOf(Fabrica.necessidades, Fabrica.transferencia))
-            assertEquals(ResultadoSalvar.Sucesso, r)
+            assertIs<ResultadoSalvar.Sucesso>(r)
             val pagamento = repo.ativos.value.values.filter { it.ehTransferencia }
             assertEquals(setOf(Fabrica.inter.id, cartao.id), pagamento.map { it.contaId }.toSet())
             assertEquals("Fatura Cartão de março", pagamento.first().descricao)

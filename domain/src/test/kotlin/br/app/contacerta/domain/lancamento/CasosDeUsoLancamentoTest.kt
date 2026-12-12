@@ -1,5 +1,7 @@
 package br.app.contacerta.domain.lancamento
 
+import br.app.contacerta.domain.model.FormaTransacao
+import br.app.contacerta.domain.model.Modalidade
 import br.app.contacerta.domain.model.Money
 import br.app.contacerta.domain.model.OrigemLancamento
 import br.app.contacerta.domain.model.TipoLancamento
@@ -44,12 +46,37 @@ class CasosDeUsoLancamentoTest {
     @Test
     fun `salva saida simples com valor em centavos e descricao aparada`() =
         runTest {
-            assertEquals(ResultadoSalvar.Sucesso, salvar(saida, contexto))
+            assertIs<ResultadoSalvar.Sucesso>(salvar(saida, contexto))
             val l = repo.ativos.value.values.single()
             assertEquals(Money(48_730), l.saida)
             assertEquals(Money.ZERO, l.entrada)
             assertEquals("Supermercado", l.descricao)
             assertEquals(OrigemLancamento.MANUAL, l.origem)
+        }
+
+    @Test
+    fun `lancamento novo simples pode ser desfeito pelo id dele (spec 019, O5)`() =
+        runTest {
+            val r = assertIs<ResultadoSalvar.Sucesso>(salvar(saida, contexto))
+            assertEquals(repo.ativos.value.values.single().id, r.desfazer)
+        }
+
+    @Test
+    fun `transferencia nova pode ser desfeita pelo id de um dos lados`() =
+        runTest {
+            val r = assertIs<ResultadoSalvar.Sucesso>(salvar(transferencia, contexto))
+            assertTrue(r.desfazer in repo.ativos.value.keys)
+        }
+
+    @Test
+    fun `edicao, repeticao e parcelas nao oferecem desfazer`() =
+        runTest {
+            salvar(saida, contexto)
+            val id = repo.ativos.value.keys.single()
+            assertNull(assertIs<ResultadoSalvar.Sucesso>(salvar(saida, contexto, idEditado = id)).desfazer)
+            assertNull(assertIs<ResultadoSalvar.Sucesso>(salvar(saida.copy(repetir = true), contexto)).desfazer)
+            val parcelada = saida.copy(parcelasTexto = "3").comForma(FormaTransacao.CREDITO).comModalidade(Modalidade.PARCELADO)
+            assertNull(assertIs<ResultadoSalvar.Sucesso>(salvar(parcelada, contexto)).desfazer)
         }
 
     @Test

@@ -23,12 +23,11 @@ import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import br.app.contacerta.MainActivity
 import br.app.contacerta.domain.model.FaixaRegra
-import br.app.contacerta.ui.abrirAba
+import br.app.contacerta.ui.abrirRegra
 import br.app.contacerta.ui.esperarInicio
 import br.app.contacerta.ui.fecharTeclado
 import br.app.contacerta.ui.lancamentos.TagsFormulario
 import br.app.contacerta.ui.mais.TagsMetas
-import br.app.contacerta.ui.navigation.Destino
 import br.app.contacerta.ui.navigation.TAG_NOVO_LANCAMENTO
 import br.app.contacerta.ui.salvarFormulario
 import br.app.contacerta.ui.usarListaSugerida
@@ -110,7 +109,7 @@ class CategoriasFluxoTest {
 
     @Test
     fun semReceitasMostraAvisoEAlertaNeutro() {
-        compose.abrirAba(Destino.REGRA)
+        compose.abrirRegra()
         esperarTag(TagsCategorias.SEM_RECEITAS)
         esperarTexto("Nenhum alerta para este período")
     }
@@ -121,7 +120,7 @@ class CategoriasFluxoTest {
         lancar(null, "Moradia", "6000")
         lancar(null, "Lazer", "2000")
         lancar(null, "Investimentos", "1000", faixa = FaixaRegra.FUTURO)
-        compose.abrirAba(Destino.REGRA)
+        compose.abrirRegra()
         // US6-1: percentuais sobre as receitas e sinalização.
         faixa(FaixaRegra.NECESSIDADES, "60%")
         faixa(FaixaRegra.NECESSIDADES, "Fora da meta")

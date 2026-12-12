@@ -67,7 +67,6 @@ class VisaoGeralFluxoTest {
 
     @Test
     fun indicadoresAparecemDepoisDeLancar() {
-        compose.onNodeWithText("Todo o período").assertIsDisplayed()
         lancarSaida("Mercado", "100")
         compose.waitUntil(espera) { compose.onAllNodesWithText("Despesas").fetchSemanticsNodes().isNotEmpty() }
         compose.onAllNodesWithText("R$ 100,00")[0].assertIsDisplayed()

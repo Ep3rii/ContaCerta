@@ -1,5 +1,6 @@
 package br.app.contacerta.ui.lancamentos
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.paging.PagingData
 import androidx.paging.testing.asSnapshot
 import br.app.contacerta.data.repo.FormatoExportacao
@@ -60,7 +61,7 @@ class LancamentosViewModelTest {
     private val arquivos = ArquivosFake()
     private val navegacao = NavegacaoLista()
 
-    private fun TestScope.criarVm(): LancamentosViewModel {
+    private fun TestScope.criarVm(contaDoExtrato: String? = null): LancamentosViewModel {
         val periodo = ControlePeriodo(PreferenciasRepositoryFake(), ResumoRepositoryFake(lancamentos, cadastros), Hoje { hoje })
         val vm =
             LancamentosViewModel(
@@ -72,6 +73,7 @@ class LancamentosViewModelTest {
                 ApoioExportacao(exportacao, arquivos, Agora { LocalDateTime(2026, 3, 15, 9, 30) }),
                 navegacao,
                 ResumoContasRepositoryFake(lancamentos, cadastros),
+                SavedStateHandle(listOfNotNull(contaDoExtrato?.let { LancamentosViewModel.ARG_CONTA to it }).toMap()),
             )
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.estado.collect {} }
         return vm
@@ -254,15 +256,13 @@ class LancamentosViewModelTest {
         }
 
     @Test
-    fun `card de conta abre a lista filtrada pela conta (US5-6)`() =
+    fun `o extrato de uma conta abre a lista filtrada por ela (US5-6)`() =
         runTest {
             lancamentos.salvar(lancamentoDeTeste("nu", saida = 1))
             lancamentos.salvar(lancamentoDeTeste("in", saida = 2, conta = Dados.inter.id))
-            val vm = criarVm()
-            navegacao.filtrarPorConta(Dados.inter.id)
+            val vm = criarVm(contaDoExtrato = Dados.inter.id)
             assertEquals(Dados.inter.id, vm.estado.value.filtro.contaId)
             assertEquals(listOf("in"), vm.ids())
-            assertEquals(null, navegacao.contaPendente.value)
             vm.filtrar { it.copy(texto = "x") }
             vm.limparFiltros()
             assertEquals(FiltroLancamentos(contaId = Dados.inter.id), vm.estado.value.filtro)
@@ -273,8 +273,7 @@ class LancamentosViewModelTest {
         runTest {
             lancamentos.salvar(lancamentoDeTeste("mar", saida = 2_00, conta = Dados.inter.id))
             lancamentos.salvar(lancamentoDeTeste("fev", data = LocalDate(2026, 2, 10), saida = 5_00, conta = Dados.inter.id))
-            val vm = criarVm()
-            navegacao.filtrarPorConta(Dados.inter.id)
+            val vm = criarVm(contaDoExtrato = Dados.inter.id)
             vm.escolherMes(3)
             assertEquals(Dados.inter.saldoInicial - Money(7_00), vm.estado.value.saldos[Dados.inter.id])
         }

@@ -8,7 +8,8 @@ decidido. A ordem das próximas implementações fica no [roadmap](docs/roadmap.
 
 ## Estado atual
 
-O app está na **versão 1.9**, depois de três auditorias visuais e de usabilidade (specs 015, 017 e 018). A versão mais recente está em
+O app está na **versão 1.10**, depois de três auditorias visuais e de usabilidade (specs 015, 017 e 018) e da
+reorganização das telas (spec 019). A versão mais recente está em
 [Releases](https://github.com/Ep3rii/ContaCerta/releases).
 
 | Área | Situação |
@@ -57,6 +58,10 @@ Continuam valendo. Antes de mudar uma delas, leia o motivo.
 | Data | Decisão | Por que deu certo |
 | --- | --- | --- |
 | 2026-12-04 | Guardar tudo no aparelho, com o banco criptografado | O app funciona sem internet e sem cadastro |
+| 2026-12-12 | Aba Lançamentos no lugar da aba 50/30/20; a regra vira uma vista de Relatórios | A lista é a tela mais usada depois do registro e estava escondida atrás de "Ver todas"; a regra aparecia em três lugares |
+| 2026-12-12 | Um período só para o app todo, o Início incluído, voltando ao mês atual ao abrir | No Início em Dezembro, "Ver todas" abria a lista em "Todo o período"; agora o que se vê numa tela é o que a próxima mostra |
+| 2026-12-12 | Desfazer ao salvar só em lançamento novo, sem parcelas nem repetição | Desfazer uma edição exigiria guardar a versão anterior, e uma série inteira poderia apagar meses de lançamentos |
+| 2026-12-12 | Extrato do banco em rota própria, com o id da conta | Com a lista virando aba, um pedido "abra filtrado por esta conta" guardado num objeto compartilhado podia ser atendido pela aba errada |
 | 2026-12-12 | Rótulos lado a lado (barra inferior) com um tamanho só, calculado pelo maior | Com a fonte ampliada, cada rótulo encolhia por conta própria e "Início" ficava maior que "Relatórios" |
 | 2026-12-12 | Na regra, alerta como ícone ao lado do percentual, e não como selo | O selo empurrava o percentual para baixo só na faixa estourada; com o ícone, o percentual fica sempre no mesmo lugar e o leitor de tela continua dizendo "acima da meta" |
 | 2026-12-12 | KSP sem modo incremental (`ksp.incremental=false`) | O cache incremental do KSP quebrava o build ("Number of loaded files in snapshots differs") várias vezes por dia; o build fica um pouco mais lento e para de falhar |
@@ -116,6 +121,7 @@ Ficam registradas para não serem repetidas.
 | O que foi decidido | O que deu errado | Como ficou | O que aprendemos |
 | --- | --- | --- | --- |
 | Exemplo "0,00" por cima do campo de valor vazio | O cursor piscava antes do "0,00", longe de onde os dígitos entram; ao passar o exemplo para antes do campo, o campo vazio ficou com largura zero e o cursor sumiu | O exemplo vem antes do campo, que tem largura mínima de 4dp | Conferir o cursor ao vivo no emulador: as telas de referência não mostram o cursor |
+| Lembrar o período entre aberturas do app só nos relatórios, com o Início sempre no mês atual | Cada tela mostrava um período diferente, e "Ver todas" não abria no mês que a pessoa via | Desde a spec 019, um período só, que volta ao mês atual ao abrir o app | Estado que a pessoa vê em várias telas precisa ter uma fonte só |
 | Mostrar o valor trocando o texto inteiro na exibição | Apagar um dígito zerava o valor, porque o campo tratava a exibição como um bloco só | A exibição só insere vírgula, pontos e zeros | Transformação de exibição deve inserir, não substituir: cada caractere digitado precisa continuar existindo |
 | Pedir o foco do valor dentro da peça usada também nas fotos de teste | O teclado aberto no Robolectric deixava as fotos seguintes da mesma classe em branco | Quem pede o foco é a tela de verdade, por parâmetro | Efeitos que mexem na janela (foco, teclado) ficam fora do conteúdo usado nos screenshots |
 | Conferir os testes instrumentados só compilando o código deles | Um módulo novo de injeção duplicou repositórios do módulo de teste; só o CI pegou, ao montar o APK de testes | O módulo de teste deixou de fornecer o que o `ConsultasModule` já fornece; o gate local monta o APK de testes | Compilar não roda o Hilt dos testes: montar o APK (`assembleDebugAndroidTest`) antes de enviar |

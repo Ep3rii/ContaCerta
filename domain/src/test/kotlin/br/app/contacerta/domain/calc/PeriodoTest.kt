@@ -152,4 +152,13 @@ class PeriodoTest {
         assertEquals(p, SeletorPeriodo.sanear(0, 2026, emptyList(), 2026, p.inicio, p.fim))
         assertEquals(Periodo.semana(primeiro), SeletorPeriodo.sanear(0, 2026, emptyList(), 2026, primeiro, LocalDate(2026, 2, 1)))
     }
+
+    @Test
+    fun `o Inicio mostra o mes do periodo global ou, fora do modo mes, o mes de hoje (spec 019)`() {
+        val hoje = LocalDate(2026, 12, 12)
+        assertEquals(Periodo(3, 2026), SeletorPeriodo.mesDoInicio(Periodo(3, 2026), hoje))
+        assertEquals(Periodo(12, 2026), SeletorPeriodo.mesDoInicio(Periodo.TODOS, hoje))
+        assertEquals(Periodo(12, 2026), SeletorPeriodo.mesDoInicio(Periodo(0, 2025), hoje))
+        assertEquals(Periodo(12, 2026), SeletorPeriodo.mesDoInicio(Periodo.semana(LocalDate(2026, 3, 4)), hoje))
+    }
 }

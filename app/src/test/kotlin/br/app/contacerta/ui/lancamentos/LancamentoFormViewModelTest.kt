@@ -149,8 +149,11 @@ class LancamentoFormViewModelTest {
             vm.onSubcategoria(Dados.mercado.id)
             vm.onValor("487,30")
             vm.salvar()
-            assertEquals(EventoForm.Salvo, vm.eventos.first())
-            assertEquals(Money(48_730), lancamentos.ativos.value.values.single().saida)
+            val salvo = vm.eventos.first() as EventoForm.Salvo
+            val gravado = lancamentos.ativos.value.values.single()
+            assertEquals(Money(48_730), gravado.saida)
+            // Lançamento novo e simples: o aviso pode oferecer "Desfazer" (spec 019, O5).
+            assertEquals(gravado.id, salvo.desfazer)
         }
 
     @Test

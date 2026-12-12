@@ -109,6 +109,19 @@ class LancamentoFluxoTest {
     }
 
     @Test
+    fun desfazerLogoDepoisDeSalvarApagaOLancamentoNovo() {
+        abrirFormulario()
+        compose.onNodeWithTag(TagsFormulario.DESCRICAO).performTextInput("Padaria")
+        escolher(TagsFormulario.CATEGORIA, "Alimentação")
+        compose.onNodeWithTag(TagsFormulario.VALOR).performTextInput("1250")
+        salvarEVoltarParaLista()
+        // Spec 019, O5: lançamento novo e simples ganha "Desfazer" no aviso de salvo.
+        compose.waitUntil(espera) { runCatching { compose.onNodeWithText("Desfazer").assertIsDisplayed() }.isSuccess }
+        compose.onNodeWithText("Desfazer").performClick()
+        compose.waitUntil(espera) { compose.onAllNodesWithText("Padaria").fetchSemanticsNodes().isEmpty() }
+    }
+
+    @Test
     fun transferenciaApareceComoUmItem() {
         abrirFormulario()
         compose.onNodeWithText("Transferência").performClick()

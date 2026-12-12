@@ -31,11 +31,11 @@ import br.app.contacerta.ui.components.CabecalhoContas
 import br.app.contacerta.ui.components.CartaoContas
 import br.app.contacerta.ui.components.EstadoErro
 import br.app.contacerta.ui.components.EstadoVazio
-import br.app.contacerta.ui.sincronizacao.CartaoSincronizacao
 import br.app.contacerta.ui.theme.Movimento
 
 /**
- * Aba Contas (spec 003): saldo de cada conta, transferência e sincronização. Tocar numa conta abre a lista filtrada (US5-6);
+ * Aba Contas (spec 003): saldo de cada conta e transferência; a sincronização fica no ≡ (spec 019). Tocar numa conta abre
+ * o extrato dela (US5-6);
  * num cartão de crédito, as faturas (spec 006).
  */
 @Composable
@@ -52,13 +52,12 @@ fun ContasScreen(
             if (estado.ativas.any { it.conta.id == id && it.faturaAtual != null }) {
                 acoes.onFaturas(id)
             } else {
-                viewModel.abrirLancamentosDa(id)
-                acoes.onAbrirLancamentos()
+                acoes.onAbrirLancamentos(id)
             }
         },
         onTentarNovamente = viewModel::tentarNovamente,
         onReordenar = viewModel::reordenar,
-    ) { CartaoSincronizacao(acoes.onSincronizacao) }
+    )
 }
 
 /** Conteúdo sem ViewModel (usado também nos screenshots). */
@@ -69,7 +68,6 @@ fun ContasConteudo(
     onAbrirConta: (Id) -> Unit = {},
     onTentarNovamente: () -> Unit = {},
     onReordenar: (List<Id>) -> Unit = {},
-    sincronizacao: @Composable () -> Unit = {},
 ) {
     var reordenando by rememberSaveable { mutableStateOf(false) }
     when {
@@ -91,7 +89,7 @@ fun ContasConteudo(
                 },
                 onCancelar = { reordenando = false },
             )
-        else -> ListaContas(estado, acoes, onAbrirConta, { reordenando = true }, sincronizacao)
+        else -> ListaContas(estado, acoes, onAbrirConta) { reordenando = true }
     }
 }
 
@@ -101,7 +99,6 @@ private fun ListaContas(
     acoes: AcoesContas,
     onAbrirConta: (Id) -> Unit,
     onReordenar: () -> Unit,
-    sincronizacao: @Composable () -> Unit,
 ) {
     var mostrarArquivadas by rememberSaveable { mutableStateOf(false) }
     LazyColumn(
@@ -133,6 +130,5 @@ private fun ListaContas(
         if (estado.ativas.size > 1) {
             item { BotaoComIcone(R.string.contas_reordenar, Icons.Filled.SwapVert, TagsContas.REORDENAR, onReordenar) }
         }
-        item { sincronizacao() }
     }
 }

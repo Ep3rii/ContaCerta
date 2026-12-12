@@ -27,6 +27,7 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 | [016 Escolha dos bancos](../specs/016-escolha-dos-bancos/spec.md) | Concluída |
 | [017 Auditoria de UX](../specs/017-auditoria-ux/spec.md) | Concluída |
 | [018 Terceira auditoria visual](../specs/018-auditoria-visual-3/spec.md) | Concluída |
+| [019 Organização das telas](../specs/019-organizacao-das-telas/spec.md) | Concluída |
 
 ## Entrega 1: categorias e telas
 
@@ -163,6 +164,16 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 - [X] V3 Fonte em 200%: valor embaixo nos últimos lançamentos, "Mudar" embaixo da faixa, rótulos da barra do mesmo
   tamanho e ícones dos botões maiores
 - [X] V4 Lista com o botão "Exportar" escrito e "Excluir" em vermelho no menu do lançamento
+
+## Entrega 14: organização das telas
+
+[Spec 019](../specs/019-organizacao-das-telas/spec.md)
+
+- [X] N1 Barra inferior com a aba Lançamentos; extrato do banco em tela própria
+- [X] N2 Regra 50/30/20 como vista de Relatórios
+- [X] N3 Um período só para o app todo, o Início incluído; o app abre no mês atual
+- [X] N4 Menu ≡ em dois grupos, sincronização fora da aba Contas
+- [X] N5 Desfazer ao salvar um lançamento novo e simples
 
 ## Lançamento na Google Play
 

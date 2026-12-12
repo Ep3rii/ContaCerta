@@ -39,6 +39,20 @@ fun MaisScreen(
             Modifier.verticalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
+            // Dois grupos (spec 019, O4): o que se usa para organizar as finanças primeiro, a proteção e o app depois.
+            Secao(
+                R.string.mais_secao_organizar,
+                ItemMais(
+                    R.string.mais_categorias,
+                    R.string.mais_categorias_desc,
+                    Icons.Filled.Category,
+                    TagsMais.CATEGORIAS,
+                    acoes.onCategorias,
+                ),
+                ItemMais(R.string.mais_metas, R.string.mais_metas_desc, Icons.Filled.Percent, TagsMais.METAS, acoes.onMetas),
+                ItemMais(R.string.mais_importar, R.string.mais_importar_desc, Icons.Filled.UploadFile, TagsMais.IMPORTAR, acoes.onImportar),
+                ItemMais(R.string.mais_exportar, R.string.mais_exportar_desc, Icons.Filled.Download, TagsMais.EXPORTAR, acoes.onExportar),
+            )
             Secao(
                 R.string.mais_secao_conta,
                 ItemMais(R.string.mais_conta, R.string.mais_conta_desc, Icons.Filled.Cloud, TagsMais.CONTA, acoes.onConta),
@@ -49,35 +63,19 @@ fun MaisScreen(
                     TagsMais.SEGURANCA,
                     acoes.onSeguranca,
                 ),
+                ItemMais(R.string.mais_sobre, R.string.mais_sobre_desc, Icons.Filled.Info, TagsMais.SOBRE, acoes.onSobre),
             )
-            Secao(
-                R.string.mais_secao_cadastros,
-                ItemMais(
-                    R.string.mais_categorias,
-                    R.string.mais_categorias_desc,
-                    Icons.Filled.Category,
-                    TagsMais.CATEGORIAS,
-                    acoes.onCategorias,
-                ),
-                ItemMais(R.string.mais_metas, R.string.mais_metas_desc, Icons.Filled.Percent, TagsMais.METAS, acoes.onMetas),
-            )
-            Secao(
-                R.string.mais_secao_dados,
-                ItemMais(R.string.mais_importar, R.string.mais_importar_desc, Icons.Filled.UploadFile, TagsMais.IMPORTAR, acoes.onImportar),
-                ItemMais(R.string.mais_exportar, R.string.mais_exportar_desc, Icons.Filled.Download, TagsMais.EXPORTAR, acoes.onExportar),
-            )
-            Secao(null, ItemMais(R.string.mais_sobre, R.string.mais_sobre_desc, Icons.Filled.Info, TagsMais.SOBRE, acoes.onSobre))
         }
     }
 }
 
 @Composable
 private fun Secao(
-    titulo: Int?,
+    titulo: Int,
     vararg itens: ItemMais,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        titulo?.let { TituloSecao(stringResource(it)) }
+        TituloSecao(stringResource(titulo))
         Cartao(Modifier.fillMaxWidth()) {
             itens.forEachIndexed { i, item ->
                 if (i > 0) DivisorCartao()

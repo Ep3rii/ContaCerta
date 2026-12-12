@@ -16,6 +16,7 @@ import br.app.contacerta.domain.calc.TotalDia
 import br.app.contacerta.domain.model.FormaTransacao
 import br.app.contacerta.domain.model.Money
 import br.app.contacerta.ui.components.BarraNavegacao
+import br.app.contacerta.ui.components.FaixaDeVistas
 import br.app.contacerta.ui.lancamentos.OPCOES
 import br.app.contacerta.ui.theme.ContaCertaTheme
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -88,7 +89,11 @@ class VisaoGeralScreenshotTest {
     fun vazio() = capturar("visao_geral_vazia") { VisaoGeralConteudo(VisaoGeralUiState(carregando = false)) }
 
     @Test
-    fun carregado() = capturar("visao_geral_carregada") { VisaoGeralConteudo(carregado) }
+    fun carregado() =
+        capturar("visao_geral_carregada") {
+            // Spec 019: a aba Relatórios mostra a faixa Visão geral | Regra 50/30/20 abaixo do período.
+            VisaoGeralConteudo(carregado, vistas = { FaixaDeVistas(VistaRelatorio.VISAO_GERAL) {} })
+        }
 
     @Test
     fun carregadoEscuro() = capturar("visao_geral_carregada_escuro", escuro = true) { VisaoGeralConteudo(carregado) }

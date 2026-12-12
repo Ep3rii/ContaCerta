@@ -275,7 +275,7 @@ class LancamentoFormViewModel
             viewModelScope.launch {
                 val contexto = ContextoCadastros(todasContas, todasCategorias, todasSubcategorias)
                 when (val r = salvarLancamento(_estado.value.form, contexto, idEditado, escopo ?: EscopoParcela.SO_ESTA)) {
-                    ResultadoSalvar.Sucesso -> {
+                    is ResultadoSalvar.Sucesso -> {
                         // Já está salvo: se a cópia dos meses passados falhar, o app tenta de novo na próxima abertura.
                         if (form.repetir) {
                             gerarRepeticoes(hoje.data())?.let {
@@ -283,7 +283,7 @@ class LancamentoFormViewModel
                             }
                         }
                         _estado.update { it.copy(salvando = false) }
-                        _eventos.send(EventoForm.Salvo)
+                        _eventos.send(EventoForm.Salvo(r.desfazer))
                     }
                     is ResultadoSalvar.Invalido -> _estado.update { it.copy(salvando = false, erros = r.erros) }
                     is ResultadoSalvar.FalhaGravacao -> _estado.update { it.copy(salvando = false, falhaGravacao = true) }

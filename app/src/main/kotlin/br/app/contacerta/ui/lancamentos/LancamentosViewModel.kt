@@ -1,5 +1,6 @@
 package br.app.contacerta.ui.lancamentos
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
@@ -35,7 +36,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
@@ -66,13 +66,14 @@ class LancamentosViewModel
         private val apoio: ApoioExportacao,
         private val navegacao: NavegacaoLista,
         private val resumos: ResumoContasRepository,
+        estadoSalvo: SavedStateHandle,
     ) : ViewModel() {
         private val confirmando = MutableStateFlow<ItemLancamento?>(null)
-        private val criterios = MutableStateFlow(FiltroLancamentos.VAZIO to Ordenacao.PADRAO)
+        private val criterios = MutableStateFlow(FiltroLancamentos(contaId = estadoSalvo.get<String>(ARG_CONTA)) to Ordenacao.PADRAO)
         private val tentativa = MutableStateFlow(0)
 
-        /** Banco cujo extrato esta lista mostra, quando aberta pela aba Contas. */
-        private var contaDoExtrato: Id? = null
+        /** Banco cujo extrato esta lista mostra, quando aberta pela aba Contas (rota do extrato, spec 019). */
+        private val contaDoExtrato: Id? = estadoSalvo.get<String>(ARG_CONTA)
         private val _eventos = Channel<EventoLista>(Channel.BUFFERED)
         val eventos = _eventos.receiveAsFlow()
 
@@ -97,17 +98,6 @@ class LancamentosViewModel
                         if (c.ordenacao.campo == CampoOrdenacao.DATA) comCabecalhos(itens) else itens
                     }
                 }.cachedIn(viewModelScope)
-
-        init {
-            // Card de conta tocado na aba Contas (US5-6): a lista abre filtrada só por aquela conta.
-            viewModelScope.launch {
-                navegacao.contaPendente.filterNotNull().collect { id ->
-                    contaDoExtrato = id
-                    criterios.update { (_, o) -> FiltroLancamentos(contaId = id) to o }
-                    navegacao.atendido()
-                }
-            }
-        }
 
         /** `true` quando a aba Mais pediu para abrir o menu "Exportar". */
         val exportacaoPendente: StateFlow<Boolean> = navegacao.exportacaoPendente
@@ -257,6 +247,9 @@ class LancamentosViewModel
 
         companion object {
             private const val STOP_TIMEOUT_MS = 5_000L
+
+            /** Argumento da rota do extrato: o id da conta (spec 019). */
+            const val ARG_CONTA = "conta"
 
             /**
              * Converte um lançamento em item de lista. Numa transferência, mostra origem → destino: no lado de

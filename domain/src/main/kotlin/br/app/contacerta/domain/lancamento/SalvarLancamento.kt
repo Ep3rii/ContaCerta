@@ -36,13 +36,15 @@ class SalvarLancamento(
         val original = idEditado?.let { repo.obter(it) }
         val originais = original?.transferenciaId?.let { repo.obterTransferencia(it) } ?: listOfNotNull(original)
         return try {
-            when {
-                form.tipo == TipoLancamento.TRANSFERENCIA -> salvarTransferencia(form, valor, contexto, originais)
-                form.criaParcelas -> criarParcelas(form, valor, originais)
-                original?.parcelamentoId != null && form.tipo == TipoLancamento.SAIDA -> salvarParcelas(form, valor, original, escopo)
-                else -> salvarSimples(form, valor, original, originais)
-            }
-            ResultadoSalvar.Sucesso
+            val gravado =
+                when {
+                    form.tipo == TipoLancamento.TRANSFERENCIA -> salvarTransferencia(form, valor, contexto, originais)
+                    form.criaParcelas -> criarParcelas(form, valor, originais)
+                    original?.parcelamentoId != null && form.tipo == TipoLancamento.SAIDA -> salvarParcelas(form, valor, original, escopo)
+                    else -> salvarSimples(form, valor, original, originais)
+                }
+            val desfazivel = idEditado == null && !form.repetir && !form.criaParcelas
+            ResultadoSalvar.Sucesso(gravado.takeIf { desfazivel })
         } catch (e: FalhaDeGravacaoException) {
             ResultadoSalvar.FalhaGravacao(e)
         }
@@ -53,10 +55,11 @@ class SalvarLancamento(
         valor: Money,
         original: Lancamento?,
         originais: List<Lancamento>,
-    ) {
+    ): Id {
         val eraTransferencia = original?.transferenciaId != null
         val novo = simples(form, valor, original, originais)
         if (eraTransferencia) repo.substituir(originais.map { it.id }, listOf(novo)) else repo.salvar(novo)
+        return novo.id
     }
 
     /** O lançamento simples descrito pelo formulário, sem parcela. */
@@ -93,7 +96,7 @@ class SalvarLancamento(
         form: FormularioLancamento,
         valor: Money,
         originais: List<Lancamento>,
-    ) {
+    ): Id {
         val quantidade = validado(Parcelamento.quantidade(form.parcelasTexto), CampoLancamento.PARCELAS)
         val primeira = simples(form, valor, null, originais).copy(repetirDia = null, repetirAte = null)
         val parcelamentoId = novoId()
@@ -110,6 +113,7 @@ class SalvarLancamento(
                 )
             }
         repo.substituir(originais.map { it.id } - parcelas.map { it.id }.toSet(), parcelas)
+        return parcelas.first().id
     }
 
     /** Edição de uma parcela: as do [escopo] recebem os mesmos dados e valor; cada uma mantém a própria data. */
@@ -118,7 +122,7 @@ class SalvarLancamento(
         valor: Money,
         original: Lancamento,
         escopo: EscopoParcela,
-    ) {
+    ): Id {
         val editada = simples(form, valor, original, listOf(original)).copy(repetirDia = null, repetirAte = null)
         val alvos =
             Parcelamento.alvos(
@@ -142,6 +146,7 @@ class SalvarLancamento(
                 }
             }
         repo.substituir(emptyList(), gravar)
+        return original.id
     }
 
     private suspend fun salvarTransferencia(
@@ -149,11 +154,11 @@ class SalvarLancamento(
         valor: Money,
         contexto: ContextoCadastros,
         originais: List<Lancamento>,
-    ) {
+    ): Id {
         val original = originais.singleOrNull()
         if (original != null && original.ehTransferencia && original.transferenciaId == null) {
             salvarTransferenciaAvulsa(form, valor, original)
-            return
+            return original.id
         }
         val parExistente = originais.size == 2 && originais.all { it.transferenciaId != null }
         val ladoSaidaAntigo = if (parExistente) originais.first { it.transfSaida.isPositive } else null
@@ -204,6 +209,7 @@ class SalvarLancamento(
         } else {
             repo.salvarTransferencia(saida, entrada)
         }
+        return saida.id
     }
 
     /**

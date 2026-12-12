@@ -24,8 +24,7 @@ Lançamentos com data futura ficam de fora.
   resultado do período (US5-6, spec 007). As linhas não repetem o nome do banco, e "Limpar filtros" mantém o extrato. O lápis abre a edição. Contas arquivadas ficam em **Arquivadas (n)**.
 - **Transferir entre contas** abre uma nova transferência.
 - **Entradas e saídas por conta** mostra o período escolhido (US5-5).
-- **Sincronização na nuvem**: o interruptor liga (abre a tela para escolher o arquivo e a senha) ou desliga;
-  **Atualizar agora** junta as novidades do arquivo e grava as deste aparelho. Ainda não é automático.
+- A sincronização fica em **Mais → Sincronização** (veja [sincronizacao-por-arquivo.md](sincronizacao-por-arquivo.md)).
 
 ### Entradas e saídas por conta
 

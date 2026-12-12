@@ -741,8 +741,7 @@
     <string name="bloqueio_prompt_subtitulo">Use a biometria ou o bloqueio de tela do aparelho</string>
     <!-- Mais e Sobre (T167, FR-038) -->
     <string name="mais_secao_conta">Conta e proteção</string>
-    <string name="mais_secao_cadastros">Cadastros e metas</string>
-    <string name="mais_secao_dados">Planilhas</string>
+    <string name="mais_secao_organizar">Organizar</string>
     <string name="mais_exportar">Exportar lançamentos</string>
     <string name="mais_exportar_desc">CSV ou XLSX com a lista atual (período, busca e filtros)</string>
     <string name="mais_sobre">Sobre o ContaCerta</string>

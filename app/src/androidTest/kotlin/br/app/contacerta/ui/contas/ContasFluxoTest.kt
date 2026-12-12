@@ -142,7 +142,7 @@ class ContasFluxoTest {
     }
 
     @Test
-    fun movimentoTransferenciaESincronizacaoPelaAbaContas() {
+    fun movimentoETransferenciaPelaAbaContasESincronizacaoPeloMenu() {
         compose.abrirAba(Destino.CONTAS)
         tocarEmContas(TagsContas.MOVIMENTO)
         // US5-5: entradas e saídas do período, com o consolidado no topo.
@@ -152,11 +152,10 @@ class ContasFluxoTest {
         esperarTag(TagsFormulario.CONTA_DESTINO)
         compose.fecharTeclado()
         compose.onNodeWithContentDescription("Voltar").performClick()
-        // Ligar exige escolher o arquivo e a senha: o interruptor abre a tela da sincronização.
-        tocarEmContas(TagsSincronizacao.INTERRUPTOR)
+        // A sincronização saiu da aba Contas e fica no ≡ (spec 019, O4).
+        compose.abrirMais()
+        compose.onNodeWithTag(TagsMais.CONTA).performClick()
         esperarTag(TagsSincronizacao.CRIAR)
-        compose.onNodeWithContentDescription("Voltar").performClick()
-        esperarTag(TagsSincronizacao.INTERRUPTOR)
     }
 
     private fun tocarEmContas(tag: String) {

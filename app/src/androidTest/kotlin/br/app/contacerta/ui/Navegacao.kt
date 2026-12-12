@@ -7,6 +7,8 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
+import br.app.contacerta.domain.calc.ModoPeriodo
+import br.app.contacerta.ui.components.TagsPeriodo
 import br.app.contacerta.ui.inicio.TagsInicio
 import br.app.contacerta.ui.navigation.Destino
 
@@ -20,6 +22,19 @@ fun AndroidComposeTestRule<*, out ComponentActivity>.esperarInicio() {
 /** Toca numa aba da barra inferior. */
 fun AndroidComposeTestRule<*, out ComponentActivity>.abrirAba(destino: Destino) {
     onNodeWithTag(destino.tag).performClick()
+    waitForIdle()
+}
+
+/** Abre a regra 50/30/20, que fica dentro da aba Relatórios (spec 019). */
+fun AndroidComposeTestRule<*, out ComponentActivity>.abrirRegra() {
+    abrirAba(Destino.RELATORIOS)
+    onNodeWithTag("vista_REGRA").performClick()
+    waitForIdle()
+}
+
+/** Passa o período do app para "Tudo"; ao abrir, ele fica no mês atual (spec 019). */
+fun AndroidComposeTestRule<*, out ComponentActivity>.verTodoOPeriodo() {
+    onNodeWithTag(TagsPeriodo.modo(ModoPeriodo.TUDO)).performClick()
     waitForIdle()
 }
 

@@ -17,10 +17,12 @@ import br.app.contacerta.domain.model.ConfigUsuario
 import br.app.contacerta.domain.model.FaixaRegra
 import br.app.contacerta.domain.model.Grupo
 import br.app.contacerta.domain.model.Money
+import br.app.contacerta.ui.components.FaixaDeVistas
 import br.app.contacerta.ui.lancamentos.OPCOES
 import br.app.contacerta.ui.mais.MetasConteudo
 import br.app.contacerta.ui.mais.MetasUiState
 import br.app.contacerta.ui.theme.ContaCertaTheme
+import br.app.contacerta.ui.visaogeral.VistaRelatorio
 import com.github.takahirom.roborazzi.captureRoboImage
 import org.junit.Rule
 import org.junit.Test
@@ -72,7 +74,11 @@ class CategoriasScreenshotTest {
     private val quickstart = estado(10_000_00, mapOf("nec" to 6_000_00, "des" to 2_000_00, "fut" to 1_000_00))
 
     @Test
-    fun regraComReceitas() = capturar("regra_503020") { CategoriasConteudo(quickstart) }
+    fun regraComReceitas() =
+        capturar("regra_503020") {
+            // Spec 019: a regra é a segunda vista da aba Relatórios.
+            CategoriasConteudo(quickstart, vistas = { FaixaDeVistas(VistaRelatorio.REGRA) {} })
+        }
 
     @Test
     fun regraEscuro() = capturar("regra_503020_escuro", escuro = true) { CategoriasConteudo(quickstart) }

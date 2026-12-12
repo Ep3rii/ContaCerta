@@ -29,6 +29,7 @@ import br.app.contacerta.ui.esperarInicio
 import br.app.contacerta.ui.lancamentos.TagsExportar
 import br.app.contacerta.ui.mais.TagsMais
 import br.app.contacerta.ui.usarListaSugerida
+import br.app.contacerta.ui.verTodoOPeriodo
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import org.junit.After
@@ -108,6 +109,8 @@ class ImportarFluxoTest {
         // A lista mostra o que foi importado.
         voltar()
         compose.abrirLancamentos()
+        // Os lançamentos do arquivo são de março de 2026; o app abre no mês atual.
+        compose.verTodoOPeriodo()
         esperarTexto("9 encontrados")
 
         // Reimportar com lançamentos existentes: pergunta o modo; acrescentar não duplica (US4-5).
@@ -171,6 +174,8 @@ class ImportarFluxoTest {
         esperarTexto("9 lançamentos importados")
         voltar()
         compose.abrirLancamentos()
+        // Os lançamentos do arquivo são de março de 2026; o app abre no mês atual.
+        compose.verTodoOPeriodo()
         esperarTexto("9 encontrados")
 
         val destino = File(contexto.cacheDir, "exportado.csv").apply { delete() }

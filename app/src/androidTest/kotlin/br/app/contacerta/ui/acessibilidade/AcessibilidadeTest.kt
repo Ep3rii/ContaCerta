@@ -19,13 +19,13 @@ import br.app.contacerta.MainActivity
 import br.app.contacerta.ui.abrirAba
 import br.app.contacerta.ui.abrirLancamentos
 import br.app.contacerta.ui.abrirMais
+import br.app.contacerta.ui.abrirRegra
 import br.app.contacerta.ui.contas.TagsContas
 import br.app.contacerta.ui.escolherTodosOsBancos
 import br.app.contacerta.ui.esperarInicio
 import br.app.contacerta.ui.mais.TagsMais
 import br.app.contacerta.ui.navigation.Destino
 import br.app.contacerta.ui.navigation.TAG_NOVO_LANCAMENTO
-import br.app.contacerta.ui.sincronizacao.TagsSincronizacao
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import org.junit.Before
@@ -83,14 +83,14 @@ class AcessibilidadeTest {
         conferir()
         compose.abrirAba(Destino.CONTAS)
         conferir()
-        listOf(TagsContas.MOVIMENTO, TagsSincronizacao.CARTAO).forEach { tag ->
+        listOf(TagsContas.MOVIMENTO).forEach { tag ->
             compose.onAllNodes(hasScrollToNodeAction()).onFirst().performScrollToNode(hasTestTag(tag))
             conferir()
         }
         compose.onAllNodes(hasScrollToNodeAction()).onFirst().performScrollToNode(hasTestTag(TagsContas.MOVIMENTO))
         compose.onNodeWithTag(TagsContas.MOVIMENTO).performClick()
         conferir()
-        compose.abrirAba(Destino.REGRA)
+        compose.abrirRegra()
         conferir()
         mais(TagsMais.CONTA)
         mais(TagsMais.SEGURANCA)

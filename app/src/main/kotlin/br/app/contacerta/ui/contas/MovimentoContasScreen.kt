@@ -31,7 +31,7 @@ import br.app.contacerta.ui.components.TituloSecao
 @Composable
 fun MovimentoContasScreen(
     onVoltar: () -> Unit,
-    onAbrirLancamentos: () -> Unit,
+    onAbrirLancamentos: (Id) -> Unit,
     viewModel: ContasViewModel = hiltViewModel(),
 ) {
     val estado by viewModel.estado.collectAsStateWithLifecycle()
@@ -46,10 +46,7 @@ fun MovimentoContasScreen(
                 viewModel::escolherDatas,
             ),
         onVoltar = onVoltar,
-        onAbrirConta = { id ->
-            viewModel.abrirLancamentosDa(id)
-            onAbrirLancamentos()
-        },
+        onAbrirConta = onAbrirLancamentos,
         onTentarNovamente = viewModel::tentarNovamente,
     )
 }
