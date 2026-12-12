@@ -3,13 +3,9 @@ package br.app.contacerta.ui.components
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.selectableGroup
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import br.app.contacerta.R
 import br.app.contacerta.domain.model.FormaTransacao
@@ -19,11 +15,11 @@ import br.app.contacerta.domain.model.Modalidade
 object TagsForma {
     fun forma(f: FormaTransacao): String = "forma_${f.name}"
 
-    fun modalidade(m: Modalidade): String = "modalidade_${m.name}"
+    const val MODALIDADE = "forma_modalidade"
 }
 
 /**
- * Forma de transação em pílulas e, embaixo, as opções daquela forma em botões de escolha única (spec 006, US2). Sem
+ * Forma de transação em pílulas e, embaixo, a linha "Como" com as opções daquela forma (spec 006, US2; spec 017). Sem
  * forma escolhida (lançamento antigo) ou com uma opção só, só as pílulas aparecem.
  */
 @Composable
@@ -39,14 +35,18 @@ fun SeletorForma(
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         TituloSecao(stringResource(R.string.forma_titulo))
         SeletorPilulas<FormaTransacao?>(formas, forma, { it?.let(onForma) }, { f -> f?.let(TagsForma::forma).orEmpty() })
-        // Uma opção só não é escolha: o cartão some.
+        // Uma opção só não é escolha: a linha some. Com mais de uma, uma linha "Como" que abre as opções (spec 017, P1),
+        // em vez de um cartão alto com todas à vista.
         if (modalidades.size > 1) {
             Cartao(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(horizontal = 8.dp).semantics { selectableGroup() }) {
-                    modalidades.forEach { (m, nome) ->
-                        OpcaoUnica(nome, m == modalidade, { onModalidade(m) }, Modifier.testTag(TagsForma.modalidade(m)))
-                    }
-                }
+                LinhaSelecao(
+                    stringResource(R.string.forma_como),
+                    modalidades.map { (m, nome) -> m.name to nome },
+                    modalidade?.name,
+                    null,
+                    { nome -> onModalidade(Modalidade.valueOf(nome)) },
+                    TagsForma.MODALIDADE,
+                )
             }
         }
     }

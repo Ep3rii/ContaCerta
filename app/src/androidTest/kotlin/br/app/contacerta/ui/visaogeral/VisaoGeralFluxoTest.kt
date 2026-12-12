@@ -72,7 +72,7 @@ class VisaoGeralFluxoTest {
         compose.waitUntil(espera) { compose.onAllNodesWithText("Despesas").fetchSemanticsNodes().isNotEmpty() }
         compose.onAllNodesWithText("R$ 100,00")[0].assertIsDisplayed()
         compose.onAllNodesWithText("−R$ 100,00")[0].assertIsDisplayed()
-        compose.onNodeWithText("Para onde vai seu dinheiro").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Despesas por categoria").performScrollTo().assertIsDisplayed()
         // Spec 014: o mesmo gasto aparece entre os maiores do período.
         compose.onNodeWithText("Maiores gastos").performScrollTo().assertIsDisplayed()
     }

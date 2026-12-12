@@ -8,7 +8,12 @@ import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.semantics
@@ -31,6 +36,7 @@ fun LinhaTexto(
     teclado: KeyboardType = KeyboardType.Text,
     exemplo: String? = null,
 ) {
+    var focado by remember { mutableStateOf(false) }
     BasicTextField(
         state = rememberTextoSincronizado(texto, onTextoChange),
         lineLimits = if (umaLinha) TextFieldLineLimits.SingleLine else TextFieldLineLimits.Default,
@@ -42,9 +48,9 @@ fun LinhaTexto(
                 keyboardType = teclado,
                 imeAction = if (umaLinha) ImeAction.Next else ImeAction.Default,
             ),
-        modifier = modifier.fillMaxWidth().semantics { erro?.let { error(it) } },
+        modifier = modifier.fillMaxWidth().onFocusChanged { focado = it.isFocused }.semantics { erro?.let { error(it) } },
         decorator = { campo ->
-            LinhaFormulario(rotulo, erro) { m ->
+            LinhaFormulario(rotulo, erro, Modifier.destaqueDeFoco(focado)) { m ->
                 Box(m, propagateMinConstraints = true) {
                     if (texto.isEmpty() && exemplo != null) {
                         Text(exemplo, style = estiloValor(), color = MaterialTheme.colorScheme.onSurfaceVariant)

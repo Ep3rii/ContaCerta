@@ -86,7 +86,13 @@ class CategoriasFluxoTest {
         tipo?.let { compose.onNodeWithText(it).performClick() }
         compose.onNodeWithTag(TagsFormulario.DESCRICAO).performTextInput(categoria)
         escolher(TagsFormulario.CATEGORIA, categoria)
-        faixa?.let { compose.onNodeWithTag(TagsFormulario.faixa(it)).performScrollTo().performClick() }
+        faixa?.let {
+            // Spec 017: com a faixa definida pela categoria, as opções ficam atrás de "Mudar".
+            if (compose.onAllNodesWithTag(TagsFormulario.faixa(it)).fetchSemanticsNodes().isEmpty()) {
+                compose.onNodeWithText("Mudar").performScrollTo().performClick()
+            }
+            compose.onNodeWithTag(TagsFormulario.faixa(it)).performScrollTo().performClick()
+        }
         compose.onNodeWithTag(TagsFormulario.VALOR).performScrollTo().performTextInput(valor + "00")
         compose.salvarFormulario()
     }

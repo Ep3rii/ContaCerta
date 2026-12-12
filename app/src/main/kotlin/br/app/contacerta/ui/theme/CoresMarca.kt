@@ -12,10 +12,11 @@ data class CoresMarca(
     val logoSinal: Color,
     val avisoFundo: Color,
     val avisoTexto: Color,
+    /** Faixa Desejos: no tema claro, um âmbar mais escuro para a barra ter 3:1 contra o fundo (spec 017, P3). */
+    val desejos: Color = Color(0xFFF5A524),
 ) {
     val sobreDestaque = Color.White
     val sobreDestaqueSuave = Color(0xFFB8C7DC)
-    val desejos = Color(0xFFF5A524)
     val futuro = Color(0xFF12A150)
     val barraReceitas = Color(0xFF12A150)
     val barraDespesas = Color(0xFFE5484D)

@@ -57,6 +57,8 @@ Continuam valendo. Antes de mudar uma delas, leia o motivo.
 | Data | Decisão | Por que deu certo |
 | --- | --- | --- |
 | 2026-12-04 | Guardar tudo no aparelho, com o banco criptografado | O app funciona sem internet e sem cadastro |
+| 2026-12-12 | Formulário mostra aos poucos: faixa compacta quando a categoria já define, modalidade numa linha "Como" | Era o ponto de maior atrito da auditoria de UX; nada sumiu, tudo continua a um toque |
+| 2026-12-12 | Faixa acima da meta no Início com o selo âmbar da aba 50/30/20, e a barra de Desejos em âmbar mais escuro no tema claro | O estouro aparece sem fazer conta, com a mesma linguagem nas duas telas; a barra passa a 3:1 (WCAG 1.4.11) |
 | 2026-12-12 | Na lista por data, a linha não repete a data do cabeçalho do dia, e o detalhe usa até duas linhas | A conta era cortada quando a categoria era longa; nas listas por valor, sem cabeçalhos, a data continua |
 | 2026-12-11 | Na lista sugerida, a pessoa escolhe os bancos que usa, e nenhum vem marcado | Com os 10 criados de uma vez, quem usa dois via oito contas paradas em Contas, no formulário e nos filtros |
 | 2026-12-11 | Valor digitado a partir dos centavos em todos os campos de dinheiro, com foco no valor ao criar um lançamento | Na auditoria, "4590" virou R$ 4.590,00 sem aviso; é o jeito dos apps de banco e não precisa da vírgula |

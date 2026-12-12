@@ -16,7 +16,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import br.app.contacerta.R
 import br.app.contacerta.domain.calc.Agrupamento
 import br.app.contacerta.domain.calc.Periodo
-import br.app.contacerta.domain.calc.TotalCategoria
 import br.app.contacerta.domain.model.Id
 import br.app.contacerta.ui.components.AcoesPeriodo
 import br.app.contacerta.ui.components.BotaoExportarRelatorio
@@ -25,8 +24,7 @@ import br.app.contacerta.ui.components.CartaoSecao
 import br.app.contacerta.ui.components.EstadoErro
 import br.app.contacerta.ui.components.EstadoVazio
 import br.app.contacerta.ui.components.GraficoBarras
-import br.app.contacerta.ui.components.RankingDespesas
-import br.app.contacerta.ui.components.TextoCorpo
+import br.app.contacerta.ui.components.TituloBloco
 import br.app.contacerta.ui.components.TotaisDoPeriodo
 import br.app.contacerta.ui.lancamentos.rotulo
 
@@ -82,6 +80,8 @@ private fun Indicadores(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
+        // Três blocos com título (spec 017, P2): o resumo primeiro, depois para onde foi o dinheiro e o que vem pela frente.
+        TituloBloco(stringResource(R.string.vg_bloco_visao_geral), Modifier.padding(top = 0.dp))
         TotaisDoPeriodo(estado.resumo)
         BotaoExportarRelatorio(exportar.onSalvar, exportar.onCompartilhar)
         BlocoComparacao(estado.relatorio)
@@ -97,29 +97,9 @@ private fun Indicadores(
                 }
             CartaoSecao(stringResource(TITULOS.getValue(g.agrupamento)), subtitulo) { GraficoBarras(g) }
         }
-        CartaoSecao(stringResource(R.string.vg_categorias)) {
-            if (estado.semDespesas) {
-                TextoCorpo(
-                    stringResource(R.string.vg_sem_despesas),
-                )
-            } else {
-                RankingDespesas(estado.categorias, onAbrirCategoria)
-            }
-        }
-        if (estado.formas.isNotEmpty()) {
-            val formas =
-                estado.formas.map { (forma, valor) ->
-                    TotalCategoria(
-                        "forma_$forma",
-                        stringResource(
-                            forma?.rotulo() ?: R.string.forma_nao_informada,
-                        ),
-                        valor,
-                    )
-                }
-            CartaoSecao(stringResource(R.string.vg_formas)) { RankingDespesas(formas, onAbrir = null) }
-        }
-        BlocosDetalhados(estado.relatorio, estado.regra)
+        TituloBloco(stringResource(R.string.vg_bloco_para_onde_foi))
+        BlocoParaOndeFoi(estado, onAbrirCategoria)
+        BlocoProximosMeses(estado.relatorio)
     }
 }
 

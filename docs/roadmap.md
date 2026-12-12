@@ -25,6 +25,7 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 | [014 Ajustes dos testadores](../specs/014-ajustes-dos-testadores/spec.md) | Concluída |
 | [015 Auditoria crítica](../specs/015-auditoria-critica/spec.md) | Concluída |
 | [016 Escolha dos bancos](../specs/016-escolha-dos-bancos/spec.md) | Concluída |
+| [017 Auditoria de UX](../specs/017-auditoria-ux/spec.md) | Entrega 1 pronta; falta a entrega 2 |
 
 ## Entrega 1: categorias e telas
 
@@ -141,6 +142,15 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 
 - [X] B1 Primeira abertura com a escolha dos bancos que a pessoa usa ([spec 016](../specs/016-escolha-dos-bancos/spec.md))
 - [X] B2 Conta inteira nas linhas da lista de lançamentos (v1.6.1)
+
+## Entrega 12: auditoria de UX (heurísticas e acessibilidade)
+
+[Spec 017](../specs/017-auditoria-ux/spec.md)
+
+- [X] U1 Formulário enxuto: faixa compacta, modalidade em linha, exemplos e destaque do campo em foco
+- [X] U2 Relatórios em três blocos com título
+- [X] U3 Contraste da barra de Desejos e do gráfico, faixa acima da meta sinalizada no Início
+- [ ] U4 Demais pontos: primeira abertura, Início, lista, contas, importação e sincronização
 
 ## Lançamento na Google Play
 

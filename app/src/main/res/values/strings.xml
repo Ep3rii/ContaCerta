@@ -29,6 +29,9 @@
     <string name="comparacao_igual">Igual ao período anterior (%1$s)</string>
     <string name="comparacao_sem_base">Período anterior: %1$s</string>
     <string name="compromissos_nada">Nada previsto</string>
+    <string name="vg_bloco_visao_geral">Visão geral</string>
+    <string name="vg_bloco_para_onde_foi">Para onde foi</string>
+    <string name="vg_bloco_proximos">Próximos meses</string>
     <string name="vg_comparacao">Comparação com o período anterior</string>
     <string name="vg_receitas_categorias">De onde veio o dinheiro</string>
     <string name="vg_despesas_contas">Por onde o dinheiro saiu</string>
@@ -100,6 +103,12 @@
     <string name="form_subcategoria">Subcategoria</string>
     <string name="form_escolher">Escolher</string>
     <string name="form_regra">Conta na regra 50/30/20 como</string>
+    <string name="form_regra_mudar">Mudar</string>
+    <string name="faixa_acima_meta">acima da meta</string>
+    <string name="exemplo_descricao">Ex.: Mercado</string>
+    <string name="exemplo_conta">Ex.: Nubank</string>
+    <string name="exemplo_categoria">Ex.: Pets</string>
+    <string name="exemplo_parcelas">De 2 a 72</string>
     <string name="form_salvar_entrada">Salvar entrada</string>
     <string name="form_salvar_saida">Salvar saída</string>
     <string name="form_salvar_transferencia">Salvar transferência</string>
@@ -171,7 +180,7 @@
     <string name="vg_sobrou">Sobrou</string>
     <string name="vg_faltou">Faltou</string>
     <string name="vg_transferido">Transferido entre contas:</string>
-    <string name="vg_categorias">Para onde vai seu dinheiro</string>
+    <string name="vg_categorias">Despesas por categoria</string>
     <string name="vg_grafico_dia">Receitas × despesas por dia</string>
     <string name="vg_grafico_semana">Receitas × despesas por semana</string>
     <string name="vg_grafico_mes">Receitas × despesas por mês</string>
@@ -192,6 +201,7 @@
     <string name="forma_debito">Débito</string>
     <string name="forma_credito">Crédito</string>
     <string name="forma_boleto">Boleto</string>
+    <string name="forma_como">Como</string>
     <string name="modalidade_na_hora">Na hora</string>
     <string name="modalidade_a_vista">À vista</string>
     <string name="modalidade_unico">Único</string>

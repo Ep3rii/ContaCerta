@@ -107,6 +107,7 @@ fun ContaEditConteudo(
                 { t -> acoes.alterar { it.copy(nome = t.take(Conta.NOME_MAX + 1)) } },
                 erroNome,
                 Modifier.testTag(TagsContaEdit.NOME),
+                exemplo = stringResource(R.string.exemplo_conta),
             )
             DivisorCartao()
             LinhaSelecao(

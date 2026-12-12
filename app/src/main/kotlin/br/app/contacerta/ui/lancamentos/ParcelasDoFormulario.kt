@@ -38,6 +38,7 @@ internal fun ParcelasDoFormulario(
             erro = estado.erro(CampoLancamento.PARCELAS),
             modifier = Modifier.testTag(TagsFormulario.PARCELAS),
             teclado = KeyboardType.Number,
+            exemplo = stringResource(R.string.exemplo_parcelas),
         )
     }
     val quantidade = Parcelamento.quantidade(f.parcelasTexto) ?: return

@@ -2,7 +2,7 @@ package br.app.contacerta.ui.contas
 
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToNodeAction
@@ -23,13 +23,13 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import br.app.contacerta.MainActivity
-import br.app.contacerta.domain.model.FaixaRegra
 import br.app.contacerta.ui.abrirAba
 import br.app.contacerta.ui.abrirLancamentos
 import br.app.contacerta.ui.abrirMais
 import br.app.contacerta.ui.cadastros.TagsCadastros
 import br.app.contacerta.ui.cadastros.TagsContaEdit
 import br.app.contacerta.ui.cadastros.TagsExcluirCadastro
+import br.app.contacerta.ui.components.TAG_FAIXA_ESCOLHIDA
 import br.app.contacerta.ui.esperarInicio
 import br.app.contacerta.ui.fecharTeclado
 import br.app.contacerta.ui.lancamentos.TagsFormulario
@@ -231,6 +231,7 @@ class ContasFluxoTest {
         compose.onNodeWithTag(TAG_NOVO_LANCAMENTO).performClick()
         esperarTag(TagsFormulario.SALVAR)
         escolher(TagsFormulario.CATEGORIA, "Transporte")
-        compose.onNodeWithTag(TagsFormulario.faixa(FaixaRegra.DESEJOS)).performScrollTo().assertIsSelected()
+        // Spec 017: a faixa definida pela categoria aparece numa linha compacta.
+        compose.onNodeWithTag(TAG_FAIXA_ESCOLHIDA).performScrollTo().assertTextEquals("Desejos")
     }
 }

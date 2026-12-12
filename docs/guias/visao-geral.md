@@ -53,7 +53,7 @@ recebida (divergência D1).
   o gráfico vai do primeiro ao último lançamento. Transferências não entram (spec 006).
 - **Despesas por forma de transação**: quanto saiu no Pix, no débito, no crédito e no boleto; as antigas, sem forma,
   aparecem como "Não informada".
-- **Para onde vai seu dinheiro**: as 7 maiores categorias e o restante somado em "Outras", com percentual (até
+- **Despesas por categoria**: as 7 maiores categorias e o restante somado em "Outras", com percentual (até
   uma casa decimal), valor e barra proporcional à maior. Tocar numa categoria abre o detalhe dela.
 
 Sem lançamentos no período, a tela explica que não há nada para mostrar; sem despesas, os gráficos de
@@ -62,7 +62,9 @@ gráficos como texto: cada barra com as datas, as receitas e as despesas, cada c
 
 ## Relatório completo
 
-Abaixo dos gráficos, a aba mostra também (spec 014):
+A aba é dividida em três blocos com título (spec 017): **Visão geral** (totais, exportar, comparação e gráfico),
+**Para onde foi** (categorias, maiores gastos, contas, formas, receitas, médias e regra) e **Próximos meses**
+(compromissos). Além dos gráficos, ela mostra (spec 014):
 
 | Bloco | O que mostra |
 | --- | --- |

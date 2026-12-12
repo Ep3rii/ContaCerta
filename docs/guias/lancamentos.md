@@ -38,8 +38,9 @@ valor (digitado a partir dos centavos, como nos apps de banco: `4590` vira R$ 45
 mostram a mensagem no próprio campo (FR-002); o valor precisa ser maior que zero e no máximo
 R$ 999.999.999,99.
 
-- **Regra 50/30/20**: numa saída, a categoria já marca Necessidades, Desejos, Futuro ou Fora da regra, e você pode
-  trocar só naquela transação. Se a categoria não tiver uma opção definida, o app pede a escolha ao salvar.
+- **Regra 50/30/20**: numa saída, a categoria já marca Necessidades, Desejos, Futuro ou Fora da regra, e o formulário
+  mostra só uma linha com a faixa e **Mudar**, para trocar naquela transação. Se a categoria pede a escolha em cada
+  lançamento, as quatro opções aparecem, e o app pede a escolha ao salvar.
 - **Repetir todo mês**: quando a data do mês seguinte chega e você abre o app, ele cria uma cópia do lançamento mais
   recente. Para mudar o valor dali em diante, edite o mais recente; para parar, desligue a opção nele ou exclua-o.
   Com uma data passada (até um ano), os meses até hoje são criados na hora.
@@ -55,7 +56,7 @@ R$ 999.999.999,99.
 ## Forma de transação e parcelas
 
 Toda saída, entrada e transferência tem uma **forma**: Pix, Débito, Crédito ou Boleto. Ela vem preenchida com a última
-usada, e cada forma tem as próprias opções:
+usada, e cada forma tem as próprias opções, escolhidas na linha **Como** logo abaixo:
 
 | Forma | Opções |
 | --- | --- |
