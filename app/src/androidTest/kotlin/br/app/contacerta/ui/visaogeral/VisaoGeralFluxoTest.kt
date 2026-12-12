@@ -1,6 +1,7 @@
 package br.app.contacerta.ui.visaogeral
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
@@ -89,10 +90,13 @@ class VisaoGeralFluxoTest {
         compose.activityRule.scenario.recreate()
         compose.waitUntil(espera) { compose.onAllNodesWithText("Março de", substring = true).fetchSemanticsNodes().isNotEmpty() }
 
-        // Semana e datas escolhidas (spec 003): o calendário já abre com o período atual marcado.
+        // Semana e datas escolhidas (spec 003). Vindo de outro modo, o calendário abre vazio e um atalho preenche De e
+        // Até (spec 020).
         compose.onNodeWithTag(TagsPeriodo.modo(ModoPeriodo.SEMANA)).performScrollTo().performClick()
         compose.waitUntil(espera) { compose.onAllNodesWithText("Março de", substring = true).fetchSemanticsNodes().isEmpty() }
         compose.onNodeWithTag(TagsPeriodo.modo(ModoPeriodo.PERSONALIZADO)).performScrollTo().performClick()
+        compose.onNodeWithTag(TagsPeriodo.DATAS_OK).assertIsNotEnabled()
+        compose.onNodeWithTag(TagsPeriodo.atalho("ULTIMOS_7_DIAS")).performClick()
         compose.onNodeWithTag(TagsPeriodo.DATAS_OK).performClick()
         compose.waitUntil(espera) {
             compose.onAllNodes(hasTestTag(TagsPeriodo.modo(ModoPeriodo.PERSONALIZADO)) and isSelected()).fetchSemanticsNodes().isNotEmpty()

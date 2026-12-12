@@ -94,7 +94,6 @@ fun LancamentosScreen(
             }
         }
     }
-    val exportarAgora by viewModel.exportacaoPendente.collectAsStateWithLifecycle()
     val foco = LocalFocusManager.current
     // Sem o foco, a caixa de busca aceita o texto vazio que vem do ViewModel.
     val limpar = {
@@ -139,8 +138,6 @@ fun LancamentosScreen(
                             if (f == FormatoExportacao.CSV) salvarCsv.launch(nome) else salvarXlsx.launch(nome)
                         },
                         onCompartilhar = viewModel::compartilhar,
-                        abrirAgora = exportarAgora,
-                        onAberto = viewModel::exportacaoAtendida,
                     )
                 },
             )

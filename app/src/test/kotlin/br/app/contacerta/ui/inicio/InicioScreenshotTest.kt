@@ -47,7 +47,6 @@ class InicioScreenshotTest {
             carregando = false,
             saudacao = Saudacao.BOA_NOITE,
             mes = Periodo(3, 2026),
-            mesResumo = Periodo(3, 2026),
             hojePorExtenso = "Terça-feira, 10 de março",
             contas = 10,
         )
@@ -104,10 +103,6 @@ class InicioScreenshotTest {
 
     @Test
     fun vazio() = capturar("inicio_vazio", vazio)
-
-    /** Resumo de outro mês (spec 014): o atalho para o mês atual aparece e a regra mostra o mês. */
-    @Test
-    fun outroMes() = capturar("inicio_outro_mes", carregado.copy(mesResumo = Periodo(11, 2025)))
 
     /** Fatura vencendo em 3 dias (spec 017, E3): aviso com "Pagar fatura" no topo. */
     @Test

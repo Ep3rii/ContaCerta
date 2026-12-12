@@ -3,7 +3,6 @@ package br.app.contacerta.ui.lancamentos
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -36,16 +35,8 @@ object TagsExportar {
 fun ExportarMenu(
     onSalvar: (FormatoExportacao) -> Unit,
     onCompartilhar: (FormatoExportacao) -> Unit,
-    abrirAgora: Boolean = false,
-    onAberto: () -> Unit = {},
 ) {
     var menuAberto by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(abrirAgora) {
-        if (abrirAgora) {
-            menuAberto = true
-            onAberto()
-        }
-    }
     var formato by rememberSaveable { mutableStateOf<FormatoExportacao?>(null) }
     MenuIcone(
         Icons.Filled.Download,

@@ -102,15 +102,6 @@ object SeletorPeriodo {
         return escolherMes(Periodo(0, ano.coerceAtLeast(0)), m, anosComDados, anoAtual)
     }
 
-    /**
-     * Mês que o Início mostra (spec 019, O3): o do período global quando ele é um mês; senão (semana, ano, tudo ou
-     * datas), o mês de [hoje].
-     */
-    fun mesDoInicio(
-        global: Periodo,
-        hoje: LocalDate,
-    ): Periodo = if (global.modo == ModoPeriodo.MES) global else Periodo(hoje.month.number, hoje.year)
-
     /** Anos que têm lançamentos, do mais recente para o mais antigo. */
     fun anosDisponiveis(datas: Iterable<LocalDate>): List<Int> = datas.map { it.year }.distinct().sortedDescending()
 }

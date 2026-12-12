@@ -129,49 +129,25 @@ class InicioViewModelTest {
         }
 
     @Test
-    fun `outro mes muda receitas, despesas e regra, mas nao o saldo de hoje`() =
+    fun `o Inicio fica sempre no mes de hoje, mesmo com outro periodo no app (spec 020)`() =
         runTest {
             lancar("fevereiro", LocalDate(2026, 2, 10), entrada = 50_000)
             lancar("salario", LocalDate(2026, 3, 1), entrada = 100_000)
             val vm = vm()
-            vm.moverMes(-1)
+            periodo.escolherMes(2)
             val e = vm.estado.value
-            assertEquals(Periodo(2, 2026), e.mesResumo)
-            assertFalse(e.noMesAtual)
-            assertEquals(Periodo(3, 2026), e.mes, "o cabeçalho continua no mês de hoje")
-            assertEquals(Money(50_000), e.receitas)
+            assertEquals(Periodo(3, 2026), e.mes)
+            assertEquals(Money(100_000), e.receitas, "receitas de março, o mês de hoje")
             assertEquals(Money(150_000), e.saldoTotal)
-            vm.voltarAoMesAtual()
-            assertEquals(Periodo(3, 2026), vm.estado.value.mesResumo)
-            assertTrue(vm.estado.value.noMesAtual)
         }
 
     @Test
-    fun `o mes do Inicio e o periodo do app sao o mesmo (spec 019, O3)`() =
+    fun `Ver todas e Ver detalhes levam o mes de hoje para as outras telas`() =
         runTest {
             val vm = vm()
-            vm.moverMes(-1)
-            assertEquals(Periodo(2, 2026), periodo.estado.first().periodo, "mudar no Início muda nas outras telas")
-            periodo.escolherMes(7)
-            assertEquals(Periodo(7, 2026), vm.estado.value.mesResumo, "mudar em outra tela muda no Início")
             periodo.escolherModo(ModoPeriodo.ANO)
-            assertEquals(Periodo(3, 2026), vm.estado.value.mesResumo, "fora do modo mês, o Início mostra o mês de hoje")
-            vm.levarMes()
-            assertEquals(Periodo(3, 2026), periodo.estado.first().periodo, "Ver todas leva o mês que estava na tela")
-        }
-
-    @Test
-    fun `escolher mes e ano leva a outro ano e todos e ignorado`() =
-        runTest {
-            val vm = vm()
-            vm.escolherAno(2025)
-            vm.escolherMes(12)
-            assertEquals(Periodo(12, 2025), vm.estado.value.mesResumo)
-            vm.escolherMes(0)
-            vm.escolherAno(0)
-            assertEquals(Periodo(12, 2025), vm.estado.value.mesResumo)
-            vm.moverMes(1)
-            assertEquals(Periodo(1, 2026), vm.estado.value.mesResumo)
+            vm.levarMesAtual()
+            assertEquals(Periodo(3, 2026), periodo.estado.first().periodo)
         }
 
     @Test

@@ -12,12 +12,11 @@ import androidx.compose.ui.unit.dp
 import br.app.contacerta.R
 import br.app.contacerta.domain.calc.ResultadoRegra
 
-/** Resumo da regra 50/30/20 no Início, do mês escolhido ([mes] aparece quando não é o de hoje). */
+/** Resumo da regra 50/30/20 no Início, sempre do mês de hoje (spec 020). */
 @Composable
 internal fun CartaoResumoRegra(
     regra: ResultadoRegra,
     onDetalhes: () -> Unit,
-    mes: String? = null,
 ) {
     Cartao(Modifier.fillMaxWidth()) {
         Column(
@@ -25,8 +24,6 @@ internal fun CartaoResumoRegra(
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             TituloComAcao(R.string.inicio_regra, R.string.inicio_ver_detalhes, onDetalhes)
-            // Fora do mês de hoje, o mês aparece para não confundir com o atual.
-            mes?.let { TextoApoio(it) }
             if (regra.semReceitas) {
                 TextoCorpo(stringResource(R.string.inicio_regra_sem_receitas))
             } else {

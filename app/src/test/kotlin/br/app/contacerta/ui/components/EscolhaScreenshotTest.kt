@@ -78,6 +78,18 @@ class EscolhaScreenshotTest {
             }, Modifier.padding(16.dp))
         }
 
+    /** Spec 020: campos De e Até, com o Até em destaque, atalhos e o calendário. */
+    @Test
+    fun datasPersonalizadas() =
+        capturar("datas_personalizadas") {
+            val selecao = SelecaoDeDatas(LocalDate(2026, 3, 5), null, intervalo = true, editandoFim = true)
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                CamposDeDatas(selecao, {}, {})
+                FaixaDeAtalhos {}
+                Calendario(selecao, LocalDate(2026, 3, 10), {})
+            }
+        }
+
     @Test
     fun campos() =
         capturar("escolha_campos") {

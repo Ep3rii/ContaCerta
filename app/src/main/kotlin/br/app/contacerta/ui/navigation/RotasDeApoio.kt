@@ -1,7 +1,6 @@
 package br.app.contacerta.ui.navigation
 
 import androidx.compose.ui.platform.LocalResources
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
@@ -21,7 +20,6 @@ import br.app.contacerta.ui.lancamentos.LancamentoFormScreen
 import br.app.contacerta.ui.lancamentos.LancamentosViewModel
 import br.app.contacerta.ui.mais.AcoesMais
 import br.app.contacerta.ui.mais.MaisScreen
-import br.app.contacerta.ui.mais.MaisViewModel
 import br.app.contacerta.ui.mais.MetasScreen
 import br.app.contacerta.ui.mais.SobreScreen
 import br.app.contacerta.ui.seguranca.SegurancaScreen
@@ -59,15 +57,9 @@ internal fun NavGraphBuilder.rotasDeApoio(
     ) { DetalheCategoriaScreen(onVoltar = { nav.popBackStack() }) }
     tela(RotaRegra.METAS) { MetasScreen(onConcluir = { nav.popBackStack() }) }
     tela(ROTA_MAIS) {
-        val mais: MaisViewModel = hiltViewModel()
         MaisScreen(
             AcoesMais(
                 onImportar = { nav.navigate(ROTA_IMPORTAR) },
-                onExportar = {
-                    // A aba Lançamentos abre com o menu "Exportar" aberto.
-                    mais.pedirExportacao()
-                    irPara(nav, Destino.LANCAMENTOS)
-                },
                 onCategorias = { nav.navigate(RotaCadastros.CATEGORIAS) },
                 onMetas = { nav.navigate(RotaRegra.METAS) },
                 onConta = { nav.navigate(ROTA_SINCRONIZACAO) },

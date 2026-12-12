@@ -29,12 +29,14 @@ import br.app.contacerta.ui.theme.CoresEscuras
 import br.app.contacerta.ui.theme.LocalCoresFinanceiras
 import br.app.contacerta.ui.theme.LocalCoresMarca
 
-/** Saldo total de hoje e, embaixo, o mês escolhido (com as setas) e as receitas e despesas dele. */
+/**
+ * Saldo total de hoje e, embaixo, as receitas e as despesas do mês de hoje, com o nome do mês. Sem setas: outros meses
+ * ficam nas abas Lançamentos e Relatórios (spec 020).
+ */
 @Composable
 internal fun CartaoSaldo(
     estado: InicioUiState,
     acoes: AcoesInicio,
-    acoesMes: AcoesMes = AcoesMes(),
 ) {
     val marca = LocalCoresMarca.current
     // O cartão é escuro nos dois temas, então usa sempre os tons de valores do tema escuro.
@@ -62,22 +64,18 @@ internal fun CartaoSaldo(
                     TextoSuave(pluralStringResource(R.plurals.inicio_contas, estado.contas, estado.contas) + " ›")
                 }
                 HorizontalDivider(Modifier.padding(horizontal = 20.dp), color = Color.White.copy(alpha = 0.14f))
-                SeletorDeMes(
-                    estado.mesResumo,
-                    estado.anos,
-                    estado.noMesAtual,
-                    acoesMes,
-                    Modifier.padding(horizontal = 8.dp).padding(top = 4.dp),
-                )
-                Row(
+                Column(
                     Modifier
                         .fillMaxWidth()
                         .clickable(onClick = acoes.onRelatorios)
-                        .padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 20.dp),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        .padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 20.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    ValorDoMes(R.string.vg_receitas, estado.receitas, EstiloValor.ENTRADA, "+", Modifier.weight(1f))
-                    ValorDoMes(R.string.vg_despesas, estado.despesas, EstiloValor.SAIDA, "−", Modifier.weight(1f))
+                    Text(nomeCurto(estado.mes), style = MaterialTheme.typography.titleSmall)
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        ValorDoMes(R.string.vg_receitas, estado.receitas, EstiloValor.ENTRADA, "+", Modifier.weight(1f))
+                        ValorDoMes(R.string.vg_despesas, estado.despesas, EstiloValor.SAIDA, "−", Modifier.weight(1f))
+                    }
                 }
             }
         }
