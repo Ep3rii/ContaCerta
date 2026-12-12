@@ -21,6 +21,7 @@ import androidx.room.PrimaryKey
         Index("transferencia_id"),
         Index("dedupe_key"),
         Index("parcelamento_id"),
+        Index("serie_id"),
     ],
 )
 data class LancamentoEntity(
@@ -58,4 +59,6 @@ data class LancamentoEntity(
     val parcelas: Int? = null,
     /** Último dia da repetição, em dias desde 1970 (spec 014); `null` repete sem fim. */
     @ColumnInfo(name = "repetir_ate") val repetirAte: Int? = null,
+    /** Liga os meses de uma repetição (spec 021); `null` fora de uma série. */
+    @ColumnInfo(name = "serie_id") val serieId: String? = null,
 )

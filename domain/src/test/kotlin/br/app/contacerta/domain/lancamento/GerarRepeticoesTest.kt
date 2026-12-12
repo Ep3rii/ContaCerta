@@ -5,7 +5,9 @@ import br.app.contacerta.domain.model.Money
 import br.app.contacerta.domain.model.TipoLancamento
 import br.app.contacerta.domain.testutil.LancamentoRepositoryFake
 import kotlinx.coroutines.test.runTest
+import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.plus
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -34,41 +36,45 @@ class GerarRepeticoesTest {
     private fun datas() = repo.ativos.value.values.map { it.data }.sorted()
 
     @Test
-    fun `copia so quando a data chega e a marca passa para a copia`() =
+    fun `sem fim cria os 12 meses seguintes e a marca fica so no ultimo (spec 021)`() =
         runTest {
             repo.salvar(aluguel(LocalDate(2026, 11, 10)))
-            gerar(LocalDate(2026, 12, 9))
-            assertEquals(1, repo.ativos.value.size)
-            gerar(LocalDate(2026, 12, 10))
-            gerar(LocalDate(2026, 12, 10))
-            assertEquals(listOf(LocalDate(2026, 11, 10), LocalDate(2026, 12, 10)), datas())
+            gerar(LocalDate(2026, 11, 10))
+            gerar(LocalDate(2026, 11, 10))
+            assertEquals((0..12).map { LocalDate(2026, 11, 10).plus(it, DateTimeUnit.MONTH) }, datas())
             assertNull(repo.obter("a")!!.repetirDia)
-            val copia = repo.obterRepetindo().single()
-            assertEquals(LocalDate(2026, 12, 10), copia.data)
-            assertEquals(Money(1_500_00), copia.saida)
+            val ultimo = repo.obterRepetindo().single()
+            assertEquals(LocalDate(2027, 11, 10), ultimo.data)
+            assertEquals(Money(1_500_00), ultimo.saida)
+            assertTrue(
+                repo.ativos.value.values.filter {
+                    it.id != "a"
+                }.all { it.serieId == "a" },
+                "as cópias de uma série antiga levam o id dela",
+            )
         }
 
     @Test
-    fun `meses sem abrir o app sao completados e o dia 31 volta depois de fevereiro`() =
+    fun `com o tempo a serie anda para manter 12 meses a frente`() =
+        runTest {
+            repo.salvar(aluguel(LocalDate(2026, 11, 10)))
+            gerar(LocalDate(2026, 11, 10))
+            gerar(LocalDate(2027, 1, 20))
+            assertEquals(LocalDate(2028, 1, 10), datas().last())
+            assertEquals(15, datas().size)
+        }
+
+    @Test
+    fun `o dia 31 volta depois de fevereiro`() =
         runTest {
             repo.salvar(aluguel(LocalDate(2026, 12, 31)))
-            gerar(LocalDate(2027, 4, 1))
+            gerar(LocalDate(2026, 12, 31))
             val esperadas = listOf(LocalDate(2026, 12, 31), LocalDate(2027, 1, 31), LocalDate(2027, 2, 28), LocalDate(2027, 3, 31))
-            assertEquals(esperadas, datas())
+            assertEquals(esperadas, datas().take(4))
         }
 
     @Test
-    fun `excluir ou desmarcar o mais recente encerra`() =
-        runTest {
-            repo.salvar(aluguel(LocalDate(2026, 10, 5)))
-            gerar(LocalDate(2026, 11, 5))
-            repo.excluir(repo.obterRepetindo().single().id)
-            gerar(LocalDate(2027, 5, 5))
-            assertEquals(listOf(LocalDate(2026, 10, 5)), datas())
-        }
-
-    @Test
-    fun `aparelhos diferentes criam a mesma copia`() =
+    fun `aparelhos diferentes criam as mesmas copias`() =
         runTest {
             val outro = LancamentoRepositoryFake()
             listOf(repo, outro).forEach {
@@ -77,9 +83,10 @@ class GerarRepeticoesTest {
             }
             assertEquals(repo.ativos.value.keys, outro.ativos.value.keys)
             // Marcar de novo um mês antigo não duplica o que já existe.
+            val total = repo.ativos.value.size
             repo.salvar(aluguel(LocalDate(2026, 10, 5)))
             gerar(LocalDate(2026, 12, 5))
-            assertEquals(3, repo.ativos.value.size)
+            assertEquals(total, repo.ativos.value.size)
         }
 
     @Test
@@ -90,12 +97,14 @@ class GerarRepeticoesTest {
                     LocalDate(2026, 11, 1),
                 ).copy(tipo = TipoLancamento.TRANSFERENCIA, saida = Money.ZERO, transfSaida = Money(5_00), transferenciaId = "t")
             repo.salvarTransferencia(saida, saida.copy(id = "b", contaId = "p", transfSaida = Money.ZERO, transfEntrada = Money(5_00)))
-            gerar(LocalDate(2026, 12, 1))
+            gerar(LocalDate(2026, 11, 1))
             val par = repo.obterRepetindo()
             assertEquals(2, par.size)
             assertEquals(1, par.map { it.transferenciaId }.distinct().size)
             assertTrue(par.none { it.transferenciaId == "t" })
             assertEquals(setOf("c", "p"), par.map { it.contaId }.toSet())
+            assertEquals(26, repo.ativos.value.size)
+            assertEquals(setOf("t"), repo.ativos.value.values.filter { it.transferenciaId != "t" }.map { it.serieId }.toSet())
         }
 
     @Test

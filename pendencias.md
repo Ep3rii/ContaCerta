@@ -8,7 +8,7 @@ decidido. A ordem das próximas implementações fica no [roadmap](docs/roadmap.
 
 ## Estado atual
 
-O app está na **versão 1.11**, depois de três auditorias visuais e de usabilidade (specs 015, 017 e 018) e da
+O app está na **versão 1.12**, depois de três auditorias visuais e de usabilidade (specs 015, 017 e 018) e da
 reorganização das telas (specs 019 e 020). A versão mais recente está em
 [Releases](https://github.com/Ep3rii/ContaCerta/releases).
 
@@ -37,7 +37,7 @@ reorganização das telas (specs 019 e 020). A versão mais recente está em
 
 | O quê | Por que importa |
 | --- | --- |
-| Atualizar todos os aparelhos para a 1.4.0 | O arquivo de sincronização passou para o formato 6 (prazo das repetições); a versão antiga pede atualização |
+| Atualizar todos os aparelhos para a 1.12.0 | O arquivo de sincronização passou para o formato 7 (id das séries de repetição); a versão antiga pede atualização |
 | Confirmar no celular que o Google Drive grava o arquivo com o aparelho parado por 20 minutos | Sem isso, não dá para confiar na sincronização em segundo plano |
 | Testar a sincronização com OneDrive e Dropbox | Só o Google Drive foi testado |
 | Conectar um celular por USB e rodar `node scripts/medir-desempenho.mjs` (T165) | O comando já está pronto; o emulador não dá números confiáveis |
@@ -58,6 +58,7 @@ Continuam valendo. Antes de mudar uma delas, leia o motivo.
 | Data | Decisão | Por que deu certo |
 | --- | --- | --- |
 | 2026-12-04 | Guardar tudo no aparelho, com o banco criptografado | O app funciona sem internet e sem cadastro |
+| 2026-12-12 | Repetições criadas de uma vez (prazo inteiro ou 12 meses), ligadas por um id de série | Para planejar, os meses futuros precisam existir; com a série ligada, editar e excluir perguntam o alcance, como nas parcelas |
 | 2026-12-12 | Início sempre no mês de hoje, sem seletor | O seletor ficava entre o saldo de hoje e as receitas do mês escolhido, misturando dois tempos no mesmo cartão; outros meses ficam nas abas de consulta |
 | 2026-12-12 | Datas personalizadas com campos De e Até, atalhos e "Aplicar" só com as duas datas | Com um calendário só e uma frase de ajuda, não dava para saber qual toque marcava o início ou o fim |
 | 2026-12-12 | Aba Lançamentos no lugar da aba 50/30/20; a regra vira uma vista de Relatórios | A lista é a tela mais usada depois do registro e estava escondida atrás de "Ver todas"; a regra aparecia em três lugares |
@@ -123,6 +124,7 @@ Ficam registradas para não serem repetidas.
 | O que foi decidido | O que deu errado | Como ficou | O que aprendemos |
 | --- | --- | --- | --- |
 | Exemplo "0,00" por cima do campo de valor vazio | O cursor piscava antes do "0,00", longe de onde os dígitos entram; ao passar o exemplo para antes do campo, o campo vazio ficou com largura zero e o cursor sumiu | O exemplo vem antes do campo, que tem largura mínima de 4dp | Conferir o cursor ao vivo no emulador: as telas de referência não mostram o cursor |
+| Criar o próximo mês da repetição só quando a data chegava | Não dava para planejar: o mês seguinte só existia depois do dia do lançamento | Desde a spec 021, a série é criada de uma vez e anda para manter 12 meses à frente | Projeção é parte do controle: o que já se sabe que vem precisa aparecer |
 | Seletor de mês no Início ligado ao período do app (spec 019) | Mudar o mês no Início mudava a lista e os relatórios, e o cartão misturava o saldo de hoje com as receitas de outro mês | Desde a spec 020, o Início fica no mês de hoje e só as abas de consulta mudam o período | Um painel do "agora" não deve navegar no tempo |
 | Lembrar o período entre aberturas do app só nos relatórios, com o Início sempre no mês atual | Cada tela mostrava um período diferente, e "Ver todas" não abria no mês que a pessoa via | Desde a spec 019, um período só, que volta ao mês atual ao abrir o app | Estado que a pessoa vê em várias telas precisa ter uma fonte só |
 | Mostrar o valor trocando o texto inteiro na exibição | Apagar um dígito zerava o valor, porque o campo tratava a exibição como um bloco só | A exibição só insere vírgula, pontos e zeros | Transformação de exibição deve inserir, não substituir: cada caractere digitado precisa continuar existindo |

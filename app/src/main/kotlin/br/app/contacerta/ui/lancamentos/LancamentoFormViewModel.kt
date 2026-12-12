@@ -262,7 +262,7 @@ class LancamentoFormViewModel
         private fun salvar(escopo: EscopoParcela?) {
             if (_estado.value.salvando) return
             val form = _estado.value.form
-            if (escopo == null && form.parcela != null) {
+            if (escopo == null && form.perguntaAlcance) {
                 _estado.update { it.copy(perguntandoEscopo = true) }
                 return
             }

@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.onEach
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.number
 import javax.inject.Inject
@@ -27,13 +28,21 @@ class ControlePeriodo
         private val resumos: ResumoRepository,
         private val hoje: Hoje,
     ) {
+        /**
+         * Último período conhecido, para as telas já começarem nele (spec 021, R1): antes, elas abriam em "Tudo" enquanto
+         * carregavam, e a faixa de períodos deslizava até o mês.
+         */
+        @Volatile
+        var ultimo: Periodo = hoje.data().let { Periodo(it.month.number, it.year) }
+            private set
+
         val estado: Flow<EstadoPeriodo> =
             combine(preferencias.preferencias, resumos.observarAnosComDados()) { p, anos ->
                 EstadoPeriodo(
                     SeletorPeriodo.sanear(p.periodoMes, p.periodoAno, anos, hoje.data().year, p.periodoInicio, p.periodoFim),
                     anos,
                 )
-            }.distinctUntilChanged()
+            }.distinctUntilChanged().onEach { ultimo = it.periodo }
 
         suspend fun escolherMes(mes: Int) {
             val atual = estado.first()
@@ -63,6 +72,7 @@ class ControlePeriodo
         suspend fun voltarAoMesAtual(): Unit = hoje.data().let { salvar(Periodo(it.month.number, it.year)) }
 
         private suspend fun salvar(p: Periodo) {
+            ultimo = p
             preferencias.atualizar { it.copy(periodoMes = p.mes, periodoAno = p.ano, periodoInicio = p.inicio, periodoFim = p.fim) }
         }
     }

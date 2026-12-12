@@ -44,7 +44,7 @@ class DetalheCategoriaViewModel
                             itens = DetalheCategoria.calcular(porSub, subs),
                         )
                     }
-                }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), DetalheUiState())
+                }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), DetalheUiState(periodo = controlePeriodo.ultimo))
 
         companion object {
             /** Argumento de navegação com o id da categoria. */

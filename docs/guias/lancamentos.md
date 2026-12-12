@@ -41,15 +41,22 @@ R$ 999.999.999,99.
 - **Desfazer ao salvar**: num lançamento novo, sem parcelas e sem repetição, a mensagem "Lançamento salvo" traz
   **Desfazer** por pelo menos 5 segundos; tocar nele apaga o que acabou de ser criado (os dois lados, numa
   transferência). Edições, parcelas e repetições não têm esse atalho: para elas, use excluir.
-- **Regra 50/30/20**: numa saída, a categoria já marca Necessidades, Desejos, Futuro ou Fora da regra, e o formulário
-  mostra só uma linha com a faixa e **Mudar**, para trocar naquela transação. Se a categoria pede a escolha em cada
-  lançamento, as quatro opções aparecem, e o app pede a escolha ao salvar.
-- **Repetir todo mês**: quando a data do mês seguinte chega e você abre o app, ele cria uma cópia do lançamento mais
-  recente. Para mudar o valor dali em diante, edite o mais recente; para parar, desligue a opção nele ou exclua-o.
-  Com uma data passada (até um ano), os meses até hoje são criados na hora.
-- **Por quantos meses**: ao ligar "Repetir todo mês", diga por quantos meses (contando o deste lançamento) ele deve
-  repetir, de 1 a 120. Um contrato de 6 meses gera exatamente 6 lançamentos e para sozinho, mesmo que o app fique
-  fechado. Deixe vazio para repetir sem fim. Ao editar o mais recente, o campo mostra quantos meses ainda faltam.
+- **Regra 50/30/20**: numa saída, a linha da regra aparece depois de escolher a categoria. A categoria já marca
+  Necessidades, Desejos, Futuro ou Fora da regra, e o formulário mostra só uma linha com a faixa e **Mudar**, para
+  trocar naquela transação. Só quando a categoria pede a escolha em cada lançamento as quatro opções aparecem, e o app
+  pede a escolha ao salvar.
+- **Repetir todo mês**: os meses seguintes são criados na hora de salvar e já aparecem na lista (com o selo "futuro"),
+  no Início, na regra 50/30/20 e nos relatórios, para você planejar. Sem prazo, ficam criados os 12 meses seguintes, e a
+  série anda sozinha a cada abertura do app. O saldo atual das contas continua só com o que já aconteceu. Com uma data
+  passada (até um ano), os meses até hoje também são criados.
+- **Por quantos meses**: ao ligar "Repetir todo mês", diga por quantos meses (contando este) ele deve repetir, de 1 a
+  120. Um contrato de 6 meses cria exatamente 6 lançamentos de uma vez. Deixe vazio para repetir sem fim.
+- **Editar ou excluir um mês da repetição**: o app pergunta o alcance.
+  - Editar: **Só este mês** ou **Este e os próximos**. "Este e os próximos" leva o valor, a descrição, a categoria, a
+    conta, a forma e a observação para os meses seguintes, e cada um mantém a própria data. Desligar "Repetir todo mês"
+    com "Este e os próximos" encerra a repetição naquele mês.
+  - Excluir: **Só este mês**, **Este e os próximos** (encerra a repetição) ou **Todos os meses**.
+  - Numa transferência que se repete, editar vale só para aquele mês.
 - **Sugestão**: ao digitar a descrição de um lançamento novo, o app procura o lançamento mais recente
   do mesmo tipo, com a mesma descrição (sem diferenciar maiúsculas e acentos) ou, se não houver, com as mesmas 3
   primeiras palavras, e sugere a categoria, a subcategoria e a regra dele (FR-004). Escolher uma

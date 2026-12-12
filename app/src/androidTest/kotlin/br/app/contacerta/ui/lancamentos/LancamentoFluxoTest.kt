@@ -8,6 +8,7 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -17,12 +18,14 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import br.app.contacerta.MainActivity
+import br.app.contacerta.domain.lancamento.EscopoParcela
 import br.app.contacerta.ui.abrirLancamentos
 import br.app.contacerta.ui.esperarInicio
 import br.app.contacerta.ui.fecharTeclado
 import br.app.contacerta.ui.navigation.TAG_NOVO_LANCAMENTO
 import br.app.contacerta.ui.salvarFormulario
 import br.app.contacerta.ui.usarListaSugerida
+import br.app.contacerta.ui.verTodoOPeriodo
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import org.junit.Before
@@ -119,6 +122,25 @@ class LancamentoFluxoTest {
         compose.waitUntil(espera) { runCatching { compose.onNodeWithText("Desfazer").assertIsDisplayed() }.isSuccess }
         compose.onNodeWithText("Desfazer").performClick()
         compose.waitUntil(espera) { compose.onAllNodesWithText("Padaria").fetchSemanticsNodes().isEmpty() }
+    }
+
+    @Test
+    fun repeticaoCriaOsMesesFuturosEExcluirOsProximosEncerra() {
+        abrirFormulario()
+        compose.onNodeWithTag(TagsFormulario.DESCRICAO).performTextInput("Academia")
+        escolher(TagsFormulario.CATEGORIA, "Lazer")
+        compose.onNodeWithTag(TagsFormulario.VALOR).performTextInput("9990")
+        compose.fecharTeclado()
+        compose.onNodeWithTag(TagsFormulario.REPETIR).performScrollTo().performClick()
+        compose.onNodeWithTag(TagsFormulario.REPETIR_MESES).performScrollTo().performTextInput("3")
+        salvarEVoltarParaLista()
+        // Spec 021: os 3 meses já existem; a lista abre no mês atual, então "Tudo" mostra os três.
+        compose.verTodoOPeriodo()
+        compose.waitUntil(espera) { compose.onAllNodesWithText("Academia").fetchSemanticsNodes().size == 3 }
+        compose.onAllNodesWithContentDescription("Editar, Duplicar, Excluir")[1].performClick()
+        compose.onNode(hasText("Excluir") and hasClickAction()).performClick()
+        compose.onNodeWithTag(TagsFormulario.escopo(EscopoParcela.PROXIMAS)).performClick()
+        compose.waitUntil(espera) { compose.onAllNodesWithText("Academia").fetchSemanticsNodes().size == 1 }
     }
 
     @Test

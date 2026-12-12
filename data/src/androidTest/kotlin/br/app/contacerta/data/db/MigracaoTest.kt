@@ -134,7 +134,31 @@ class MigracaoTest {
         }
     }
 
+    @Test
+    fun migra_de_7_para_8_mantendo_a_repeticao_sem_serie() {
+        helper.createDatabase(NOME_8, 7).use { v7 ->
+            v7.execSQL(
+                "INSERT INTO lancamentos (id, data, tipo, conta_id, descricao, descricao_norm, categoria_id, grupo_id, entrada, saida, " +
+                    "transf_entrada, transf_saida, origem, eh_transferencia, dedupe_key, created_at, updated_at, device_id, dirty, " +
+                    "repetir_dia, repetir_ate) " +
+                    "VALUES ('l', 20522, 'SAIDA', 'c', 'Aluguel', 'aluguel', 'cat', 'g', 0, 150000, 0, 0, 'MANUAL', 0, 'k', 1, 1, " +
+                    "'d', 1, " +
+                    "10, 20700)",
+            )
+        }
+        helper.runMigrationsAndValidate(NOME_8, 8, true).use { v8 ->
+            v8.query("SELECT saida, repetir_dia, repetir_ate, serie_id FROM lancamentos WHERE id = 'l'").use { c ->
+                c.moveToFirst()
+                assertEquals(150000L, c.getLong(0))
+                assertEquals(10, c.getInt(1))
+                assertEquals(20700, c.getInt(2))
+                assertEquals(true, c.isNull(3))
+            }
+        }
+    }
+
     private companion object {
+        const val NOME_8 = "migracao-teste-8.db"
         const val NOME_7 = "migracao-teste-7.db"
         const val NOME_6 = "migracao-teste-6.db"
         const val NOME_4 = "migracao-teste-4.db"

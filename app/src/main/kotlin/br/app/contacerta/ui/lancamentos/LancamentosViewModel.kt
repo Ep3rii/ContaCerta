@@ -100,7 +100,7 @@ class LancamentosViewModel
         val estado: StateFlow<ListaUiState> =
             tentativa
                 .flatMapLatest { estadoDaTela() }
-                .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), ListaUiState())
+                .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), ListaUiState(periodo = controlePeriodo.ultimo))
 
         private fun estadoDaTela(): Flow<ListaUiState> =
             combine(
@@ -273,7 +273,18 @@ class LancamentosViewModel
                     }
                 val parcela = l.parcela?.let { "$it/${l.parcelas}" }
                 val detalhe = listOfNotNull(parcela, categoria, conta.takeUnless { semConta }).joinToString(" • ")
-                return ItemLancamento(l.id, l.data, l.descricao, detalhe, valor, tipo, futuro, parcela = parcela)
+                return ItemLancamento(
+                    l.id,
+                    l.data,
+                    l.descricao,
+                    detalhe,
+                    valor,
+                    tipo,
+                    futuro,
+                    parcela = parcela,
+                    emSerie =
+                        l.serieId != null,
+                )
             }
         }
     }

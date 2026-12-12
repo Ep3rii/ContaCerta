@@ -39,7 +39,11 @@ class CategoriasViewModel
         val estado: StateFlow<CategoriasUiState> =
             tentativa
                 .flatMapLatest { estadoDaTela() }
-                .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), CategoriasUiState())
+                .stateIn(
+                    viewModelScope,
+                    SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS),
+                    CategoriasUiState(periodo = controlePeriodo.ultimo),
+                )
 
         private fun estadoDaTela(): Flow<CategoriasUiState> =
             controlePeriodo.estado

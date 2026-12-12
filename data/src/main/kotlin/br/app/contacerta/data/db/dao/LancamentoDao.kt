@@ -32,6 +32,10 @@ interface LancamentoDao {
     @Query("SELECT * FROM lancamentos WHERE repetir_dia IS NOT NULL AND deleted_at IS NULL")
     suspend fun obterRepetindo(): List<LancamentoEntity>
 
+    /** Meses da série de repetição [serieId] (spec 021), inclusive os excluídos. */
+    @Query("SELECT * FROM lancamentos WHERE serie_id = :serieId")
+    suspend fun obterPorSerie(serieId: String): List<LancamentoEntity>
+
     /** Lista as pernas (saída e entrada) da transferência [transferenciaId], inclusive as excluídas. */
     @Query("SELECT * FROM lancamentos WHERE transferencia_id = :transferenciaId")
     suspend fun obterPorTransferencia(transferenciaId: String): List<LancamentoEntity>

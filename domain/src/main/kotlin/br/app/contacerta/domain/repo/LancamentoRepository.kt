@@ -37,6 +37,9 @@ interface LancamentoRepository {
     /** Os dois lados da transferência [transferenciaId], se existirem. */
     suspend fun obterTransferencia(transferenciaId: Id): List<Lancamento>
 
+    /** Lançamentos ativos da série de repetição [serieId], em qualquer ordem (spec 021). */
+    suspend fun obterSerie(serieId: Id): List<Lancamento>
+
     /** Lançamentos ativos que repetem todo mês (os dois lados, numa transferência). */
     suspend fun obterRepetindo(): List<Lancamento>
 

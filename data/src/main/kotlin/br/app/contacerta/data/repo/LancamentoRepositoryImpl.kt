@@ -67,6 +67,9 @@ class LancamentoRepositoryImpl(
     override suspend fun obterTransferencia(transferenciaId: Id): List<Lancamento> =
         dao.obterPorTransferencia(transferenciaId).filter { it.deletedAt == null }.map { it.paraDominio() }
 
+    override suspend fun obterSerie(serieId: Id): List<Lancamento> =
+        gravar { dao.obterPorSerie(serieId).filter { it.deletedAt == null }.map { it.paraDominio() } }
+
     override suspend fun obterRepetindo(): List<Lancamento> = gravar { dao.obterRepetindo().map { it.paraDominio() } }
 
     override suspend fun avancarRepeticao(
@@ -200,6 +203,7 @@ class LancamentoRepositoryImpl(
             parcelamentoId = l.parcelamentoId,
             parcela = l.parcela,
             parcelas = l.parcelas,
+            serieId = l.serieId,
         )
     }
 

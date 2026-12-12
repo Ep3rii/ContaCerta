@@ -35,10 +35,10 @@ class RepeticaoComPrazoTest {
     private fun datas() = repo.ativos.value.values.map { it.data }.sorted()
 
     @Test
-    fun `seis meses criam seis lancamentos mesmo com o app fechado por um ano`() =
+    fun `seis meses criam os seis lancamentos de uma vez (spec 021)`() =
         runTest {
             repo.salvar(contrato(LocalDate(2027, 1, 10), PrazoRepeticao.ate(LocalDate(2027, 1, 10), 6)))
-            gerar(LocalDate(2028, 1, 10))
+            gerar(LocalDate(2027, 1, 10))
             val esperadas = (1..6).map { LocalDate(2027, it, 10) }
             assertEquals(esperadas, datas())
             // A série termina limpa: nenhum lançamento continua marcado para repetir.
@@ -46,24 +46,20 @@ class RepeticaoComPrazoTest {
         }
 
     @Test
-    fun `sem prazo continua todo mes`() =
+    fun `um prazo maior que 12 meses cria tudo de uma vez`() =
         runTest {
-            repo.salvar(contrato(LocalDate(2027, 1, 10), null))
-            gerar(LocalDate(2027, 12, 10))
-            assertEquals(12, datas().size)
-            assertEquals(LocalDate(2027, 12, 10), repo.obterRepetindo().single().data)
+            repo.salvar(contrato(LocalDate(2027, 1, 10), PrazoRepeticao.ate(LocalDate(2027, 1, 10), 24)))
+            gerar(LocalDate(2027, 1, 10))
+            assertEquals(24, datas().size)
+            assertTrue(repo.obterRepetindo().isEmpty())
         }
 
     @Test
-    fun `a copia leva o prazo ate o ultimo mes`() =
+    fun `a ultima copia do prazo sai sem a marca`() =
         runTest {
             val ate = PrazoRepeticao.ate(LocalDate(2027, 1, 31), 3)
             repo.salvar(contrato(LocalDate(2027, 1, 31), ate))
-            gerar(LocalDate(2027, 2, 28))
-            val copia = repo.obterRepetindo().single()
-            assertEquals(LocalDate(2027, 2, 28), copia.data)
-            assertEquals(ate, copia.repetirAte)
-            gerar(LocalDate(2027, 3, 31))
+            gerar(LocalDate(2027, 1, 31))
             assertEquals(listOf(LocalDate(2027, 1, 31), LocalDate(2027, 2, 28), LocalDate(2027, 3, 31)), datas())
             assertNull(repo.obter(repo.ativos.value.values.maxBy { it.data }.id)!!.repetirAte)
         }

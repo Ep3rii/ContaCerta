@@ -5,6 +5,7 @@ import br.app.contacerta.di.Hoje
 import br.app.contacerta.domain.lancamento.CampoLancamento
 import br.app.contacerta.domain.lancamento.CarregarFormulario
 import br.app.contacerta.domain.lancamento.ErroCampo
+import br.app.contacerta.domain.lancamento.EscopoParcela
 import br.app.contacerta.domain.lancamento.GerarRepeticoes
 import br.app.contacerta.domain.lancamento.SalvarLancamento
 import br.app.contacerta.domain.model.Categoria
@@ -28,6 +29,7 @@ import kotlinx.coroutines.test.setMain
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.minus
+import kotlinx.datetime.plus
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
@@ -101,7 +103,7 @@ class LancamentoFormViewModelTest {
     }
 
     @Test
-    fun `repetir cria os meses passados, e recusa data com mais de um ano (spec 003)`() =
+    fun `repetir cria os meses passados e os 12 seguintes, e recusa data com mais de um ano (spec 003, 021)`() =
         runTest {
             val vm = vm()
             vm.onDescricao("Aluguel")
@@ -114,12 +116,13 @@ class LancamentoFormViewModelTest {
             assertTrue(lancamentos.ativos.value.isEmpty())
             vm.onData(hoje.minus(2, DateTimeUnit.MONTH))
             vm.salvar()
-            assertEquals(3, lancamentos.ativos.value.size)
-            assertEquals(hoje, lancamentos.obterRepetindo().single().data)
+            assertEquals(15, lancamentos.ativos.value.size)
+            assertEquals(hoje.plus(12, DateTimeUnit.MONTH), lancamentos.obterRepetindo().single().data)
+            assertEquals(1, lancamentos.ativos.value.values.map { it.serieId }.toSet().size)
         }
 
     @Test
-    fun `editar sem mudar a data mantem o dia da repeticao, e desligar encerra (spec 003)`() =
+    fun `editar um mes da serie pergunta o alcance, e desligar com os proximos encerra (spec 021)`() =
         runTest {
             val vm = vm()
             vm.onDescricao("Aluguel")
@@ -127,15 +130,20 @@ class LancamentoFormViewModelTest {
             vm.onValor("10")
             vm.onRepetir(true)
             vm.salvar()
-            val salvo = lancamentos.obterRepetindo().single()
-            lancamentos.salvar(salvo.copy(repetirDia = 31))
-            val edicao = vm(mapOf(RotaFormulario.ARG_ID to salvo.id))
+            val primeiro = lancamentos.ativos.value.values.minBy { it.data }
+            val edicao = vm(mapOf(RotaFormulario.ARG_ID to primeiro.id))
+            assertTrue(edicao.estado.value.form.emSerie)
             edicao.onValor("20")
             edicao.salvar()
-            assertEquals(31, lancamentos.obterRepetindo().single().repetirDia)
+            assertTrue(edicao.estado.value.perguntandoEscopo)
+            edicao.salvarParcelas(EscopoParcela.PROXIMAS)
+            assertTrue(lancamentos.ativos.value.values.all { it.saida == Money(20_00) })
+            assertEquals(1, lancamentos.obterRepetindo().size, "a marca continua só no último mês")
             edicao.onRepetir(false)
             edicao.salvar()
+            edicao.salvarParcelas(EscopoParcela.PROXIMAS)
             assertTrue(lancamentos.obterRepetindo().isEmpty())
+            assertEquals(listOf(primeiro.id), lancamentos.ativos.value.keys.toList())
         }
 
     @Test
