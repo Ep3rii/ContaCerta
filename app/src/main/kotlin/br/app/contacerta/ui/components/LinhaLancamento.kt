@@ -26,13 +26,17 @@ import br.app.contacerta.domain.format.DataBr
 import br.app.contacerta.ui.lancamentos.ItemLancamento
 import br.app.contacerta.ui.lancamentos.TipoItem
 
-/** Lançamento da lista, com o menu de editar, duplicar e excluir. */
+/**
+ * Lançamento da lista, com o menu de editar, duplicar e excluir. Com [mostrarData] falso (lista por data, com o dia no
+ * cabeçalho do grupo), a data sai do detalhe; o detalhe usa até duas linhas, para a conta não ser cortada.
+ */
 @Composable
 internal fun LinhaLancamento(
     item: ItemLancamento,
     onEditar: (String) -> Unit,
     onDuplicar: (String) -> Unit,
     onExcluir: (ItemLancamento) -> Unit,
+    mostrarData: Boolean = true,
 ) {
     var menu by remember { mutableStateOf(false) }
     val detalhe =
@@ -56,9 +60,9 @@ internal fun LinhaLancamento(
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                "${DataBr.formatar(item.data)} • $detalhe",
+                if (mostrarData) "${DataBr.formatar(item.data)} • $detalhe" else detalhe,
                 style = MaterialTheme.typography.bodySmall,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
             if (item.futuro) Selo(stringResource(R.string.futuro), aviso = false, Modifier.padding(top = 4.dp))
