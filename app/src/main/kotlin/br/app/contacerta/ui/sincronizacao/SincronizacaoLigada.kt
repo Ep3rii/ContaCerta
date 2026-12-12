@@ -20,6 +20,7 @@ import br.app.contacerta.data.arquivonuvem.VinculoNuvem
 import br.app.contacerta.ui.components.BotaoContorno
 import br.app.contacerta.ui.components.BotaoPrincipal
 import br.app.contacerta.ui.components.Cartao
+import br.app.contacerta.ui.components.ComoFunciona
 import br.app.contacerta.ui.components.DivisorCartao
 import br.app.contacerta.ui.components.LinhaNavegacao
 import br.app.contacerta.ui.components.Selo
@@ -57,17 +58,11 @@ internal fun SincronizacaoLigada(
         }
     }
     Saida(vinculo, acoes)
-    TextoApoio(
-        stringResource(
-            if (estado.situacao ==
-                SituacaoSincronizacao.PENDENTE
-            ) {
-                R.string.sync_pendente_texto
-            } else {
-                R.string.sync_automatica
-            },
-        ),
-    )
+    if (estado.situacao == SituacaoSincronizacao.PENDENTE) {
+        TextoApoio(stringResource(R.string.sync_pendente_texto))
+    } else {
+        ComoFunciona(stringResource(R.string.sync_automatica))
+    }
     val livre = !estado.ocupado
     BotaoPrincipal(stringResource(R.string.sync_atualizar), acoes.onAtualizar, Modifier.testTag(TagsSincronizacao.ATUALIZAR), ativo = livre)
     Cartao(Modifier.fillMaxWidth()) {

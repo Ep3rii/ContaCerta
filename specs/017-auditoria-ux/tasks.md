@@ -12,12 +12,12 @@
 
 ## Entrega 2 (v1.8.0)
 
-- [ ] T008 Carteira na primeira abertura e aviso das categorias
-- [ ] T009 Espaço do botão + no Início
-- [ ] T010 Atalho "Pagar fatura" no Início
-- [ ] T011 Fichas dos filtros ativos na lista
-- [ ] T012 Toque longo na linha da lista
-- [ ] T013 Lápis com 48dp em Contas
-- [ ] T014 Prévia em tabela no ajuste das colunas
-- [ ] T015 Sincronização com explicações curtas e "Como funciona"
-- [ ] T016 Screenshots, testes, documentação e notas da v1.8.0
+- [X] T008 Carteira na primeira abertura e aviso das categorias
+- [X] T009 Espaço do botão + no Início
+- [X] T010 Atalho "Pagar fatura" no Início
+- [X] T011 Fichas dos filtros ativos na lista
+- [X] T012 Toque longo na linha da lista
+- [X] T013 Lápis com 48dp em Contas
+- [X] T014 Prévia em tabela no ajuste das colunas
+- [X] T015 Sincronização com explicações curtas e "Como funciona"
+- [X] T016 Screenshots, testes, documentação e notas da v1.8.0

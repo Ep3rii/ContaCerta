@@ -73,13 +73,15 @@
     <string name="onboarding_lista_sugerida">Usar lista sugerida</string>
     <string name="onboarding_lista_sugerida_desc">Você escolhe seus bancos; 10 categorias já prontas</string>
     <string name="bancos_titulo">Quais bancos você usa?</string>
-    <string name="bancos_texto">Marque só os que você usa: cada um vira uma conta. Dá para criar outras contas depois, inclusive cartão de crédito e carteira.</string>
+    <string name="bancos_texto">Marque só os que você usa: cada um vira uma conta. Dá para criar outras contas depois, inclusive cartão de crédito.</string>
+    <string name="bancos_carteira">Carteira (dinheiro)</string>
+    <string name="bancos_categorias">As 10 categorias sugeridas entram junto, e você pode editá-las depois.</string>
     <string name="bancos_marcar_todos">Marcar todos</string>
     <string name="bancos_desmarcar_todos">Desmarcar todos</string>
-    <string name="bancos_continuar_sem">Continuar sem bancos</string>
+    <string name="bancos_continuar_sem">Continuar sem contas</string>
     <plurals name="bancos_continuar">
-        <item quantity="one">Continuar com %1$d banco</item>
-        <item quantity="other">Continuar com %1$d bancos</item>
+        <item quantity="one">Continuar com %1$d conta</item>
+        <item quantity="other">Continuar com %1$d contas</item>
     </plurals>
     <string name="onboarding_vazio">Começar vazio</string>
     <string name="onboarding_vazio_desc">Você cria suas contas e categorias</string>
@@ -104,6 +106,14 @@
     <string name="form_escolher">Escolher</string>
     <string name="form_regra">Conta na regra 50/30/20 como</string>
     <string name="form_regra_mudar">Mudar</string>
+    <string name="lancamento_mais_acoes">Editar, duplicar ou excluir</string>
+    <string name="previa_titulo">Como as primeiras linhas vão entrar</string>
+    <string name="previa_sem_data">Ficaria de fora: sem data válida</string>
+    <string name="previa_sem_valor">Ficaria de fora: sem valor</string>
+    <string name="previa_valor_invalido">Ficaria de fora: valor ilegível</string>
+    <string name="filtro_remover">Tirar o filtro %1$s</string>
+    <string name="filtro_desde">Desde %1$s</string>
+    <string name="filtro_ate">Até %1$s</string>
     <string name="faixa_acima_meta">acima da meta</string>
     <string name="exemplo_descricao">Ex.: Mercado</string>
     <string name="exemplo_conta">Ex.: Nubank</string>
@@ -244,6 +254,13 @@
     <string name="fatura_fechada">A pagar</string>
     <string name="fatura_paga">Paga</string>
     <string name="fatura_pagar">Pagar fatura</string>
+    <string name="fatura_aviso_titulo">Fatura do %1$s %2$s</string>
+    <string name="fatura_aviso_vencida">já venceu</string>
+    <string name="fatura_aviso_hoje">vence hoje</string>
+    <plurals name="fatura_aviso_dias">
+        <item quantity="one">vence amanhã</item>
+        <item quantity="other">vence em %1$d dias</item>
+    </plurals>
     <string name="fatura_pagar_de">Pagar com</string>
     <string name="fatura_confirmar_pagamento">Pagar</string>
     <string name="fatura_pagar_ajuda">O valor sai da conta escolhida e vai para o cartão. Pode ser só uma parte: o resto continua a pagar.</string>
@@ -620,6 +637,8 @@
     <string name="sync_cartao_nunca">Ainda não sincronizado</string>
     <string name="sync_cartao_atualizar">Sincronizar</string>
     <string name="sync_cartao_atualizando">Sincronizando…</string>
+    <string name="sync_resumo">Guarde uma cópia protegida por senha dos seus dados no Google Drive, OneDrive ou Dropbox.</string>
+    <string name="como_funciona">Como funciona</string>
     <string name="sync_explicacao">Guarde uma cópia dos seus dados na nuvem que você já usa, como Google Drive, OneDrive ou Dropbox. O arquivo é protegido por uma senha sua: sem ela, ninguém consegue ler.</string>
     <string name="sync_etapa">Já usa em outro aparelho? Toque em Já tenho um arquivo: os dados dos dois são juntados.</string>
     <string name="sync_criar">Criar arquivo de sincronização</string>

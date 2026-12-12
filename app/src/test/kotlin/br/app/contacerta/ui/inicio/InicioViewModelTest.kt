@@ -72,6 +72,7 @@ class InicioViewModelTest {
                 ConfigRepositoryFake(),
                 vinculos,
                 Agora { LocalDateTime(2026, 3, 15, 19, 30) },
+                lancamentos,
             )
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.estado.collect {} }
         return vm

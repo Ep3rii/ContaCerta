@@ -15,6 +15,9 @@ Em **Início → Ver todas**, abaixo do seletor de período global:
 2. **Data · Entrada · Saída**: ordenação. O campo ativo fica destacado, com uma seta indicando o sentido.
 3. **Filtros**: abre o painel de filtros. Com filtros ativos, o botão mostra a quantidade, por exemplo
    "Filtros (2)", e aparece **Limpar filtros** ao lado.
+4. **Fichas dos filtros**: cada filtro em uso aparece embaixo como uma ficha (por exemplo "Alimentação ✕"); tocar
+   nela tira só aquele filtro (spec 017).
+5. **Toque longo** num lançamento abre as mesmas ações do ⋮: editar, duplicar e excluir.
 
 No rodapé, sempre visível: a quantidade de lançamentos encontrados, a soma das entradas, a soma das saídas
 e o saldo (verde se ≥ 0, vermelho se < 0).

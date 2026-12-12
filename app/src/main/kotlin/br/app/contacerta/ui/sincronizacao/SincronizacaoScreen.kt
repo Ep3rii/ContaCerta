@@ -24,8 +24,8 @@ import br.app.contacerta.data.arquivonuvem.DecisaoExclusao
 import br.app.contacerta.ui.components.Andamento
 import br.app.contacerta.ui.components.BotaoContorno
 import br.app.contacerta.ui.components.BotaoPrincipal
+import br.app.contacerta.ui.components.ComoFunciona
 import br.app.contacerta.ui.components.TelaComTitulo
-import br.app.contacerta.ui.components.TextoApoio
 import br.app.contacerta.ui.components.TextoCorpo
 import br.app.contacerta.ui.components.TextoErro
 
@@ -114,8 +114,9 @@ private fun Desligada(
     ocupado: Boolean,
     acoes: AcoesSincronizacao,
 ) {
-    TextoCorpo(stringResource(R.string.sync_explicacao))
-    TextoApoio(stringResource(R.string.sync_etapa))
+    // Uma frase e o detalhe atrás de "Como funciona" (spec 017, E8).
+    TextoCorpo(stringResource(R.string.sync_resumo))
+    ComoFunciona(stringResource(R.string.sync_explicacao) + "\n\n" + stringResource(R.string.sync_etapa))
     BotaoPrincipal(stringResource(R.string.sync_criar), acoes.onCriar, Modifier.testTag(TagsSincronizacao.CRIAR), ativo = !ocupado)
     BotaoContorno(stringResource(R.string.sync_ja_tenho), acoes.onJaTenho, Modifier.testTag(TagsSincronizacao.JA_TENHO), ativo = !ocupado)
 }

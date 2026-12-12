@@ -25,6 +25,7 @@ import br.app.contacerta.domain.model.TipoLancamento
 import br.app.contacerta.ui.components.AcaoRapida
 import br.app.contacerta.ui.components.AcoesMes
 import br.app.contacerta.ui.components.AvisoDiscreto
+import br.app.contacerta.ui.components.AvisoFatura
 import br.app.contacerta.ui.components.CabecalhoInicio
 import br.app.contacerta.ui.components.CartaoResumoRegra
 import br.app.contacerta.ui.components.CartaoSaldo
@@ -51,7 +52,8 @@ fun InicioConteudo(
     acoesMes: AcoesMes = AcoesMes(),
 ) {
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 12.dp),
+        // Embaixo, espaço para o botão + não cobrir o último lançamento (spec 017, E2).
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 44.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         CabecalhoInicio(estado, acoes)
@@ -62,6 +64,7 @@ fun InicioConteudo(
                 if (estado.avisoNuvem) {
                     AvisoDiscreto(stringResource(R.string.inicio_aviso_nuvem), acoes.onNuvem, Modifier.testTag(TagsInicio.AVISO_NUVEM))
                 }
+                estado.faturaParaPagar?.let { AvisoFatura(it) { acoes.onFatura(it.cartao.id) } }
                 CartaoSaldo(estado, acoes, acoesMes)
                 AcoesRapidas(acoes.onNovo)
                 CartaoResumoRegra(estado.regra, acoes.onRegra, nomeCurto(estado.mesResumo).takeIf { !estado.noMesAtual })

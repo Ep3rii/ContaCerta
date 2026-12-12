@@ -18,6 +18,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import br.app.contacerta.R
 import br.app.contacerta.domain.filter.CampoOrdenacao
+import br.app.contacerta.domain.filter.FiltroLancamentos
 import br.app.contacerta.ui.components.BotaoTexto
 import br.app.contacerta.ui.components.BotaoTextoIcone
 import br.app.contacerta.ui.components.CampoBusca
@@ -32,6 +33,7 @@ fun BarraConsulta(
     onAbrirFiltros: () -> Unit,
     onLimpar: () -> Unit,
     acoes: @Composable () -> Unit = {},
+    onFiltrar: ((FiltroLancamentos) -> FiltroLancamentos) -> Unit = {},
 ) {
     val f = estado.filtro
     // No extrato de um banco, o banco é o assunto da tela, não um filtro: não conta nem pede "Limpar filtros".
@@ -69,5 +71,6 @@ fun BarraConsulta(
             Spacer(Modifier.weight(1f))
             acoes()
         }
+        FichasDoFiltro(estado, onFiltrar)
     }
 }

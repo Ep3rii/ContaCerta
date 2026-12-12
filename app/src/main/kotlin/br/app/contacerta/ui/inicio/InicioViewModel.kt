@@ -6,6 +6,7 @@ import br.app.contacerta.data.arquivonuvem.VinculoRepository
 import br.app.contacerta.data.log.RegistroDeEventos
 import br.app.contacerta.data.repo.ConsultaLancamentosRepository
 import br.app.contacerta.di.Agora
+import br.app.contacerta.domain.calc.FaturaParaPagar
 import br.app.contacerta.domain.calc.Periodo
 import br.app.contacerta.domain.calc.Regra503020
 import br.app.contacerta.domain.calc.SeletorPeriodo
@@ -13,6 +14,7 @@ import br.app.contacerta.domain.format.DataBr
 import br.app.contacerta.domain.model.Money
 import br.app.contacerta.domain.repo.CadastroRepository
 import br.app.contacerta.domain.repo.ConfigRepository
+import br.app.contacerta.domain.repo.LancamentoRepository
 import br.app.contacerta.domain.repo.ResumoContasRepository
 import br.app.contacerta.domain.repo.ResumoRepository
 import br.app.contacerta.ui.lancamentos.LancamentosViewModel
@@ -45,6 +47,7 @@ class InicioViewModel
         private val config: ConfigRepository,
         private val vinculos: VinculoRepository,
         private val agora: Agora,
+        private val lancamentos: LancamentoRepository,
     ) : ViewModel() {
         private val tentativa = MutableStateFlow(0)
 
@@ -83,8 +86,8 @@ class InicioViewModel
                 cadastros.observarContas(),
                 resumoContas.observarSaldos(hoje),
                 consulta.observarRecentes(hoje, ULTIMAS),
-                combine(cadastros.observarCategorias(), resumos.observarAnosComDados(), ::Pair),
-            ) { (resumo, resultado), contas, saldos, recentes, (categorias, anos) ->
+                combine(cadastros.observarCategorias(), resumos.observarAnosComDados(), lancamentos.observarTodos(), ::Triple),
+            ) { (resumo, resultado), contas, saldos, recentes, (categorias, anos, todos) ->
                 // O cartão de crédito fica fora do saldo total: a compra só pesa quando a fatura é paga.
                 val ativas = contas.filter { !it.arquivada && it.tipo.entraNoSaldoTotal }
                 val nomesContas = contas.associate { it.id to it.nome }
@@ -94,6 +97,7 @@ class InicioViewModel
                     saudacao = Saudacao.da(momento.hour),
                     mes = atual,
                     hojePorExtenso = DataBr.porExtenso(hoje),
+                    faturaParaPagar = FaturaParaPagar.proxima(contas, todos, hoje),
                     mesResumo = mes,
                     anos = anos,
                     saldoTotal = Money.sum(ativas.map { saldos[it.id] ?: it.saldoInicial }),
