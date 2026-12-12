@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.0](https://github.com/Ep3rii/ContaCerta/compare/v1.6.1...v1.7.0) (2026-12-12)
+
+
+### Novidades
+
+* auditoria de UX, entrega 1: formulário enxuto, relatórios em blocos e contraste ([#114](https://github.com/Ep3rii/ContaCerta/issues/114)) ([a861abe](https://github.com/Ep3rii/ContaCerta/commit/a861abe6a90e8e981a301388e9d875c1503b4926))
+
 ## [1.6.1](https://github.com/Ep3rii/ContaCerta/compare/v1.6.0...v1.6.1) (2026-12-12)
 
 
