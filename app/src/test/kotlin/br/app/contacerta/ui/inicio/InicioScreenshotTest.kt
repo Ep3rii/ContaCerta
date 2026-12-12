@@ -38,7 +38,14 @@ class InicioScreenshotTest {
 
     private val dia = LocalDate(2026, 3, 10)
     private val vazio =
-        InicioUiState(carregando = false, saudacao = Saudacao.BOA_NOITE, mes = Periodo(3, 2026), mesResumo = Periodo(3, 2026), contas = 10)
+        InicioUiState(
+            carregando = false,
+            saudacao = Saudacao.BOA_NOITE,
+            mes = Periodo(3, 2026),
+            mesResumo = Periodo(3, 2026),
+            hojePorExtenso = "Terça-feira, 10 de março",
+            contas = 10,
+        )
     private val carregado =
         vazio.copy(
             contas = 4,

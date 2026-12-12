@@ -34,7 +34,7 @@ Toque no botão **+** da barra inferior, ou numa ação rápida do Início, e es
 | Transferência | Dinheiro entre duas contas suas | Transferência |
 
 Campos: data (`dd/mm/aaaa`), conta, descrição (1–140 caracteres), categoria, subcategoria (opcional),
-valor (aceita vírgula: `487,30`, `1.234,56`), regra 50/30/20 (só nas saídas) e observação (opcional). Campos com problema
+valor (digitado a partir dos centavos, como nos apps de banco: `4590` vira R$ 45,90; ao criar um lançamento, o teclado já abre no valor), regra 50/30/20 (só nas saídas) e observação (opcional). Campos com problema
 mostram a mensagem no próprio campo (FR-002); o valor precisa ser maior que zero e no máximo
 R$ 999.999.999,99.
 

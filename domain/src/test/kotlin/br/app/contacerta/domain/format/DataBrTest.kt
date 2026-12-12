@@ -48,4 +48,10 @@ class DataBrTest {
         assertEquals(LocalDate(2026, 3, 10), DataBr.deSerialExcel(46091.75))
         assertNull(DataBr.deSerialExcel(0.0))
     }
+
+    @Test
+    fun `data por extenso para o topo do Inicio`() {
+        assertEquals("Sexta-feira, 11 de dezembro", DataBr.porExtenso(LocalDate(2026, 12, 11)))
+        assertEquals("Domingo, 1 de março", DataBr.porExtenso(LocalDate(2026, 3, 1)))
+    }
 }

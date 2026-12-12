@@ -13,6 +13,8 @@ data class InicioUiState(
     val carregando: Boolean = true,
     val saudacao: Saudacao = Saudacao.BOM_DIA,
     val mes: Periodo = Periodo.TODOS,
+    /** "Sexta-feira, 11 de dezembro": o topo mostra o dia de hoje, e o cartão, o mês do resumo. */
+    val hojePorExtenso: String = "",
     val mesResumo: Periodo = Periodo.TODOS,
     /** Anos com lançamentos, para a escolha de mês e ano. */
     val anos: List<Int> = emptyList(),

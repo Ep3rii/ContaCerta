@@ -60,7 +60,7 @@ class VisaoGeralFluxoTest {
         compose.fecharTeclado()
         compose.onNodeWithTag(TagsFormulario.CATEGORIA).performScrollTo().performClick()
         compose.onNode(hasText("Alimentação") and hasClickAction()).performClick()
-        compose.onNodeWithTag(TagsFormulario.VALOR).performTextInput(valor)
+        compose.onNodeWithTag(TagsFormulario.VALOR).performTextInput(valor + "00")
         compose.salvarFormulario()
     }
 

@@ -11,6 +11,7 @@ import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.SwapHoriz
+import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -28,7 +29,6 @@ import br.app.contacerta.ui.components.BotaoComIcone
 import br.app.contacerta.ui.components.BotaoTextoIcone
 import br.app.contacerta.ui.components.CabecalhoContas
 import br.app.contacerta.ui.components.CartaoContas
-import br.app.contacerta.ui.components.CartaoSemInternet
 import br.app.contacerta.ui.components.EstadoErro
 import br.app.contacerta.ui.components.EstadoVazio
 import br.app.contacerta.ui.sincronizacao.CartaoSincronizacao
@@ -109,7 +109,7 @@ private fun ListaContas(
         contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        item { CabecalhoContas(estado, onReordenar) { acoes.onEditarConta(null) } }
+        item { CabecalhoContas(estado) { acoes.onEditarConta(null) } }
         if (estado.ativas.isNotEmpty()) item { CartaoContas(estado.ativas, onAbrirConta, acoes.onEditarConta) }
         if (estado.arquivadas.isNotEmpty()) {
             item {
@@ -130,7 +130,9 @@ private fun ListaContas(
         }
         item { BotaoComIcone(R.string.contas_transferir, Icons.Filled.SwapHoriz, TagsContas.TRANSFERIR, acoes.onTransferir) }
         item { BotaoComIcone(R.string.contas_movimento, Icons.Filled.BarChart, TagsContas.MOVIMENTO, acoes.onMovimento) }
+        if (estado.ativas.size > 1) {
+            item { BotaoComIcone(R.string.contas_reordenar, Icons.Filled.SwapVert, TagsContas.REORDENAR, onReordenar) }
+        }
         item { sincronizacao() }
-        item { CartaoSemInternet() }
     }
 }

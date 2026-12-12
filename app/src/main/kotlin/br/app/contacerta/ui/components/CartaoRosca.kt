@@ -11,10 +11,12 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import br.app.contacerta.R
@@ -63,12 +65,18 @@ private fun Rosca(
     Box(Modifier.size(diametro), contentAlignment = Alignment.Center) {
         // Gastando mais do que a renda, a volta completa passa a ser o total destinado.
         RoscaRegra(partes.map { it.first.cor() to it.second.cents }, maxOf(regra.receitas.cents, totalDestinado.cents))
-        Column(Modifier.width(diametro * 0.64f), horizontalAlignment = Alignment.CenterHorizontally) {
-            LinhaUnica(PercentualBr.formatar(gasto, regra.receitas), MaterialTheme.typography.titleLarge)
-            LinhaUnica(
-                stringResource(R.string.regra_renda_gasta),
-                MaterialTheme.typography.labelSmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
-            )
+        // O anel tem tamanho fixo: o texto do centro amplia só até 130%, para não vazar dele (spec 015).
+        val densidade = LocalDensity.current
+        CompositionLocalProvider(LocalDensity provides Density(densidade.density, minOf(densidade.fontScale, FONTE_MAXIMA_NO_ANEL))) {
+            Column(Modifier.width(diametro * 0.64f), horizontalAlignment = Alignment.CenterHorizontally) {
+                LinhaUnica(PercentualBr.formatar(gasto, regra.receitas), MaterialTheme.typography.titleLarge)
+                LinhaUnica(
+                    stringResource(R.string.regra_renda_gasta),
+                    MaterialTheme.typography.labelSmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
+                )
+            }
         }
     }
 }
+
+private const val FONTE_MAXIMA_NO_ANEL = 1.3f

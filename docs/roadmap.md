@@ -23,6 +23,7 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 | [006 Formas de transação e visual próprio](../specs/006-transacoes-e-visual/tasks.md) | Concluída |
 | [007 Polimento visual](../specs/007-polimento-visual/spec.md) | Concluída |
 | [014 Ajustes dos testadores](../specs/014-ajustes-dos-testadores/spec.md) | Concluída |
+| [015 Auditoria crítica](../specs/015-auditoria-critica/spec.md) | Concluída |
 
 ## Entrega 1: categorias e telas
 
@@ -124,6 +125,16 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 - [X] T3 Escolher o mês e o ano do resumo no Início
 - [X] T4 Relatórios com comparação, receitas, contas, regra, maiores gastos, médias e compromissos
 - [X] T5 Exportar o relatório completo em PDF ou planilha
+
+## Entrega 10: auditoria crítica
+
+[Spec 015](../specs/015-auditoria-critica/spec.md)
+
+- [X] A1 Valor a partir dos centavos e teclado aberto no valor ao criar um lançamento
+- [X] A2 Menu ≡ em todas as abas
+- [X] A3 Início com o dia de hoje no topo e ícones do tipo nas últimas transações
+- [X] A4 Avisos de erro iguais em todo o app, ordem das contas com texto, sem o cartão "Funciona sem internet"
+- [X] A5 Fonte ampliada: rótulos do gráfico inteiros, rosca sem vazar e bordas da faixa de períodos
 
 ## Lançamento na Google Play
 

@@ -2,18 +2,18 @@ package br.app.contacerta.ui.components
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import br.app.contacerta.domain.format.ValorEmCentavos
 
 /**
- * Campo de valor que aceita vírgula decimal (FR-005). O texto é interpretado por `MoedaBr` ao salvar.
- * Com [permiteNegativo], aceita um "-" no início (ex.: saldo inicial de uma conta no vermelho).
+ * Campo de valor com contorno, digitado a partir dos centavos (spec 015): "4590" é R$ 45,90. [texto] e [onTextoChange]
+ * usam o texto em reais ("45,90"), que `MoedaBr` interpreta ao salvar.
  */
 @Composable
 fun CampoMoeda(
@@ -22,20 +22,18 @@ fun CampoMoeda(
     rotulo: String,
     erro: String?,
     modifier: Modifier = Modifier,
-    permiteNegativo: Boolean = false,
 ) {
     OutlinedTextField(
-        value = texto,
-        onValueChange = { novo ->
-            val sinal = if (permiteNegativo && novo.trimStart().startsWith("-")) "-" else ""
-            onTextoChange(sinal + filtrarValor(novo))
-        },
+        state = rememberTextoSincronizado(ValorEmCentavos.digitos(texto)) { onTextoChange(ValorEmCentavos.texto(it)) },
         label = { Text(rotulo) },
         prefix = { Text("R$ ") },
+        placeholder = { Text("0,00") },
         isError = erro != null,
         supportingText = erro?.let { { Text(it) } },
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Next),
-        singleLine = true,
+        inputTransformation = DigitosDoValor(),
+        outputTransformation = CentavosNoValor,
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword, imeAction = ImeAction.Next),
+        lineLimits = TextFieldLineLimits.SingleLine,
         modifier = modifier.fillMaxWidth(),
     )
 }

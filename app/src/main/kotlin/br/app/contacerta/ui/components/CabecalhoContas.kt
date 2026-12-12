@@ -5,12 +5,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedIconButton
@@ -31,11 +28,10 @@ import br.app.contacerta.R
 import br.app.contacerta.ui.contas.ContasUiState
 import br.app.contacerta.ui.contas.TagsContas
 
-/** Título da aba Contas, com o saldo total e os botões de ordenar e criar. */
+/** Título da aba Contas, com o saldo total, o botão de criar e o menu. */
 @Composable
 internal fun CabecalhoContas(
     estado: ContasUiState,
-    onReordenar: () -> Unit,
     onNova: () -> Unit,
 ) {
     val c = MaterialTheme.colorScheme
@@ -52,16 +48,12 @@ internal fun CabecalhoContas(
                 ValorMonetario(estado.saldoTotal, textStyle = texto.copy(fontWeight = FontWeight.SemiBold), umaLinha = true)
             }
         }
-        if (estado.ativas.size > 1) {
-            IconButton(onClick = onReordenar, modifier = Modifier.testTag(TagsContas.REORDENAR)) {
-                Icon(Icons.Filled.SwapVert, contentDescription = stringResource(R.string.contas_reordenar))
-            }
-        }
         OutlinedIconButton(
             onClick = onNova,
             colors = IconButtonDefaults.outlinedIconButtonColors(containerColor = c.surfaceContainerLowest, contentColor = c.onSurface),
             border = BorderStroke(1.dp, c.outlineVariant),
             modifier = Modifier.testTag(TagsContas.NOVA),
         ) { Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.contas_nova)) }
+        BotaoMais()
     }
 }

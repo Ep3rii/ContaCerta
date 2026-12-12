@@ -33,6 +33,10 @@ import br.app.contacerta.ui.theme.LocalCoresMarca
 /** Com mais barras que isto, só parte delas tem texto embaixo, para os textos não se sobreporem. */
 private const val ROTULOS_VISIVEIS = 12
 
+/** Com a fonte acima de 130%, só 4 rótulos cabem inteiros embaixo do gráfico. */
+private const val ROTULOS_FONTE_GRANDE = 4
+private const val FONTE_GRANDE = 1.3f
+
 /**
  * Barras de receitas × despesas do período (spec 006, regra R2), desenhadas com Canvas. Leitores de tela recebem cada
  * barra com as datas e os dois valores.
@@ -57,9 +61,9 @@ fun GraficoBarras(
             }
     val maximo = barras.maxOf { maxOf(it.receitas.cents, it.despesas.cents) }.coerceAtLeast(1)
     val progresso = progressoDeEntrada(grafico)
-    // Com a fonte ampliada, só a primeira letra cabe embaixo de cada barra.
-    val soInicial = LocalDensity.current.fontScale > 1.3f
-    val salto = (barras.size + ROTULOS_VISIVEIS - 1) / ROTULOS_VISIVEIS
+    // Com a fonte ampliada, aparecem menos rótulos, cada um com a largura do grupo de barras que ele marca (spec 015).
+    val visiveis = if (LocalDensity.current.fontScale > FONTE_GRANDE) ROTULOS_FONTE_GRANDE else ROTULOS_VISIVEIS
+    val salto = (barras.size + visiveis - 1) / visiveis
     val linha = MaterialTheme.colorScheme.outlineVariant
     Column(modifier.semantics(mergeDescendants = true) { contentDescription = descricao }) {
         Canvas(Modifier.fillMaxWidth().height(160.dp)) {
@@ -76,21 +80,15 @@ fun GraficoBarras(
             drawLine(linha, Offset(0f, size.height), Offset(size.width, size.height), strokeWidth = 1f)
         }
         Row(Modifier.fillMaxWidth()) {
-            barras.forEachIndexed { i, b ->
+            barras.indices.chunked(salto).forEach { grupo ->
                 Text(
-                    if (i % salto != 0) {
-                        ""
-                    } else if (soInicial) {
-                        b.rotulo.take(1)
-                    } else {
-                        b.rotulo
-                    },
+                    barras[grupo.first()].rotulo,
                     style = MaterialTheme.typography.labelSmall,
-                    textAlign = TextAlign.Center,
+                    textAlign = if (salto == 1) TextAlign.Center else TextAlign.Start,
                     maxLines = 1,
                     softWrap = false,
                     autoSize = TextAutoSize.StepBased(minFontSize = 6.sp, maxFontSize = 11.sp),
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(grupo.size.toFloat()),
                 )
             }
         }

@@ -31,6 +31,7 @@ import br.app.contacerta.ui.components.BotaoPrincipal
 import br.app.contacerta.ui.components.Cartao
 import br.app.contacerta.ui.components.DivisorCartao
 import br.app.contacerta.ui.components.LinhaInterruptor
+import br.app.contacerta.ui.components.LinhaMoeda
 import br.app.contacerta.ui.components.LinhaSelecao
 import br.app.contacerta.ui.components.LinhaTexto
 import br.app.contacerta.ui.components.OpcaoDeIcone
@@ -38,7 +39,6 @@ import br.app.contacerta.ui.components.TelaComTitulo
 import br.app.contacerta.ui.components.TextoApoio
 import br.app.contacerta.ui.components.TextoErro
 import br.app.contacerta.ui.components.TituloSecao
-import br.app.contacerta.ui.components.filtrarValor
 import br.app.contacerta.ui.contas.ICONES_CONTA
 import br.app.contacerta.ui.contas.PALETA_CONTAS
 import br.app.contacerta.ui.contas.ROTULOS_ICONE
@@ -120,16 +120,13 @@ fun ContaEditConteudo(
             // O cartão de crédito não tem saldo inicial: o que ele deve está nas faturas.
             if (estado.tipo != TipoConta.CARTAO_CREDITO) {
                 DivisorCartao()
-                LinhaTexto(
+                LinhaMoeda(
                     stringResource(R.string.conta_saldo_inicial),
                     estado.saldoTexto,
-                    { t ->
-                        val sinal = if (t.trimStart().startsWith("-")) "-" else ""
-                        acoes.alterar { it.copy(saldoTexto = sinal + filtrarValor(t)) }
-                    },
+                    { t -> acoes.alterar { it.copy(saldoTexto = t) } },
                     if (ErroConta.SALDO_INVALIDO in estado.erros) stringResource(R.string.erro_valor_invalido) else null,
                     Modifier.testTag(TagsContaEdit.SALDO),
-                    teclado = KeyboardType.Number,
+                    permiteNegativo = true,
                 )
             } else {
                 DiasDaFatura(estado, acoes)

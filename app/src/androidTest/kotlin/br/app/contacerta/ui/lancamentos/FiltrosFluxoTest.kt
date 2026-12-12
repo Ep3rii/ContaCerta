@@ -70,7 +70,7 @@ class FiltrosFluxoTest {
         compose.onNodeWithTag(TagsFormulario.CATEGORIA).performScrollTo().performClick()
         compose.onNode(hasText(categoria) and hasClickAction()).performScrollTo().performClick()
         compose.waitForIdle()
-        compose.onNodeWithTag(TagsFormulario.VALOR).performTextInput(valor)
+        compose.onNodeWithTag(TagsFormulario.VALOR).performTextInput(valor + "00")
         compose.salvarFormulario()
         // Espera a transição de volta para a lista terminar antes do próximo passo.
         compose.waitUntil(espera) { compose.onAllNodesWithTag(TagsLista.BUSCA).fetchSemanticsNodes().isNotEmpty() }
