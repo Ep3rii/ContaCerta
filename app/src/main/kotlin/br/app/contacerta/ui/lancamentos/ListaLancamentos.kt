@@ -17,6 +17,7 @@ import androidx.paging.LoadState
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.itemKey
 import br.app.contacerta.R
+import br.app.contacerta.domain.filter.CampoOrdenacao
 import br.app.contacerta.ui.components.CabecalhoDia
 import br.app.contacerta.ui.components.DivisorCartao
 import br.app.contacerta.ui.components.EstadoErro
@@ -45,6 +46,7 @@ fun LancamentosConteudo(
     }
     // Tela baixa (celular deitado): o [topo] rola junto, para a lista não ficar espremida; a busca fica sempre no
     // mesmo lugar da lista e não perde o foco quando o resultado esvazia.
+    val porData = estado.ordenacao.campo == CampoOrdenacao.DATA
     LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 8.dp)) {
         topo?.let { item(key = "topo", contentType = -1) { it() } }
         if (semLinhas) {
@@ -74,7 +76,8 @@ fun LancamentosConteudo(
                 when (val linha = linhas[i]) {
                     is LinhaLista.Cabecalho -> CabecalhoDia(linha.data)
                     is LinhaLista.Item -> {
-                        LinhaLancamento(linha.item, onEditar, onDuplicar, onExcluir)
+                        // Por data, o dia já está no cabeçalho do grupo: a linha não repete a data.
+                        LinhaLancamento(linha.item, onEditar, onDuplicar, onExcluir, mostrarData = !porData)
                         DivisorCartao()
                     }
                     null -> Box(Modifier.fillMaxWidth().heightIn(min = 64.dp))
