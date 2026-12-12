@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.0](https://github.com/Ep3rii/ContaCerta/compare/v1.4.0...v1.5.0) (2026-12-12)
+
+
+### Novidades
+
+* auditoria crítica: valor a partir dos centavos, menu em todas as abas e ajustes visuais ([#108](https://github.com/Ep3rii/ContaCerta/issues/108)) ([6476be9](https://github.com/Ep3rii/ContaCerta/commit/6476be9cee8a4e6f9f9c793375b1c61165b4cb7c))
+
 ## [1.4.0](https://github.com/Ep3rii/ContaCerta/compare/v1.3.1...v1.4.0) (2026-12-11)
 
 
