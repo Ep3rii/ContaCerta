@@ -10,7 +10,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Category
 import androidx.compose.material.icons.filled.Cloud
-import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Percent
 import androidx.compose.material.icons.filled.Security
@@ -51,7 +50,6 @@ fun MaisScreen(
                 ),
                 ItemMais(R.string.mais_metas, R.string.mais_metas_desc, Icons.Filled.Percent, TagsMais.METAS, acoes.onMetas),
                 ItemMais(R.string.mais_importar, R.string.mais_importar_desc, Icons.Filled.UploadFile, TagsMais.IMPORTAR, acoes.onImportar),
-                ItemMais(R.string.mais_exportar, R.string.mais_exportar_desc, Icons.Filled.Download, TagsMais.EXPORTAR, acoes.onExportar),
             )
             Secao(
                 R.string.mais_secao_conta,

@@ -21,7 +21,6 @@ import br.app.contacerta.testutil.LancamentoRepositoryFake
 import br.app.contacerta.testutil.PreferenciasRepositoryFake
 import br.app.contacerta.testutil.ResumoContasRepositoryFake
 import br.app.contacerta.testutil.ResumoRepositoryFake
-import br.app.contacerta.ui.contas.NavegacaoLista
 import br.app.contacerta.ui.periodo.ControlePeriodo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -59,7 +58,6 @@ class LancamentosViewModelTest {
     private val cadastros = CadastroRepositoryFake()
     private val exportacao = ExportacaoRepositoryFake(consulta)
     private val arquivos = ArquivosFake()
-    private val navegacao = NavegacaoLista()
 
     private fun TestScope.criarVm(contaDoExtrato: String? = null): LancamentosViewModel {
         val periodo = ControlePeriodo(PreferenciasRepositoryFake(), ResumoRepositoryFake(lancamentos, cadastros), Hoje { hoje })
@@ -71,7 +69,6 @@ class LancamentosViewModelTest {
                 Hoje { hoje },
                 periodo,
                 ApoioExportacao(exportacao, arquivos, Agora { LocalDateTime(2026, 3, 15, 9, 30) }),
-                navegacao,
                 ResumoContasRepositoryFake(lancamentos, cadastros),
                 SavedStateHandle(listOfNotNull(contaDoExtrato?.let { LancamentosViewModel.ARG_CONTA to it }).toMap()),
             )

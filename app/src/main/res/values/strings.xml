@@ -205,7 +205,19 @@
     <string name="calendario_mes_anterior">Mês anterior</string>
     <string name="calendario_mes_seguinte">Mês seguinte</string>
     <string name="calendario_periodo">Escolher as datas</string>
-    <string name="calendario_toque_inicio">Toque no primeiro e no último dia.</string>
+    <string name="datas_dica_de">Toque no calendário no primeiro dia.</string>
+    <string name="datas_dica_ate">Agora toque no último dia (ou no mesmo, para um dia só).</string>
+    <string name="calendario_hoje">%1$s, hoje</string>
+    <string name="datas_de">De</string>
+    <string name="datas_ate">Até</string>
+    <string name="datas_escolher">Escolher</string>
+    <string name="datas_aplicar">Aplicar</string>
+    <string name="datas_aplicar_periodo">Aplicar %1$s</string>
+    <string name="atalho_7_dias">Últimos 7 dias</string>
+    <string name="atalho_30_dias">Últimos 30 dias</string>
+    <string name="atalho_mes_passado">Mês passado</string>
+    <string name="atalho_3_meses">Últimos 3 meses</string>
+    <string name="atalho_este_ano">Este ano</string>
     <string name="forma_titulo">Forma de transação</string>
     <string name="forma_pix">Pix</string>
     <string name="forma_debito">Débito</string>
@@ -742,8 +754,6 @@
     <!-- Mais e Sobre (T167, FR-038) -->
     <string name="mais_secao_conta">Conta e proteção</string>
     <string name="mais_secao_organizar">Organizar</string>
-    <string name="mais_exportar">Exportar lançamentos</string>
-    <string name="mais_exportar_desc">CSV ou XLSX com a lista atual (período, busca e filtros)</string>
     <string name="mais_sobre">Sobre o ContaCerta</string>
     <string name="mais_sobre_desc">Versão, privacidade e bibliotecas usadas</string>
     <string name="sobre_titulo">Sobre</string>

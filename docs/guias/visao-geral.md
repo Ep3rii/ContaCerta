@@ -11,21 +11,29 @@
 
 ## Mês no Início
 
-O resumo do Início abre no mês atual. As setas no cartão de saldo vão para o mês anterior ou o seguinte, e tocar no
-nome do mês abre a escolha de mês e ano. Receitas, despesas e a regra 50/30/20 acompanham o mês escolhido; o saldo
-total continua sendo o de hoje. Fora do mês atual aparece o atalho **Mês atual**. O mês do Início é o mesmo período
-do resto do app: mudar o mês aqui muda a lista e os relatórios, e **Ver todas** e **Ver detalhes** abrem no mês que
-estava na tela. Se em outra tela você escolheu semana, ano ou tudo, o Início mostra o mês atual.
+O Início é o retrato de agora: o saldo de hoje e, logo abaixo, as receitas, as despesas e a regra 50/30/20 do mês
+atual. Ele não tem seletor de mês. Para ver outro mês, use as abas **Lançamentos** ou **Relatórios**. **Ver todas** e
+**Ver detalhes** abrem essas abas no mês atual.
 
 Guia da User Story 2 da [spec 001](../../specs/001-controle-financas-pessoais/spec.md).
 
 ## Período global
 
-Em **Relatórios**, escolha **Semana** (domingo a sábado), **Mês**, **Ano**, **Tudo** ou **Personalizado** (duas
-datas no calendário do app: toque no primeiro e no último dia; tocar no nome do mês troca o ano) e use as setas para avançar ou voltar. Tocar no nome do
+Em **Relatórios**, escolha **Semana** (domingo a sábado), **Mês**, **Ano**, **Tudo** ou **Personalizado** e use as setas para avançar ou voltar. Tocar no nome do
 período abre os dois seletores que também aparecem em outras telas: **Mês** (Todos, Janeiro…Dezembro) e
 **Ano** (Todos e os anos que têm lançamentos). O período escolhido vale para todas as telas, o Início incluído
 (FR-006). Ao abrir o app de novo, ele volta para o mês atual.
+
+### Datas personalizadas
+
+**Personalizado** abre a escolha das datas:
+
+- **De** e **Até** ficam no topo. O campo em destaque recebe o próximo toque no calendário: depois do primeiro dia, o
+  destaque passa sozinho para o Até. Para corrigir só uma das datas, toque no campo dela e depois no dia.
+- **Atalhos**: Últimos 7 dias, Últimos 30 dias, Mês passado, Últimos 3 meses e Este ano preenchem as duas datas.
+- Para um dia só, toque no mesmo dia duas vezes.
+- **Aplicar** mostra o período escolhido ("Aplicar 05/12 a 20/12") e só fica ativo com as duas datas.
+- Tocar no nome do mês do calendário troca o ano. Hoje aparece em negrito.
 
 - Combinações possíveis: mês + ano ("Março de 2026"), todos os meses de um ano ("Todos os meses de
   2026") e tudo ("Todo o período").

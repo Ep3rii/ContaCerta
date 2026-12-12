@@ -122,8 +122,7 @@ esperado e **nada é alterado**.
 
 ## Exportar
 
-Na aba **Lançamentos**, toque em **Exportar** (ou use **Mais → Exportar lançamentos**) e escolha **Exportar CSV** ou
-**Exportar XLSX**. Depois,
+Na aba **Lançamentos**, toque em **Exportar** e escolha **Exportar CSV** ou **Exportar XLSX**. Depois,
 **Salvar em arquivo** (você escolhe a pasta) ou **Compartilhar** (e-mail, Drive, WhatsApp etc.).
 
 - O arquivo contém **a lista que está na tela**: período global, busca, filtros e ordenação.

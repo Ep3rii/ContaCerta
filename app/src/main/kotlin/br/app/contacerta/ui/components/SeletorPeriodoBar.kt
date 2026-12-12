@@ -28,8 +28,13 @@ object TagsPeriodo {
     const val DATAS_OK = "periodo_datas_ok"
     const val ANTERIOR = "periodo_anterior"
     const val PROXIMO = "periodo_proximo"
+    const val DATAS_DE = "periodo_datas_de"
+    const val DATAS_ATE = "periodo_datas_ate"
 
     fun modo(m: ModoPeriodo): String = "periodo_modo_${m.name}"
+
+    /** Atalho do período personalizado (spec 020). */
+    fun atalho(nome: String): String = "periodo_atalho_$nome"
 }
 
 /**

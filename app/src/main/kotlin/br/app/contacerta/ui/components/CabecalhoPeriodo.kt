@@ -97,7 +97,9 @@ fun CabecalhoPeriodo(
         }
         Modos(periodo.modo) { m -> if (m == ModoPeriodo.PERSONALIZADO) escolhendoDatas = true else acoes.onModo(m) }
     }
-    if (escolhendoDatas) DialogoIntervalo(periodo.intervalo(), acoes.onDatas) { escolhendoDatas = false }
+    // As datas só vêm marcadas quando o período já era personalizado (spec 020).
+    val datasAtuais = periodo.intervalo().takeIf { periodo.modo == ModoPeriodo.PERSONALIZADO }
+    if (escolhendoDatas) DialogoIntervalo(datasAtuais, acoes.onDatas) { escolhendoDatas = false }
     if (escolhendo) {
         AlertDialog(
             onDismissRequest = { escolhendo = false },

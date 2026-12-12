@@ -23,14 +23,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import br.app.contacerta.R
 import br.app.contacerta.domain.model.TipoLancamento
 import br.app.contacerta.ui.components.AcaoRapida
-import br.app.contacerta.ui.components.AcoesMes
 import br.app.contacerta.ui.components.AvisoDiscreto
 import br.app.contacerta.ui.components.AvisoFatura
 import br.app.contacerta.ui.components.CabecalhoInicio
 import br.app.contacerta.ui.components.CartaoResumoRegra
 import br.app.contacerta.ui.components.CartaoSaldo
 import br.app.contacerta.ui.components.EstadoErro
-import br.app.contacerta.ui.components.nomeCurto
 
 /** Início (spec 003, US2): saldo, mês atual, ações rápidas, regra 50/30/20 e últimas transações. */
 @Composable
@@ -39,20 +37,19 @@ fun InicioScreen(
     viewModel: InicioViewModel = hiltViewModel(),
 ) {
     val estado by viewModel.estado.collectAsStateWithLifecycle()
-    val acoesMes = AcoesMes(viewModel::moverMes, viewModel::escolherMes, viewModel::escolherAno, viewModel::voltarAoMesAtual)
-    // A lista e a regra abrem no mês que estava na tela (spec 019, O3).
+    // A lista e a regra abrem no mês de hoje, o que o Início mostra (spec 019, O3; spec 020).
     val comMes =
         acoes.copy(
             onVerTodas = {
-                viewModel.levarMes()
+                viewModel.levarMesAtual()
                 acoes.onVerTodas()
             },
             onRegra = {
-                viewModel.levarMes()
+                viewModel.levarMesAtual()
                 acoes.onRegra()
             },
         )
-    InicioConteudo(estado, comMes, viewModel::tentarNovamente, acoesMes)
+    InicioConteudo(estado, comMes, viewModel::tentarNovamente)
 }
 
 /** Conteúdo sem ViewModel (usado nos screenshots). */
@@ -61,7 +58,6 @@ fun InicioConteudo(
     estado: InicioUiState,
     acoes: AcoesInicio,
     onTentarNovamente: () -> Unit = {},
-    acoesMes: AcoesMes = AcoesMes(),
 ) {
     Column(
         // Embaixo, espaço para o botão + não cobrir o último lançamento (spec 017, E2).
@@ -77,9 +73,9 @@ fun InicioConteudo(
                     AvisoDiscreto(stringResource(R.string.inicio_aviso_nuvem), acoes.onNuvem, Modifier.testTag(TagsInicio.AVISO_NUVEM))
                 }
                 estado.faturaParaPagar?.let { AvisoFatura(it) { acoes.onFatura(it.cartao.id) } }
-                CartaoSaldo(estado, acoes, acoesMes)
+                CartaoSaldo(estado, acoes)
                 AcoesRapidas(acoes.onNovo)
-                CartaoResumoRegra(estado.regra, acoes.onRegra, nomeCurto(estado.mesResumo).takeIf { !estado.noMesAtual })
+                CartaoResumoRegra(estado.regra, acoes.onRegra)
                 UltimasTransacoes(estado.ultimas, acoes)
             }
         }

@@ -28,6 +28,7 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 | [017 Auditoria de UX](../specs/017-auditoria-ux/spec.md) | Concluída |
 | [018 Terceira auditoria visual](../specs/018-auditoria-visual-3/spec.md) | Concluída |
 | [019 Organização das telas](../specs/019-organizacao-das-telas/spec.md) | Concluída |
+| [020 Datas e Início](../specs/020-datas-e-inicio/spec.md) | Concluída |
 
 ## Entrega 1: categorias e telas
 
@@ -174,6 +175,14 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 - [X] N3 Um período só para o app todo, o Início incluído; o app abre no mês atual
 - [X] N4 Menu ≡ em dois grupos, sincronização fora da aba Contas
 - [X] N5 Desfazer ao salvar um lançamento novo e simples
+
+## Entrega 15: datas personalizadas e Início
+
+[Spec 020](../specs/020-datas-e-inicio/spec.md)
+
+- [X] P1 Menu ≡ sem "Exportar lançamentos"
+- [X] P2 Datas personalizadas com De e Até, atalhos e "Aplicar" com o período
+- [X] P3 Início sempre no mês de hoje, sem seletor de mês
 
 ## Lançamento na Google Play
 

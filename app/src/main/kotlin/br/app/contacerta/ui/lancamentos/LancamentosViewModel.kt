@@ -23,7 +23,6 @@ import br.app.contacerta.domain.model.TipoLancamento
 import br.app.contacerta.domain.repo.CadastroRepository
 import br.app.contacerta.domain.repo.FalhaDeGravacaoException
 import br.app.contacerta.domain.repo.ResumoContasRepository
-import br.app.contacerta.ui.contas.NavegacaoLista
 import br.app.contacerta.ui.periodo.ControlePeriodo
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
@@ -64,7 +63,6 @@ class LancamentosViewModel
         private val hoje: Hoje,
         private val controlePeriodo: ControlePeriodo,
         private val apoio: ApoioExportacao,
-        private val navegacao: NavegacaoLista,
         private val resumos: ResumoContasRepository,
         estadoSalvo: SavedStateHandle,
     ) : ViewModel() {
@@ -98,12 +96,6 @@ class LancamentosViewModel
                         if (c.ordenacao.campo == CampoOrdenacao.DATA) comCabecalhos(itens) else itens
                     }
                 }.cachedIn(viewModelScope)
-
-        /** `true` quando a aba Mais pediu para abrir o menu "Exportar". */
-        val exportacaoPendente: StateFlow<Boolean> = navegacao.exportacaoPendente
-
-        /** O menu "Exportar" foi aberto pelo pedido da aba Mais. */
-        fun exportacaoAtendida(): Unit = navegacao.exportacaoAtendida()
 
         val estado: StateFlow<ListaUiState> =
             tentativa
