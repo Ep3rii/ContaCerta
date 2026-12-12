@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.1](https://github.com/Ep3rii/ContaCerta/compare/v1.6.0...v1.6.1) (2026-12-12)
+
+
+### Correções
+
+* conta cortada nas linhas da lista de lançamentos ([#112](https://github.com/Ep3rii/ContaCerta/issues/112)) ([9d7718d](https://github.com/Ep3rii/ContaCerta/commit/9d7718dac12640a95f919ba696c9febcefa5d22e))
+
 ## [1.6.0](https://github.com/Ep3rii/ContaCerta/compare/v1.5.0...v1.6.0) (2026-12-12)
 
 
