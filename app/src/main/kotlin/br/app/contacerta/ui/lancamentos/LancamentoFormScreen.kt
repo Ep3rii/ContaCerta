@@ -37,7 +37,6 @@ import br.app.contacerta.ui.components.BotaoPrincipal
 import br.app.contacerta.ui.components.CampoValorDestaque
 import br.app.contacerta.ui.components.Cartao
 import br.app.contacerta.ui.components.EstadoVazio
-import br.app.contacerta.ui.components.SeletorFaixaRegra
 import br.app.contacerta.ui.components.SeletorForma
 import br.app.contacerta.ui.components.SeletorTipoLancamento
 import br.app.contacerta.ui.components.TextoApoio
@@ -156,15 +155,7 @@ fun LancamentoFormConteudo(
                 acoes.onModalidade,
             )
             ParcelasDoFormulario(estado) { acoes.onQuantidade(CampoLancamento.PARCELAS, it) }
-            if (f.tipo == TipoLancamento.SAIDA) {
-                SeletorFaixaRegra(
-                    estado.faixa,
-                    estado.erro(CampoLancamento.GRUPO),
-                    mostrar = estado.erros.keys == setOf(CampoLancamento.GRUPO),
-                    onFaixa = acoes.onFaixa,
-                    tag = TagsFormulario::faixa,
-                )
-            }
+            if (f.tipo == TipoLancamento.SAIDA) FaixaDoFormulario(estado, acoes.onFaixa)
             TextoApoio(stringResource(R.string.form_salvo_no_aparelho), Modifier.fillMaxWidth(), TextAlign.Center)
         }
     }

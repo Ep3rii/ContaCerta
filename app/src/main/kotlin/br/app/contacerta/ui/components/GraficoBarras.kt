@@ -31,9 +31,9 @@ import br.app.contacerta.domain.format.MoedaBr
 import br.app.contacerta.ui.theme.LocalCoresMarca
 
 /** Com mais barras que isto, só parte delas tem texto embaixo, para os textos não se sobreporem. */
-private const val ROTULOS_VISIVEIS = 12
+private const val ROTULOS_VISIVEIS = 7
 
-/** Com a fonte acima de 130%, só 4 rótulos cabem inteiros embaixo do gráfico. */
+/** Com a fonte acima de 130%, só 4 rótulos cabem inteiros embaixo do gráfico; nenhum fica abaixo de 11sp (spec 017). */
 private const val ROTULOS_FONTE_GRANDE = 4
 private const val FONTE_GRANDE = 1.3f
 
@@ -87,7 +87,7 @@ fun GraficoBarras(
                     textAlign = if (salto == 1) TextAlign.Center else TextAlign.Start,
                     maxLines = 1,
                     softWrap = false,
-                    autoSize = TextAutoSize.StepBased(minFontSize = 6.sp, maxFontSize = 11.sp),
+                    autoSize = TextAutoSize.StepBased(minFontSize = 11.sp, maxFontSize = 11.sp),
                     modifier = Modifier.weight(grupo.size.toFloat()),
                 )
             }

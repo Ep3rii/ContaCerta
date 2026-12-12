@@ -19,7 +19,15 @@ internal val CoresEscuras = CoresFinanceiras(Color(0xFF2BD47A), Color(0xFFFF9EA1
 val LocalCoresFinanceiras = staticCompositionLocalOf { CoresClaras }
 
 internal val MarcaClara =
-    CoresMarca(Color(0xFF0B2545), Color(0xFF0B2545), Color(0xFF0B2545), Color(0xFF12A150), Color(0xFFFEF3DC), Color(0xFF8A5A00))
+    CoresMarca(
+        Color(0xFF0B2545),
+        Color(0xFF0B2545),
+        Color(0xFF0B2545),
+        Color(0xFF12A150),
+        Color(0xFFFEF3DC),
+        Color(0xFF8A5A00),
+        desejos = Color(0xFFB97700),
+    )
 
 internal val MarcaEscura =
     CoresMarca(Color(0xFF0E3A6B), Color(0xFF2A5590), Color.White, Color(0xFF2BD47A), Color(0xFF3F4450), Color(0xFFFFD48A))

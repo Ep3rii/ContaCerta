@@ -40,6 +40,7 @@ internal fun LinhasLancamento(
         onTextoChange = { acoes.onDescricao(it.take(Lancamento.DESCRICAO_MAX + 1)) },
         erro = estado.erro(CampoLancamento.DESCRICAO),
         modifier = Modifier.testTag(TagsFormulario.DESCRICAO),
+        exemplo = stringResource(R.string.exemplo_descricao),
     )
     DivisorCartao()
     if (f.tipo == TipoLancamento.TRANSFERENCIA) {

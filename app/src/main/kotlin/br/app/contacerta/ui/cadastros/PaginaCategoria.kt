@@ -80,6 +80,7 @@ private fun CamposCategoria(
         { t -> onAlterar { it.copy(nome = t) } },
         form.erro?.let { stringResource(it.mensagem()) },
         Modifier.testTag(TagsCadastros.NOME),
+        exemplo = stringResource(R.string.exemplo_categoria),
     )
     DivisorCartao()
     LinhaSelecao(

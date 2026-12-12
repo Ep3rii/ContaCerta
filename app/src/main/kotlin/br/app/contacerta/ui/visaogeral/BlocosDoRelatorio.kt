@@ -3,7 +3,8 @@ package br.app.contacerta.ui.visaogeral
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import br.app.contacerta.R
-import br.app.contacerta.domain.calc.ResultadoRegra
+import br.app.contacerta.domain.calc.TotalCategoria
+import br.app.contacerta.domain.model.Id
 import br.app.contacerta.domain.relatorio.RelatorioDoPeriodo
 import br.app.contacerta.ui.components.CartaoSecao
 import br.app.contacerta.ui.components.EstiloValor
@@ -13,6 +14,9 @@ import br.app.contacerta.ui.components.LinhaFaixa
 import br.app.contacerta.ui.components.LinhaMaiorGasto
 import br.app.contacerta.ui.components.LinhaValor
 import br.app.contacerta.ui.components.RankingDespesas
+import br.app.contacerta.ui.components.TextoCorpo
+import br.app.contacerta.ui.components.TituloBloco
+import br.app.contacerta.ui.lancamentos.rotulo
 
 /** Comparação com o período anterior; não aparece em "Todo o período" (spec 014, US3). */
 @Composable
@@ -25,31 +29,59 @@ internal fun BlocoComparacao(r: RelatorioDoPeriodo) {
     }
 }
 
-/** Receitas por categoria, despesas por conta, regra, maiores gastos, médias e compromissos (spec 014, US3). */
+/**
+ * "Para onde foi" (spec 017, P2): categorias de despesa, maiores gastos, contas, formas, receitas, médias e a regra do
+ * período, do mais consultado para o menos.
+ */
 @Composable
-internal fun BlocosDetalhados(
-    r: RelatorioDoPeriodo,
-    regra: ResultadoRegra?,
+internal fun BlocoParaOndeFoi(
+    estado: VisaoGeralUiState,
+    onAbrirCategoria: (Id) -> Unit,
 ) {
-    if (r.receitasPorCategoria.isNotEmpty()) {
-        CartaoSecao(stringResource(R.string.vg_receitas_categorias)) { RankingDespesas(r.receitasPorCategoria, onAbrir = null) }
+    val r = estado.relatorio
+    CartaoSecao(stringResource(R.string.vg_categorias)) {
+        if (estado.semDespesas) {
+            TextoCorpo(
+                stringResource(R.string.vg_sem_despesas),
+            )
+        } else {
+            RankingDespesas(estado.categorias, onAbrirCategoria)
+        }
+    }
+    if (r.maioresGastos.isNotEmpty()) {
+        CartaoSecao(stringResource(R.string.vg_maiores_gastos)) { r.maioresGastos.forEach { LinhaMaiorGasto(it) } }
     }
     if (r.despesasPorConta.isNotEmpty()) {
         CartaoSecao(stringResource(R.string.vg_despesas_contas)) { RankingDespesas(r.despesasPorConta, onAbrir = null) }
     }
-    if (regra != null && !regra.semReceitas) {
-        CartaoSecao(stringResource(R.string.vg_regra_periodo)) { regra.faixas.forEach { LinhaFaixa(it, regra.receitas) } }
+    if (estado.formas.isNotEmpty()) {
+        val formas =
+            estado.formas.map { (forma, valor) ->
+                TotalCategoria("forma_$forma", stringResource(forma?.rotulo() ?: R.string.forma_nao_informada), valor)
+            }
+        CartaoSecao(stringResource(R.string.vg_formas)) { RankingDespesas(formas, onAbrir = null) }
+    }
+    if (r.receitasPorCategoria.isNotEmpty()) {
+        CartaoSecao(stringResource(R.string.vg_receitas_categorias)) { RankingDespesas(r.receitasPorCategoria, onAbrir = null) }
     }
     if (r.maioresGastos.isNotEmpty()) {
-        CartaoSecao(stringResource(R.string.vg_maiores_gastos)) { r.maioresGastos.forEach { LinhaMaiorGasto(it) } }
         CartaoSecao(stringResource(R.string.vg_medias)) {
             LinhaValor(stringResource(R.string.vg_media_dia), r.mediaPorDia, EstiloValor.SAIDA)
             LinhaValor(stringResource(R.string.vg_media_gasto), r.mediaPorGasto, EstiloValor.SAIDA)
         }
     }
-    if (r.compromissos.isNotEmpty()) {
-        CartaoSecao(stringResource(R.string.vg_compromissos), stringResource(R.string.vg_compromissos_sub)) {
-            r.compromissos.forEach { LinhaCompromisso(it) }
-        }
+    val regra = estado.regra
+    if (regra != null && !regra.semReceitas) {
+        CartaoSecao(stringResource(R.string.vg_regra_periodo)) { regra.faixas.forEach { LinhaFaixa(it, regra.receitas) } }
+    }
+}
+
+/** "Próximos meses" (spec 017, P2): parcelas, lançamentos futuros e repetições. Some se não houver nada a mostrar. */
+@Composable
+internal fun BlocoProximosMeses(r: RelatorioDoPeriodo) {
+    if (r.compromissos.isEmpty()) return
+    TituloBloco(stringResource(R.string.vg_bloco_proximos))
+    CartaoSecao(stringResource(R.string.vg_compromissos), stringResource(R.string.vg_compromissos_sub)) {
+        r.compromissos.forEach { LinhaCompromisso(it) }
     }
 }
