@@ -18,12 +18,16 @@ import androidx.compose.ui.semantics.error
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 
-/** Linha de formulário dentro de um cartão: rótulo à esquerda, conteúdo à direita e o erro embaixo. */
+/**
+ * Linha de formulário dentro de um cartão: rótulo à esquerda (com o [apoio] em letra menor embaixo dele), conteúdo à
+ * direita e o erro embaixo.
+ */
 @Composable
 internal fun LinhaFormulario(
     rotulo: String,
     erro: String?,
     modifier: Modifier = Modifier,
+    apoio: String? = null,
     conteudo: @Composable (Modifier) -> Unit,
 ) {
     Column(
@@ -31,7 +35,10 @@ internal fun LinhaFormulario(
         verticalArrangement = Arrangement.Center,
     ) {
         val titulo = @Composable {
-            Text(rotulo, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Column {
+                Text(rotulo, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                apoio?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            }
         }
         if (LocalDensity.current.fontScale > FONTE_EMPILHAR) {
             titulo()

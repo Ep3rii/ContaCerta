@@ -39,7 +39,11 @@ class VisaoGeralViewModel
         val estado: StateFlow<VisaoGeralUiState> =
             tentativa
                 .flatMapLatest { indicadores() }
-                .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), VisaoGeralUiState())
+                .stateIn(
+                    viewModelScope,
+                    SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS),
+                    VisaoGeralUiState(periodo = controlePeriodo.ultimo),
+                )
 
         private fun indicadores(): Flow<VisaoGeralUiState> =
             controlePeriodo.estado

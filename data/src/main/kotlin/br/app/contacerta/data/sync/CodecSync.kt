@@ -227,6 +227,7 @@ internal object CodecSync {
             e.parcela?.let { put("parcela", it) }
             e.parcelas?.let { put("parcelas", it) }
             e.repetirAte?.let { put("repetir_ate", LocalDate.fromEpochDays(it).toString()) }
+            e.serieId?.let { put("serie_id", it) }
             comum(e.updatedAt, e.createdAt, e.deletedAt, e.deviceId).forEach { (k, v) -> put(k, v) }
         }
 
@@ -265,6 +266,7 @@ internal object CodecSync {
             parcela = j.inteiroOuNulo("parcela"),
             parcelas = j.inteiroOuNulo("parcelas"),
             repetirAte = j.textoOuNulo("repetir_ate")?.let { LocalDate.parse(it).toEpochDays().toInt() },
+            serieId = j.textoOuNulo("serie_id"),
         )
 
     fun json(e: ConfigUsuarioEntity): JsonObject =

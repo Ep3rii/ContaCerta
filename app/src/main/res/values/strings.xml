@@ -123,8 +123,9 @@
     <string name="form_salvar_saida">Salvar saída</string>
     <string name="form_salvar_transferencia">Salvar transferência</string>
     <string name="form_repetir">Repetir todo mês</string>
-    <string name="form_repetir_ajuda">O próximo é criado quando a data chegar e você abrir o app. Para parar antes do prazo, desligue no lançamento mais recente.</string>
-    <string name="form_repetir_meses">Por quantos meses (contando este)</string>
+    <string name="form_repetir_ajuda">Os próximos meses já aparecem na lista e nos relatórios (sem prazo, os 12 seguintes). Para parar, desligue num mês e escolha \"Este e os próximos\".</string>
+    <string name="form_repetir_meses">Por quantos meses</string>
+    <string name="form_repetir_meses_apoio">Contando este</string>
     <string name="form_repetir_sem_fim">Sem fim</string>
     <string name="erro_prazo_repeticao">De 1 a 120 meses, ou vazio para não ter fim</string>
     <string name="erro_repeticao_antiga">Para repetir, use uma data do último ano</string>
@@ -241,6 +242,14 @@
     <string name="parcela_proximas">Esta e as próximas</string>
     <string name="parcela_todas">Todas as parcelas</string>
     <string name="parcela_excluir_titulo">Excluir quais parcelas?</string>
+    <string name="serie_escopo_titulo">Este lançamento se repete. Aplicar a quais meses?</string>
+    <string name="serie_excluir_titulo">Este lançamento se repete. Excluir quais meses?</string>
+    <string name="serie_so_este">Só este mês</string>
+    <string name="serie_so_este_desc">Os outros meses continuam como estão</string>
+    <string name="serie_proximos">Este e os próximos</string>
+    <string name="serie_proximos_desc">Também os meses que ainda vão chegar</string>
+    <string name="serie_todos">Todos os meses</string>
+    <string name="serie_todos_desc">Inclusive os que já passaram</string>
     <string name="conta_dia_fechamento">Fatura fecha no dia</string>
     <string name="conta_dia_vencimento">Fatura vence no dia</string>
     <string name="erro_dia_fatura">Um dia de 1 a 31</string>

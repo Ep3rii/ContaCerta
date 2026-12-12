@@ -6,7 +6,8 @@ import kotlinx.datetime.LocalDate
 /**
  * Movimentação financeira (data-model.md › Lançamento). Valores em centavos, sempre ≥ 0.
  * Uma transferência criada no app são dois lançamentos com o mesmo [transferenciaId] (FR-001a).
- * [repetirDia] (1 a 31) existe só no lançamento mais recente de uma repetição mensal (spec 003).
+ * [repetirDia] (1 a 31) existe só no lançamento mais recente de uma repetição mensal (spec 003); todos os lançamentos
+ * da mesma repetição têm o mesmo [serieId] (spec 021).
  * Forma, modalidade e parcela vêm da spec 006.
  */
 data class Lancamento(
@@ -38,6 +39,8 @@ data class Lancamento(
     val parcelamentoId: Id? = null,
     val parcela: Int? = null,
     val parcelas: Int? = null,
+    /** Liga os lançamentos de uma repetição mensal, criados de uma vez (spec 021); `null` fora de uma série. */
+    val serieId: Id? = null,
 ) {
     val descricaoNorm: String get() = TextoNormalizado.normalizar(descricao)
 

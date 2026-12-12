@@ -86,7 +86,8 @@ internal fun LinhasLancamento(
             Modifier.testTag(TagsFormulario.REPETIR),
         )
         DivisorCartao()
-        if (f.repetir) {
+        // Num mês de uma série, o prazo já está definido: desligar encerra a série (spec 021).
+        if (f.repetir && !f.emSerie) {
             LinhaTexto(
                 rotulo = stringResource(R.string.form_repetir_meses),
                 texto = f.repetirMesesTexto,
@@ -95,6 +96,7 @@ internal fun LinhasLancamento(
                 modifier = Modifier.testTag(TagsFormulario.REPETIR_MESES),
                 teclado = KeyboardType.Number,
                 exemplo = stringResource(R.string.form_repetir_sem_fim),
+                apoio = stringResource(R.string.form_repetir_meses_apoio),
             )
             DivisorCartao()
         }

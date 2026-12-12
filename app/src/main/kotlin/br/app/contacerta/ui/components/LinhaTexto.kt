@@ -23,7 +23,7 @@ import androidx.compose.ui.text.input.KeyboardType
 
 /**
  * Linha com texto digitável; tocar em qualquer ponto dela dá foco ao campo. [teclado] escolhe letras ou números, e
- * [exemplo] aparece apagado enquanto o campo está vazio.
+ * [exemplo] aparece apagado enquanto o campo está vazio. [apoio] fica em letra menor logo abaixo do rótulo.
  */
 @Composable
 fun LinhaTexto(
@@ -35,6 +35,7 @@ fun LinhaTexto(
     umaLinha: Boolean = true,
     teclado: KeyboardType = KeyboardType.Text,
     exemplo: String? = null,
+    apoio: String? = null,
 ) {
     var focado by remember { mutableStateOf(false) }
     BasicTextField(
@@ -50,7 +51,7 @@ fun LinhaTexto(
             ),
         modifier = modifier.fillMaxWidth().onFocusChanged { focado = it.isFocused }.semantics { erro?.let { error(it) } },
         decorator = { campo ->
-            LinhaFormulario(rotulo, erro, Modifier.destaqueDeFoco(focado)) { m ->
+            LinhaFormulario(rotulo, erro, Modifier.destaqueDeFoco(focado), apoio) { m ->
                 Box(m, propagateMinConstraints = true) {
                     if (texto.isEmpty() && exemplo != null) {
                         Text(exemplo, style = estiloValor(), color = MaterialTheme.colorScheme.onSurfaceVariant)

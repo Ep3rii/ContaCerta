@@ -50,6 +50,8 @@ class LancamentoRepositoryFake : LancamentoRepository {
         ativos.value = ativos.value + excluidos.associateBy { it.id }
     }
 
+    override suspend fun obterSerie(serieId: Id): List<Lancamento> = ativos.value.values.filter { it.serieId == serieId }
+
     override suspend fun obterRepetindo() = ativos.value.values.filter { it.repetirDia != null }
 
     override suspend fun avancarRepeticao(

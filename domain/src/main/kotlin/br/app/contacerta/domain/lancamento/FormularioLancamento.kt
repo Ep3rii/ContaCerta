@@ -33,7 +33,12 @@ data class FormularioLancamento(
     /** Ao editar uma parcela: qual é ela e de quantas. */
     val parcela: Int? = null,
     val parcelas: Int? = null,
+    /** Ao editar um lançamento de uma série de repetição (spec 021): salvar pergunta se vale só para ele. */
+    val emSerie: Boolean = false,
 ) {
+    /** Parcela ou mês de uma repetição (spec 021): salvar pergunta até onde vale a mudança. */
+    val perguntaAlcance: Boolean get() = parcela != null || (emSerie && tipo != TipoLancamento.TRANSFERENCIA)
+
     /** `true` se este formulário cria uma compra parcelada nova. */
     val criaParcelas: Boolean get() = tipo == TipoLancamento.SAIDA && modalidade == Modalidade.PARCELADO && parcela == null
 

@@ -16,4 +16,6 @@ data class ItemLancamento(
     val transferenciaDePara: Pair<String, String>? = null,
     /** "2/10" numa parcela. */
     val parcela: String? = null,
+    /** Mês de uma repetição criada de uma vez (spec 021): excluir pergunta o alcance. */
+    val emSerie: Boolean = false,
 )

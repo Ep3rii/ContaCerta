@@ -45,7 +45,8 @@ class SeletorFaixaRegraTest {
 
     @Test
     fun `saida mostra a faixa marcada e as quatro opcoes`() {
-        abrir(FormUiState(form = FormularioLancamento(grupoId = Dados.necessidades.id)))
+        // Categoria que pede a escolha em cada lançamento: as quatro opções aparecem.
+        abrir(FormUiState(form = FormularioLancamento(categoriaId = SEM_FAIXA, grupoId = Dados.necessidades.id)))
         opcao(FaixaRegra.NECESSIDADES).performScrollTo().assertIsSelected()
         FaixaRegra.entries.forEach { opcao(it).performScrollTo().performClick() }
         assertEquals(FaixaRegra.entries.toList(), escolhidas)
@@ -53,13 +54,29 @@ class SeletorFaixaRegraTest {
 
     @Test
     fun `so falta a regra - a tela rola ate o erro`() {
-        abrir(FormUiState(erros = mapOf(CampoLancamento.GRUPO to ErroCampo.OBRIGATORIO)))
+        abrir(
+            FormUiState(
+                form = FormularioLancamento(categoriaId = SEM_FAIXA),
+                erros = mapOf(CampoLancamento.GRUPO to ErroCampo.OBRIGATORIO),
+            ),
+        )
         compose.onNodeWithText("Campo obrigatório").assertIsDisplayed()
+    }
+
+    @Test
+    fun `sem categoria a regra nao aparece (spec 021)`() {
+        abrir(FormUiState(form = FormularioLancamento(grupoId = Dados.necessidades.id)))
+        opcao(FaixaRegra.DESEJOS).assertDoesNotExist()
     }
 
     @Test
     fun `entrada nao mostra a regra`() {
         abrir(FormUiState(form = FormularioLancamento(tipo = TipoLancamento.ENTRADA, grupoId = Dados.necessidades.id)))
         opcao(FaixaRegra.DESEJOS).assertDoesNotExist()
+    }
+
+    private companion object {
+        /** Categoria fora da lista, sem faixa própria. */
+        const val SEM_FAIXA = "c-sem-faixa"
     }
 }

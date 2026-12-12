@@ -23,7 +23,7 @@ import java.io.ByteArrayOutputStream
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 
-/** O prazo da repetição passa pelo banco, pela sincronização e pelo backup (spec 014, FR-002). */
+/** O prazo e a série da repetição passam pelo banco, pela sincronização e pelo backup (spec 014, FR-002; spec 021). */
 @RunWith(RobolectricTestRunner::class)
 class PrazoRepeticaoDadosTest {
     private val meta = MetadadosFake(1_000, "a")
@@ -48,6 +48,7 @@ class PrazoRepeticaoDadosTest {
                 entrada = Money(3_000_00),
                 repetirDia = 10,
                 repetirAte = LocalDate(2027, 6, 30),
+                serieId = "s1",
             )
         lancamentos.salvar(l)
         return l
@@ -65,6 +66,10 @@ class PrazoRepeticaoDadosTest {
             val backup = ByteArrayOutputStream().also { BackupWriter(db, "teste").gerar(it, null) }.toByteArray()
             val lido = RestaurarBackup(db, meta).ler(backup.inputStream(), null).conteudo
             assertEquals(entidade.repetirAte, lido.lancamentos.single { it.id == "c1" }.repetirAte)
+            // Spec 021: o id da série também vai e volta.
+            assertEquals("s1", (json["serie_id"] as JsonPrimitive).content)
+            assertEquals("s1", lido.lancamentos.single { it.id == "c1" }.serieId)
+            assertEquals(listOf(l), lancamentos.obterSerie("s1"))
         }
 
     @Test

@@ -84,7 +84,7 @@ A aba é dividida em três blocos com título (spec 017): **Visão geral** (tota
 | Regra 50/30/20 do período | Quanto foi para cada faixa, em % da renda do período |
 | Maiores gastos | Os 5 maiores lançamentos de saída |
 | Médias | Gasto médio por dia (num mês em andamento, só os dias que já passaram) e valor médio de cada gasto |
-| Compromissos dos próximos 6 meses | Parcelas, lançamentos com data futura e as próximas repetições, respeitando o prazo delas |
+| Compromissos dos próximos 6 meses | Parcelas, lançamentos com data futura e as repetições (já criadas desde a spec 021), respeitando o prazo delas |
 
 **Exportar relatório** gera tudo isso num arquivo, para o período escolhido: **PDF** (A4, pronto para ler, imprimir ou
 mandar) ou **Planilha** (.xlsx, uma aba por bloco e mais uma com os lançamentos do período). Escolha **Salvar em

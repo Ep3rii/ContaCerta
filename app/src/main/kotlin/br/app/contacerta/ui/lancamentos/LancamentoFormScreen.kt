@@ -171,7 +171,13 @@ private fun PerguntaEscopo(
     estado: FormUiState,
     acoes: AcoesForm,
 ) {
-    if (estado.perguntandoEscopo) EscopoParcelaDialog(R.string.parcela_escopo_titulo, acoes.onEscopo, acoes.onCancelarEscopo)
+    if (estado.perguntandoEscopo) {
+        if (estado.form.parcela != null) {
+            EscopoParcelaDialog(R.string.parcela_escopo_titulo, acoes.onEscopo, acoes.onCancelarEscopo)
+        } else {
+            EscopoParcelaDialog(R.string.serie_escopo_titulo, acoes.onEscopo, acoes.onCancelarEscopo, serie = true, todas = false)
+        }
+    }
 }
 
 @Composable

@@ -10,7 +10,6 @@ import br.app.contacerta.domain.model.TipoLancamento
 import br.app.contacerta.domain.model.novoIdAleatorio
 import br.app.contacerta.domain.repo.FalhaDeGravacaoException
 import br.app.contacerta.domain.repo.LancamentoRepository
-import kotlinx.datetime.LocalDate
 
 private val gerarUuid: () -> String = { novoIdAleatorio() }
 
@@ -36,17 +35,30 @@ class SalvarLancamento(
         val original = idEditado?.let { repo.obter(it) }
         val originais = original?.transferenciaId?.let { repo.obterTransferencia(it) } ?: listOfNotNull(original)
         return try {
-            val gravado =
-                when {
-                    form.tipo == TipoLancamento.TRANSFERENCIA -> salvarTransferencia(form, valor, contexto, originais)
-                    form.criaParcelas -> criarParcelas(form, valor, originais)
-                    original?.parcelamentoId != null && form.tipo == TipoLancamento.SAIDA -> salvarParcelas(form, valor, original, escopo)
-                    else -> salvarSimples(form, valor, original, originais)
-                }
+            val gravado = gravar(form, valor, contexto, originais, original to escopo)
             val desfazivel = idEditado == null && !form.repetir && !form.criaParcelas
             ResultadoSalvar.Sucesso(gravado.takeIf { desfazivel })
         } catch (e: FalhaDeGravacaoException) {
             ResultadoSalvar.FalhaGravacao(e)
+        }
+    }
+
+    /** Grava conforme o caso e devolve o id do lançamento principal; [edicao] é o original e o alcance escolhido. */
+    private suspend fun gravar(
+        form: FormularioLancamento,
+        valor: Money,
+        contexto: ContextoCadastros,
+        originais: List<Lancamento>,
+        edicao: Pair<Lancamento?, EscopoParcela>,
+    ): Id {
+        val (original, escopo) = edicao
+        return when {
+            form.tipo == TipoLancamento.TRANSFERENCIA -> salvarTransferencia(form, valor, contexto, originais)
+            form.criaParcelas -> criarParcelas(form, valor, originais)
+            original?.parcelamentoId != null && form.tipo == TipoLancamento.SAIDA -> salvarParcelas(form, valor, original, escopo)
+            original?.serieId != null && original.transferenciaId == null ->
+                original.id.also { EdicaoDeSerie(repo).salvar(simples(form, valor, original, originais), original, form.repetir, escopo) }
+            else -> salvarSimples(form, valor, original, originais)
         }
     }
 
@@ -57,7 +69,17 @@ class SalvarLancamento(
         originais: List<Lancamento>,
     ): Id {
         val eraTransferencia = original?.transferenciaId != null
-        val novo = simples(form, valor, original, originais)
+        // Repetição nova: os meses criados depois ficam ligados a este pelo id da série (spec 021).
+        val novo =
+            simples(form, valor, original, originais).let {
+                if (original == null &&
+                    form.repetir
+                ) {
+                    it.copy(serieId = novoId())
+                } else {
+                    it
+                }
+            }
         if (eraTransferencia) repo.substituir(originais.map { it.id }, listOf(novo)) else repo.salvar(novo)
         return novo.id
     }
@@ -82,8 +104,8 @@ class SalvarLancamento(
             entrada = if (form.tipo == TipoLancamento.ENTRADA) valor else Money.ZERO,
             saida = if (form.tipo == TipoLancamento.SAIDA) valor else Money.ZERO,
             observacao = form.observacao.trim().ifEmpty { null },
-            repetirDia = repetirDia(form, originais.firstOrNull()),
-            repetirAte = repetirAte(form),
+            repetirDia = MarcaDeRepeticao.dia(form, originais.firstOrNull()),
+            repetirAte = MarcaDeRepeticao.ate(form),
             origem = originais.firstOrNull()?.origem ?: OrigemLancamento.MANUAL,
             importacaoId = originais.firstOrNull()?.importacaoId,
             forma = form.forma,
@@ -169,6 +191,7 @@ class SalvarLancamento(
                 validado(form.categoriaId, CampoLancamento.CATEGORIA),
                 contexto.categorias,
             )
+        val marca = MarcaDeRepeticao.daTransferencia(form, originais, novoId)
         val comum =
             Lancamento(
                 id = "",
@@ -181,8 +204,9 @@ class SalvarLancamento(
                 observacao = form.observacao.trim().ifEmpty { null },
                 transferenciaId = transferenciaId,
                 ehTransferencia = true,
-                repetirDia = repetirDia(form, originais.firstOrNull()),
-                repetirAte = repetirAte(form),
+                repetirDia = marca.first,
+                repetirAte = marca.second,
+                serieId = marca.third,
                 origem = originais.firstOrNull()?.origem ?: OrigemLancamento.MANUAL,
                 importacaoId = originais.firstOrNull()?.importacaoId,
                 forma = form.forma,
@@ -235,8 +259,8 @@ class SalvarLancamento(
                 subcategoriaId = null,
                 grupoId = validado(form.grupoId, CampoLancamento.GRUPO),
                 observacao = form.observacao.trim().ifEmpty { null },
-                repetirDia = repetirDia(form, o),
-                repetirAte = repetirAte(form),
+                repetirDia = MarcaDeRepeticao.dia(form, o),
+                repetirAte = MarcaDeRepeticao.ate(form),
                 entrada = if (o.entrada.isPositive) valor else Money.ZERO,
                 saida = if (o.saida.isPositive) valor else Money.ZERO,
                 transfEntrada = if (o.transfEntrada.isPositive) valor else Money.ZERO,
@@ -251,24 +275,6 @@ class SalvarLancamento(
         valor: T?,
         campo: CampoLancamento,
     ): T = requireNotNull(valor) { "Campo $campo vazio: esperado preenchido, porque o formulário já passou pela validação" }
-
-    /** Sem mudar a data, mantém o dia da repetição: em 28/02, quem repete no dia 31 continua no 31. */
-    private fun repetirDia(
-        form: FormularioLancamento,
-        original: Lancamento?,
-    ): Int? =
-        if (form.repetir && PrazoRepeticao.ler(form.repetirMesesTexto) != PrazoRepeticao.Leitura.Meses(1)) {
-            original?.repetirDia?.takeIf { original.data == form.data } ?: form.data?.day
-        } else {
-            null
-        }
-
-    /** Fim da repetição "por N meses" (spec 014); um mês só não repete, e vazio repete sem fim. */
-    private fun repetirAte(form: FormularioLancamento): LocalDate? {
-        val meses = (PrazoRepeticao.ler(form.repetirMesesTexto) as? PrazoRepeticao.Leitura.Meses)?.quantidade?.takeIf { it > 1 }
-        val data = form.data
-        return if (form.repetir && data != null && meses != null) PrazoRepeticao.ate(data, meses) else null
-    }
 
     /**
      * Se a categoria escolhida for "TRANSF ENTRADA" ou "TRANSF SAIDA", cada lado recebe a sua (padrão da

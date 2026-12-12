@@ -28,10 +28,12 @@ class CarregarFormulario(
         val l = repo.obter(id)?.takeIf { it.tipo != TipoLancamento.MISTO } ?: return null
         val data = duplicarCom ?: l.data
         val form = if (l.transferenciaId != null) deTransferenciaEmPar(l, l.transferenciaId, data) else deLinhaUnica(l, data)
-        // A cópia de um lançamento que repete não começa outra repetição.
-        val repete = duplicarCom == null && l.repetirDia != null
+        // A cópia de um lançamento que repete não começa outra repetição. Um mês de uma série (spec 021) mostra a
+        // repetição ligada; salvar pergunta se a mudança vale só para ele.
+        val emSerie = duplicarCom == null && l.serieId != null
+        val repete = duplicarCom == null && (l.repetirDia != null || emSerie)
         val meses = l.repetirAte?.takeIf { repete }?.let { PrazoRepeticao.mesesRestantes(l.data, it).toString() }.orEmpty()
-        val copia = form?.copy(repetir = repete, repetirMesesTexto = meses)
+        val copia = form?.copy(repetir = repete, repetirMesesTexto = meses, emSerie = emSerie)
         // A cópia de uma parcela é um gasto à vista; editar mostra qual parcela é.
         return when {
             l.parcelamentoId == null -> copia

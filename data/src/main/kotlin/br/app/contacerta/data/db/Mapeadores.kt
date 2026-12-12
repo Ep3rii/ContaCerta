@@ -66,4 +66,5 @@ fun LancamentoEntity.paraDominio(): Lancamento =
         parcelamentoId = parcelamentoId,
         parcela = parcela,
         parcelas = parcelas,
+        serieId = serieId,
     )

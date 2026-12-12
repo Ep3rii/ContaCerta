@@ -29,6 +29,7 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 | [018 Terceira auditoria visual](../specs/018-auditoria-visual-3/spec.md) | Concluída |
 | [019 Organização das telas](../specs/019-organizacao-das-telas/spec.md) | Concluída |
 | [020 Datas e Início](../specs/020-datas-e-inicio/spec.md) | Concluída |
+| [021 Repetições e ajustes](../specs/021-repeticoes-e-ajustes/spec.md) | Concluída |
 
 ## Entrega 1: categorias e telas
 
@@ -183,6 +184,15 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 - [X] P1 Menu ≡ sem "Exportar lançamentos"
 - [X] P2 Datas personalizadas com De e Até, atalhos e "Aplicar" com o período
 - [X] P3 Início sempre no mês de hoje, sem seletor de mês
+
+## Entrega 16: repetições com os meses futuros
+
+[Spec 021](../specs/021-repeticoes-e-ajustes/spec.md)
+
+- [X] S1 Período já começa no mês, sem deslizar de "Tudo"
+- [X] S2 Faixa da regra só depois da categoria, automática
+- [X] S3 "Por quantos meses" com "Contando este" embaixo
+- [X] S4 Repetições criadas de uma vez (prazo ou 12 meses), ligadas por série, com alcance ao editar e excluir
 
 ## Lançamento na Google Play
 
