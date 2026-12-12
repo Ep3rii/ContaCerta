@@ -26,6 +26,7 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 | [015 Auditoria crítica](../specs/015-auditoria-critica/spec.md) | Concluída |
 | [016 Escolha dos bancos](../specs/016-escolha-dos-bancos/spec.md) | Concluída |
 | [017 Auditoria de UX](../specs/017-auditoria-ux/spec.md) | Concluída |
+| [018 Terceira auditoria visual](../specs/018-auditoria-visual-3/spec.md) | Concluída |
 
 ## Entrega 1: categorias e telas
 
@@ -152,6 +153,16 @@ O que falta em todas as specs, na ordem em que será feito. Atualizado a cada im
 - [X] U3 Contraste da barra de Desejos e do gráfico, faixa acima da meta sinalizada no Início
 - [X] U4 Demais pontos: carteira e categorias na primeira abertura, aviso de fatura e espaço do + no Início, fichas de
   filtro e toque longo na lista, prévia na importação e sincronização com "Como funciona"
+
+## Entrega 13: terceira auditoria visual
+
+[Spec 018](../specs/018-auditoria-visual-3/spec.md)
+
+- [X] V1 Textos e cursor: "registrar o primeiro" no Início e cursor do valor depois do "0,00"
+- [X] V2 Regra no Início e nos relatórios com o percentual sempre à direita e um ícone de alerta no lugar do selo
+- [X] V3 Fonte em 200%: valor embaixo nos últimos lançamentos, "Mudar" embaixo da faixa, rótulos da barra do mesmo
+  tamanho e ícones dos botões maiores
+- [X] V4 Lista com o botão "Exportar" escrito e "Excluir" em vermelho no menu do lançamento
 
 ## Lançamento na Google Play
 

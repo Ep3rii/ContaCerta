@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -44,16 +45,20 @@ internal fun LinhaTransacao(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         IconeTransacao(item)
+        // Com a fonte ampliada, o valor desce para baixo da descrição, que ganha 2 linhas (spec 018, A4).
+        val valorAbaixo = LocalDensity.current.fontScale > FONTE_AMPLIADA
+        val linhas = if (valorAbaixo) 2 else 1
         Column(Modifier.weight(1f)) {
-            Text(item.descricao, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(item.descricao, style = MaterialTheme.typography.bodyMedium, maxLines = linhas, overflow = TextOverflow.Ellipsis)
             Text(
                 item.transferenciaDePara?.let { (de, para) -> stringResource(R.string.transferencia_de_para, de, para) } ?: item.detalhe,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
+                maxLines = linhas,
                 overflow = TextOverflow.Ellipsis,
             )
+            if (valorAbaixo) ValorMonetario(item.valor, estilo = estilo, prefixo = sinal, textStyle = MaterialTheme.typography.titleSmall)
         }
-        ValorMonetario(item.valor, estilo = estilo, prefixo = sinal, textStyle = MaterialTheme.typography.titleSmall)
+        if (!valorAbaixo) ValorMonetario(item.valor, estilo = estilo, prefixo = sinal, textStyle = MaterialTheme.typography.titleSmall)
     }
 }

@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
@@ -80,10 +81,10 @@ fun CampoValorDestaque(
                 Text(rotulo, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Row {
                     Text("R$ ", style = estilo)
-                    Box(Modifier.weight(1f, fill = false).width(IntrinsicSize.Max)) {
-                        if (digitos.isEmpty()) Text("0,00", style = estilo, maxLines = 1)
-                        campo()
-                    }
+                    // O exemplo "0,00" vem antes do campo vazio, para o cursor piscar depois dele (spec 018, A2); a largura
+                    // mínima deixa o cursor visível com o campo ainda vazio.
+                    if (digitos.isEmpty()) Text("0,00", style = estilo, maxLines = 1)
+                    Box(Modifier.weight(1f, fill = false).width(IntrinsicSize.Max).widthIn(min = LARGURA_DO_CURSOR)) { campo() }
                 }
                 erro?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
             }
@@ -93,3 +94,6 @@ fun CampoValorDestaque(
 
 /** Ampliação máxima do valor em destaque, que já é grande por padrão. */
 private const val AMPLIACAO_VALOR = 1.2f
+
+/** Largura mínima do campo vazio, para o cursor aparecer. */
+private val LARGURA_DO_CURSOR = 4.dp

@@ -55,7 +55,7 @@
     <string name="inicio_faixa">%1$s · meta %2$d%%</string>
     <string name="inicio_ultimas">Últimos lançamentos</string>
     <string name="inicio_ver_todas">Ver todas</string>
-    <string name="inicio_sem_transacoes">Nenhum lançamento ainda. Toque em + para registrar a primeira.</string>
+    <string name="inicio_sem_transacoes">Nenhum lançamento ainda. Toque em + para registrar o primeiro.</string>
     <string name="novo_lancamento">Novo lançamento</string>
     <string name="voltar">Voltar</string>
 

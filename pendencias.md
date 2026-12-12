@@ -1,6 +1,6 @@
 # Pendências, decisões e estado do ContaCerta
 
-**Atualizado em 2026-12-09.** Este arquivo responde a três perguntas: como o app está, o que falta e o que já foi
+**Atualizado em 2026-12-12.** Este arquivo responde a três perguntas: como o app está, o que falta e o que já foi
 decidido. A ordem das próximas implementações fica no [roadmap](docs/roadmap.md).
 
 [Estado atual](#estado-atual) · [O que falta](#o-que-falta) · [Decisões certas](#decisões-certas) ·
@@ -8,7 +8,7 @@ decidido. A ordem das próximas implementações fica no [roadmap](docs/roadmap.
 
 ## Estado atual
 
-O app está na **versão 1.0**, o primeiro lançamento oficial, depois da auditoria visual completa (spec 012). A versão mais recente está em
+O app está na **versão 1.9**, depois de três auditorias visuais e de usabilidade (specs 015, 017 e 018). A versão mais recente está em
 [Releases](https://github.com/Ep3rii/ContaCerta/releases).
 
 | Área | Situação |
@@ -57,6 +57,8 @@ Continuam valendo. Antes de mudar uma delas, leia o motivo.
 | Data | Decisão | Por que deu certo |
 | --- | --- | --- |
 | 2026-12-04 | Guardar tudo no aparelho, com o banco criptografado | O app funciona sem internet e sem cadastro |
+| 2026-12-12 | Rótulos lado a lado (barra inferior) com um tamanho só, calculado pelo maior | Com a fonte ampliada, cada rótulo encolhia por conta própria e "Início" ficava maior que "Relatórios" |
+| 2026-12-12 | Na regra, alerta como ícone ao lado do percentual, e não como selo | O selo empurrava o percentual para baixo só na faixa estourada; com o ícone, o percentual fica sempre no mesmo lugar e o leitor de tela continua dizendo "acima da meta" |
 | 2026-12-12 | KSP sem modo incremental (`ksp.incremental=false`) | O cache incremental do KSP quebrava o build ("Number of loaded files in snapshots differs") várias vezes por dia; o build fica um pouco mais lento e para de falhar |
 | 2026-12-12 | Aviso "Pagar fatura" no Início só para fatura fechada, com algo a pagar, vencendo em até 5 dias ou vencida | Lembra na hora certa sem virar ruído permanente |
 | 2026-12-12 | Prévia das 3 primeiras linhas no ajuste das colunas da importação | A pessoa confere o resultado (inclusive o sinal da fatura) em vez de decifrar cada seletor |
@@ -113,6 +115,7 @@ Ficam registradas para não serem repetidas.
 
 | O que foi decidido | O que deu errado | Como ficou | O que aprendemos |
 | --- | --- | --- | --- |
+| Exemplo "0,00" por cima do campo de valor vazio | O cursor piscava antes do "0,00", longe de onde os dígitos entram; ao passar o exemplo para antes do campo, o campo vazio ficou com largura zero e o cursor sumiu | O exemplo vem antes do campo, que tem largura mínima de 4dp | Conferir o cursor ao vivo no emulador: as telas de referência não mostram o cursor |
 | Mostrar o valor trocando o texto inteiro na exibição | Apagar um dígito zerava o valor, porque o campo tratava a exibição como um bloco só | A exibição só insere vírgula, pontos e zeros | Transformação de exibição deve inserir, não substituir: cada caractere digitado precisa continuar existindo |
 | Pedir o foco do valor dentro da peça usada também nas fotos de teste | O teclado aberto no Robolectric deixava as fotos seguintes da mesma classe em branco | Quem pede o foco é a tela de verdade, por parâmetro | Efeitos que mexem na janela (foco, teclado) ficam fora do conteúdo usado nos screenshots |
 | Conferir os testes instrumentados só compilando o código deles | Um módulo novo de injeção duplicou repositórios do módulo de teste; só o CI pegou, ao montar o APK de testes | O módulo de teste deixou de fornecer o que o `ConsultasModule` já fornece; o gate local monta o APK de testes | Compilar não roda o Hilt dos testes: montar o APK (`assembleDebugAndroidTest`) antes de enviar |

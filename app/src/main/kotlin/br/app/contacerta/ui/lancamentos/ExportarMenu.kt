@@ -57,6 +57,7 @@ fun ExportarMenu(
             OpcaoMenu(stringResource(R.string.exportar_xlsx), TagsExportar.XLSX) { formato = FormatoExportacao.XLSX },
         ),
         Modifier.testTag(TagsExportar.MENU),
+        comTexto = true,
     )
     formato?.let { f ->
         Janela(

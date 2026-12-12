@@ -1,6 +1,7 @@
 package br.app.contacerta.ui.components
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -41,13 +42,15 @@ fun BarraNavegacao(
             Column(Modifier.windowInsetsPadding(NavigationBarDefaults.windowInsets), horizontalAlignment = Alignment.CenterHorizontally) {
                 HorizontalDivider()
                 // Em telas largas, as abas ficam agrupadas no centro, em volta do botão de novo lançamento.
-                Row(
-                    Modifier.widthIn(max = LARGURA_MAXIMA).fillMaxWidth().selectableGroup(),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Destino.entries.forEachIndexed { i, d ->
-                        if (i == Destino.entries.size / 2) Spacer(Modifier.weight(1f))
-                        AbaNavegacao(d, rotaAtual == d.rota, { onDestino(d) }, Modifier.weight(1f))
+                BoxWithConstraints(Modifier.widthIn(max = LARGURA_MAXIMA).fillMaxWidth()) {
+                    val rotulos = Destino.entries.map { stringResource(it.rotulo) }
+                    val largura = maxWidth / (Destino.entries.size + 1) - MARGEM_DA_ABA * 2
+                    val tamanho = tamanhoComum(rotulos, largura, MaterialTheme.typography.labelSmall, AMPLIACAO_ROTULOS)
+                    Row(Modifier.fillMaxWidth().selectableGroup(), verticalAlignment = Alignment.CenterVertically) {
+                        Destino.entries.forEachIndexed { i, d ->
+                            if (i == Destino.entries.size / 2) Spacer(Modifier.weight(1f))
+                            AbaNavegacao(d, rotaAtual == d.rota, tamanho, { onDestino(d) }, Modifier.weight(1f))
+                        }
                     }
                 }
             }
@@ -61,3 +64,6 @@ fun BarraNavegacao(
         ) { Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.novo_lancamento)) }
     }
 }
+
+/** Até quanto os rótulos das abas crescem com a fonte do sistema (spec 018, A6). */
+private const val AMPLIACAO_ROTULOS = 1.3f

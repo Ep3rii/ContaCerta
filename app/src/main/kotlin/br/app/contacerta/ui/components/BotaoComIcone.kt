@@ -15,6 +15,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -36,7 +37,12 @@ internal fun BotaoComIcone(
         border = BorderStroke(1.dp, c.outlineVariant),
         modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag(tag),
     ) {
-        Icon(icone, contentDescription = null, modifier = Modifier.size(20.dp))
+        // O ícone cresce com a fonte, até 1,5x, para não sumir ao lado do texto ampliado (spec 018, A9).
+        val escala = LocalDensity.current.fontScale.coerceIn(1f, AMPLIACAO_ICONE)
+        Icon(icone, contentDescription = null, modifier = Modifier.size(20.dp * escala))
         Text(stringResource(texto), modifier = Modifier.padding(start = 8.dp))
     }
 }
+
+/** Até quanto o ícone acompanha a fonte do sistema. */
+private const val AMPLIACAO_ICONE = 1.5f
