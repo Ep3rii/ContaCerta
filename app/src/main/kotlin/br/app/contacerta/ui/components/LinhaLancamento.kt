@@ -89,7 +89,7 @@ internal fun LinhaLancamento(
             listOf(
                 OpcaoMenu(editar) { onEditar(item.id) },
                 OpcaoMenu(duplicar) { onDuplicar(item.id) },
-                OpcaoMenu(excluir) { onExcluir(item) },
+                OpcaoMenu(excluir, perigo = true) { onExcluir(item) },
             ),
         )
     }
