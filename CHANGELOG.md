@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.0](https://github.com/Ep3rii/ContaCerta/compare/v1.8.0...v1.9.0) (2026-12-12)
+
+
+### Novidades
+
+* terceira auditoria visual (spec 018) ([#118](https://github.com/Ep3rii/ContaCerta/issues/118)) ([29b4f11](https://github.com/Ep3rii/ContaCerta/commit/29b4f11e086d10cbd110efe7e24e06eac37d2c8a))
+
 ## [1.8.0](https://github.com/Ep3rii/ContaCerta/compare/v1.7.0...v1.8.0) (2026-12-12)
 
 
