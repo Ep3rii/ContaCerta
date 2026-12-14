@@ -27,7 +27,7 @@ benchmark = "1.5.0"
 uiautomator = "2.4.1"
 profileinstaller = "1.4.1"
 coroutines = "1.11.0"
-datetime = "0.7.1"
+datetime = "0.8.0"
 serialization = "1.13.0"
 timber = "5.0.1"
 # Apache POI só com o módulo HSSF (.xls). Linha 5.x: bytecode Java 8, a mais testada no Android (ADR 0003).
